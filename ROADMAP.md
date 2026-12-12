@@ -6,6 +6,10 @@ The same research should give us a second capability. Learn the sound of the mus
 
 [Next experiments](docs/roadmap.md) · [Architecture](docs/architecture.md) · [Evaluation protocol](docs/evaluation.md) · [Results and reproductions](docs/research/README.md)
 
+## Current result
+
+The [first full study edition](docs/research/symphony.md) cleared the export tests for all five movements. Its [Movement II audit](docs/research/andante-audit.md) shows why the playable-movement milestone remains open. On the exposed Beethoven panel, section-aware onset F1 improved by 4.53 percentage points pooled while exact written F1 slipped by 0.22 points against the same notation reader. The [chamber trial](benchmarks/chamber-transfer.md) separates player assignment from the clock choice on new music.
+
 ## What we can already do
 
 We have [rendered all five movements](docs/research/mahler.md). The draft exposes the distance to a playable edition. On a separate Beethoven test the orchestral system scored 11.3% written-note F1 under the historical scoring rule. We still lack a complete, verified note-level answer key for Mahler II.

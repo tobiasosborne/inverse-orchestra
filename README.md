@@ -10,7 +10,7 @@ The system proposes notes, assigns them to players and infers written rhythm. It
 
 ## [The road to Mahler II](ROADMAP.md)
 
-**Our first target is a playable edition of Movement II, Andante moderato.** We are developing the instrument library, recording calibration and rhythm reader in parallel. The next joint test measures how each change affects the written score on unfamiliar chamber music.
+**Our first target is a playable edition of Movement II, Andante moderato.** The [first integrated study edition](docs/research/symphony.md) covers all five movements, with 288 conductor pages, 113 individual parts and 84 minutes of synthesized playback. Movement II still fails the strict score check on the verified sample. The reader chose 3/4 where the source uses 3/8.
 
 [Milestones and success criteria](ROADMAP.md#milestones) · [Next experiments](docs/roadmap.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 
@@ -44,6 +44,7 @@ For a real recording, follow the [installation and transcription guide](docs/get
 
 | Directory | Responsibility |
 | --- | --- |
+| [symphony](symphony/) | Typed score, concert and transposed editions, expressive markings and orchestral playback |
 | [orchestra](orchestra/) | Acoustic evidence, instruments, pulse, score representation and orchestral baseline |
 | [strings](strings/) | Individual string players, crossing voices, timbre and harmonic reconstruction |
 | [edition](edition/) | Written rhythm, spelling, transposition, engraving and round-trip checks |

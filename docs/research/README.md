@@ -1,9 +1,10 @@
 # Experiment reports
 
-These are historical observations from local runs. Measurements describe the code, recordings and evaluation choices used at the time. Reproduction commands now live in [getting started](../getting-started.md) and [evaluation](../evaluation.md). Local artifact paths are relative to the project root and are excluded from Git.
+These are historical observations from local runs. Measurements describe the code, recordings and evaluation choices used at the time. See [getting started](../getting-started.md) and [evaluation](../evaluation.md) for shared setup. The studies below include experiment-specific commands. Local artifact paths are relative to the project root and are excluded from Git.
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Full study edition](symphony.md) | Can every movement be read, printed and played back? | Five drafts reached publication. Better attack identification on Beethoven did not reliably improve the written score. |
 | [Mahler II baseline](mahler.md) | How far can a general decoder get? | A plausible full score still lost most written events on a separate Beethoven test. |
 | [Synthetic training](simulation.md) | Can mixed virtual instruments improve identification? | Real attacks helped a simple classifier. Gains in the complete system were small. |
 | [Inverse synthesis](inverse.md) | Can explicit instruments and a recording chain recreate a performance? | Flexible oscillators reduced reconstruction error. Performance fidelity and score fidelity diverged. |
@@ -30,5 +31,15 @@ These are historical observations from local runs. Measurements describe the cod
 | [Beethoven written audit](beethoven-written.md) | Can a local match hide a missed bar? | All historical counts reproduced. Requiring the actual bar reduced the earlier score substantially. |
 | [Mahler grader](mahler-reference-grader.md) | How do we check a partial written reference? | Assess complete, preselected part and measure cells. Retain instrument doublings and report coverage. |
 | [Provenance](provenance.md) | Can we reproduce an older section model? | A CPU refit reproduced the stored model byte for byte from the original cached training evidence. |
+| [Ensemble publishing](symphony-publish.md) | Can a single score support concert and transposed parts? | Independent readers check written spans, ties, players and tempo. |
+| [Orchestral rendering](section-play.md) | How does an inferred score sound? | Individual simulated players can replay the score or the estimated performance timing. |
+| [Expression](expression.md) | Which ensemble contours justify printed suggestions? | The sidecar makes every accepted level and hairpin auditable. |
+| [Counterpoint](counterpoint.md) | Does the quartet follow-up generalize across excerpts? | One work accounted for much of the gain. Pooled agreement fell. |
+| [Harmonic evidence](resonance.md) | Can the instrument bank identify pitches in a mixture? | Section assignments improved slightly on Beethoven, with no clear advantage for local calibration. |
+| [Long-form pulse](longform.md) | Does the clock survive a full movement? | Recurring phrases helped some positions while the literal unit remained wrong. |
+| [Andante audit](andante-audit.md) | How much does beat scaling explain? | The strict grade is zero. There is also local drift after a diagnostic change of scale. |
+| [Printed beat units](denomination.md) | Can conventions resolve equivalent units? | A learned prior helped on songs, with uncertain transfer to quartets. |
+| [Written values](values.md) | Can we infer duration independently of the observed release? | Short contacts improved while long notes regressed. |
+| [Chamber grading](chamber-reference.md) | How much score information does the MIDI establish? | The performed and written references support different decisions. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.
