@@ -1,0 +1,29 @@
+{
+  "attempts": 384,
+  "failed_observations": 0,
+  "failed_scores": 0,
+  "freeze": "ef11e2cdda37f0b2881a81d0a9a7b7a1080bf2b111f1e867ec2b59cab54e8429",
+  "input_revision": "7784a4ebb9e9c80eff78e033d4882af88bd54d41",
+  "protocol": "benchmarks/chamber-decision.md",
+  "readings": [
+    "audio",
+    "audio_native",
+    "native",
+    "independent",
+    "trajectory",
+    "lines",
+    "shared",
+    "other",
+    "permuted",
+    "opening",
+    "adapted",
+    "portfolio",
+    "unisons",
+    "baseline",
+    "calibration",
+    "old_lengths"
+  ],
+  "recordings": 24,
+  "seal": "3dc5c9703cbfd0731542e4f6eb3c025109a3eed3fae86476c85c4ed030471a2a",
+  "works": 17
+}
