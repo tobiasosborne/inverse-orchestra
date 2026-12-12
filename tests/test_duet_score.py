@@ -1,0 +1,57 @@
+from collections import Counter
+from dataclasses import replace
+
+import numpy as np
+
+from experiments.duet.pulse import infer
+from experiments.duet.score import arrange
+from experiments.duet.write import count_events, ledger, playback, write
+from scripts.duet_written import click_f1, written
+
+
+def simple():
+    beats = np.full((2, 1050), -8.0)
+    beats[0, np.arange(35) * 30 + 8] = 6.0
+    beats[1, np.arange(11) * 90 + 38] = 6.0
+    notes = []
+    for i in range(35):
+        t = 0.16 + i * 0.6
+        notes.extend(
+            [(t, t + 0.54, 69 + i % 3, 1), (t + 0.008, t + 0.36, 64, 0), (t, t + 0.4, 48, 0)]
+        )
+    return {"beat": beats, "base": np.empty((0, 4))}, np.asarray(notes)
+
+
+def test_duet_meter_and_chord_export(tmp_path):
+    d, notes = simple()
+    choice = infer(d["beat"], notes)
+    assert choice.meter == (3, 4) and choice.phase == 1
+    draft = arrange(d, notes)
+    assert draft.pickup == 12
+    assert len(ledger(draft)) == len(notes)
+    path = tmp_path / "score.musicxml"
+    write(draft, path)
+    assert count_events(path) == Counter(ledger(draft))
+    playback(draft, tmp_path / "example.mid")
+    result = written(path, path)
+    assert result["grid"] and result["hands"]["f1"] == 1
+    assert result["written"]["correct"] == len(notes)
+
+
+def test_tied_chord_across_a_bar(tmp_path):
+    d, notes = simple()
+    notes = notes[(notes[:, 0] < 0.3) | (notes[:, 0] > 1.8)]
+    notes[:3, 1] = 1.67
+    draft = arrange(d, notes)
+    ch = draft.parts[0][0]
+    ch.b = draft.bars[1] + 6
+    ch.notes = (*ch.notes, replace(ch.notes[0], pitch=76))
+    path = tmp_path / "tied.musicxml"
+    write(draft, path)
+    assert count_events(path) == Counter(ledger(draft))
+    assert written(path, path)["clipped_ties"] == 0
+
+
+def test_a_downbeat_cannot_match_twice():
+    result = click_f1([0.99, 1.02], [1.0])
+    assert result["correct"] == 1 and result["recall"] == 0.5
