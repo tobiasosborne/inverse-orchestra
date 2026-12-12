@@ -1,6 +1,6 @@
-# Research plan
+# Research experiments
 
-**Long-term criterion.** Given a previously unseen orchestral recording, generate a playable conductor’s score and parts on one workstation. Measure the accuracy of individual written events, the coherence of the edition and the cost of the run. Mahler’s Second Symphony is the long-term integration case. It does not have a complete verified note-level answer key here.
+**[The road to Mahler II](../ROADMAP.md)** sets the project priorities, milestones and success criteria. This companion keeps the experiment designs, controls and decisions behind them. Use the [evaluation protocol](evaluation.md) to separate development from blind tests.
 
 ## 1. Establish an instrument library
 

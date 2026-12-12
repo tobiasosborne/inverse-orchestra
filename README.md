@@ -8,7 +8,11 @@ Inverse Orchestra is a research project on automatic music transcription and sou
 
 The system proposes notes, assigns them to players and infers written rhythm. It can render competing scores and compare them with the recording in the time and frequency domains. A convincing reconstruction can still put a note on the wrong staff, so we grade the written score separately.
 
-[Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Research plan](docs/roadmap.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
+## [The road to Mahler II](ROADMAP.md)
+
+**Our first target is a playable edition of Movement II, Andante moderato.** We are developing the instrument library, recording calibration and rhythm reader in parallel. The next joint test measures how each change affects the written score on unfamiliar chamber music.
+
+[Milestones and success criteria](ROADMAP.md#milestones) · [Next experiments](docs/roadmap.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 
 ## Try a one-note experiment
 
@@ -52,7 +56,7 @@ For a real recording, follow the [installation and transcription guide](docs/get
 
 Run `make players` for the [eight-player experiment](docs/player-library.md). Estimate the brightness of one violin from a solo, then listen to the change in the ensemble. The notes and the other players stay fixed.
 
-On [eleven previously unseen quartet movements](docs/research/adaptation.md), recording-specific profiles predicted harmonic levels more accurately. They failed to improve written staff assignment. See the [milestones and acceptance criteria](docs/roadmap.md).
+On [eleven previously unseen quartet movements](docs/research/adaptation.md), recording-specific profiles predicted harmonic levels more accurately. They failed to improve written staff assignment. See the [adaptation experiment](docs/roadmap.md#2-test-adaptation-on-unheard-music).
 
 Try the [oboe listening test](docs/research/oboe.md) to hear how a player learned on other music compares with fitting individual harmonics to the performance. The same CPU experiment holds out pitches, dynamics, registers and key signatures.
 

@@ -1,6 +1,6 @@
 # Contributing to Inverse Orchestra
 
-The [research plan](docs/roadmap.md) lists open questions and how to measure progress. A small negative result with a sound control is useful.
+The [roadmap](ROADMAP.md) sets the milestones. The [research experiments](docs/roadmap.md) list open questions and how to measure progress. A small negative result with a sound control is useful.
 
 ## Make a change
 
