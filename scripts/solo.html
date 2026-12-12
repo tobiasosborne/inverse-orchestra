@@ -23,13 +23,13 @@ footer{margin-top:26px}a{color:inherit}summary{cursor:pointer}details{margin:20p
 </style>
 <header><div class="kicker">Inverse Orchestra &nbsp; / &nbsp; Listening study 01</div>
 <h1>Can you hear the difference?</h1>
-<p>One oboe, eight seconds. One sample is the recording and the other is a reconstruction. Listen to A, B and X, then decide which sample X matches.</p></header>
+<p>One oboe, eight seconds. One sample is the @@TARGET@@ and the other is a reconstruction. Listen to A, B and X, then decide which sample X matches.</p></header>
 <main>
 <label class="label" for="model">Choose a reconstruction</label>
 <select id="model">
 <option value="2">Harmonics fitted to this performance</option>
 <option value="1">Player trained on other music</option>
-<option value="3">Fourier approximation of this recording</option>
+<option value="3">@@OPTION@@</option>
 </select>
 <div class="row"><button id="start" class="primary">Start 16 blind trials</button><button id="open">Listen with labels</button></div>
 <section id="session" hidden>
@@ -45,8 +45,8 @@ footer{margin-top:26px}a{color:inherit}summary{cursor:pointer}details{margin:20p
 <div id="result" role="status"></div><div id="err" role="alert"></div>
 </main>
 <details><summary>What is being tested?</summary>
-<p>Every sample has the same RMS level and edge fades. Use headphones at a comfortable volume. The original and reconstruction change places randomly each trial. X is an independent fair choice. No scores appear until trial 16. No data leaves this device.</p>
-<p>The player learns harmonic balance from Iowa oboe scales and a separate chorale. It borrows pitch, loudness and phase from the test performance. The second version follows up to 40 harmonics and refines their amplitudes and phases against this recording. The Fourier control retains 256 complex bins per frame.</p>
+<p>Every sample has the same RMS level and edge fades. Use headphones at a comfortable volume. The reference and reconstruction change places randomly each trial. X is an independent fair choice. No scores appear until trial 16. No data leaves this device.</p>
+<p>The player learns harmonic balance from Iowa oboe scales and a separate chorale. It borrows pitch, loudness and phase from the test performance. The second version follows up to 40 harmonics and refines their amplitudes and phases against this recording. @@CONTROL@@</p>
 <p>Choose one comparison before starting. Repeated attempts or trying several comparisons make a chance high score more likely. An inconclusive result cannot prove that the two sounds are identical.</p></details>
 <footer>Excerpt from <i>Aus meines Herzens Grunde</i> · Oboe, performer 08 ·
 <a href="https://doi.org/10.5281/zenodo.15463260">ChoraleBricks v1.0.1</a> by Stefan Balke, Axel Berndt and Meinard Müller ·
@@ -108,7 +108,7 @@ function round(){
   }
   $("status").textContent=blind?"Trial "+(count+1)+" of "+trials:"Open listening";
   $("x").hidden=$("decide").hidden=!blind;
-  $("a").textContent=blind?"A":"Original";$("b").textContent=blind?"B":"Synth";
+  $("a").textContent=blind?"A":"@@NAME@@";$("b").textContent=blind?"B":"Synth";
   play();
 }
 async function start(test){
