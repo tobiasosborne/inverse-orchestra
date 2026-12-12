@@ -195,8 +195,13 @@ def run(paths, dest, workers, profile=PROFILE):
     return seal
 
 
-def verify(dest, seal):
-    verify_run(Path.cwd(), dest, seal)
+def verify(dest, seal, *, archived=False):
+    if archived:
+        from experiments.provenance.history import verify_history
+
+        verify_history(Path.cwd(), dest, seal)
+    else:
+        verify_run(Path.cwd(), dest, seal)
     params = json.loads((dest / "freeze.json").read_text())["settings"]
     if tuple(params["methods"]) != ARMS:
         raise ValueError("Unexpected methods")

@@ -136,7 +136,9 @@ def original(d, weights):
             Chair(e.part),
             int(level[min(len(level) - 1, round(e.start * 50) + 2)]),
             e.confidence,
-            e.affinity,
+            # The historical vocal support factor can lift the heuristic
+            # score above one. Keep the event and saturate the bounded field.
+            min(float(e.affinity), 1.0),
         )
         for e in result
     ]

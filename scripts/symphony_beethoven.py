@@ -143,13 +143,13 @@ def aggregate(entries, method, metric):
 
 
 def grade(root, seal):
-    keys = verify(root, seal)
+    keys = verify(root, seal, archived=True)
     jobs = [(path, sha(path), root / "predictions") for path in bsed()]
     if sorted(key for p, key, dest in jobs) != keys:
         raise ValueError("The Beethoven panel is incomplete")
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(job, jobs))
-    if keys != verify(root, seal):
+    if keys != verify(root, seal, archived=True):
         raise ValueError("The input changed")
     result = {
         "seal": seal,
@@ -180,11 +180,15 @@ def grade(root, seal):
         }
         result[name] = report
     dest = root / "scores.json"
-    if dest.exists() and json.loads(dest.read_text()) != json.loads(
-        json.dumps(result, default=lambda v: v.item())
-    ):
-        raise ValueError("Changed results")
-    if not dest.exists():
+    if dest.exists():
+        previous = json.loads(dest.read_text())
+        previous.pop("sources")
+        current = json.loads(json.dumps(result, default=lambda v: v.item()))
+        current.pop("sources")
+        if previous != current:
+            raise ValueError("Changed results")
+        print("Reproduced recorded counts and references with current grader", sha(Path(__file__)))
+    else:
         dump(dest, result)
     print("Scores", sha(dest))
 

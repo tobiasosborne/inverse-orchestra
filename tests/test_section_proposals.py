@@ -63,3 +63,14 @@ def test_threshold_and_playable_ranges():
     assert list(select(m, scores, 0.5)) == [(1, 0), (1, 1)]
     with pytest.raises(ValueError):
         list(select(m, scores, np.nan))
+
+
+def test_high_voice_affinity_cannot_cancel_all_the_other_sections(monkeypatch):
+    from experiments.sections import detect as listening
+    from orchestra.evidence import Event
+
+    monkeypatch.setattr(listening, "posteriors", lambda d, w: (None, None))
+    proposals = [Event(0.2, 0.8, 67, 12, 0.85, 1.05), Event(0.2, 1.8, 55, 10, 0.88, 0.79)]
+    monkeypatch.setattr(listening, "decode_events", lambda *args: proposals)
+    result = listening.original({"meta": np.zeros((2, 12)), "env": np.ones(100)}, {})
+    assert [(e.part, e.affinity) for e in result] == [(12, 1.0), (10, 0.79)]

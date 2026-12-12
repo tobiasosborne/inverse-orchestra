@@ -185,3 +185,36 @@ def test_cache_checks_payload_as_well_as_recording_and_producer(tmp_path):
     source.write_text("changed")
     with pytest.raises(ValueError, match="Producer changed"):
         cache.key(audio)
+
+
+def test_archived_reader_requires_original_bytes_for_assets_and_published_code(tmp_path):
+    import subprocess
+
+    from experiments.provenance.history import verify_history
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True).strip()
+
+    git("init", "-q")
+    module = make_file(tmp_path, "scripts/source.py", b"old")
+    inputs = make_file(tmp_path, "input.wav", b"sound")
+    git("add", "scripts/source.py", "input.wav")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
+    head = git("rev-parse", "HEAD")
+    file = tmp_path / "run" / "ledger.json"
+    frozen = begin_run(
+        tmp_path, "run", inputs=[module, inputs], outputs=[file], settings={"git": head}
+    )
+    file.write_text("score")
+    digest = frozen.seal()
+    module.write_text("new")
+    with pytest.raises(ValueError):
+        verify_run(tmp_path, "run", digest)
+    assert list(verify_history(tmp_path, tmp_path / "run", digest)) == ["run/ledger.json"]
+    inputs.write_bytes(b"other")
+    with pytest.raises(ValueError, match="Original input"):
+        verify_history(tmp_path, tmp_path / "run", digest)
+    inputs.write_bytes(b"sound")
+    file.write_text("changed")
+    with pytest.raises(ValueError, match="Changed first"):
+        verify_history(tmp_path, tmp_path / "run", digest)
