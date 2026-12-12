@@ -67,3 +67,54 @@ python -m pytest -q tests/test_metre.py
 | Development report including controls | `9a78b20caa97a4b0a886f0c15e6bbb1c9267c0c20598e34a999c368b43ee70e1` |
 
 [KRAISLER v1.0](https://doi.org/10.5281/zenodo.21082251) is by Hyemi Kim, Jiyun Park, Sein Lee, Taegyun Kwon, Sunjae Won and Juhan Nam ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The recordings, annotations, generated scores and fitted models stay local.
+
+## External clock transfer on MusicNet
+
+**The larger gain on KRAISLER did not consistently transfer.** The new reader improved absolute score-onset F1 on six of eight Beethoven sonatas. The work-weighted mean rose from 15.00% to 17.96%. The paired 95% bootstrap interval for the +2.96 point difference was −12.59 to +17.55 points. Pooling individual notes reversed the sign. These results leave the direction of transfer uncertain.
+
+This separate check uses the [existing MusicNet panel](external-duet.md) and its [fixed first 40 seconds per recording](../../benchmarks/external-duet.md). The project had already opened these annotations for the earlier audio-event study. We froze the new reader on KRAISLER, locked the score-coordinate protocol, and saved all 44 written predictions before inspecting the MusicNet label values for this study. Both readers used the same previously sealed Fusion events and acoustic features for each recording. Neither used a reference offset, recording-specific scale correction, or another take. All 44 scores passed the schema, event ledger and MIDI checks.
+
+The 22 recordings cover 19 movements of eight sonatas. We average recordings within a movement, movements within a sonata, and sonatas equally. The paired intervals use the same bootstrap scheme as above with the sonata as the sampling unit.
+
+| Transfer measure (%) | Original | Fixed reader |
+| --- | ---: | ---: |
+| Absolute score-onset F1, sonatas weighted equally | 15.00 | 17.96 |
+| Absolute score-onset F1, recordings weighted equally | 16.49 | 19.62 |
+| Absolute score-onset F1, pooled attacks | 19.83 | 19.12 |
+| Also requiring the named duration, sonatas weighted equally | 8.36 | 9.94 |
+| Clock within an eighth of a quarter at labeled attacks | 8.73 | 14.76 |
+| Elapsed score time within an eighth of a quarter over four-second spans | 32.24 | 39.87 |
+
+| Sonata | Original onset F1 | Fixed onset F1 | Change (points) |
+| --- | ---: | ---: | ---: |
+| Op. 12 No. 1 | 2.42 | 6.27 | +3.85 |
+| Op. 12 No. 2 | 0.86 | 1.29 | +0.43 |
+| Op. 12 No. 3 | 43.41 | 1.84 | −41.57 |
+| Op. 23 | 6.25 | 6.51 | +0.26 |
+| Op. 30 No. 2 | 7.20 | 9.22 | +2.02 |
+| Op. 30 No. 3 | 13.71 | 34.02 | +20.31 |
+| Op. 47 | 10.26 | 49.41 | +39.15 |
+| Op. 96 | 35.85 | 35.09 | −0.76 |
+
+### Limits of the external labels
+
+MusicNet provides score coordinates and aligned sample times. Its CSV files lack printed bar numbers. We read the exported MusicXML, merge ties and sum the actual lengths of all preceding bars, including the pickup. A primary match needs the player, MIDI pitch and absolute quarter-note onset to agree one-to-one with the supplied `start_beat`. We allow a decimal storage tolerance of 0.005 quarter around each representable multiple of 1/24 quarter. Twenty off-grid labels remain in the denominator of 8,708 attacks. The original reader matched 1,700 of 8,435 estimates. The new reader matched 1,640 of 8,444. An absolute onset can coincide even when the predicted meter is wrong, particularly for repeating pitches. This endpoint cannot establish bar or meter accuracy.
+
+The additional duration score compares against the nominal length of `note_value`. Sixteen unsupported or unknown values remain in the denominator. The field `end_beat` contains a length that often differs from the nominal value. The median ratio of this length to the named duration is 0.50 in recordings 2463 and 2466 and 1.96 in 2627. We leave all three in the panel without rescaling and treat duration agreement as a diagnostic only.
+
+The clock check interpolates between predicted pulses at the labeled physical attack times and extrapolates with the adjacent period at the ends. Nine recordings have a nonzero first `start_beat`. An unobserved initial rest can move the entire absolute clock. To examine local stability separately, we added an elapsed-time diagnostic after inspecting the schema. For each distinct attack time it uses the next annotated attack at least four seconds later and compares the two elapsed quarter counts. For example, on recording 2571, 94.4% of local spans match while none of the absolute clock positions does.
+
+After the [external event experiment](external-duet.md), run these commands from the repository root. The [inference script](../../scripts/metre_external.py) refuses to replace an existing output tree. The [grader](../../scripts/metre_external_grade.py) verifies the files and reference hashes, then writes a separate report under `outputs/metre/musicnet/`.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.metre_external
+python -m scripts.metre_external_grade
+```
+
+| MusicNet artifact | SHA-256 |
+| --- | --- |
+| Frozen inputs and protocol | `40b13a56624215eae2c4058ec24332bbbf1b97cc1f03b46d4f6da7b9932ca270` |
+| Written prediction seal | `6464aa34e26db2dc40f3f2de0426168443dc58cb2430999fc8134b78ad951e3f` |
+| Transfer report | `34e596681a215902d3ec577639d200bc92917dfa24a080702ed2312dda2f1cdb` |
+
+[MusicNet v1](https://doi.org/10.5281/zenodo.5120004) is by John Thickstun, Zaid Harchaoui and Sham M. Kakade ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The pretrained acoustic models' exposure to this collection is unknown.
