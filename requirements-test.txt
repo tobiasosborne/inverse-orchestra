@@ -1,0 +1,14 @@
+# Install PyTorch separately for the desired device. CPU is enough.
+-c requirements.txt
+numpy
+scipy
+soundfile
+soxr
+mido
+lxml
+pypdf
+pyfluidsynth
+reportlab
+pytest
+scikit-learn==1.10.0
+ruff==0.17.7
