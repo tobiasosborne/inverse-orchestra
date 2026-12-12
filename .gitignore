@@ -7,6 +7,11 @@
 /datasets/
 /models/
 /recordings/
+/samples/
+/soundfonts/
+/impulse-responses/
+/stems/
+/scores/
 /references/
 /checkpoints/
 /artifacts/
@@ -14,6 +19,12 @@
 /local/
 *.wav
 *.wave
+*.WAV
+*.WAVE
+*.FLAC
+*.MP3
+*.AIFF
+*.AIF
 *.aif
 *.aiff
 *.flac
@@ -27,6 +38,12 @@
 *.mkv
 *.mid
 *.midi
+*.MID
+*.MIDI
+*.xml
+*.XML
+*.MUSICXML
+*.MXL
 *.musicxml
 *.mxl
 *.mei
@@ -36,6 +53,9 @@
 *.ly
 *.pdf
 *.sf2
+*.SF2
+*.SF3
+*.SFZ
 *.sf3
 *.sfz
 *.gig
@@ -49,6 +69,9 @@
 *.woff2
 
 # Checkpoints, feature caches, proprietary or third-party archives
+*.bin
+*.model
+*.tflite
 *.safetensors
 *.pt
 *.pth
@@ -63,6 +86,7 @@
 *.h5
 *.hdf5
 *.parquet
+*.ZIP
 *.zip
 *.7z
 *.rar
