@@ -54,3 +54,38 @@ def test_piano_panel_keeps_reference_locked_on_missing_or_changed_predictions(
     pred.write_bytes(b"changed")
     with pytest.raises(ValueError, match="Estimates changed"):
         hammer_external.verify()
+
+
+def test_external_piano_grade_cannot_start_if_a_model_changes(monkeypatch, tmp_path):
+    from scripts import hammer_external_grade as grader
+
+    monkeypatch.setattr(grader, "ROOT", tmp_path)
+
+    def rejected():
+        raise ValueError("Changed inputs")
+
+    monkeypatch.setattr(grader, "verify", rejected)
+    monkeypatch.setattr(grader, "download", lambda *a: pytest.fail("Unexpected label request"))
+    with pytest.raises(ValueError, match="Changed inputs"):
+        grader.grade()
+    assert not (tmp_path / "grading").exists()
+
+
+def test_musicnet_panel_one_vote_per_score_and_all_seeds():
+    from scripts.hammer_external_grade import aggregate, families, metrics
+
+    truth = np.array([[0, 1, 55, 0], [1, 2, 60, 0]])
+    hits = np.array([[0.09, 55, 1], [1.0, 60, 1], [1.02, 60, 1], [40, 60, 1]])
+    result = metrics(truth, hits)
+    assert result["100"]["f1"] == 0.8 and result["50"]["f1"] == 0.4
+    groups = families()
+    names = [k for keys in groups.values() for k in keys]
+    assert len(set(names)) == len(names) == 39
+    rows = []
+    for i in range(2):
+        scores = {n: {"100": {"f1": 0.0}} for n in names}
+        if i == 0:
+            scores[groups["one-pretrained"][0]]["100"]["f1"] = 1
+        rows.append({"id": str(i), "composer": "a", "scores": scores})
+    summary = aggregate(rows, "100")
+    assert summary["comparisons"]["one"]["delta"] == pytest.approx(1 / 6)
