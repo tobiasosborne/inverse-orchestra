@@ -64,3 +64,9 @@ The reproducible audit command reads the designated development references from 
 python -m scripts.chamber_reference
 python -m pytest -q tests/test_chamber_reference.py
 ```
+
+## Post-seal metadata correction
+
+The [test predictions](../../benchmarks/chamber-seal.json) were archived in `8258c15` before any of the test note annotations or MIDI answers were fetched. The first grading attempt stopped on URMP recording 15. The third note, pitch-track and separated-audio filenames repeat the trumpet suffix. The published ensemble directory, mixture and score filenames list two trumpets and a trombone. The predeclared anonymous roster included a trombone. The third MIDI track is titled Tenor Trombone, uses channel 2 counting from zero and specifies General MIDI program 57. Its 65 events have 63 ordered pitch matches to the 65 numbered annotations without transposition.
+
+The grader interprets that one numbered annotation as trombone. It checks the exact catalogue blob and SHA-256 of the file before allowing the conflicting suffix. Its pitches, times, player number and all other reference data stay unchanged. All predictions remain at their original digests. The main result follows the roster and MIDI evidence. The literal filename is a useful sensitivity check because the instrument actually played is not independently certified by a filename.

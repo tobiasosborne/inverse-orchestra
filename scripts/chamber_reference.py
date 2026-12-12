@@ -432,6 +432,30 @@ def _track_alignment(track, notes, midi, *, shift_controls):
     return report
 
 
+def _instrument_tag(row, path, tag):
+    """Apply one externally auditable catalogue correction in the grader only.
+
+    The third track on URMP 15 has a repeated trumpet suffix. The anonymous
+    roster was fixed before predictions, and the score specifies GM 57 on
+    that track. Keep the observations intact and scope the exception to the
+    exact released recording manifest and annotation bytes.
+    """
+    if (
+        row["id"] == "15"
+        and tuple(row["instruments"]) == ("tpt", "tpt", "tbn")
+        and path.name == "Notes_3_tpt_15_Surprise.txt"
+        and tag == "tpt"
+        and _sha256(path) == "cf1bf1f0cfcbaff724da95a734c9a20b83d3f4f6251ba9745e527dab2a65ad58"
+        and any(
+            f["path"] == "15_Surprise_tpt_tpt_tbn/Notes_3_tpt_15_Surprise.txt"
+            and f.get("git_blob") == "b1dda03e4704f8ce0129debf609e11c0957c08b2"
+            for f in row["files"]
+        )
+    ):
+        return "tbn"
+    return tag
+
+
 def _reference_paths(row, root):
     note_paths, midi_paths = {}, []
     for path in reference_files(row, Path(root), False):
@@ -441,7 +465,7 @@ def _reference_paths(row, root):
             if (
                 identifier != row["id"]
                 or not 0 <= i < len(row["instruments"])
-                or row["instruments"][i] != tag
+                or row["instruments"][i] != _instrument_tag(row, path, tag)
                 or i in note_paths
             ):
                 raise ValueError(f"URMP annotation path disagrees with roster: {path.name}")

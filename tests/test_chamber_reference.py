@@ -290,3 +290,13 @@ def test_contradicted_midi_mapping_keeps_performance_grade(tmp_path, problem):
     assert not ref.midi.diagnostics["score_midi_layout_supported"]
     assert not ref.midi.notes
     assert grade_attacks(ref.attacks, ref)["section100"]["correct"] == 2
+
+
+def test_mislabeled_suffix_requires_the_exact_pinned_annotation(tmp_path):
+    from scripts.chamber_reference import _instrument_tag
+
+    path = tmp_path / "Notes_3_tpt_15_Surprise.txt"
+    path.write_text("0 440 .5\n")
+    record = next(r for r in panels()["test"] if r["id"] == "15")
+    assert _instrument_tag(record, path, "tpt") == "tpt"
+    assert _instrument_tag(record, path, "vn") == "vn"
