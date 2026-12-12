@@ -1,0 +1,10 @@
+# Oboe transcription with several levels of evidence
+
+Development test on the [previously studied solo material](oboe.md). Jan supplies player calibration. Predict events on all nine other tracks without their labels. The test checks a local pitch decision in a known monophonic instrument. It provides no evidence about orchestration, staff separation or meter.
+
+1. Test the original recordings. Then apply a simulated room, soft compression, 28 dB background noise and roughly two injected clicks per second. Use seed 3311. The room correction comes from a separate noisy probe. Compare matched and deliberately mismatched calibration on **identical** degraded audio.
+2. Keep activity detection and note segmentation the same for the harmonic detector, Iowa instrument, adapted player, room-compensated player and guarded decoder. An edit needs support from a dry model, harmonic salience, periodicity, adjacent frames and a gain in explained spectral energy. Where checks fail, keep the detector. The unprocessed channel uses no room correction.
+3. Save predictions, full disagreements and digests before running the grader. Report pooled single-instrument one-to-one onset F1 within 100 ms and exact MIDI pitch. Report changes per work, including ties. Also check releases within the larger of 50 ms and 20% of true duration and recalls for pitches absent from Jan.
+4. Test false edits in synthetic fixtures including a correct note with a misleading room estimate, a late attack, an octave error, a brief spike and an absent note. These test mechanics. Report disagreement coverage, accepted and rejected edits. No threshold tuning on the measured results. Keep this experimental until it improves over the detector and standalone synthesis on fresh material.
+
+All adaptation uses the existing Iowa and Jan parameter file. Neither player response nor room filter may be refitted for an individual hypothesis. The oracle in the stress test knows which probe was recorded in the simulated room. The detector receives no true room kernel or evaluation score. Previously examined recordings are development material even with new predictions.
