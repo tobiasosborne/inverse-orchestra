@@ -54,12 +54,50 @@ def add(track, tie, marks, p, m, offset, start, duration):
     return (p,) if "start" in marks else None
 
 
-def kern(path):
+def normalize_spines(lines):
+    """Expand missing dynamics and collapse synchronous two-voice chords only."""
+    indices = [i for i, t in enumerate(lines[0]) if t == "**kern"]
+    result = []
+    split = None
+    for row in lines:
+        if "*^" in row:
+            if split is not None or row.count("*^") != 1 or row.index("*^") not in indices:
+                raise ValueError("Unsupported split")
+            split = row.index("*^")
+            continue
+        if "*v" in row:
+            if split is None or row[split : split + 2] != ["*v", "*v"]:
+                raise ValueError("Unmatched join")
+            split = None
+            continue
+        if split is not None:
+            a, b = row[split : split + 2]
+            if (a == ".") != (b == "."):
+                raise ValueError("Asynchronous voices")
+            row[split : split + 2] = ["." if a == "." else a + " " + b]
+        if len(row) != len(lines[0]):
+            raise ValueError("Unexpected spine count")
+        clean = []
+        for i in indices:
+            clean.append(row[i])
+            if lines[0][i + 1 : i + 2] == ["**dynam"]:
+                clean.append(row[i + 1])
+            else:
+                clean.append("**dynam" if row is lines[0] else ".")
+        result.append(clean)
+    if split is not None:
+        raise ValueError("Unclosed split")
+    return result
+
+
+def kern(path, *, panel=False):
     lines = [
         line.split("\t")
         for line in path.read_text().splitlines()
         if line and not line.startswith("!")
     ]
+    if panel:
+        lines = normalize_spines(lines)
     out = {}
     for col, kind in enumerate(lines[0]):
         if kind != "**kern":
@@ -91,8 +129,11 @@ def kern(path):
                 track["dynamics"].append((start, row[col + 1]))
             if tok == ".":
                 continue
+            extra = []
             if " " in tok:
-                raise ValueError("Multiple stops need a chord reader")
+                if not panel or tie or any(c in tok for c in "[]_qr"):
+                    raise ValueError("Unsupported multiple stop")
+                tok, *extra = tok.split()
             match = re.search(r"(\d+)(?:%(\d+))?(\.*)", tok)
             d, mul, dots = match.groups()
             dur = F(4 * int(mul or 1), int(d)) * (2 - F(1, 2 ** len(dots)))
@@ -113,6 +154,13 @@ def kern(path):
                 if "]" in tok or "_" in tok:
                     marks.add("stop")
                 tie = add(track, tie, marks, pitch, m, offset, start, dur)
+                for other in extra:
+                    if re.search(r"(\d+)(?:%(\d+))?(\.*)", other).groups() != match.groups():
+                        raise ValueError("Unequal chord durations")
+                    name, signs = re.search(r"([A-Ga-g]+)([#n-]*)", other).groups()
+                    octv = 3 + len(name) if name.islower() else 4 - len(name)
+                    p = position(name[0].upper(), signs.count("#") - signs.count("-"), octv)
+                    add(track, None, set(), p, m, offset, start, dur)
                 for c in tok:
                     if c in "()":
                         track["slurs"].append((start, c))
@@ -124,8 +172,12 @@ def kern(path):
             start += dur
         if offset:
             track["bars"].append((meter, key, offset))
-        if tie:
+        if tie and not panel:
             raise ValueError("Open tie at end of excerpt")
+        if tie:
+            if sum(track["notes"][-1][:2]) != start:
+                raise ValueError("Orphaned tie inside excerpt")
+            track["clipped_tie"] = True
     assert set(out) == set(NAMES)
     assert len({tuple(t["bars"]) for t in out.values()}) == 1
     return out

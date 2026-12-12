@@ -50,7 +50,7 @@ For a real recording, follow the [installation and transcription guide](docs/get
 
 Run `make players` for the [eight-player experiment](docs/player-library.md). Estimate the brightness of one violin from a solo, then listen to the change in the ensemble. The notes and the other players stay fixed.
 
-The next test is whether a player model adapted to one passage improves transcription of an unheard passage from a real recording. See the [milestones and acceptance criteria](docs/roadmap.md).
+On [eleven previously unseen quartet movements](docs/research/adaptation.md), recording-specific profiles predicted harmonic levels more accurately. They failed to improve written staff assignment. See the [milestones and acceptance criteria](docs/roadmap.md).
 
 ## Contributing and license
 

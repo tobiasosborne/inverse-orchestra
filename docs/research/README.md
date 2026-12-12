@@ -11,5 +11,6 @@ These are historical observations from local runs. Measurements describe the cod
 | [Wind quartet pilot](chorale.md) | Can a constrained ensemble decoder resolve unisons? | A full development excerpt passed. New pieces revealed meter and timbre errors. |
 | [Wind editions](wind.md) | Can those notes become playable parts? | The revised editions recovered the measured rhythms. Editorial choices still differed. |
 | [String quartet study](strings.md) | Can we follow two players of the same instrument? | Transfer failed before refinement. The revised readings passed the structural test on these examples. |
+| [Player adaptation](adaptation.md) | Does fitting a recording help on a different passage? | Harmonic predictions improved on ten completed excerpts. Written accuracy remained low. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

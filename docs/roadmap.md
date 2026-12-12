@@ -23,6 +23,8 @@ Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse a
 
 **Decision.** Promote adaptation only if it improves held-out score accuracy over the shared model and both controls. Retain the shared model when the adaptation is unsupported. Estimate the sensitivity to performer and microphone changes before expanding the library.
 
+**Round 1.** The [frozen quartet panel](research/adaptation.md) failed the promotion criterion. Retain the shared model. Test several pulse scales, bar lengths and pickup positions before committing to a written grid. Check instrument transfer independently on isolated notes across registers.
+
 ## 3. Separate the room from the musicians
 
 Fit a common room decay with source-dependent early reflections. Add microphone placement, gain, EQ, compression and bus effects one component at a time. Use [the existing console](../inverse/desk.py) and [recovery test](../inverse/recovery.py) as controls.
