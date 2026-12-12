@@ -1,0 +1,26 @@
+{
+  "protocol": "benchmarks/symphony-first.md",
+  "commit": "8919108",
+  "profiles": "38c22fdf8232729b1d0ff833d05ba1975810351ad64086a28487ec2fde4ebb58",
+  "training": "991b8a0510bb7b7da87367afd7584158fddb40712195ebb40c4a2285d3444349",
+  "batches": {
+    "beethoven-first": {
+      "frozen": "9d83ca51b8fcea712518ae0ff775e6ea3557584749ef7843e910ccfbbce5dfd6",
+      "seal": "f64b4631c66826460f31885cffdecdd31e6472c76407275e8fae7cf537fb2ac4",
+      "success": 240,
+      "failure": 0
+    },
+    "mahler-first": {
+      "frozen": "bd659c509b8adbc2d7a153cab39ebdd9db702c5bce49531023d23752798e6d2c",
+      "seal": "75838557f78e2ad1299107eaa2aa83ddd1110908c135af39da310e9aeb83aa54",
+      "success": 3,
+      "failure": 3,
+      "failed_input": "Movement IV. A vocal affinity exceeded one and the initial event adapter rejected it."
+    }
+  },
+  "dupage_movement_ii_concert_musicxml": {
+    "single": "3880b927ac762c0238a335e4f675762cd875e3d0a61ff1cfb31e88ad4b064572",
+    "joint": "f7b37aaf850374ebb25494bfdd9200315835a26f88bc5067f393e8fea3e5cfb7",
+    "desks": "069ae8b10cc7cd1d4316318ca5e0236b82fe5072b837454d0c544a0a002bd786"
+  }
+}
