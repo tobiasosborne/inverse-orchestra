@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry · Two violins</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;color:var(--foreground,#203434);font:14px/1.45 var(--font-sans,system-ui)}
+header,nav,.controls,.switch,.shortcuts,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.tools{justify-content:space-between}strong{font:normal 28px Georgia,serif;letter-spacing:-.7px}small,footer,aside{font-size:12px;opacity:.82}
+button{color:inherit;background:var(--card,#fafbf8);border:1px solid var(--border,#ccd5d8);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--chart-2,#008879)}
+button[aria-pressed=true],#play{background:var(--primary,#274c50);color:var(--primary-foreground,#fff);border-color:transparent}
+nav{gap:4px}nav button{font-size:12px;border-radius:20px;padding:6px 10px}
+.controls{margin:13px 0;flex-wrap:nowrap}.controls input{flex:1;min-width:40px;accent-color:var(--chart-2,#008879);cursor:pointer}
+#time{font:12px var(--font-mono,monospace)}#play{min-width:74px}
+.switch{flex-wrap:nowrap}.switch button{flex:1;font-weight:560}
+#roll{margin:14px 0 7px;display:grid;grid-template-columns:52px 1fr;gap:5px;align-items:center;font-size:12px}
+.lane{height:48px;position:relative;background:var(--secondary,#edf1ed);border-radius:6px;overflow:hidden;cursor:pointer}
+.note,.needle{position:absolute;background:var(--chart-2,#137867);height:4px;min-width:1px;border-radius:2px}
+#piano .note{background:var(--chart-1,#496fb4)}.needle{height:100%;width:2px;background:var(--foreground,#162b2e);left:0;top:0}
+.shortcuts{margin:5px 0 10px;justify-content:space-between;gap:4px}
+.shortcuts button{font-size:12px;padding:3px 1px;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.tools button{font-size:13px}#message{font-size:13px;min-height:20px;margin-top:8px}
+footer{font-size:11px;border-top:1px solid var(--border,#ccd5d8);padding-top:8px;margin-top:10px}a{color:inherit}
+h3{margin:14px 0 2px;font-size:14px;font-weight:640}
+.bars{display:grid;grid-template-columns:144px minmax(0,1fr) 60px;gap:7px;align-items:center;font-size:12px;margin:9px 0}
+.gauge{height:12px;background:var(--secondary,#edf1ed);border-radius:3px}.fill{height:100%;border-radius:3px;background:var(--chart-2,#137867)}.val{text-align:right;font:12px var(--font-mono,monospace)}
+article{min-height:280px}.row{margin-bottom:13px}
+[hidden]{display:none!important}
+@media(max-width:500px){strong{font-size:23px}nav button,.tools button{font-size:12px;padding:6px 8px}button{padding:7px 8px}#play{min-width:62px}#time{font-size:11px}.bars{grid-template-columns:112px minmax(0,1fr) 50px;gap:6px;font-size:11px}.switch{font-size:13px}#roll{grid-template-columns:42px 1fr}}
+</style>
+<header><div><strong>Night Ferry</strong><br><small>Violin &amp; piano · 47 seconds</small></div>
+<nav><button data-tab="listen" aria-pressed="true">Listen</button><button data-tab="tone" aria-pressed="false">Violin models</button><button id="tests" data-tab="scores" aria-pressed="false">Score tests</button></nav>
+</header>
+<section id="listen">
+<div class="controls"><button id="play">Play</button><input id="seek" type="range" min="0" value="0" step=".01" aria-label="Playback position"><output id="time">0:00 / 0:47</output></div>
+<div class="switch"><button id="left">New violin</button><button id="right">First violin</button></div>
+<div id="roll"><span>Violin</span><div class="lane" id="violin"></div><span>Piano</span><div class="lane" id="piano"></div></div>
+<div class="shortcuts"><button data-t="0">Opening</button><button data-t="20.5">Upper register</button><button data-t="32">Return</button><button data-t="39">Final cadence</button></div>
+<div class="tools"><button id="solo" aria-pressed="false">Solo violin</button><button id="shuffle">Compare blind</button></div>
+</section>
+<article id="tone" hidden></article><article id="scores" hidden></article>
+<div role="status" id="message"></div>
+<footer>Original duet · Synthesized using measurements from <a href="https://doi.org/10.5281/zenodo.21082251">KRAISLER</a> by Kim et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Offline MP3 preview.</footer>
+<script>
+"use strict";
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), lengthSec=data.seconds, names=["","First violin","New violin"];
+let player,decoded,loading,streams=[],mix=[],started=0,at=0,raf,solo=false,blind=false,order=[2,1],pick=0;
+function select(which){
+ pick=which;
+ for(let i=0;i<2;i++){
+  const b=$(i===0?"left":"right");
+  b.textContent=blind?["A","B"][i]:names[order[i]];
+  b.setAttribute("aria-pressed",String(pick===i));
+ }
+ $("solo").setAttribute("aria-pressed",String(solo));
+ $("piano").style.opacity=solo ? .25 : 1;
+ $("shuffle").textContent=blind?"Reveal order":"Compare blind";
+ $("message").textContent=blind?"Switch at any point. Which violin sounds more convincing?":"The accompaniment, timing and room stay fixed when you switch.";
+ mix.forEach((g,i)=>g.gain.setTargetAtTime((i===0?!solo:order[pick]===i) ? .78 : 0,player.currentTime,.012));
+}
+function stop(){
+ cancelAnimationFrame(raf);
+ if(streams.length){
+  at=Math.max(0,Math.min(lengthSec,player.currentTime-started));
+  streams.forEach((v,i)=>{
+    const t=player.currentTime,g=mix[i];g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.002);
+    v.onended=()=>{v.disconnect();g.disconnect()};v.stop(t+.017);
+  });
+ }
+ streams=[];mix=[];$("play").textContent="Play";
+}
+function draw(){
+ const t=streams.length?Math.max(0,player.currentTime-started):at;
+ if(t>=lengthSec){stop();at=0;draw();return}
+ $("time").textContent="0:"+String(Math.floor(t)).padStart(2,"0")+" / 0:47";
+ $("seek").value=t;
+ document.querySelectorAll(".needle").forEach(e=>e.style.left=(t*100/lengthSec)+"%");
+ if(streams.length)raf=requestAnimationFrame(draw);
+}
+function start(){
+ const t=player.currentTime+.024;
+ started=t-at;
+ decoded.forEach(buffer=>{
+   const v=player.createBufferSource(),g=player.createGain();
+   v.buffer=buffer;g.gain.value=0;v.connect(g).connect(player.destination);
+   v.start(t,at);streams.push(v);mix.push(g);
+ });
+ select(pick);$("play").textContent="Pause";draw();
+}
+function seek(t){
+ const playing=streams.length>0;
+ stop();at=Math.max(0,Math.min(t,lengthSec-.001));if(playing)start();else draw();
+}
+$("play").onclick=async()=>{
+ if(streams.length){stop();return}
+ $("play").disabled=true;$("play").textContent="Loading…";
+ try{
+  if(!player)player=new AudioContext();
+  await player.resume();
+  if(!loading)loading=Promise.all(data.tracks.map(s=>player.decodeAudioData(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)));
+  decoded=await loading;
+  if(decoded.some(b=>b.length!==decoded[0].length||Math.abs(b.duration-lengthSec)>.12))throw new Error("Unaligned clips");
+  start();
+ }catch(e){stop();loading=null;$("message").textContent="Open the offline HTML in a browser with Web Audio enabled. "+e.message}
+ finally{$("play").disabled=false}
+};
+$("left").onclick=()=>select(0);$("right").onclick=()=>select(1);$("solo").onclick=()=>{solo=!solo;select(pick)};
+$("shuffle").onclick=()=>{
+ if(!blind){blind=true;order=Math.random()<.5?[2,1]:[1,2];select(0)}
+ else{
+  const reveal="A = "+names[order[0]]+" · B = "+names[order[1]],was=order[pick];
+  blind=false;order=[2,1];select(order.indexOf(was));$("message").textContent=reveal;
+ }
+};
+$("seek").max=lengthSec;$("seek").oninput=e=>seek(Number(e.target.value));
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>seek(Number(b.dataset.t)));
+for(const name of ["piano","violin"]){
+ const lane=$(name),events=data.events.filter(e=>(e[0]===0)===(name==="violin"));
+ const p=events.map(e=>e[1]),lo=Math.min(...p),hi=Math.max(...p);
+ for(const [,n,t,len,v] of events){
+   const el=document.createElement("span");el.className="note";
+   el.style.cssText="left:"+t*100/lengthSec+"%;width:"+len*100/lengthSec+"%;top:"+(2+40*(hi-n)/(hi-lo))+"px;opacity:"+Math.min(1,.27+v/125);
+   lane.append(el);
+ }
+ lane.insertAdjacentHTML("beforeend",'<span class="needle"></span>');
+ lane.onclick=e=>{const box=lane.getBoundingClientRect();seek(lengthSec*(e.clientX-box.left)/box.width)};
+}
+function bars(labels,values,cap,digits=2){
+ return '<div class="bars">'+labels.map((v,i)=>'<div>'+v+'</div><div class="gauge"><div class="fill" style="width:'+100*values[i]/cap+'%"></div></div><div class="val">'+values[i].toFixed(digits)+'</div>').join("")+'</div>';
+}
+const x=["original","isolated","neural_neutral","neural_measured"].map(k=>data.metrics[k]);
+const variants=["First · from mix","First · clean stem","New · neutral controls","New · measured motion"];
+$("tone").innerHTML='<h3>Harmonic error in dB · lower is better</h3><small>386 notes on three other pieces · 0 to 10 dB</small>'+bars(variants,x.map(v=>v[0]),10)+'<h3>Squared amplitude error · lower is better</h3><small>Same notes · 0 to 0.3</small>'+bars(variants,x.map(v=>v[1]),.3,3)+'<aside>The last condition borrows pitch and level from recorded notes. Night Ferry uses generated motion. Neither metric measures listening preference.</aside>';
+const z=data.study;
+if(z){
+ const variants=["Native grouping","Learned mix","Combined"];
+ $("scores").innerHTML='<h3>String quartets · exact written F1 (%)</h3>'+bars(["Previous","Clock model","With voice links"],z.quartet,100)+'<h3>Duets · pitch, player and onset F1 (%)</h3>'+bars(variants,z.duet,100)+'<h3>Duets · unison pairs recovered out of 348</h3>'+bars(variants,z.unison,348,0)+'<aside>Eight test works per study. Duet scores reached '+z.written.toFixed(2)+'% exact written F1. The three mixes of each duet repeat the same performance.</aside>';
+}else $("tests").hidden=true;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ const tab=b.dataset.tab;
+ document.querySelectorAll("[data-tab]").forEach(t=>{const on=t.dataset.tab===tab;$(t.dataset.tab).hidden=!on;t.setAttribute("aria-pressed",String(on))});
+ $("message").hidden=tab!=="listen";
+});
+select(0);draw();
+</script>
+</html>

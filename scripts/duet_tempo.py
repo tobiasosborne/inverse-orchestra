@@ -6,7 +6,6 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 import torch
-from beat_this.inference import Audio2Frames
 
 from .duet_data import AUDIO, ROOT, rows, sha
 
@@ -27,6 +26,8 @@ def observations(model, x, rate):
 
 
 def main():
+    from beat_this.inference import Audio2Frames
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.set_num_threads(4)
     start = time.monotonic()

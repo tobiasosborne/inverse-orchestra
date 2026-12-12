@@ -48,7 +48,10 @@ python -m scripts.bow_phrase
 python -m scripts.bow_train
 python -m scripts.bow_evaluate
 python -m scripts.bow_play
+python -m scripts.bow_listen
 ```
+
+Open `outputs/bow/comparison/listen.html` to switch either violin on the same playback clock. You can mute the piano and randomize which version is A. This is a listening aid with no recorded votes. The preview uses MP3 tracks encoded locally with FFmpeg. Use the WAV files for lossless audio.
 
 All material stays under `runs/bow/` and `outputs/bow/`. The comparison folder contains `previous.wav`, `night-ferry.wav`, `old-solo.wav`, `new-solo.wav` and `piano.wav`. The latter three are stereo contributions including the hall. The replay check separately regenerates the first mix with its original peak scaling and verifies its SHA-256 digest. These are the new model's first-run digests.
 
