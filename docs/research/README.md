@@ -13,5 +13,6 @@ These are historical observations from local runs. Measurements describe the cod
 | [String quartet study](strings.md) | Can we follow two players of the same instrument? | Transfer failed before refinement. The revised readings passed the structural test on these examples. |
 | [Player adaptation](adaptation.md) | Does fitting a recording help on a different passage? | Harmonic predictions improved on ten completed excerpts. Written accuracy remained low. |
 | [Oboe range and listening](oboe.md) | Does more capacity help on unheard notes? | A frequency-aware instrument predicted held-out pitches better than a table of recordings. |
+| [Pitch decisions and room response](layers.md) | When should synthesis change a note? | Several checks limited the loss from a bad room calibration. The plain detector still led. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

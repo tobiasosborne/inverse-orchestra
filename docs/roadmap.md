@@ -31,6 +31,8 @@ Fit a common room decay with source-dependent early reflections. Add microphone 
 
 **Deliverable.** Recover known settings from a synthetic session and predict a held-out passage from a real session. Report parameter ambiguities. A close waveform fit alone does not establish that the microphone placement or individual instruments were recovered.
 
+**Progress.** The [solo room study](research/layers.md) measured decay with a known probe and tested a music-only estimator on pauses. It kept the detector as the fallback when the fitted player disagreed. Next, estimate uncertainty in shared decay and section-specific early reflections on real ensembles. Check complete note edits against neighboring attacks before accepting them.
+
 ## 4. Close the score loop
 
 Compare competing written hypotheses with the same renderer. Allow pitch, player, silence, doubling, release and barline changes. Limit each local optimization to a fixed compute budget so every hypothesis gets a comparable trial. Record rejected edits alongside accepted edits.

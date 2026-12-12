@@ -42,6 +42,10 @@ For the larger orchestral baseline, [section classification](../orchestra/eviden
 - [Score proposals](../joint/score.py) and [native search](../joint/infer.cpp) compare alternative pitches, times, parts and omissions. [PCM evaluation](../joint/pcm.hpp) tests proposed changes against the waveform.
 - [String reconstruction](../strings/inverse.py) borrows phase and envelope information from the observed mixture. Independent playback of the written notes is a stronger check of what the notation itself explains.
 
+### 5. Check whether an edit survives model disagreement
+
+The [experimental oboe decoder](../experiments/layers.py) keeps the detector hypothesis and records why competing pitches pass or fail. It separates likely capture noise once before inference. It tests a shared instrument, a fitted player and a fixed room response against the same evidence. Poor room calibration cannot revise the instrument or the performance target. A synthesis proposal needs acoustic, periodic and temporal support before it can change a pitch. The [first test](research/layers.md) found that these checks reduced the damage from a wrong room model. The acoustic detector remains the preferred baseline. This experiment runs separately from the ensemble decoders.
+
 ## Boundary between reusable and fitted state
 
 The following separation is the intended design for the next experiments. The current modules implement pieces of it.
