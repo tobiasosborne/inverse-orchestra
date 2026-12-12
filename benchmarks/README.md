@@ -6,3 +6,5 @@ Keep evaluation material separate from inference. The [QuartSet manifest](quarts
 - Stefan Balke, Axel Berndt and Meinard Müller, [ChoraleBricks v1.0.1](https://doi.org/10.5281/zenodo.15463260), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The wind test mixes and labels are prepared locally with `python -m scripts.chorale_eval prepare` and `python -m scripts.chorale_eval references`, respectively.
 
 A benchmark can be reproducible without putting copyrighted scores, recordings or third-party model files into the source distribution. Review the upstream terms for each resource independently.
+
+See the [real-recording adaptation protocol](adaptation.md) for the next panel and the predeclared decision rule.

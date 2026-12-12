@@ -1,0 +1,261 @@
+{
+  "dataset": "QuartSet v1",
+  "doi": "10.5281/zenodo.15708701",
+  "catalogue_sha256": "ed216d53e940793ed6a70d8b10f448a01edf14f51cf70652a7419f1071f0cf9d",
+  "musicnet_mirror_revision": "15078b3037afe83bdcacb9cea14232e4debffd2b",
+  "items": [
+    {
+      "work": "Mozart K387",
+      "source": "European Archive",
+      "seconds": 24,
+      "fit": {
+        "member": "wav/1807-3.wav",
+        "bytes": 4240188,
+        "crc32": "ea5c699a",
+        "sha256": "1eb3def8c1ffd8d2b95254edc196497c9dba589552fcc736d08d4d89c9f3d2cc"
+      },
+      "test": {
+        "member": "wav/1807-0.wav",
+        "bytes": 4286276,
+        "crc32": "7820eebc",
+        "sha256": "9012381f95eba33e921b4259cb8f944a1af3c5fc077561c4e9d90b1ac93533fa"
+      },
+      "reference": {
+        "member": "krn/1807-0.krn",
+        "bytes": 2023,
+        "crc32": "599eb5a4"
+      },
+      "other": 4
+    },
+    {
+      "work": "Mozart K421",
+      "source": "Museopen",
+      "seconds": 18,
+      "fit": {
+        "member": "wav/1822-3.wav",
+        "bytes": 2710704,
+        "crc32": "edbeaf23",
+        "sha256": "13856e3a4f2cfff03a05e0c2c1ffcbe2e13a815c9abadaf686765ea1b7cf7079"
+      },
+      "test": {
+        "member": "wav/1822-0.wav",
+        "bytes": 3152520,
+        "crc32": "8695a895",
+        "sha256": "38504519a29300b5d807b80c58038d5913caf332e2702830a07f8e32ceaf5314"
+      },
+      "reference": {
+        "member": "krn/1822-0.krn",
+        "bytes": 1696,
+        "crc32": "ca8e8023"
+      },
+      "other": 6
+    },
+    {
+      "work": "Mozart K464",
+      "source": "European Archive",
+      "seconds": 21,
+      "fit": {
+        "member": "wav/1859-3.wav",
+        "bytes": 3426468,
+        "crc32": "d6feb9f7",
+        "sha256": "82d945a2868c32636d3a37193c601ea1ef4501149751f77d2f906b3b84605e60"
+      },
+      "test": {
+        "member": "wav/1859-0.wav",
+        "bytes": 3681028,
+        "crc32": "dda35d76",
+        "sha256": "1d3c5fc0ab2beaf6572e0094f26fcffcde9178d274d5e30ffb2438b1d004446c"
+      },
+      "reference": {
+        "member": "krn/1859-0.krn",
+        "bytes": 1631,
+        "crc32": "df41568b"
+      },
+      "other": 5
+    },
+    {
+      "work": "Dvorak OP96",
+      "source": "Museopen",
+      "seconds": 28,
+      "fit": {
+        "member": "wav/1931-5.wav",
+        "bytes": 4755284,
+        "crc32": "7f534ee4",
+        "sha256": "46bc0191ebaff7a715c04f7907f8f336ece6c5f8a438d0e0cb440265425d4924"
+      },
+      "test": {
+        "member": "wav/1931-0.wav",
+        "bytes": 4889748,
+        "crc32": "7ced48e7",
+        "sha256": "446fe4181b084bcafc4683ca776f50806012eeec281e58cdd7c3e19e64a34135"
+      },
+      "reference": {
+        "member": "krn/1931-0.krn",
+        "bytes": 2401,
+        "crc32": "3ea2accc"
+      },
+      "other": 2
+    },
+    {
+      "work": "Haydn OP64NO5",
+      "source": "Museopen",
+      "seconds": 33,
+      "fit": {
+        "member": "wav/2105-4.wav",
+        "bytes": 3994384,
+        "crc32": "73c85688",
+        "sha256": "3e5026165700c7025607f2a00b59117fa41079b169387accca1cdf0feb3ea888"
+      },
+      "test": {
+        "member": "wav/2105-0.wav",
+        "bytes": 5832672,
+        "crc32": "41f68f71",
+        "sha256": "349176943efbe7065477113887e0bac3e49b981411eabfdb3d6325dbdb902b35"
+      },
+      "reference": {
+        "member": "krn/2105-0.krn",
+        "bytes": 2059,
+        "crc32": "a51ea530"
+      },
+      "other": 7
+    },
+    {
+      "work": "Ravel 35",
+      "source": "Musicians from Marlboro",
+      "seconds": 31,
+      "fit": {
+        "member": "wav/2179-6.wav",
+        "bytes": 2690880,
+        "crc32": "44c34fa3",
+        "sha256": "e24b1566f10d0f51f020206697d7f9780df9d195e7b37d7bab1b2a34b58ac925"
+      },
+      "test": {
+        "member": "wav/2179-0.wav",
+        "bytes": 5447152,
+        "crc32": "5d464214",
+        "sha256": "c8b134fd3f5d96d7614e8eec4c6011cdbc38c56f21c11c53531de28b30e8a394"
+      },
+      "reference": {
+        "member": "krn/2179-0.krn",
+        "bytes": 1154,
+        "crc32": "84c5b6a9"
+      },
+      "other": 9
+    },
+    {
+      "work": "Beethoven OP132",
+      "source": "European Archive",
+      "seconds": 12,
+      "fit": {
+        "member": "wav/2314-7.wav",
+        "bytes": 2121028,
+        "crc32": "9b3f4ddc",
+        "sha256": "01bc145c8f93cffcd061d8d711b2e5287d566a035ab63f3b3a315be9ddaa66ad"
+      },
+      "test": {
+        "member": "wav/2314-0.wav",
+        "bytes": 2069476,
+        "crc32": "3d661d89",
+        "sha256": "0bd00215c867f48e2029e298866b40c770e968a4b3c3cf1699d299d1a03139cf"
+      },
+      "reference": {
+        "member": "krn/2314-0.krn",
+        "bytes": 1409,
+        "crc32": "62429429"
+      },
+      "other": 1
+    },
+    {
+      "work": "Beethoven OP127",
+      "source": "Pascal String Quartet",
+      "seconds": 12,
+      "fit": {
+        "member": "wav/2365-9.wav",
+        "bytes": 2420228,
+        "crc32": "51216c82",
+        "sha256": "9713913a5d01ce6484ae487da71a2c504304a73175e304b6e94a9c4e63fd4bde"
+      },
+      "test": {
+        "member": "wav/2365-0.wav",
+        "bytes": 2133356,
+        "crc32": "577dbde6",
+        "sha256": "f96ba4150cd210daefa9b962ba6cadaaae03cafd864677ed664110d690effb42"
+      },
+      "reference": {
+        "member": "krn/2365-0.krn",
+        "bytes": 1384,
+        "crc32": "2c5359e2"
+      },
+      "other": 8
+    },
+    {
+      "work": "Beethoven OP59NO2",
+      "source": "European Archive",
+      "seconds": 16,
+      "fit": {
+        "member": "wav/2377-5.wav",
+        "bytes": 2460100,
+        "crc32": "50805d7d",
+        "sha256": "919dc7c6b2ca02749909451e39306b34670ddd37fe8b1c3bc76decaea7a2ac0e"
+      },
+      "test": {
+        "member": "wav/2377-0.wav",
+        "bytes": 2876244,
+        "crc32": "32461e7a",
+        "sha256": "8f74490750d74445a7786f0aff21db81960d6514311722c348ff79220a750b67"
+      },
+      "reference": {
+        "member": "krn/2377-0.krn",
+        "bytes": 1035,
+        "crc32": "1a46eead"
+      },
+      "other": 10
+    },
+    {
+      "work": "Beethoven OP130",
+      "source": "European Archive",
+      "seconds": 19,
+      "fit": {
+        "member": "wav/2383-8.wav",
+        "bytes": 2522612,
+        "crc32": "bb3a6202",
+        "sha256": "1605ef62dee6bf831ff862c3c7854da6985e116eff39b490ec2b205ea1086614"
+      },
+      "test": {
+        "member": "wav/2383-0.wav",
+        "bytes": 3438088,
+        "crc32": "30f96724",
+        "sha256": "6023dc4ba613c0dfb1a9c3f0e1877074dc57f4cde1e7e082658d436c537d8045"
+      },
+      "reference": {
+        "member": "krn/2383-0.krn",
+        "bytes": 1765,
+        "crc32": "f134a39b"
+      },
+      "other": 3
+    },
+    {
+      "work": "Beethoven OP18NO2",
+      "source": "Pascal String Quartet",
+      "seconds": 24,
+      "fit": {
+        "member": "wav/2560-9.wav",
+        "bytes": 4136840,
+        "crc32": "479f4dad",
+        "sha256": "09692d9852c8917293877ec8505de337b372cd4fc42a245b3575e899b3ec69a3"
+      },
+      "test": {
+        "member": "wav/2560-0.wav",
+        "bytes": 4161436,
+        "crc32": "485de9ca",
+        "sha256": "b94c7b6ed1e7abc599d1431fd169b0ebb3e37eadb9400b85d601a47d3c9efffd"
+      },
+      "reference": {
+        "member": "krn/2560-0.krn",
+        "bytes": 1031,
+        "crc32": "9a62d87a"
+      },
+      "other": 0
+    }
+  ]
+}
