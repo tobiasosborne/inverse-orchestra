@@ -64,8 +64,12 @@ class Player:
     vibrato_hz: float = 5.5
     vibrato_cents: float = 0.0
     attack_scale: float = 1.0
+    harmonic_db: tuple[float, ...] = ()
 
     def __post_init__(self):
+        if len(self.harmonic_db) > 40 or any(not abs(x) <= 8 for x in self.harmonic_db):
+            raise ValueError("Invalid harmonic corrections")
+        object.__setattr__(self, "harmonic_db", tuple(self.harmonic_db))
         if self.family not in SHAPES:
             raise ValueError(f"Unknown instrument {self.family!r}")
         if not (
@@ -130,6 +134,10 @@ class Library:
                 float
             )
         shape *= 10 ** (player.tilt_db_per_octave * np.log2(partials) / 20)
+        if player.harmonic_db:
+            corrections = np.zeros(40)
+            corrections[: len(player.harmonic_db)] = player.harmonic_db
+            shape *= 10 ** (corrections[np.asarray(partials, dtype=int) - 1] / 20)
         return shape / np.maximum(np.linalg.norm(shape, axis=1, keepdims=True), 1e-12)
 
     def tone(self, note, player):

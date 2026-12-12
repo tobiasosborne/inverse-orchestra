@@ -25,7 +25,12 @@
         "bytes": 2023,
         "crc32": "599eb5a4"
       },
-      "other": 4
+      "other": 4,
+      "fit_reference": {
+        "member": "krn/1807-3.krn",
+        "bytes": 2136,
+        "crc32": "0a27dc54"
+      }
     },
     {
       "work": "Mozart K421",
@@ -48,7 +53,12 @@
         "bytes": 1696,
         "crc32": "ca8e8023"
       },
-      "other": 6
+      "other": 6,
+      "fit_reference": {
+        "member": "krn/1822-3.krn",
+        "bytes": 2107,
+        "crc32": "0343d16e"
+      }
     },
     {
       "work": "Mozart K464",
@@ -71,7 +81,12 @@
         "bytes": 1631,
         "crc32": "df41568b"
       },
-      "other": 5
+      "other": 5,
+      "fit_reference": {
+        "member": "krn/1859-3.krn",
+        "bytes": 1833,
+        "crc32": "a35dd936"
+      }
     },
     {
       "work": "Dvorak OP96",
@@ -94,7 +109,12 @@
         "bytes": 2401,
         "crc32": "3ea2accc"
       },
-      "other": 2
+      "other": 2,
+      "fit_reference": {
+        "member": "krn/1931-5.krn",
+        "bytes": 2329,
+        "crc32": "930ed532"
+      }
     },
     {
       "work": "Haydn OP64NO5",
@@ -117,7 +137,12 @@
         "bytes": 2059,
         "crc32": "a51ea530"
       },
-      "other": 7
+      "other": 7,
+      "fit_reference": {
+        "member": "krn/2105-4.krn",
+        "bytes": 2022,
+        "crc32": "63e3ca2e"
+      }
     },
     {
       "work": "Ravel 35",
@@ -140,7 +165,12 @@
         "bytes": 1154,
         "crc32": "84c5b6a9"
       },
-      "other": 9
+      "other": 9,
+      "fit_reference": {
+        "member": "krn/2179-6.krn",
+        "bytes": 1606,
+        "crc32": "22974fc0"
+      }
     },
     {
       "work": "Beethoven OP132",
@@ -163,7 +193,12 @@
         "bytes": 1409,
         "crc32": "62429429"
       },
-      "other": 1
+      "other": 1,
+      "fit_reference": {
+        "member": "krn/2314-7.krn",
+        "bytes": 1811,
+        "crc32": "785409a5"
+      }
     },
     {
       "work": "Beethoven OP127",
@@ -186,7 +221,12 @@
         "bytes": 1384,
         "crc32": "2c5359e2"
       },
-      "other": 8
+      "other": 8,
+      "fit_reference": {
+        "member": "krn/2365-9.krn",
+        "bytes": 1510,
+        "crc32": "d01ef2b7"
+      }
     },
     {
       "work": "Beethoven OP59NO2",
@@ -209,7 +249,12 @@
         "bytes": 1035,
         "crc32": "1a46eead"
       },
-      "other": 10
+      "other": 10,
+      "fit_reference": {
+        "member": "krn/2377-5.krn",
+        "bytes": 1459,
+        "crc32": "e97d973e"
+      }
     },
     {
       "work": "Beethoven OP130",
@@ -232,7 +277,12 @@
         "bytes": 1765,
         "crc32": "f134a39b"
       },
-      "other": 3
+      "other": 3,
+      "fit_reference": {
+        "member": "krn/2383-8.krn",
+        "bytes": 1786,
+        "crc32": "1cdc967b"
+      }
     },
     {
       "work": "Beethoven OP18NO2",
@@ -255,7 +305,12 @@
         "bytes": 1031,
         "crc32": "9a62d87a"
       },
-      "other": 0
+      "other": 0,
+      "fit_reference": {
+        "member": "krn/2560-9.krn",
+        "bytes": 1805,
+        "crc32": "016bd501"
+      }
     }
   ]
 }

@@ -30,3 +30,11 @@ Freeze the code and calibration states before processing test excerpts. Compute 
 - Use [MusicNet](https://doi.org/10.5281/zenodo.5120004) reference onsets only where the corresponding full audio can be matched independently by waveform. Use exact pitch and a 100 ms tolerance with one-to-one matching. Collapse the violins for instrument-family scoring because these labels do not identify their individual desks. Do not infer onset timestamps from the predicted notation.
 - Report waveform and Fourier errors on the identical test mixtures, compute time and peak memory. A phase-conditioned resynthesis is diagnostic and may use measured carrier phase. Treat it separately from predictive instrument accuracy.
 - Save concert MusicXML and verify it against the internal events. Grade ordinary attacks with exact rational positions after merging ties. Report grace events separately. Give no octave, meter, player permutation or tempo rescaling credit.
+
+## Secondary analysis specified before test inference
+
+A one-parameter tilt-only ablation uses the same calibration estimates as the larger model with all 16 partial corrections disabled. It is an additional diagnostic. The four primary conditions and decision rule above are unchanged.
+
+After locking predictions, compare written-note recall within disjoint groups defined from the calibration score of the same player. Separate repeated pitches, unfamiliar pitches inside the calibration register and pitches outside it. Also report attacks in pitch-class combinations absent from the calibration score and whether the notated key signatures actually differ. An unfamiliar chord is not evidence of a change of key. These reference scores are for grading only.
+
+For score errors, always include the original failed attempt. Assign a zero primary F1 to a missing prediction. When a reference cannot be parsed, flag it explicitly and repair the grader against the identical sealed predictions. The recording-specific diagnostic borrows phase and envelope. The dry-render control uses only proposed notes and frozen synthesis parameters at a common velocity. Neither audio metric may override the score criterion.

@@ -119,7 +119,7 @@ def timbre_cost(n, model):
     )
 
 
-def track(notes, fs, probs, models, limit=96):
+def track(notes, fs, probs, models, limit=96, *, acoustic_cost=None):
     """Beam Viterbi. State remembers the latest attack even during a rest.
 
     The choice of voice for any onset can depend on the *next* attack.
@@ -132,6 +132,10 @@ def track(notes, fs, probs, models, limit=96):
             for n in notes
         ]
     )
+    if acoustic_cost is not None:
+        if acoustic_cost.shape != prior.shape or not np.isfinite(acoustic_cost).all():
+            raise ValueError("Invalid per-note player costs")
+        prior += acoustic_cost
     # Small tessitura bias differentiates the two nominal violin chairs.
     for i, f in enumerate(fs):
         same = [j for j, z in enumerate(fs) if z == f]
@@ -226,6 +230,18 @@ def assign(notes, grid, info, d, players=None):
     from .revisit import fine_timing
 
     fine_timing(lines, info)
+    info.update(
+        roster_candidates=ranking,
+        players_supplied=players is not None,
+        player_models=models,
+        adaptation_changes=sum(first.get(j) != k for j, k in assignments.items()),
+        discarded=[n.row for j, n in enumerate(notes) if j not in assignments],
+    )
+    return assemble(lines, ids, grid, info), assignments
+
+
+def assemble(lines, ids, grid, info):
+    """Write monophonic parts from a finished assignment without fitting timbre."""
     key, mode = key_fit(lines)
     staff = {}
     audit = []
@@ -261,10 +277,5 @@ def assign(notes, grid, info, d, players=None):
         mode=mode,
         attacks=audit,
         ensemble="strings",
-        roster_candidates=ranking,
-        players_supplied=players is not None,
-        player_models=models,
-        adaptation_changes=sum(first.get(j) != k for j, k in assignments.items()),
-        discarded=[n.row for j, n in enumerate(notes) if j not in assignments],
     )
-    return Score(grid, staff, key, mode, {}), assignments
+    return Score(grid, staff, key, mode, {})
