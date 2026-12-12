@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import replace
-from itertools import groupby
+from itertools import groupby, pairwise
 
 import numpy as np
 
@@ -13,25 +13,35 @@ from .score import PPQ, Bar, Score
 
 def _match(indices, events, grid, time, initial, tolerance):
     """Match as many events as possible in a connected group, once and in order."""
-    # States store the last used grid index. A higher quality path ending
-    # earlier can take every continuation of a path ending later.
-    states = {-1: ((0, 0.0, 0.0), None)}
+    # A Fenwick tree stores the best path ending strictly before a slot.
+    # Updating each event in reverse slot order prevents reusing the event
+    # and makes a sustained ostinato linear in length up to a log factor.
+    base = indices[0][1]
+    size = indices[-1][2] - base
+    empty = ((0, 0.0, 0.0, 0), None)
+    tree = [empty] * (size + 1)
+
+    def prefix(stop):
+        best = empty
+        while stop:
+            if tree[stop][0] > best[0]:
+                best = tree[stop]
+            stop -= stop & -stop
+        return best
+
     for i, lo, hi in indices:
-        nxt = dict(states)
-        for pos in range(lo, hi):
-            key, history = max((v for slot, v in states.items() if slot < pos), key=lambda q: q[0])
-            strength = events[i].affinity * events[i].confidence
+        strength = events[i].affinity * events[i].confidence
+        for pos in reversed(range(lo, hi)):
+            key, history = prefix(pos - base)
             loss = abs(time[pos] - events[i].start) + 0.32 * tolerance * (grid[pos] != initial[i])
-            quality = (key[0] + 1, key[1] + strength, key[2] - float(loss))
-            if pos not in nxt or quality > nxt[pos][0]:
-                nxt[pos] = (quality, (i, pos, history))
-        states = {}
-        best = None
-        for pos, entry in sorted(nxt.items()):
-            if best is None or entry[0] > best:
-                states[pos] = entry
-                best = entry[0]
-    _, result = max(states.values(), key=lambda entry: entry[0])
+            quality = (key[0] + 1, key[1] + strength, key[2] - float(loss), -pos)
+            candidate = quality, (i, pos, history)
+            j = pos - base + 1
+            while j <= size:
+                if quality > tree[j][0]:
+                    tree[j] = candidate
+                j += j & -j
+    _, result = prefix(size)
     while result:
         i, pos, result = result
         yield i, int(grid[pos])
@@ -94,14 +104,17 @@ def _fast_repetitions(players, starts, missing, initial, slots, timing, edges, t
         if key in requested:
             lanes[key].append(i)
     for indices in lanes.values():
-        onset = np.array([players[i].start for i in indices])
+        onset = np.unique([players[i].start for i in indices])
         # Do not separate duplicate claims of one onset into a fictitious run.
         region = set()
         for i in indices:
             if i not in missing:
                 continue
             t = players[i].start
-            if len(np.unique(onset[abs(onset - t) < 0.40])) < 4:
+            if (
+                np.searchsorted(onset, t + 0.40) - np.searchsorted(onset, t - 0.40, side="right")
+                < 4
+            ):
                 continue
             origin = edges[np.searchsorted(edges, initial[i], side="right") - 1]
             region.add(int(origin + (initial[i] - origin) // PPQ * PPQ))
@@ -126,7 +139,53 @@ def _fast_repetitions(players, starts, missing, initial, slots, timing, edges, t
     return np.union1d(slots, starts[starts >= 0])
 
 
-def place(events, clock, *, keep_desks=True, tolerance=0.135):
+def _entries(events, starts, slots, timing, tolerance, separate):
+    """Separate an audible sequence from a chord, preserving all simultaneous notes."""
+    lines = defaultdict(lambda: defaultdict(list))
+    for i in np.flatnonzero(starts >= 0):
+        lines[events[i].chair][starts[i]].append(int(i))
+    grid = slots[:-1]
+    time = np.interp(grid, *np.array(timing).T)
+    audit = []
+    for groups in lines.values():
+        ticks = sorted(groups)
+        low = -1
+        for start, upper in zip(ticks, [*ticks[1:], slots[-1]], strict=True):
+            ids = groups[start]
+            if len(ids) > 1:
+                ids.sort(key=lambda i: events[i].start)
+                a = [events[i] for i in ids]
+                sequential = all(
+                    left.start < right.start and left.end <= right.start + 0.012
+                    for left, right in pairwise(a)
+                )
+                kind = "overlap"
+                if sequential:
+                    kind = "unresolved_order"
+                    if separate:
+                        choices = []
+                        for i, e in zip(ids, a, strict=True):
+                            lo = max(
+                                grid.searchsorted(low, side="right"),
+                                time.searchsorted(e.start - tolerance),
+                            )
+                            hi = min(
+                                grid.searchsorted(upper),
+                                time.searchsorted(e.start + tolerance, side="right"),
+                            )
+                            choices.append((i, int(lo), int(hi)))
+                        if all(lo < hi for _, lo, hi in choices):
+                            trial = dict(_match(choices, events, grid, time, starts, tolerance))
+                            if len(trial) == len(ids):
+                                for i in ids:
+                                    starts[i] = trial[i]
+                                kind = "separated"
+                audit.append({"attacks": ids, "tick": int(start), "decision": kind})
+            low = max(starts[ids])
+    return audit
+
+
+def place(events, clock, *, keep_desks=True, tolerance=0.135, separate_releases=False):
     """Return a written draft plus explicit decisions for every performance observation.
 
     Fixed player assignments are the default. When only sections are known,
@@ -144,6 +203,7 @@ def place(events, clock, *, keep_desks=True, tolerance=0.135):
         slots = _fast_repetitions(
             players, starts, missing, initial, slots, timing, edges, tolerance
         )
+    coincidences = _entries(players, starts, slots, timing, tolerance, separate_releases)
     keep = np.flatnonzero(starts >= 0)
     if not len(keep):
         raise ValueError("No onset can be placed within the proposed score clock")
@@ -163,6 +223,7 @@ def place(events, clock, *, keep_desks=True, tolerance=0.135):
         raise ValueError("A selected attack was lost in duration assignment")
     audit = score.validate_evidence(tolerance)
     audit["proposed"] = len(players)
+    audit["same_desk_groups"] = coincidences
     audit["unwritten"] = [{"attack": i, "reason": reason} for i, reason in missing.items()]
     audit["relocated"] = [
         {"attack": int(i), "from": int(initial[i]), "to": int(starts[i])}
