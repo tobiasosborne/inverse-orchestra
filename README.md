@@ -64,6 +64,10 @@ The [violin and piano arrangement](docs/research/duet.md#from-one-mixed-recordin
 
 [Between two notes](docs/research/transitions.md) isolates the short transition between violin notes. Listen to the same performance with three different ways of joining the notes, or render your own duet.
 
+The [Bach transfer study](docs/research/phrase.md) tests how much the bow changes should vary. The offline player lets you hear three performances of the same duet and inspect the six engraved scores the transcriber recovered from their audio.
+
+Try the [violin and piano reader](docs/research/duet-cross.md) on your own WAV. Its written rhythm and its performance MIDI can use different evidence for note length. The [piano experiment](docs/research/hammer.md) asks whether practice on generated exercises improves detection on real recordings.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.

@@ -19,5 +19,11 @@ These are historical observations from local runs. Measurements describe the cod
 | [Violin and piano](duet.md) | Can source separation recover both instruments at unisons? | Fusing two acoustic views raised player-aware onset F1 on all eight excerpts. Notation still failed. |
 | [Violin follow-up](bow.md) | How much can a player carry over to new music? | Spectral prediction benefited from measured movement. The autonomous performance uses a learned response and a library of relative gestures. |
 | [Between two notes](transitions.md) | Can a learned transition connect independently generated notes? | A shared transition and a contextual one both reduced level error. The contextual player retained more variation. |
+| [Bowing across notes](phrase.md) | How much should each join vary? | Variation improved level forecasts on all three Bach works. Carrying state from the previous note added very little. |
+| [Duet transfer](external-duet.md) | Does source separation help on another collection? | Native grouping beat Fusion across eight Beethoven sonatas on average. |
+| [Key and bow releases](reattack.md) | Can note ends improve while preserving every attack? | Yes on both panels. Adding violin attacks also introduced false splits. |
+| [Duet pulse](metre.md) | Can a reader recover written bars from performance timing? | Exact written F1 improved substantially on the exposed duet panel. External transfer was inconclusive. |
+| [From a WAV to a duet](duet-cross.md) | Which timing estimate belongs on the page? | Better key releases helped performance MIDI. Passing those ends to the notation heuristic slightly reduced accuracy. |
+| [Synthetic piano training](hammer.md) | Can a fitted piano help recognize keys in new music? | Pretraining hurt on unfamiliar instruments. Calibrating the analysis frequencies improved attack F1 on a further 20 works on average. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

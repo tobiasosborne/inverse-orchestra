@@ -64,9 +64,10 @@ python -m scripts.phrase_grade
 python -m scripts.phrase_play
 python -m scripts.phrase_listen
 python -m scripts.phrase_roundtrip
+python -m scripts.phrase_listen --editions
 ```
 
-Open `outputs/phrase/night-ferry/listen.html` or use the 24-bit WAVs in the same folder. The editable round trips are under `outputs/phrase/roundtrip/<detector>/<take>`. To perform another [three-track MIDI](transitions.md#reproduce), use `python -m scripts.phrase_play --midi local/piece.mid --out outputs/another --seed 421 --strength 1`. Strength zero removes the variation. The built-in conducting map is disabled for external MIDI.
+The optional final command uses Poppler to embed the original engraved page and the six audio-only transcriptions with their individual grades. Blind playback hides that information. Open `outputs/phrase/night-ferry/listen.html` or use the 24-bit WAVs in the same folder. The editable round trips are under `outputs/phrase/roundtrip/<detector>/<take>`. To perform another [three-track MIDI](transitions.md#reproduce), use `python -m scripts.phrase_play --midi local/piece.mid --out outputs/another --seed 421 --strength 1`. Strength zero removes the variation. The built-in conducting map is disabled for external MIDI.
 
 | Artifact | First SHA-256 |
 | --- | --- |

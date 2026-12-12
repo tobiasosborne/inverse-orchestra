@@ -12,7 +12,7 @@ Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse a
 
 **Progress.** The [eight-player control](player-library.md) renders a fixed phrase with interchangeable players and verifies exact replay. The remaining work is to estimate uncertain partials in real mixtures and share the player state with the transcription decoders.
 
-The [violin transition study](research/transitions.md) holds the note bodies, accompaniment and room fixed. Next, test phrase-level bowing choices against the variability of real attacks as well as mean reconstruction error. Measure any benefit to the written score separately.
+The [violin transition study](research/transitions.md) holds the note bodies, accompaniment and room fixed. The [Bach follow-up](research/phrase.md) restored the average spread of transition levels. Individual performances varied much more than the model predicts. Next, fit a player’s preferred depth and frequency of bow changes from the first minute and predict them in a later passage. Compare the same gestures in two rooms to measure how much apparent articulation is due to the room.
 
 ## 2. Test adaptation on unheard music
 
@@ -26,6 +26,8 @@ The [violin transition study](research/transitions.md) holds the note bodies, ac
 **Decision.** Promote adaptation only if it improves held-out score accuracy over the shared model and both controls. Retain the shared model when the adaptation is unsupported. Estimate the sensitivity to performer and microphone changes before expanding the library.
 
 **Round 1.** The [frozen quartet panel](research/adaptation.md) failed the promotion criterion. Retain the shared model. Test several pulse scales, bar lengths and pickup positions before committing to a written grid. Check instrument transfer independently on isolated notes across registers.
+
+**Duets.** [The original separation gain reversed](research/external-duet.md) on 22 additional recordings. [Separating key release from written duration](research/duet-cross.md) protects the score from one source of error. The [pulse reader](research/metre.md) needs competing opening phases, multiple tempo scales and meter changes. Keep absolute score positions in every transfer test. The next [piano experiment](research/hammer.md) should compare several simulated instruments and a recording-specific fit under matched training budgets.
 
 ## 3. Separate the room from the musicians
 

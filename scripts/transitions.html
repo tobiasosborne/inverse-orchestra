@@ -33,6 +33,14 @@ h3{font-size:14px;margin:14px 0 3px}article{min-height:270px}
 .fill{height:100%;border-radius:3px}#plot output{text-align:right}
 p{margin:8px 0}[hidden]{display:none!important}
 @media(max-width:480px){strong{font-size:23px}nav button,.tools button,.tools select{font-size:12px;padding:6px 8px}#play{min-width:58px}button{padding:7px}.line{gap:5px}#versions button{font-size:12px}output{font-size:11px}#markers button{font-size:11px}#plot{grid-template-columns:86px 1fr 50px;gap:10px 6px;font-size:12px}}
+#edition{border-top:1px solid var(--border,#ccd5d8);margin-top:12px}
+#edition h3{margin:0}#edition .tools{margin:11px 0}
+#compare{display:grid;grid-template-columns:125px 1fr 54px;gap:8px;align-items:center;font-size:12px}
+#compare .track{height:10px}#compare output{text-align:right}
+#book{height:326px;overflow:auto;background:white;border-radius:4px;margin-top:8px;border:1px solid var(--border,#ccd5d8)}
+#book img{display:block;width:100%;min-width:560px}
+#sourceLine{margin-top:7px;display:block;font-size:12px}
+@media(max-width:480px){#compare{grid-template-columns:107px 1fr 48px;gap:6px}#book{height:240px}}
 </style>
 <header><div><strong>Night Ferry</strong><br><small>Violin and piano · 80 note transitions</small></div>
 <nav><button id="audition" aria-pressed="true">Listen</button><button id="results" aria-pressed="false">Measurements</button></nav>
@@ -48,9 +56,17 @@ p{margin:8px 0}[hidden]{display:none!important}
 <button id="reveal" hidden>Reveal</button>
 </div></div>
 <div id="message" role="status"></div>
+<div id="edition" hidden>
+<div class="tools"><h3>From the mix back to the score</h3>
+<div class="line"><select id="detector" aria-label="Note detector"><option value="fusion">Fusion</option><option value="native">Native</option></select>
+<select id="view" aria-label="Show comparison or engraved music"><option value="compare">Note accuracy</option><option value="inferred">Transcribed score</option><option value="original">Original score</option></select></div></div>
+<div id="compare"></div>
+<div id="book" hidden tabindex="0"><img id="sheet" alt="Violin and piano score"></div>
+<small id="sourceLine"></small>
+</div>
 </section>
 <article id="metrics" hidden></article>
-<footer>Original duet · Generated using measurements from <a href="https://doi.org/10.5281/zenodo.21082251">KRAISLER</a> by Kim et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Offline MP3 preview.</footer>
+<footer>Original duet · Generated using measurements from <a href="https://doi.org/10.5281/zenodo.21082251">KRAISLER</a> by Kim et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Offline MP3 preview. <span id="credit" hidden>Measurements from <a href="https://zenodo.org/records/5120004">MusicNet</a> by Thickstun et al. (CC BY 4.0).</span></footer>
 <script>
 "use strict";
 const data=@@DATA@@;
@@ -63,8 +79,29 @@ if(data.versions){
 }
 const spans=[[0,lengthSec],[9.85,13.3],[27.2,30.48],[37.22,40.46]];
 let ctx,decoded,loading,streams=[],mix=[],started=0,at=0,raf,solo=false,blind=false,order=[1,2,3],selected=2,cue=0;
+function pages(){
+ if(!data.editions)return;
+ $("edition").hidden=blind;
+ if(blind)return;
+ const row=data.editions[$("detector").value||"fusion"][selected];
+ const view=$("view").value||"compare", chart=view==="compare";
+ $("compare").hidden=!chart;$("book").hidden=chart;
+ $("detector").disabled=view==="original";
+ if(chart){
+  $("compare").innerHTML="";
+  [["Player and attack",row.attacks],["Exact written note",row.written],["+ Hand and spelling",row.spelling]].forEach(([label,value],i)=>{
+    $("compare").insertAdjacentHTML("beforeend",'<span>'+label+'</span><div class="track"><div class="fill" style="background:var(--chart-'+[2,1,4][i]+','+["#0c7561","#5276ae","#bc7e29"][i]+');width:'+value*100+'%"></div></div><output>'+(100*value).toFixed(1)+'%</output>');
+  });
+  $("sourceLine").textContent="F1 scores · "+row.count+" of 304 attacks matched within 100 ms. Written notes require the exact bar, position and duration.";
+ }else{
+  const original=view==="original";
+  $("sheet").src="data:image/png;base64,"+(original?data.editions.original:row.score);
+  $("sourceLine").textContent=original?"Original score · Used only for grading.":"Audio only · "+versions[selected+1]+" take · Scroll to inspect the engraved draft.";
+ }
+}
+$("detector").onchange=pages;$("view").onchange=pages;
 function choose(i){
- selected=i;
+ selected=i;pages();
  Array.from($("versions").children).forEach((b,k)=>b.setAttribute("aria-pressed",k===i?"true":"false"));
  $("solo").setAttribute("aria-pressed",String(solo));
  $("message").textContent=blind?"Compare at the same instant, then reveal the order.":choices[order[selected]];
@@ -173,8 +210,24 @@ data.melody.forEach(([p,t,h])=>{
 });
 $("strip").onclick=e=>{const box=$("strip").getBoundingClientRect();move((e.clientX-box.left)*lengthSec/box.width)};
 if(data.bach){
+ $("credit").hidden=false;
  const d=data.bach;
- $("metrics").innerHTML='<div class="tools"><strong style="font-size:20px">Bach · Solo violin</strong><select id="measure" aria-label="Measurement"><option value="iqr">Variation at the join</option><option value="crps">Forecast error</option><option value="mae">Single-take error</option><option value="delta_crps">Successive changes</option></select></div><p><small>'+d.joins.toLocaleString("en-US")+' joins · 9 recordings · 3 works · Equal weight per work</small></p><div id="plot"></div><p id="caption"></p><aside>Each take used the annotated pitches and times. The recorded audio was withheld. These measurements do not establish which version sounds best.</aside>';
+ $("metrics").innerHTML='<div class="tools"><strong style="font-size:20px" id="metricTitle">Bach · Solo violin</strong><select id="measure" aria-label="Measurement"><option value="iqr">Variation at the join</option><option value="crps">Forecast error</option><option value="mae">Single-take error</option><option value="delta_crps">Successive changes</option></select></div><p id="subset"><small>'+d.joins.toLocaleString("en-US")+' joins · 9 recordings · 3 works · Equal weight per work</small></p><div id="plot"></div><p id="caption"></p><aside id="basis">Each take used the annotated pitches and times. The recorded audio was withheld. These measurements do not establish which version sounds best.</aside>';
+ if(data.piano){
+  const option=document.createElement("option");option.textContent="Piano tuning test";option.value="tuning";
+  $("measure").append(option);
+ }
+ const violinInfo=$("subset").innerHTML, violinBasis=$("basis").textContent;
+ function tuning(group){
+  const d=data.piano[group];
+  $("plot").innerHTML="";
+  d.values.forEach((value,i)=>{
+   const label=["Reversed","Fixed","Calibrated"][i];
+   $("plot").insertAdjacentHTML("beforeend",'<span>'+label+'</span><div class="track"><div class="fill" style="background:var(--chart-'+[4,1,2][i]+','+["#b67227","#5276ae","#0a7e6a"][i]+');width:'+value+'%"></div></div><output>'+value.toFixed(2)+'%</output>');
+  });
+  $("caption").textContent="Calibration improved "+d.wins+" of "+d.count+" works. Each bar shows piano attack F1 with a 100 ms tolerance.";
+  $("basis").textContent="One measurement from each recording shifted the frequencies the model listens for. The reversed control shifts them the other way. Same networks and thresholds throughout.";
+ }
  const describe={
    iqr:"Middle 50% of transition levels in dB. The recordings have greater variation than the original Context model predicts.",
    crps:"Forecast error in dB across a 120 ms window. Lower is better. Both sets of 12 takes improved on Context for all three works.",
@@ -183,6 +236,13 @@ if(data.bach){
  };
  function chart(metric){
   $("plot").innerHTML="";
+  if(metric==="tuning"){
+   $("metricTitle").textContent="MusicNet · Solo piano";
+   $("subset").innerHTML='<select id="composer" aria-label="Composer"><option>All works</option><option>Bach</option><option>Beethoven</option></select> <small>20 unseen works · Equal weight per work</small>';
+   $("composer").onchange=e=>tuning(e.target.value);
+   tuning("All works");return;
+  }
+  $("metricTitle").textContent="Bach · Solo violin";$("subset").innerHTML=violinInfo;$("basis").textContent=violinBasis;
   const ceiling=metric==="iqr"?7:5, values=["context","independent","phrase"].map(k=>d.scores[k][metric]);
   if(metric==="iqr")values.push(d.actual_iqr);
   values.forEach((value,i)=>{

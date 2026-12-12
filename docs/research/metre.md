@@ -118,3 +118,5 @@ python -m scripts.metre_external_grade
 | Transfer report | `34e596681a215902d3ec577639d200bc92917dfa24a080702ed2312dda2f1cdb` |
 
 [MusicNet v1](https://doi.org/10.5281/zenodo.5120004) is by John Thickstun, Zaid Harchaoui and Sham M. Kakade ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The pretrained acoustic models' exposure to this collection is unknown.
+
+The sealed MusicNet XML files are intermediate measurements. Their writer inherited a KRAISLER rights line that does not apply to these excerpts. Keep those internal files with the original seal. Use the MusicNet attribution above for the source recordings. The [standalone reader](duet-cross.md) strips benchmark-specific credits from new, unlabelled drafts.
