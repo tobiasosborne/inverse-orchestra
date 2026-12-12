@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
@@ -10,6 +11,7 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import butter, sosfilt
 
 from experiments.library.play import Envelope, Note, filters
+from symphony.score import PPQ
 
 from .config import PerformanceConfig, PlayerSpec, canonical_json
 from .fallback import AcousticBackend, VoiceResolution
@@ -446,11 +448,12 @@ def render_event_audio(
         if event.articulation in ("normal", "legato", "accent", "pizzicato")
         else "normal"
     )
-    # Library.Note uses start_s for RNG seeding; anchor cleanly to written coordinates so RNG is invariant.
+    # The envelope is relative to the attack. This start anchors only the
+    # library's motion seed. Absolute time enters at sample placement below.
     lib_note = Note(
         chair=player.player_id,
         pitch=float(event.pitch),
-        start_s=float(event.onset_s),
+        start_s=event.written_start / PPQ,
         duration_s=float(event.duration_s),
         velocity=int(event.velocity),
         articulation=lib_artic,
@@ -494,6 +497,17 @@ def render_event_audio(
     return lo, combined, resolution
 
 
+@dataclass(frozen=True)
+class EventVoice:
+    """Actual dry support, including release, and the engine that supplied it."""
+
+    start: int
+    end: int
+    backend: str
+    voice_name: str
+    reason: str | None
+
+
 def render_player_block(
     player: PlayerSpec,
     events: tuple[ScheduledEvent, ...],
@@ -501,7 +515,7 @@ def render_player_block(
     block_end_idx: int,
     backend: AcousticBackend,
     config: PerformanceConfig,
-) -> tuple[np.ndarray, dict[str, VoiceResolution]]:
+) -> tuple[np.ndarray, dict[str, EventVoice]]:
     """Render one exact dry mono float32 block [block_start_idx, block_end_idx) for a single player.
 
     Bit-for-bit identical to slicing a full-length render at [block_start_idx:block_end_idx].
@@ -509,7 +523,7 @@ def render_player_block(
     sr = config.sample_rate
     block_len = max(0, block_end_idx - block_start_idx)
     buf = np.zeros(block_len, dtype=np.float32)
-    resolutions: dict[str, VoiceResolution] = {}
+    resolutions: dict[str, EventVoice] = {}
     if block_len == 0 or not events:
         return buf, resolutions
 
@@ -520,11 +534,13 @@ def render_player_block(
         if ev.support_end_s < t0 or ev.support_start_s > t1:
             continue
         start_idx, audio, res = render_event_audio(ev, player, backend, config)
-        resolutions[res.voice_name] = res
         end_idx = start_idx + len(audio)
         ov_lo = max(block_start_idx, start_idx)
         ov_hi = min(block_end_idx, end_idx)
         if ov_hi > ov_lo:
+            resolutions[ev.event_key] = EventVoice(
+                start_idx, end_idx, res.backend, res.voice_name, res.reason
+            )
             buf[ov_lo - block_start_idx : ov_hi - block_start_idx] += audio[
                 ov_lo - start_idx : ov_hi - start_idx
             ]

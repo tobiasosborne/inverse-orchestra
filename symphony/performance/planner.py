@@ -39,15 +39,15 @@ class TransitionSpec:
     def to_cache_tuple(self) -> tuple[Any, ...]:
         return (
             self.kind,
-            round(self.overlap_s, 6),
-            round(self.dip_db, 4),
-            round(self.scoop_cents, 4),
-            round(self.bite_level, 4),
-            round(self.breath_before_s, 6),
+            self.overlap_s,
+            self.dip_db,
+            self.scoop_cents,
+            self.bite_level,
+            self.breath_before_s,
             self.prev_pitch,
             self.next_kind,
-            round(self.next_overlap_s, 6),
-            round(self.next_gap_s, 6),
+            self.next_overlap_s,
+            self.next_gap_s,
         )
 
 
@@ -88,19 +88,19 @@ class ScheduledEvent:
             self.voice,
             self.lane,
             self.pitch,
-            round(self.onset_s, 6),
-            round(self.duration_s, 6),
+            self.onset_s,
+            self.duration_s,
             self.velocity,
             self.end_velocity,
             self.articulation,
-            round(self.detune_offset_cents, 4),
-            None if self.vibrato_hz is None else round(self.vibrato_hz, 4),
-            None if self.vibrato_cents is None else round(self.vibrato_cents, 4),
-            round(self.vibrato_delay_s, 4),
-            round(self.attack_scale, 4),
-            round(self.release_scale, 4),
-            round(self.messa_db, 4),
-            round(self.gain_scale, 6),
+            self.detune_offset_cents,
+            self.vibrato_hz,
+            self.vibrato_cents,
+            self.vibrato_delay_s,
+            self.attack_scale,
+            self.release_scale,
+            self.messa_db,
+            self.gain_scale,
             self.transition.to_cache_tuple(),
         )
 
@@ -469,6 +469,8 @@ def plan_player_events(
     player: PlayerSpec,
     conductor: SharedConductorMap,
     config: PerformanceConfig,
+    *,
+    max_release_s: float = 1.35,
 ) -> tuple[ScheduledEvent, ...]:
     """Plan all sounding ScheduledEvents for one physical musician."""
     desk_spec = config.desks.get(chair.code, DeskSpec())
@@ -803,7 +805,8 @@ def plan_player_events(
             pre_pad = max(0.03, item["breath_s"] + 0.04, overlap_s + 0.02)
             tail_pad = max(
                 0.45,
-                1.35 * item["rel_scale"] + (0.85 if is_perc_or_plucked or force_pizz else 0.25),
+                max(1.35, max_release_s) * max(0.25, item["rel_scale"])
+                + (0.85 if is_perc_or_plucked or force_pizz else 0.25),
             )
             support_start = max(0.0, onset_s - pre_pad)
             support_end = onset_s + dur_s + tail_pad

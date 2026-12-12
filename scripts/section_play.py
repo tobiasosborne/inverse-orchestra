@@ -160,12 +160,24 @@ def _config_from_args(args: argparse.Namespace) -> PerformanceConfig:
     )
 
 
-def _add_common_flags(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--mode", choices=["performance", "readback"], default="readback")
+def _add_synthesis_flags(p: argparse.ArgumentParser) -> None:
     p.add_argument("--bank", type=Path, default=None, help="Path to compiled iowa-v1 .npz bank")
     p.add_argument(
         "--fallback-only", action="store_true", help="Disable library bank; use fallback only"
     )
+    p.add_argument("--sample-rate", type=int, default=24000)
+    p.add_argument("--a4-hz", type=float, default=440.0)
+    p.add_argument("--seed", type=int, default=2026)
+    p.add_argument(
+        "--workers", type=int, default=4, help=f"CPU worker threads (1..{MAX_WORKERS_LIMIT})"
+    )
+    p.add_argument("--block-seconds", type=float, default=12.0)
+    p.add_argument("--cache-dir", type=Path, default=None)
+
+
+def _add_common_flags(p: argparse.ArgumentParser) -> None:
+    _add_synthesis_flags(p)
+    p.add_argument("--mode", choices=["performance", "readback"], default="readback")
     p.add_argument(
         "--strict-library", action="store_true", help="Fail if any instrument lacks a library voice"
     )
@@ -175,14 +187,6 @@ def _add_common_flags(p: argparse.ArgumentParser) -> None:
         default="orchestra",
     )
     p.add_argument("--seating", choices=["european", "american"], default="european")
-    p.add_argument("--sample-rate", type=int, default=24000)
-    p.add_argument("--a4-hz", type=float, default=440.0)
-    p.add_argument("--seed", type=int, default=2026)
-    p.add_argument(
-        "--workers", type=int, default=4, help=f"CPU worker threads (1..{MAX_WORKERS_LIMIT})"
-    )
-    p.add_argument("--block-seconds", type=float, default=12.0)
-    p.add_argument("--cache-dir", type=Path, default=None)
     p.add_argument("--room-wet", type=float, default=None)
     p.add_argument("--rt60", type=float, default=None)
     p.add_argument("--no-room", action="store_true")
@@ -250,11 +254,12 @@ def cmd_window(args: argparse.Namespace) -> None:
 def cmd_audition(args: argparse.Namespace) -> None:
     """Render the original contrasting orchestral audition miniature & diagnostic ablations."""
     out_root = Path(args.out)
+    if out_root.exists() and (not out_root.is_dir() or any(out_root.iterdir())):
+        raise FileExistsError(f"Choose an empty output folder: {out_root}")
     out_root.mkdir(parents=True, exist_ok=True)
     score = make_audition_score()
     score_path = out_root / "audition_score.json"
-    if not score_path.exists():
-        score.save(score_path)
+    score.save(score_path)
 
     bank_path: str | None = None
     if not args.fallback_only:
@@ -418,6 +423,8 @@ def cmd_audition(args: argparse.Namespace) -> None:
 def cmd_benchmark(args: argparse.Namespace) -> None:
     """Measure real 10+ minute orchestral streaming cost, memory, cache reuse and edit latency."""
     out_root = Path(args.out)
+    if out_root.exists() and (not out_root.is_dir() or any(out_root.iterdir())):
+        raise FileExistsError(f"Choose an empty output folder: {out_root}")
     out_root.mkdir(parents=True, exist_ok=True)
     cache_dir = (
         Path(args.cache_dir)
@@ -520,7 +527,9 @@ def cmd_benchmark(args: argparse.Namespace) -> None:
         "n_rendered_player_notes": cold.manifest.n_rendered_player_notes,
         "library_chairs": list(cold.manifest.library_chairs),
         "fallback_chairs": list(cold.manifest.fallback_chairs),
-        "cold_full_stream": cold.manifest.to_dict()["stats"],
+        "initial_full_stream"
+        if cold.manifest.stats.cache_hits
+        else "cold_full_stream": cold.manifest.to_dict()["stats"],
         "warm_room_change": warm_room.manifest.to_dict()["stats"],
         "single_note_edit_full": note_edit.manifest.to_dict()["stats"],
         "targeted_6s_window": {
@@ -576,7 +585,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     p_aud.add_argument("-o", "--out", type=Path, default=Path("outputs/section-play/audition"))
     p_aud.add_argument("--save-chair-stems", action="store_true")
-    _add_common_flags(p_aud)
+    _add_synthesis_flags(p_aud)
+    p_aud.set_defaults(seating="european")
     p_aud.set_defaults(func=cmd_audition)
 
     p_ben = sub.add_parser(
@@ -585,7 +595,13 @@ def main(argv: list[str] | None = None) -> None:
     p_ben.add_argument("--minutes", type=float, default=10.5)
     p_ben.add_argument("-o", "--out", type=Path, default=Path("outputs/section-play/benchmark"))
     p_ben.add_argument("--clean-cache", action="store_true")
-    _add_common_flags(p_ben)
+    _add_synthesis_flags(p_ben)
+    p_ben.add_argument(
+        "--preset",
+        choices=["orchestra", "chamber_orchestra", "chamber", "solo"],
+        default="orchestra",
+    )
+    p_ben.set_defaults(seating="european")
     p_ben.set_defaults(func=cmd_benchmark)
 
     args = parser.parse_args(argv)

@@ -47,3 +47,31 @@ On the first joint score of the DuPage recording, the 21 inferred chairs expande
 | --- | --- |
 | Readback WAV | `4d203ef9b2cbb690c9903bdeadef9b961f842950b5d8e3f32ef2cce28715784f` |
 | Performance WAV | `140281e141f5bd54a0cf6ca00ceb09beba042da92618ff16e9bc0578db78eaeb` |
+
+## Rendering the same decision twice
+
+The measurements above describe the original player at `0dba289`. Version 2
+uses the player's identity and written onset to seed its motion. Moving a clock
+anchor by 0.4 microseconds no longer draws a new bow stroke. Every synthesis
+control in the cache key keeps its full precision. The new dry block format
+stores each sounding event's actual backend and sample bounds under the same
+integrity check as its samples. A single player can use the library for one
+note and a fallback for another. Both sources appear in the report, including
+when every block was cached.
+
+The manifest counts dry events that intersect the requested samples. Later
+reverberation can still be audible in a window with no dry events. The block
+overlap includes the longest release in the loaded bank. The configured
+`tail_seconds` remains a limit on the complete output after the last note.
+The score digest matches the exact saved ledger. The mix digest covers the
+interleaved float32 samples, including normalization when requested. A
+separate file hash covers the WAV header. The seven-way audition still
+applies a single listening gain to its separate 24-bit copies.
+
+Use a new output directory for each render. Python returns the mix alone by
+default. Request `return_chair_stems=True` to retain every desk in memory, or
+`write_chair_stems=True` with an output path to stream the desks to disk.
+For a completely streamed render set `return_audio=False` and `write_wav=True`.
+The audition and benchmark have fixed protocols. Use the render and window
+commands for custom configurations. A benchmark with prior cache hits reports
+its first pass as `initial_full_stream`.

@@ -523,6 +523,13 @@ class AcousticBackend:
         self.fallback = FallbackEngine(sample_rate=sample_rate, a4_hz=a4_hz)
 
     @property
+    def max_release_s(self) -> float:
+        """Interpolation never exceeds the longest fitted release in the bank."""
+        if self.library is None:
+            return 0.0
+        return float(self.library._controls[..., 1].max())
+
+    @property
     def library_sha256(self) -> str | None:
         return None if self.library is None else self.library.digest
 

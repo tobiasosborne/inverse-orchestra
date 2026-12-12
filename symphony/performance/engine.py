@@ -17,15 +17,16 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
+from symphony.engraving import score_hash
 from symphony.score import Score
 
 from .cache import BlockCache, block_cache_key
-from .config import PERFORMANCE_VERSION, PerformanceConfig, PlayerSpec, canonical_json
-from .fallback import AcousticBackend, VoiceResolution
+from .config import PERFORMANCE_VERSION, PerformanceConfig, PlayerSpec
+from .fallback import AcousticBackend
 from .planner import ScheduledEvent, build_conductor_map, plan_player_events
 from .room import StreamingStageMixer
 from .roster import build_roster
-from .synth import render_player_block
+from .synth import EventVoice, render_player_block
 
 # Read-only worker context populated before forking or via spawn initializer.
 _WORKER_BACKEND: AcousticBackend | None = None
@@ -54,7 +55,7 @@ def _init_spawn_worker(
 
 def _run_worker_task(
     task: tuple[int, int, int],
-) -> tuple[str, np.ndarray, dict[str, VoiceResolution]]:
+) -> tuple[str, np.ndarray, dict[str, EventVoice]]:
     player_idx, b_lo, b_hi = task
     assert _WORKER_BACKEND is not None and _WORKER_CONFIG is not None
     player = _WORKER_PLAYERS[player_idx]
@@ -65,14 +66,7 @@ def _run_worker_task(
 
 def score_digest(score: Score) -> str:
     """Compute a deterministic SHA-256 digest of a symphony.score.Score."""
-    payload = {
-        "format": score.FORMAT,
-        "bars": [asdict(b) for b in score.bars],
-        "clock": [list(pair) for pair in score.clock],
-        "attacks": [asdict(a) for a in score.attacks],
-        "notes": [asdict(n) for n in score.notes],
-    }
-    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+    return score_hash(score)
 
 
 def audio_digest(samples: np.ndarray) -> str:
@@ -101,6 +95,8 @@ class PlayerReceipt:
     voice_name: str
     fallback_reason: str | None
     n_events: int
+    library_events: int
+    fallback_events: int
     stage_x: float
     stage_y: float
 
@@ -210,7 +206,7 @@ class OrchestraRenderer:
         )
 
     def _plan_all(
-        self, score: Score, config: PerformanceConfig
+        self, score: Score, config: PerformanceConfig, backend: AcousticBackend
     ) -> tuple[
         tuple[PlayerSpec, ...],
         dict[str, tuple[PlayerSpec, ...]],
@@ -221,13 +217,20 @@ class OrchestraRenderer:
         roster = build_roster(score, config)
         all_players: list[PlayerSpec] = []
         schedule: dict[str, tuple[ScheduledEvent, ...]] = {}
-        max_end_s = float(conductor.times_s[-1]) if len(conductor.times_s) else 0.0
+        max_end_s = (
+            float(conductor.times_s[-1])
+            if config.mode == "readback" and len(conductor.times_s)
+            else 0.0
+        )
+        max_release_s = backend.max_release_s
 
         for chair in score.chairs:
             chair_players = roster[chair.code]
             for player in chair_players:
                 all_players.append(player)
-                events = plan_player_events(score, chair, player, conductor, config)
+                events = plan_player_events(
+                    score, chair, player, conductor, config, max_release_s=max_release_s
+                )
                 schedule[player.player_id] = events
                 if events:
                     max_end_s = max(max_end_s, max(e.onset_s + e.duration_s for e in events))
@@ -246,7 +249,7 @@ class OrchestraRenderer:
         write_chair_stems: bool = False,
         write_player_stems: bool = False,
         return_audio: bool = True,
-        return_chair_stems: bool = True,
+        return_chair_stems: bool = False,
         return_player_stems: bool = False,
         normalize_peak: float | None = None,
         config_override: PerformanceConfig | None = None,
@@ -288,7 +291,7 @@ class OrchestraRenderer:
 
         sr = cfg.sample_rate
         t_plan0 = time.perf_counter()
-        players, roster, schedule, full_duration_s = self._plan_all(score, cfg)
+        players, roster, schedule, full_duration_s = self._plan_all(score, cfg, backend)
         plan_seconds = time.perf_counter() - t_plan0
 
         w_start_s = 0.0 if window_start_s is None else float(window_start_s)
@@ -345,6 +348,8 @@ class OrchestraRenderer:
         out_root: Path | None = None
         if output_dir is not None:
             out_root = Path(output_dir)
+            if out_root.exists() and (not out_root.is_dir() or any(out_root.iterdir())):
+                raise FileExistsError(f"Choose an empty render destination: {out_root}")
             out_root.mkdir(parents=True, exist_ok=True)
             if write_wav:
                 mix_path = out_root / "mix.wav"
@@ -372,14 +377,15 @@ class OrchestraRenderer:
                     )
                     out_files[f"player:{p.player_id}"] = str(p_path)
 
-        # Resolve per-player default provenance upfront (honest even on silent/cached blocks).
-        base_resolutions: dict[str, VoiceResolution] = {}
-        for p in players:
-            desk_spec = cfg.desks.get(p.chair_code)
-            artic = desk_spec.articulation if desk_spec is not None else "normal"
-            base_resolutions[p.player_id] = backend.resolve(p.family, artic)
+        # Keep dry voices that actually reach the requested interval. Tails
+        # crossing a block boundary contribute once, even on a partial hit.
+        observed: dict[str, dict[str, EventVoice]] = {p.player_id: {} for p in players}
 
-        observed_resolutions: dict[str, VoiceResolution] = dict(base_resolutions)
+        def record(pid: str, used: dict[str, EventVoice]) -> None:
+            for key, event in used.items():
+                if event.end > target_start_idx and event.start < target_end_idx:
+                    observed[pid][key] = event
+
         backend_id = backend.library_sha256 or "fallback-only"
 
         cache_hits = 0
@@ -420,7 +426,7 @@ class OrchestraRenderer:
 
         def synth_local(
             player_idx: int, b_lo: int, b_hi: int
-        ) -> tuple[str, np.ndarray, dict[str, VoiceResolution]]:
+        ) -> tuple[str, np.ndarray, dict[str, EventVoice]]:
             player = players[player_idx]
             evs = schedule[player.player_id]
             audio, res_map = render_player_block(player, evs, b_lo, b_hi, backend, cfg)
@@ -451,10 +457,11 @@ class OrchestraRenderer:
                         evs = schedule[p.player_id]
                         if cache is not None:
                             key = block_cache_key(p, evs, b_lo, b_hi, backend_id, cfg)
-                            hit = cache.get(key, n_b)
+                            hit = cache.read_block(key, n_b)
                             if hit is not None:
                                 cache_hits += 1
-                                block_audio[p.player_id] = hit
+                                block_audio[p.player_id] = hit[0]
+                                record(p.player_id, hit[1])
                                 continue
                             cache_misses += 1
                             miss_tasks.append((p_idx, key))
@@ -482,12 +489,8 @@ class OrchestraRenderer:
                             block_audio[pid] = full_blk
                             c_key = key_by_pid[pid]
                             if cache is not None and c_key is not None:
-                                cache.put(c_key, full_blk)
-                            if res_map:
-                                for res in res_map.values():
-                                    if res.backend == "fallback":
-                                        observed_resolutions[pid] = res
-                                        break
+                                cache.put(c_key, full_blk, res_map)
+                            record(pid, res_map)
                     dry_synth_seconds += time.perf_counter() - t_dry0
 
                     rel_lo = sim_lo - b_lo
@@ -551,7 +554,7 @@ class OrchestraRenderer:
                 mix_buf = (mix_buf * scale).astype(np.float32)
                 mix_hasher = hashlib.sha256(np.ascontiguousarray(mix_buf).tobytes())
                 if write_wav and out_root is not None:
-                    sf.write(out_root / "mix.wav", mix_buf, sr, subtype="PCM_24")
+                    sf.write(out_root / "mix.wav", mix_buf, sr, subtype="FLOAT")
 
         wall_seconds = time.perf_counter() - t_wall0
         rendered_dur = target_samples / sr
@@ -561,23 +564,36 @@ class OrchestraRenderer:
         lib_chairs: set[str] = set()
         fb_chairs: set[str] = set()
         total_player_notes = 0
+        written = set()
         for p in players:
-            res = observed_resolutions[p.player_id]
-            n_ev = len(schedule[p.player_id])
+            used = observed[p.player_id]
+            n_ev = len(used)
             total_player_notes += n_ev
-            if res.backend == "library":
+            n_library = sum(event.backend == "library" for event in used.values())
+            n_fallback = n_ev - n_library
+            if n_library:
                 lib_chairs.add(p.chair_code)
-            else:
+            if n_fallback:
                 fb_chairs.add(p.chair_code)
+            for ev in schedule[p.player_id]:
+                if ev.event_key in used:
+                    written.add(
+                        (ev.chair_code, ev.written_start, ev.written_stop, ev.voice, ev.pitch)
+                    )
+            engines = {v.backend for v in used.values()}
+            names = sorted({v.voice_name for v in used.values()})
+            reasons = sorted({v.reason for v in used.values() if v.reason})
             receipts.append(
                 PlayerReceipt(
                     player_id=p.player_id,
                     chair_code=p.chair_code,
                     family=p.family,
                     role=p.role,
-                    backend=res.backend,
-                    voice_name=res.voice_name,
-                    fallback_reason=res.reason,
+                    backend="mixed" if len(engines) > 1 else next(iter(engines), "silent"),
+                    voice_name=", ".join(names),
+                    fallback_reason=" | ".join(reasons) or None,
+                    library_events=n_library,
+                    fallback_events=n_fallback,
                     n_events=n_ev,
                     stage_x=p.stage_x,
                     stage_y=p.stage_y,
@@ -613,7 +629,7 @@ class OrchestraRenderer:
             total_duration_s=round(rendered_dur, 6),
             n_chairs=len(score.chairs),
             n_players=len(players),
-            n_written_notes=len(score.notes),
+            n_written_notes=len(written),
             n_rendered_player_notes=total_player_notes,
             library_chairs=tuple(sorted(lib_chairs)),
             fallback_chairs=tuple(sorted(fb_chairs)),
@@ -644,7 +660,7 @@ class OrchestraRenderer:
         write_chair_stems: bool = False,
         write_player_stems: bool = False,
         return_audio: bool = True,
-        return_chair_stems: bool = True,
+        return_chair_stems: bool = False,
         return_player_stems: bool = False,
         normalize_peak: float | None = None,
         config_override: PerformanceConfig | None = None,
@@ -674,7 +690,7 @@ class OrchestraRenderer:
         output_dir: str | Path | None = None,
         write_wav: bool = False,
         return_audio: bool = True,
-        return_chair_stems: bool = True,
+        return_chair_stems: bool = False,
         return_player_stems: bool = False,
         config_override: PerformanceConfig | None = None,
     ) -> RenderResult:

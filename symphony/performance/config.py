@@ -12,7 +12,7 @@ from typing import Any
 from experiments.library.features import H
 from experiments.library.play import Player
 
-PERFORMANCE_VERSION = "inverse-orchestra/performance-1"
+PERFORMANCE_VERSION = "inverse-orchestra/performance-2"
 MAX_WORKERS_LIMIT = 6
 VALID_MODES = ("performance", "readback")
 VALID_SEATINGS = ("european", "american")
@@ -247,7 +247,7 @@ class PlayerSpec:
         if not self.player_id or not self.chair_code or not self.family:
             raise ValueError("player_id, chair_code and family must be non-empty")
         _check_int_range("section", self.section, 0, 100)
-        _check_int_range("desk", self.desk, 1, 64)
+        _check_int_range("desk", self.desk, 1, 10**9)
         _check_int_range("member_index", self.member_index, 0, 64)
         _check_int_range("section_size", self.section_size, 1, 64)
         if self.role not in ("principal", "section", "soloist"):

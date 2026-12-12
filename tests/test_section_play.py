@@ -24,9 +24,15 @@ from symphony.performance import (
     RenderToggles,
     RoomConfig,
     make_audition_score,
-    render_score,
 )
+from symphony.performance import render_score as render_mix
 from symphony.score import PPQ, Attack, Bar, Chair, Score, Written
+
+
+def render_score(score, cfg, **kwargs):
+    """Include dry stems for comparisons in this suite."""
+    kwargs.setdefault("return_chair_stems", True)
+    return render_mix(score, cfg, **kwargs)
 
 
 @pytest.fixture
@@ -550,7 +556,7 @@ def test_block_invariance_cache_reuse_lru_budget_and_targeted_window(toy_bank, t
     renderer = OrchestraRenderer(cfg_cached)
 
     # 1. Cold render -> 0 hits, all misses.
-    cold = renderer.render(score)
+    cold = renderer.render(score, return_chair_stems=True)
     assert cold.manifest.stats.cache_hits == 0
     assert cold.manifest.stats.cache_misses == cold.manifest.stats.player_block_tasks
 
@@ -585,7 +591,7 @@ def test_block_invariance_cache_reuse_lru_budget_and_targeted_window(toy_bank, t
 
     # 6. Targeted window re-render matches full render bit-for-bit on dry stems & tightly on wet mix!
     win_start, win_end = 1.5, 3.5
-    win = renderer.render_window(score, win_start, win_end)
+    win = renderer.render_window(score, win_start, win_end, return_chair_stems=True)
     i0, i1 = round(win_start * 16000), round(win_end * 16000)
     for code in cold.chair_stems:
         assert np.array_equal(win.chair_stems[code], cold.chair_stems[code][i0:i1])
@@ -666,3 +672,94 @@ def test_no_silently_ignored_stream_normalization():
     renderer = OrchestraRenderer(PerformanceConfig(max_workers=1))
     with pytest.raises(ValueError, match="buffered"):
         renderer.render(make_audition_score(), return_audio=False, normalize_peak=0.85)
+
+
+def _two_notes(start=0.1, high=73):
+    chair = Chair(8, 1)
+    return Score(
+        (Bar(0, 96, 4, 4), Bar(96, 192, 4, 4)),
+        ((0, start), (96, start + 1), (192, start + 2)),
+        (
+            Attack(start, start + 0.9, 69, chair, 80, 0.9, 0.8),
+            Attack(start + 1, start + 1.9, high, chair, 80, 0.9, 0.8),
+        ),
+        (Written(0, 0, 96), Written(1, 96, 192)),
+    )
+
+
+def _small_config(**kwargs):
+    return PerformanceConfig(
+        preset="chamber",
+        sample_rate=16000,
+        max_workers=1,
+        toggles=RenderToggles(humanize_timing=False, phrase_timing=False, room=False),
+        **kwargs,
+    )
+
+
+@pytest.mark.parametrize("measured", (False, True))
+def test_exact_cache_identity_and_fixed_motion(measured, toy_bank, tmp_path):
+    cfg = _small_config(bank_path=toy_bank if measured else None)
+    renderer = OrchestraRenderer(replace(cfg, cache_dir=str(tmp_path / "blocks")))
+    plain, moved = _two_notes(), _two_notes(0.1000004)
+    one = renderer.render(plain)
+    two = renderer.render(moved)
+    assert two.manifest.stats.cache_misses == 1
+    assert np.array_equal(two.mix, render_mix(moved, cfg).mix)
+    assert np.allclose(one.mix, two.mix, atol=1e-6)
+    assert one.chair_stems is None
+    plain.save(tmp_path / "ledger.json")
+    assert (
+        hashlib.sha256((tmp_path / "ledger.json").read_bytes()).hexdigest()
+        == one.manifest.score_sha256
+    )
+
+
+def test_event_receipts_survive_cache_and_limit_to_window(toy_bank, tmp_path):
+    with np.load(toy_bank, allow_pickle=False) as archive:
+        data = dict(archive)
+    data["shape"][0, 104:] = 0
+    np.savez(toy_bank, **data)
+    score = _two_notes(high=108)
+    cfg = _small_config(bank_path=toy_bank, cache_dir=str(tmp_path / "cache"))
+    renderer = OrchestraRenderer(cfg)
+    cold = renderer.render(score)
+    warm = OrchestraRenderer(cfg).render(score)
+    assert warm.manifest.stats.cache_misses == 0
+    assert cold.manifest.players == warm.manifest.players
+    assert warm.manifest.fallback_chairs == warm.manifest.library_chairs == ("S08D01",)
+    (receipt,) = warm.manifest.players
+    assert (receipt.backend, receipt.library_events, receipt.fallback_events) == ("mixed", 1, 1)
+    window = renderer.render_window(score, 0.2, 0.5)
+    assert window.manifest.stats.cache_misses == 0
+    assert window.manifest.players[0].backend == "library"
+    assert window.manifest.n_written_notes == window.manifest.n_rendered_player_notes == 1
+    with pytest.raises(ValueError, match="spectral support"):
+        renderer.render(score, config_override=replace(cfg, allow_fallback=False))
+
+
+def test_long_bank_tails_and_normalized_file_hash(toy_bank, tmp_path):
+    with np.load(toy_bank, allow_pickle=False) as archive:
+        data = dict(archive)
+    data["controls"][..., 1] = 3
+    np.savez(toy_bank, **data)
+    score = _two_notes()
+    short = _small_config(bank_path=toy_bank, block_seconds=1)
+    destination = tmp_path / "render"
+    a = render_mix(score, short, output_dir=destination, write_wav=True, normalize_peak=0.8)
+    b = render_mix(score, replace(short, block_seconds=12), normalize_peak=0.8)
+    samples, sr = sf.read(destination / "mix.wav", dtype="float32")
+    assert sr == short.sample_rate and np.array_equal(samples, a.mix)
+    assert hashlib.sha256(samples.tobytes()).hexdigest() == a.manifest.mix_sha256
+    assert np.array_equal(a.mix, b.mix)
+    with pytest.raises(FileExistsError):
+        render_mix(score, short, output_dir=destination, write_wav=True)
+
+
+def test_control_suites_reject_ignored_flags_and_previous_runs(tmp_path):
+    for command in ("audition", "benchmark"):
+        with pytest.raises(SystemExit):
+            cli_main([command, "--mode", "performance", "--out", str(tmp_path)])
+        (tmp_path / "marker").write_text("leave intact")
+        with pytest.raises(FileExistsError):
+            cli_main([command, "--out", str(tmp_path)])

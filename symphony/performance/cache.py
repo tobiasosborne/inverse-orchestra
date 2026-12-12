@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import struct
 import threading
+from dataclasses import asdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -15,10 +17,11 @@ import numpy as np
 
 from .config import PERFORMANCE_VERSION, PerformanceConfig, PlayerSpec, canonical_json
 from .planner import ScheduledEvent
+from .synth import EventVoice
 
-_HEADER_FMT = "<4sIII"  # magic b'IOB2', total_samples, nz_start, nz_end
+_HEADER_FMT = "<4sIII"  # magic b'IOB3', total_samples, nz_start, nz_end
 _HEADER_SIZE = struct.calcsize(_HEADER_FMT)
-_MAGIC = b"IOB2"
+_MAGIC = b"IOB3"
 _TAG_SIZE = 16
 
 
@@ -49,6 +52,7 @@ def block_cache_key(
         "a4_hz": config.a4_hz,
         "seed": config.seed,
         "backend": backend_id,
+        "allow_fallback": config.allow_fallback,
         "player": player.dry_dict(),
         "toggles": config.toggles.dry_dict(),
         "block": [block_start_idx, block_end_idx],
@@ -103,6 +107,13 @@ class BlockCache:
             self._estimated_bytes = None
 
     def get(self, key: str, expected_samples: int) -> np.ndarray | None:
+        hit = self.read_block(key, expected_samples)
+        return None if hit is None else hit[0]
+
+    def read_block(
+        self, key: str, expected_samples: int
+    ) -> tuple[np.ndarray, dict[str, EventVoice]] | None:
+        """Recover exactly the same provenance as a fresh call to render_player_block."""
         path = self._entry_path(key)
         if not path.is_file():
             return None
@@ -117,18 +128,25 @@ class BlockCache:
             if magic != _MAGIC or total_n != expected_samples or nz_lo > nz_hi or nz_hi > total_n:
                 return None
             expected_payload = (nz_hi - nz_lo) * 4
-            if len(raw) - _HEADER_SIZE != expected_payload:
+            if len(raw) - _HEADER_SIZE < expected_payload:
                 return None
             out = np.zeros(total_n, dtype=np.float32)
             if nz_hi > nz_lo:
-                out[nz_lo:nz_hi] = np.frombuffer(raw, dtype=np.float32, offset=_HEADER_SIZE)
+                out[nz_lo:nz_hi] = np.frombuffer(
+                    raw, dtype=np.float32, count=nz_hi - nz_lo, offset=_HEADER_SIZE
+                )
+            extra = raw[_HEADER_SIZE + expected_payload :]
+            records = json.loads(extra) if extra else {}
+            if not isinstance(records, dict):
+                return None
+            voices = {k: EventVoice(**v) for k, v in records.items()}
             # Touch mtime lazily for LRU tracking.
             os.utime(path, None)
-            return out
-        except OSError:
+            return out, voices
+        except (OSError, ValueError, TypeError):
             return None
 
-    def put(self, key: str, block: np.ndarray) -> None:
+    def put(self, key: str, block: np.ndarray, voices: dict[str, EventVoice] | None = None) -> None:
         arr = np.ascontiguousarray(block, dtype=np.float32)
         nz = np.flatnonzero(arr)
         if len(nz) == 0:
@@ -138,6 +156,8 @@ class BlockCache:
             nz_lo = int(nz[0])
             nz_hi = int(nz[-1]) + 1
             payload = arr[nz_lo:nz_hi].tobytes()
+        if voices:
+            payload += canonical_json({k: asdict(v) for k, v in voices.items()}).encode()
         header = struct.pack(_HEADER_FMT, _MAGIC, len(arr), nz_lo, nz_hi)
         path = self._entry_path(key)
         path.parent.mkdir(parents=True, exist_ok=True)
