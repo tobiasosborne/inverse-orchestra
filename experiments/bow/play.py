@@ -63,7 +63,7 @@ class Performer:
         )
         return control, j, link
 
-    def bow(self, note, previous, rng):
+    def bow(self, note, previous, rng, *, capture=None):
         control, gesture, linked = self.controls(note, previous, rng)
         tones, air = predict(self.net, control)
         n = len(control)
@@ -79,15 +79,35 @@ class Performer:
         freq = hz(np.interp(t, time, control[:, 0] + control[:, 3] / 100))
         phi = np.cumsum(freq) * 2 * np.pi / RATE + rng.uniform(-np.pi, np.pi)
         y = np.zeros_like(t)
+        if capture is not None:
+            # A continuation of the ungated oscillators on both sides lets a
+            # second renderer choose the instant of handoff. No new RNG draws.
+            size = round(0.25 * RATE)
+            lead = np.arange(-size, 0)
+            tail = np.arange(1, size + 1)
+            phases = np.stack(
+                (
+                    phi[0] + lead * freq[0] * (2 * np.pi / RATE),
+                    phi[-1] + tail * freq[-1] * (2 * np.pi / RATE),
+                )
+            )
+            support = np.zeros_like(phases)
         for k, mag in zip(H, tones.T, strict=True):
             if k * freq.max() > 0.48 * RATE or mag.max() < 0.0006:
                 continue
             drift = np.interp(t, time, np.cumsum(rng.normal(0, 0.026 + 0.002 * k, n)))
             y += np.sin(k * phi + self.phases[k - 1] + drift) * np.interp(t, time, mag)
+            if capture is not None:
+                support += mag[[0, -1], None] * np.sin(
+                    k * phases + self.phases[k - 1] + drift[[0, -1], None]
+                )
         noise = np.zeros_like(t)
         for filt, volume in zip(FILTERS, air.T, strict=True):
             ripple = sosfilt(filt, rng.standard_normal(len(t)))
             noise += ripple / max(1e-10, np.std(ripple)) * np.interp(t, time, volume.clip(0, 0.08))
+        if capture is not None:
+            taper = np.clip(np.minimum(t, t[-1] - t) / 0.004, 0, 1)
+            capture.append((np.r_[support[0], y + noise * (0.81 * taper), support[1]], size))
         y += noise * 0.81
         db = control[:, 4]
         envelope = 10 ** (np.interp(t, time, db) / 20)
