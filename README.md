@@ -38,7 +38,7 @@ For a real recording, follow the [installation and transcription guide](docs/get
 - **New quartet works.** The [clock and voice study](docs/research/quartet-clock.md) increased exact written-note F1 from 5.02% to 24.05% on 82 clips from eight previously unused works. No complete score was correct.
 - **Violin and piano.** On [eight held-out excerpts in three acoustic conditions](docs/research/duet.md), the combined detector reached 91.52% player-aware onset F1 and recovered both players in 177 of 348 unison comparisons. Meter errors left only 2.80% exact written-note F1.
 - **Earlier pilot.** On the first Mozart excerpt the frozen model recovered all 99 attacks by pitch, player, elapsed musical position and duration. Incorrect meter left only 20 correct written events. On the other two excerpts it scored zero exact written events. All three passed the structural test *after* development against those examples.
-- **Orchestral music.** An early system rendered all five Mahler movements. Its separate [Beethoven benchmark](docs/research/mahler.md) reached 11.3% written-note F1. The Mahler score is an experimental draft.
+- **Orchestral music.** An early system rendered all five Mahler movements. Its separate [Beethoven benchmark](docs/research/mahler.md) reached 11.3% written-note F1. The Mahler score is an experimental draft. A [stricter score audit](docs/research/beethoven-written.md) also checks absolute bars and individual desks.
 
 ## Where the work lives
 
@@ -53,6 +53,8 @@ For a real recording, follow the [installation and transcription guide](docs/get
 | [benchmarks](benchmarks/) · [scripts](scripts/) · [tests](tests/) | Input manifests, independent graders, reproduction commands and regression tests |
 
 ## Build the orchestra
+
+[The Turning Stair](docs/research/library.md) uses a bank of twelve orchestral instruments plus four plucked string variants learned from isolated notes. Play a new miniature with moving or still players, audition individual chairs, or replace a single violinist. The same models expose harmonic profiles to the transcriber.
 
 Run `make players` for the [eight-player experiment](docs/player-library.md). Estimate the brightness of one violin from a solo, then listen to the change in the ensemble. The notes and the other players stay fixed.
 

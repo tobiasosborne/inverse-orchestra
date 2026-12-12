@@ -25,5 +25,10 @@ These are historical observations from local runs. Measurements describe the cod
 | [Duet pulse](metre.md) | Can a reader recover written bars from performance timing? | Exact written F1 improved substantially on the exposed duet panel. External transfer was inconclusive. |
 | [From a WAV to a duet](duet-cross.md) | Which timing estimate belongs on the page? | Better key releases helped performance MIDI. Passing those ends to the notation heuristic slightly reduced accuracy. |
 | [Synthetic piano training](hammer.md) | Can a fitted piano help recognize keys in new music? | Pretraining hurt on unfamiliar instruments. Calibrating the analysis frequencies improved attack F1 on a further 20 works on average. |
+| [The Turning Stair](library.md) | Can a compact instrument model play an unseen pitch? | Twelve instruments and four plucked variants rendered from learned parameters. Mean error fell on the primary external panel, with important exceptions among the strings. |
+| [Performance clock](conductor.md) | How much does comparing pulse rates across phrases help? | On exposed recordings the result varied by ensemble. Short excerpt assumptions failed on longer performances. |
+| [Beethoven written audit](beethoven-written.md) | Can a local match hide a missed bar? | All historical counts reproduced. Requiring the actual bar reduced the earlier score substantially. |
+| [Mahler grader](mahler-reference-grader.md) | How do we check a partial written reference? | Assess complete, preselected part and measure cells. Retain instrument doublings and report coverage. |
+| [Provenance](provenance.md) | Can we reproduce an older section model? | A CPU refit reproduced the stored model byte for byte from the original cached training evidence. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.
