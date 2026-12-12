@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry · Between notes</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:760px;margin:auto;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,#1e333b)}
+button,select{cursor:pointer;color:inherit;background:var(--card,#fff);border:1px solid var(--border,#ccd5d8);border-radius:8px;font:inherit;padding:8px 12px}
+button:focus-visible,select:focus-visible,button:hover{outline:2px solid var(--chart-2,#008879);outline-offset:1px}
+button[aria-pressed=true],#play{background:var(--primary,#27485a);color:var(--primary-foreground,#fff);border-color:transparent}
+header,nav,.line,.transport,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.tools{justify-content:space-between}
+strong{font:normal 28px Georgia,serif;letter-spacing:-.7px}small,footer,aside{font-size:12px;opacity:.82}
+nav{gap:4px}nav button{font-size:12px;border-radius:20px;padding:6px 10px}
+.transport{margin:12px 0;flex-wrap:nowrap}.transport input{flex:1;min-width:40px;accent-color:var(--chart-2,#008879);cursor:pointer}
+output{font:12px var(--font-mono,monospace)}#play{min-width:72px}
+#versions{display:grid;grid-template-columns:repeat(3,1fr)}
+#versions button{font-weight:550;padding:9px 5px}
+#versions.pair{grid-template-columns:1fr 1fr}
+#strip{margin:13px 0 6px;position:relative;height:70px;overflow:hidden;border-radius:7px;cursor:pointer;background:var(--secondary,#edf1ed)}
+.note{position:absolute;height:4px;border-radius:2px;min-width:1px;background:var(--chart-2,#087664)}
+#needle{position:absolute;height:100%;width:2px;background:var(--foreground,#142329);top:0;left:0}
+#markers{display:flex;justify-content:space-between;align-items:center;gap:3px}
+#markers button{font-size:12px;padding:3px 1px;border:none;text-decoration:underline;text-underline-offset:3px;background:none;color:inherit}
+#markers button[aria-pressed=true]{font-weight:700;color:var(--chart-2,#006459)}
+.tools{margin-top:12px}.tools button,.tools select{font-size:13px}
+#message{font-size:13px;margin:9px 0 0;min-height:20px}
+footer{font-size:11px;border-top:1px solid var(--border,#ccd5d8);padding-top:8px;margin-top:12px}a{color:inherit}
+h3{font-size:14px;margin:14px 0 3px}article{min-height:270px}
+#plot{display:grid;grid-template-columns:108px 1fr 56px;gap:12px 10px;align-items:center;margin:15px 0;font-size:13px}
+.track{height:16px;border-radius:3px;background:var(--secondary,#edf1ed)}
+.fill{height:100%;border-radius:3px}#plot output{text-align:right}
+p{margin:8px 0}[hidden]{display:none!important}
+@media(max-width:480px){strong{font-size:23px}nav button,.tools button,.tools select{font-size:12px;padding:6px 8px}#play{min-width:58px}button{padding:7px}.line{gap:5px}#versions button{font-size:12px}output{font-size:11px}#markers button{font-size:11px}#plot{grid-template-columns:86px 1fr 50px;gap:10px 6px;font-size:12px}}
+</style>
+<header><div><strong>Night Ferry</strong><br><small>Violin and piano · 80 note transitions</small></div>
+<nav><button id="audition" aria-pressed="true">Listen</button><button id="results" aria-pressed="false">Measurements</button></nav>
+</header>
+<section id="listen">
+<div class="transport"><button id="play">Play</button><input id="seek" type="range" min="0" value="0" step=".001" aria-label="Playback position"><output id="time">0:00 / 0:47</output></div>
+<div class="line" id="versions"></div>
+<div id="strip"><span id="needle"></span></div>
+<div id="markers"><button aria-pressed="true">Whole piece</button><button>Loop · 11s</button><button>Leap · 29s</button><button>Repeat · 38s</button></div>
+<div class="tools"><button id="solo" aria-pressed="false">Solo violin</button>
+<div class="line">
+<select id="blind" aria-label="Comparison mode"><option>Show versions</option><option>Blind · all three</option><option>Blind · two new</option></select>
+<button id="reveal" hidden>Reveal</button>
+</div></div>
+<div id="message" role="status"></div>
+</section>
+<article id="metrics" hidden></article>
+<footer>Original duet · Generated using measurements from <a href="https://doi.org/10.5281/zenodo.21082251">KRAISLER</a> by Kim et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Offline MP3 preview.</footer>
+<script>
+"use strict";
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), lengthSec=data.seconds;
+const versions=["Piano","Previous","Common","Context"];
+const choices=["","The neural violin you heard before, with its original attack and release.","Every join follows the same shape learned across 883 examples.","The shape depends on the interval, note lengths, gap and neighboring pitches."];
+const spans=[[0,lengthSec],[9.85,13.3],[27.2,30.48],[37.22,40.46]];
+let ctx,decoded,loading,streams=[],mix=[],started=0,at=0,raf,solo=false,blind=false,order=[1,2,3],selected=2,cue=0;
+function choose(i){
+ selected=i;
+ Array.from($("versions").children).forEach((b,k)=>b.setAttribute("aria-pressed",k===i?"true":"false"));
+ $("solo").setAttribute("aria-pressed",String(solo));
+ $("message").textContent=blind?"Compare at the same instant, then reveal the order.":choices[order[selected]];
+ mix.forEach((g,j)=>{
+  const on=j===0?!solo:order[selected]===j;
+  g.gain.setTargetAtTime(on ? .77 : 0,ctx.currentTime,.009);
+ });
+}
+function buttons(){
+ $("versions").classList.toggle("pair",order.length===2);
+ $("versions").innerHTML="";
+ order.forEach((v,i)=>{
+   const b=document.createElement("button");b.textContent=blind?"ABC"[i]:versions[v];
+   b.onclick=()=>choose(i);$("versions").append(b);
+ });
+ $("reveal").hidden=!blind;
+ $("results").disabled=blind;choose(selected);
+}
+const fmt=t=>"0:"+String(Math.floor(t)).padStart(2,"0");
+function position(){
+ if(!streams.length)return at;
+ const [lo,hi]=spans[cue], elapsed=Math.max(0,ctx.currentTime-started);
+ return cue?lo+(elapsed%(hi-lo)):elapsed;
+}
+function stop(){
+ cancelAnimationFrame(raf);
+ at=position();
+ streams.forEach((node,i)=>{
+   const t=ctx.currentTime,g=mix[i];g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.002);
+   node.onended=()=>{node.disconnect();g.disconnect()};node.stop(t+.017);
+ });
+ streams=[];mix=[];$("play").textContent="Play";
+}
+function draw(){
+ const t=position();
+ if(t>=lengthSec){stop();at=0;draw();return}
+ $("time").textContent=fmt(t)+" / "+fmt(lengthSec);
+ $("seek").value=t;$("needle").style.left=100*t/lengthSec+"%";
+ if(streams.length)raf=requestAnimationFrame(draw);
+}
+function excerpt(buffer,lo,hi){
+ if(!cue)return buffer;
+ const rate=buffer.sampleRate,n=Math.round((hi-lo)*rate),start=Math.round(lo*rate);
+ const piece=ctx.createBuffer(2,n,rate),fade=Math.round(rate*.015);
+ for(let k=0;k<2;k++){
+   const x=piece.getChannelData(k);
+   x.set(buffer.getChannelData(k).subarray(start,start+n));
+   for(let j=0;j<fade;j++){
+     const gain=Math.sin(j/Math.max(1,fade-1)*Math.PI/2)**2;
+     x[j]*=gain;x[n-1-j]*=gain;
+   }
+ }
+ return piece;
+}
+function start(){
+ const [lo,hi]=spans[cue],t=ctx.currentTime+.02;
+ at=Math.max(lo,Math.min(hi-.001,at));started=t-(at-lo);
+ decoded.forEach(buffer=>{
+   const node=ctx.createBufferSource(),g=ctx.createGain();
+   node.buffer=excerpt(buffer,lo,hi);node.loop=cue!==0;g.gain.value=0;
+   node.connect(g).connect(ctx.destination);node.start(t,at-lo);
+   streams.push(node);mix.push(g);
+ });
+ choose(selected);$("play").textContent="Pause";draw();
+}
+function move(t,mark=0){
+ const resume=streams.length>0;
+ stop();cue=mark;at=Math.max(0,Math.min(t,lengthSec-.001));
+ Array.from($("markers").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===cue)));
+ if(resume)start();else draw();
+}
+$("play").onclick=async()=>{
+ if(streams.length){stop();return}
+ $("play").disabled=true;$("play").textContent="Loading…";
+ try{
+   if(!ctx)ctx=new AudioContext();
+   await ctx.resume();
+   if(!loading)loading=Promise.all(data.audio.map(s=>ctx.decodeAudioData(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)));
+   decoded=await loading;
+   if(decoded.some(b=>b.length!==decoded[0].length||b.numberOfChannels!==2||Math.abs(b.duration-lengthSec)>.12))throw new Error("Unaligned clips");
+   start();
+ }catch(e){stop();loading=null;$("message").textContent="Open the local listening page in a browser with Web Audio enabled. "+e.message}
+ finally{$("play").disabled=false}
+};
+$("seek").max=lengthSec;$("seek").oninput=e=>move(Number(e.target.value));
+$("solo").onclick=()=>{solo=!solo;choose(selected)};
+$("blind").onchange=()=>{
+ const mode=$("blind").selectedIndex;
+ if(!mode){reveal();return}
+ blind=true;order=mode===2?[2,3]:[1,2,3];
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ selected=0;buttons();
+};
+function reveal(){
+ const explanation=order.map((v,i)=>"ABC"[i]+" = "+versions[v]).join(" · ");
+ selected=order[selected]-1;blind=false;order=[1,2,3];$("blind").selectedIndex=0;
+ buttons();$("message").textContent=explanation;
+}
+$("reveal").onclick=reveal;
+Array.from($("markers").children).forEach((b,i)=>b.onclick=()=>move(spans[i][0],i));
+const pitches=data.melody.map(n=>n[0]),low=Math.min(...pitches),high=Math.max(...pitches);
+data.melody.forEach(([p,t,h])=>{
+ const el=document.createElement("i");el.className="note";
+ el.style.cssText="left:"+100*t/lengthSec+"%;width:"+100*h/lengthSec+"%;top:"+(4+57*(high-p)/(high-low))+"px";
+ $("strip").insertBefore(el,$("needle"));
+});
+$("strip").onclick=e=>{const box=$("strip").getBoundingClientRect();move((e.clientX-box.left)*lengthSec/box.width)};
+if(data.study){
+ const d=data.study;
+ $("metrics").innerHTML='<h3>Level error around the change of note</h3><small>'+d.count+' transitions · '+d.tracks+' recordings · 0 to 5 dB · Lower is better</small><div id="plot"></div><p>Each recording has equal weight. The model was given note pitches and timing, then compared with the withheld dry violin.</p><aside>These errors measure loudness relative to the surrounding notes. They do not measure perceived realism. The same violinist played every excerpt.</aside>';
+ ["original","common","context"].forEach((name,i)=>{
+  const value=d.mean[name].level_mae;
+  $("plot").insertAdjacentHTML("beforeend",'<span>'+versions[i+1]+'</span><div class="track"><div class="fill" style="background:var(--chart-'+[1,4,2][i]+',#278578);width:'+value*20+'%"></div></div><output>'+value.toFixed(3)+'</output>');
+ });
+}else $("results").hidden=true;
+function tab(measure){
+ $("metrics").hidden=!measure;$("listen").hidden=measure;
+ $("audition").setAttribute("aria-pressed",String(!measure));
+ $("results").setAttribute("aria-pressed",String(measure));
+}
+$("audition").onclick=()=>tab(false);$("results").onclick=()=>tab(true);
+buttons();draw();
+</script>
+</html>

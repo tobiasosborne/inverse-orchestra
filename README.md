@@ -62,6 +62,8 @@ The [violin and piano arrangement](docs/research/duet.md#from-one-mixed-recordin
 
 [The violin follow-up](docs/research/bow.md) compares that first player with a neural instrument trained on individual bow strokes. The piano, hall and note timings stay fixed.
 
+[Between two notes](docs/research/transitions.md) isolates the short transition between violin notes. Listen to the same performance with three different ways of joining the notes, or render your own duet.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.

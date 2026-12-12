@@ -96,3 +96,46 @@ def test_paired_score_counts_tracks_not_frames():
     controls = {k: sample for k in ("original", "common", "context")}
     repeat = subset(sample, controls, np.array([True]), np.array([0]))
     assert repeat["scores"]["original"]["handoff_mae"] is None
+
+
+def test_midi_uses_written_silence_instead_of_artificial_release():
+    from scripts.transition_play import nominal
+
+    events = [(0, 0, 0.5, 67, 75), (0, 0.5, 1, 69, 75), (0, 1.5, 2, 65, 68)]
+    line = [{"beat": a, "pitch": p, "start": a + 0.4, "hold": 0.46} for _, a, b, p, v in events]
+    score = nominal(events, line)
+    assert score[0, 1] == score[1, 0] and score[1, 1] < score[2, 0]
+    assert eligible(score).tolist() == [1]
+
+
+def test_level_spread_is_not_a_mean_error():
+    from scripts.transition_spread import middle
+
+    rows = np.zeros((5, 3, len(TIMES)))
+    rows[:, 0, TIMES == 0] = np.array([-6, -5, -1, 2, 3])[:, None]
+    score = middle(rows)
+    assert score["median"] == -1 and score["iqr"] == 7
+    assert score["below_minus_four_db"] == 0.4
+
+
+def test_listening_page_rejects_misaligned_tracks(tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+
+    import soundfile as sf
+
+    from scripts import transition_listen
+
+    monkeypatch.setattr(
+        transition_listen.subprocess, "run", lambda cmd, check: Path(cmd[-1]).write_bytes(b"mp3")
+    )
+    (tmp_path / "report.json").write_text(
+        json.dumps({"melody": [[65, 0.1, 0.2], [67, 0.3, 0.2]], "joins": [[1, 13230, 2000]]})
+    )
+    for stem in ("piano", "original-solo", "common-solo", "context-solo"):
+        sf.write(tmp_path / (stem + ".wav"), np.zeros((RATE, 2)), RATE)
+    transition_listen.page(tmp_path)
+    assert "@@DATA@@" not in (tmp_path / "listen.html").read_text()
+    sf.write(tmp_path / "piano.wav", np.zeros((RATE - 1, 2)), RATE)
+    with pytest.raises(ValueError, match="Unaligned"):
+        transition_listen.media(tmp_path)

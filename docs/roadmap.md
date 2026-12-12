@@ -12,6 +12,8 @@ Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse a
 
 **Progress.** The [eight-player control](player-library.md) renders a fixed phrase with interchangeable players and verifies exact replay. The remaining work is to estimate uncertain partials in real mixtures and share the player state with the transcription decoders.
 
+The [violin transition study](research/transitions.md) holds the note bodies, accompaniment and room fixed. Next, test phrase-level bowing choices against the variability of real attacks as well as mean reconstruction error. Measure any benefit to the written score separately.
+
 ## 2. Test adaptation on unheard music
 
 **Hypothesis.** A compact per-player model fitted to one passage will improve staff assignment on a disjoint passage from the same recording.
