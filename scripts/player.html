@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahler II • Listening desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f0eb;color:#172435;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:16px 24px}
+header{position:sticky;z-index:1;top:0;background:#f9f8f4;border-bottom:1px solid #d6d9d4}
+h1{font:normal 32px Georgia,serif;margin:0}section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+select,button{padding:10px 14px;font:inherit;border:1px solid #b5c5c6;color:#184d55;background:white;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],#play{background:#145763;color:white;border-color:#145763}
+.controls{margin-top:16px}input{flex:1;min-width:80px;accent-color:#145763}
+time{font-variant-numeric:tabular-nums}p{font-size:14px;color:#42595c;margin:12px 0}
+img{width:100%;display:block;box-shadow:0 2px 14px #06162319}
+main p:first-child{margin-top:0}small{color:#145763;font-weight:600;letter-spacing:1.6px}
+@media(max-width:680px){main,header>div{padding:12px}body{font-size:14px}h1{font-size:22px}
+select{max-width:100%}button,select{padding:7px}section{gap:6px}.controls div{order:4;flex-basis:100%}}
+</style>
+<header><div>
+<section><h1>Mahler · Symphony No. 2</h1><select id="movement" aria-label="Movement"></select></section>
+<section class="controls"><button id="play">Play</button>
+<input id="seek" min="0" max="45" value="0" step=".01" type="range" aria-label="Playback position">
+<time id="clock">0:00 / 0:45</time>
+<div><button id="recording" aria-pressed="true">A · Concert</button>
+<button id="estimate" aria-pressed="false">B · Score playback</button></div></section>
+</div></header>
+<main><p id="help">Choose a movement and press Play. Switch A and B at any point in the first 45 seconds. The blue boxes show the track time on the first page of the draft.</p>
+<img id="sheet" alt="First page of the automatic orchestral transcription">
+<p>DuPage Symphony Orchestra with soloists and chorus · Barbara Schubert, conductor · 22 May 2004 · Recorded by Eric Pancer.
+<a href="https://archive.org/details/dupageso-2004-05-22">Concert source</a>. Playback uses the draft’s MIDI with the TimGM6mb SoundFont. The two signals are mono and level matched. Synthetic sounds, simplified articulation and estimated dynamics affect the comparison.</p>
+</main>
+<script>
+const clips=/*CLIPS*/;
+const $=id=>document.getElementById(id);
+const menu=$('movement'), audio=new Audio(), seek=$('seek');
+clips.forEach((v,i)=>menu.add(new Option(v.name,i)));
+let ctx,gains,active=0;
+function select(which){
+ active=which;
+ ['recording','estimate'].forEach((id,i)=>{$(id).setAttribute('aria-pressed',String(i===active))});
+ if(gains)gains.forEach((g,i)=>g.gain.setTargetAtTime(i===active?1:0,ctx.currentTime,.009));
+}
+function change(){
+ audio.pause();
+ const c=clips[+menu.value];
+ audio.src='data:audio/mpeg;base64,'+c.audio;
+ $('sheet').src='data:image/png;base64,'+c.image;
+ seek.value=0;update();window.scrollTo(0,0);
+}
+function update(){
+ const s=Math.min(45,audio.currentTime||0);
+ seek.value=s;$('clock').textContent='0:'+String(Math.floor(s)).padStart(2,'0')+' / 0:45';
+}
+$('play').onclick=async()=>{
+ if(!audio.paused){audio.pause();return}
+ try{
+ if(!ctx){
+ ctx=new AudioContext();
+ const source=ctx.createMediaElementSource(audio),split=ctx.createChannelSplitter(2);
+ source.connect(split);
+ gains=[0,1].map(i=>{const g=ctx.createGain();g.gain.value=i===active?1:0;split.connect(g,i);g.connect(ctx.destination);return g});
+ }
+ await ctx.resume();await audio.play();
+ }catch(err){$('help').textContent='Open the downloaded HTML file in a browser with Web Audio enabled. '+err.message}
+};
+$('recording').onclick=()=>select(0);$('estimate').onclick=()=>select(1);
+audio.onplay=()=>$('play').textContent='Pause';audio.onpause=()=>$('play').textContent='Play';
+audio.ontimeupdate=update;seek.oninput=()=>{audio.currentTime=+seek.value};
+menu.onchange=change;change();
+</script></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Listening desk · Inverse audio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--text:#e7ede8;--dim:#a1aeae;--line:#364144;--green:#99efd0;--yellow:#f9c282;--slate:#20292b;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:#111719;color:var(--text);font:14px/1.45 system-ui,sans-serif}
+main{width:min(1280px,96%);margin:0 auto 50px}
+header,.row,.rail,.transport{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding:21px 0 17px;border-bottom:1px solid var(--line)}
+.brand,.tag,label,.kicker{font:600 11px/1.4 var(--mono);letter-spacing:1.55px;text-transform:uppercase}
+.brand,.time,.link,a{color:var(--green)} .brand{display:flex;align-items:center;gap:12px}
+.brand svg{height:28px;width:40px} .kicker{color:var(--dim)}.tag{color:var(--yellow)}
+h1{font-size:clamp(23px,3vw,34px);font-weight:550;margin:4px 0 1px;letter-spacing:-.7px}
+h2{font-size:16px;margin:0} p{margin:5px 0} .dim,small{color:var(--dim)}
+button,select{background:#242d30;color:var(--text);font:500 13px system-ui;border:1px solid #425155;border-radius:6px;min-height:34px;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}button:disabled{opacity:.55;cursor:progress}button[aria-pressed=true],#go{background:var(--green);border-color:var(--green);color:#152124}
+#go{min-width:92px;font-weight:650} .title{padding:19px 0 14px}select{font-size:14px;max-width:100%;padding-right:30px}
+.rail{gap:5px}.transport{background:#1b2325;padding:11px 15px;border:1px solid var(--line);border-radius:8px}
+.time{font:16px var(--mono);min-width:53px}.time span{font-size:12px;color:var(--dim)}
+.graph{min-width:150px;flex:1;position:relative;height:51px}
+canvas{display:block;width:100%;height:100%}#pos{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+.source{margin:14px 0}#status{font-size:13px;color:var(--dim)}
+.wrap{overflow-x:auto;border-radius:8px;border:1px solid #313d40}
+#rack{display:flex;gap:2px;background:#0d1214;min-height:345px}
+.strip{flex:1;min-width:106px;background:linear-gradient(180deg,#253033,#1e2629);display:flex;flex-direction:column;align-items:center;gap:11px;padding:12px 8px 13px;border-top:3px solid #6faeaa}
+.strip.aux{border-color:var(--yellow);background:linear-gradient(180deg,#34312e,#252828)}
+.strip.master{border-color:#a5b6fb;background:#272b37;min-width:117px}
+.name{font-size:13px;font-weight:650;text-align:center;white-space:nowrap;letter-spacing:.1px}
+.chid{color:#93a5a7;font:11px var(--mono)}
+.slider{width:93%;max-width:130px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px}
+.slider span{font:10px var(--mono);letter-spacing:.8px;color:#b9c6c7;text-transform:uppercase}
+output{font:11px var(--mono);color:var(--green);white-space:nowrap}
+.slider input{width:100%;margin:2px 0 0;grid-column:span 2;display:block}
+input[type=range]{accent-color:var(--green);cursor:pointer} .slider input{appearance:none;display:block;height:14px;background:transparent}
+.slider input::-webkit-slider-runnable-track{height:4px;background:#0e1518;border-radius:2px}
+.slider input::-webkit-slider-thumb{appearance:none;border:1px solid #aeb8bf;background:#ced8d6;width:10px;height:12px;margin-top:-4px;border-radius:3px}
+.buttons{display:flex;gap:6px;margin:0 auto}.buttons button{padding:5px 10px;min-height:26px;font:bold 11px var(--mono);border-radius:4px}
+.buttons .mute[aria-pressed=true]{background:#f0a482;border-color:#f0a482}.buttons .solo[aria-pressed=true]{background:#fed68f;border-color:#fed68f}
+.fader{display:flex;height:150px;gap:9px;justify-content:center;align-items:stretch}
+.fader input{writing-mode:vertical-lr;direction:rtl;width:27px;margin:0;appearance:none;background:linear-gradient(to right,transparent 11px,#0b0f11 11px 16px,transparent 16px)}
+.fader input::-webkit-slider-thumb{appearance:none;width:27px;height:30px;border-radius:4px;border:1px solid #0b1010;box-shadow:0 3px 4px #1119;background:linear-gradient(#c0cece,#87989c 43%,#222c30 44% 53%,#c9d6d5 54%,#8d9fa1)}
+.scale{height:124px;align-self:center;display:flex;flex-direction:column;justify-content:space-between;color:#91a1a5;font:10px var(--mono)}
+.meter{align-self:center;height:126px;width:10px;position:relative;border-radius:2px;background:linear-gradient(to top,#619f94 0%,#a7edbf 68%,#ffc26e 87%,#f48079 98%);overflow:hidden}
+.meter i{display:block;width:100%;height:100%;background:#141c1f;transform-origin:top}.meter:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0px 4px,#141c1f 4px 6px)}
+.master .fader{height:150px}.pad{display:flex;flex-direction:column;gap:6px;justify-content:center;height:178px}.strip output.vol{font-size:13px}
+.foot{margin-top:16px;align-items:flex-start}.foot p{max-width:750px;font-size:13px}
+details{margin-top:18px;border:1px solid var(--line);border-radius:7px;padding:13px 15px;color:var(--dim);font-size:13px}
+summary{cursor:pointer;color:var(--text);font-weight:550}table{border-collapse:collapse;min-width:770px;width:100%;font:12px var(--mono)}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;color:var(--text)}.scroll{overflow:auto}
+details p{max-width:960px;margin:12px 0}footer{margin-top:25px;font-size:12px;color:var(--dim)}a{text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:700px){.transport{gap:8px}.graph{order:5;flex-basis:100%}#go{min-width:68px}button{padding:7px 10px}header{padding:10px 0}.title{padding-top:10px}.strip{min-width:100px}#status{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 42 28" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M2 12v4m6-11v18M14 9v10m6-18v26m6-22v18m6-14v10m6-7v4"/></svg> Listening desk</div><select id="session" aria-label="Select a session"></select></header>
+<div class="row title"><div><div class="kicker" id="sub"></div><h1 id="name"></h1></div><div id="origin" class="tag"></div></div>
+<div class="transport"><button id="go">Play</button><button id="restart" title="Return to the beginning">Restart</button><div class="time" id="clock">0:00.0</div><div class="graph"><canvas id="wave"></canvas><input id="pos" type="range" min="0" max="30" step=".001" value="0" aria-label="Seek"></div><span class="time" id="len"></span><button id="loop" aria-pressed="true">Loop</button></div>
+<div class="row source"><nav class="rail" id="sources"></nav><span id="status" role="status">Preparing…</span></div>
+<div class="wrap"><div id="rack"></div></div>
+<div class="row foot"><div><h2>Remix the fitted channels</h2><p class="dim">The faders trim the contributions of a frozen studio simulation. Double-click a slider to restore it. M mutes a channel and S solos it. The room and echo returns have their own strips.</p></div><div class="rail"><button id="reset">Reset</button><button id="export">Save my mix · WAV</button></div></div>
+<details><summary>Inspect the fitted studio chain</summary>
+<p id="info"></p><div class="scroll"><table id="board"></table></div>
+<p id="bus"></p>
+<p>The offline model runs each group through a preamp, saturation, cabinet response, second microphone, bleed, four EQ bands, gate, compression, stereo width, pan and fader. Room and echo are parallel sends. Two subgroup compressors feed a stereo bus with linked compression and soft saturation. These estimates are one plausible solution. They cannot identify the original equipment.</p>
+<p>Notes plays the instrument model before waveform fitting. Pre-desk plays its optimized oscillators. Mixer starts at the fitted console sum. On Mahler, Album synth includes additional tone searches, the movement-wide console pass and final EQ. Concert plays the source. The transport uses compressed audio and the same playback gain in each mode.</p>
+</details>
+<footer id="credit"></footer>
+</main>
+<script>
+const studies=[/*STUDIES*/];
+const $=id=>document.getElementById(id);
+const AC=window.AudioContext||window.webkitAudioContext;
+let dragging=false;let ctx,track,all=[],state=[],nodes=[],sources=[],mix,main,mono,bypass=[],mode='Mixer',playing=false,beg=0,pos=0,repeat=true,token=0,loading=true;
+const menu=$('session'),canvas=$('wave'), c=canvas.getContext('2d');
+const trim=v=>Math.pow(10,v/20);
+const on=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+studies.forEach((s,i)=>menu.add(new Option(s.id.startsWith('mahler')?'Mahler  ·  '+s.name:'Metallica  ·  '+s.name,i)));
+function setAudio(p,v){if(p)p.setTargetAtTime(v,ctx.currentTime,.009)}
+function choose(name){
+ mode=name;document.querySelectorAll('#sources button').forEach(b=>on(b,b.textContent===name));
+ if(!loading) update()
+}
+function labels(){
+ $('name').textContent=track.name;$('sub').textContent=track.sub;$('origin').textContent=track.origin;
+ $('pos').max=track.duration;$('len').textContent=clock(track.duration);
+ $('sources').replaceChildren();
+ for(const m of ['Mixer',...track.modes]){
+ let b=document.createElement('button');b.textContent=m;b.onclick=()=>choose(m);$('sources').appendChild(b)
+ }
+ const s=track.settings;let keys=['fader_db','pan','drive','low_db','body_db','edge_db','air_db','compressor','room_send','echo_send'];
+ $('board').innerHTML='<tr><th>Channel</th>'+['dB','Pan','Drive','Low','Body','Edge','Air','Comp','Room','Echo'].map(v=>'<th>'+v+'</th>').join('')+'</tr>'+Object.entries(s.channels).map(([k,row])=>'<tr><td>'+k+'</td>'+keys.map(t=>'<td>'+row[t].toFixed(2)+'</td>').join('')+'</tr>').join('');
+ $('bus').textContent='Bus   ·   '+Object.entries(s.bus).map(([k,v])=>k.replaceAll('_',' ')+' '+v.toFixed(2)).join('   /   ');
+ $('info').textContent='Console settings fitted on the first 18 seconds. On the remaining audio the combined error was '+track.loss.sum.toFixed(4)+' for the input sum, '+track.loss.faders.toFixed(4)+' for level and pan, and '+track.loss.chain.toFixed(4)+' for the full chain. The oscillator fit used the full passage.';
+ $('credit').innerHTML=(track.id.startsWith('mahler')?'DuPage Symphony Orchestra with soloists and chorus · Barbara Schubert, conductor · 22 May 2004 · Recorded by Eric Pancer. ':'Synthetic study from an Apple Music preview. The source recording is omitted from this session. ' )+'<a target="_blank" rel="noopener" href="'+track.url+'">Source ↗</a>';
+}
+function rack(){
+ state=[...track.names,'Master'].map(name=>({name,vol:0,pan:0,low:0,high:0,mute:false,solo:false}));
+ $('rack').replaceChildren();
+ state.forEach((v,i)=>{
+ const master=i===state.length-1,el=document.createElement('div');
+ el.className='strip'+(master?' master':/^(Room|Echo)$/.test(v.name)?' aux':'');
+ el.innerHTML='<div class="name">'+v.name+'</div><div class="chid">'+(master?'STEREO':String(i+1).padStart(2,'0'))+'</div>';
+ for(const k of ['high','low','pan']){
+ const div=document.createElement('div');div.className='slider';
+ div.innerHTML='<span>'+k+'</span><output>0</output><input type="range" aria-label="'+v.name+' '+k+'" min="'+(k==='pan'?-100:-12)+'" max="'+(k==='pan'?100:12)+'" value="0" step="'+(k==='pan'?1:.5)+'">';
+ el.append(div);bind(div.querySelector('input'),div.querySelector('output'),k,v)
+ }
+ let buttons=document.createElement('div');buttons.className='buttons';
+ for(let k of master?['mute']:['mute','solo']){
+ let btn=document.createElement('button');btn.textContent=master?'MUTE':k[0].toUpperCase();btn.className=k;btn.title=k+' '+v.name;
+ btn.setAttribute('aria-label',btn.title);on(btn,false);btn.onclick=()=>{v[k]=!v[k];on(btn,v[k]);if(!master)choose('Mixer');if(!loading)update()};buttons.append(btn)
+ }
+ el.append(buttons);
+ const bar=document.createElement('div');bar.className='fader';bar.innerHTML='<div class="scale"><span>+12</span><span>0</span><span>−12</span><span>−24</span><span>−36</span><span>−48</span><span>−∞</span></div><input aria-label="'+v.name+' level" type="range" min="-60" max="12" value="0" step=".5"><div class="meter"><i></i></div>';
+ let out=document.createElement('output');out.className='vol';out.textContent='0.0 dB';el.append(bar,out);
+ bind(bar.querySelector('input'),out,'vol',v);
+ v.meter=bar.querySelector('i');$('rack').append(el);
+ });
+}
+function bind(slider,out,k,v){
+ slider.oninput=()=>{v[k]=+slider.value;out.textContent=k==='vol'?(v[k]<=-60?'−∞':v[k].toFixed(1)+' dB'):k==='pan'?(v[k]===0?'C':Math.abs(v[k])+(v[k]<0?'L':'R')):v[k].toFixed(1);
+ if(v!==state.at(-1))choose('Mixer');if(!loading)update()};
+ slider.ondblclick=()=>{slider.value=0;slider.oninput()}
+}
+function strip(ac,dest,v){
+ const lo=ac.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=220;
+ const hi=ac.createBiquadFilter();hi.type='highshelf';hi.frequency.value=3700;
+ const pan=ac.createStereoPanner(),gain=ac.createGain(),meter=ac.createAnalyser();
+ meter.fftSize=512;lo.connect(hi).connect(pan).connect(gain).connect(meter).connect(dest);
+ return {input:lo,lo,hi,pan,gain,meter,buf:new Float32Array(512)}
+}
+function values(n,v,audible,now=false){
+ let put=now?((p,y)=>p.value=y):setAudio;
+ put(n.lo.gain,v.low);put(n.hi.gain,v.high);put(n.pan.pan,v.pan/100);
+ put(n.gain.gain,!audible||v.mute||v.vol<=-60?0:trim(v.vol))
+}
+function update(now=false){
+ let put=now?((p,y)=>p.value=y):setAudio;
+ put(mix.gain,mode==='Mixer'?1:0);
+ bypass.forEach((v,i)=>put(v.gain,track.modes[i]===mode?1:0));
+ const solo=state.some(v=>v.solo);
+ nodes.forEach((n,i)=>values(n,state[i],!solo||state[i].solo,now));
+ values(main,state.at(-1),true,now)
+}
+async function load(){
+ const seq=++token;pause();loading=true;pos=0;
+ if(ctx)await ctx.close();ctx=new AC({sampleRate:48000});track=studies[+menu.value];all=[];
+ $('go').disabled=$('export').disabled=true;$('status').textContent='Decoding local audio…';
+ labels();rack();choose('Mixer');
+ try{
+ const decoded=await Promise.all(track.audio.map(txt=>{let str=atob(txt),data=new Uint8Array(str.length);
+ for(let i=0;i<str.length;i++)data[i]=str.charCodeAt(i);return ctx.decodeAudioData(data.buffer)}));
+ if(seq!==token)return;
+ all=decoded;main=strip(ctx,ctx.destination);mix=ctx.createGain();mix.connect(main.input);
+ nodes=track.names.map(()=>strip(ctx,mix));bypass=track.modes.map(()=>{let g=ctx.createGain();g.connect(main.input);return g});
+ loading=false;update(true);$('status').textContent=track.names.length+' strips   ·   Space to play / pause';
+ $('go').disabled=$('export').disabled=false;
+ }catch(e){if(seq===token)$('status').textContent='Could not decode audio. Open the downloaded file in a browser with Web Audio. '+e.message}
+}
+function playSource(ac,buf,dest,when,offset,loop){
+ let src=ac.createBufferSource();src.buffer=buf;src.connect(dest);src.loop=loop;
+ // The bundled 48 kHz MP3 streams use the same encoder delay in each mode.
+ src.loopStart=.023;src.loopEnd=track.duration+.023;src.start(when,offset+.023);return src
+}
+function current(){return playing?Math.max(0,ctx.currentTime-beg):pos}
+async function play(){
+ if(loading||playing)return;await ctx.resume();
+ let when=ctx.currentTime+.035;beg=when-pos;
+ sources=all.map((b,i)=>playSource(ctx,b,i<bypass.length?bypass[i]:nodes[i-bypass.length].input,when,pos,repeat));
+ playing=true;$('go').textContent='Pause'
+}
+function pause(){
+ if(!playing)return;pos=current()%track.duration;playing=false;
+ sources.forEach(s=>{s.stop();s.disconnect()});sources=[];$('go').textContent='Play'
+}
+function seek(t){let p=playing;pause();pos=Math.min(t,track.duration-.01);if(p)play()}
+function paint(){
+ if(!track)return requestAnimationFrame(paint);
+ let t=current();if(t>=track.duration&&!repeat){pause();pos=0;t=0}
+ t%=track.duration;if(dragging)t=+$('pos').value;else $('pos').value=t;$('clock').textContent=clock(t);
+ const w=Math.round(canvas.clientWidth*devicePixelRatio),h=Math.round(canvas.clientHeight*devicePixelRatio);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ c.clearRect(0,0,w,h);let dx=w/track.waveform.length,head=w*t/track.duration;
+ track.waveform.forEach((v,i)=>{c.fillStyle=i*dx<=head?'#99efd0':'#627f7e';let y=Math.max(2,Math.pow(v,.65)*h);c.fillRect(i*dx,(h-y)*.5,Math.max(1,dx*.78),y)});
+ c.fillStyle='#ffcf91';c.fillRect(head,0,2,h);
+ if(!loading)[...nodes,main].forEach((n,i)=>{n.meter.getFloatTimeDomainData(n.buf);let peak=0;for(let v of n.buf)peak=Math.max(peak,Math.abs(v));
+ state[i].meter.style.transform='scaleY('+Math.min(1,Math.max(0,-20*Math.log10(peak+1e-8)/55))+')'});
+ requestAnimationFrame(paint)
+}
+async function save(){
+ const label=track.name;
+ $('export').disabled=menu.disabled=true;
+ try{
+ const ac=new OfflineAudioContext(2,Math.round(track.duration*48000),48000);
+ const master=strip(ac,ac.destination);values(master,state.at(-1),true,true);
+ const solo=state.some(s=>s.solo);
+ track.names.forEach((_,i)=>{const s=strip(ac,master.input);values(s,state[i],!solo||state[i].solo,true);
+ playSource(ac,all[i+track.modes.length],s.input,0,0,false)});
+ const b=await ac.startRendering(),l=b.getChannelData(0),r=b.getChannelData(1);
+ let peak=1;for(let i=0;i<b.length;i++)peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]));
+ const data=new ArrayBuffer(44+4*b.length),v=new DataView(data);let at=0;
+ function s(t){for(let ch of t)v.setUint8(at++,ch.charCodeAt(0))}
+ function u(x){v.setUint32(at,x,true);at+=4}function h(x){v.setInt16(at,x,true);at+=2}
+ s('RIFF');u(36+4*b.length);s('WAVEfmt ');u(16);h(1);h(2);u(48000);u(192000);h(4);h(16);s('data');u(4*b.length);
+ for(let i=0;i<b.length;i++){h(32767*l[i]/peak);h(32767*r[i]/peak)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'audio/wav'}));a.download=label+' - virtual mix.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ }finally{$('export').disabled=menu.disabled=false}
+}
+$('export').onclick=save;$('go').onclick=()=>playing?pause():play();
+$('restart').onclick=()=>seek(0);$('pos').oninput=()=>dragging=true;$('pos').onchange=()=>{dragging=false;seek(+$('pos').value)};$('pos').onpointercancel=()=>dragging=false;
+$('loop').onclick=()=>{let p=playing;pause();repeat=!repeat;on($('loop'),repeat);if(p)play()};
+$('reset').onclick=()=>{rack();choose('Mixer');if(!loading)update()};
+menu.onchange=load;document.onkeydown=e=>{if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('go').click()}};
+load();paint()
+</script></body></html>

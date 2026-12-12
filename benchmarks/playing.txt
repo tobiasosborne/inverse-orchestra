@@ -1,0 +1,29 @@
+STRING QUARTET   /   LISTENING PROOFS
+
+These are eight-bar studies from three recordings. Folders 01 and 02
+are performances of the same Mozart Adagio. Folder 03 is from the
+Andante cantabile of Beethoven's String Quartet No. 5. All parts are
+at sounding pitch. Each leaf is intended for A4 at actual size.
+
+Open Listening-room.html locally to switch between the original
+recordings, the written scores rendered with sampled instruments, and
+the harmonic reconstructions. The estimated parts contain leakage.
+The residual is amplified for listening. The harmonic fit borrows the
+recording's phase and should not be mistaken for an independent
+performance of the score.
+
+Playback.mid preserves exact written attacks. Audition.mid additionally
+plays the grace groups. MusicXML and the printed parts show both.
+The grace groups include an inferred parallel note in the second violin.
+Slurs and articulation are editorial. Discuss bowing with the players.
+
+These editions were revised after comparison with reference material.
+They are research proofs. Only the revised structural readings pass the
+exact checks on all three recordings. The first-pass system failed both
+transfer tests. The two Mozart recordings count as one composition.
+
+Source recordings and accompanying scores from QuartSet v1, Erika
+Rumbold and George Tzanetakis, https://doi.org/10.5281/zenodo.15708701,
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Adaptations include transcription, musical interpretation, engraving,
+audio excerpts, level matching, harmonic reconstruction and playback.

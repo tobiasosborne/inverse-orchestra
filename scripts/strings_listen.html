@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String quartet · Listening proofs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f32;background:#f3f1ea;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1190px,96%);margin:24px auto;display:grid;grid-template-columns:330px minmax(0,1fr);gap:30px}
+aside{position:sticky;top:18px;align-self:start;padding:12px}
+h1{font:normal 41px/1.06 Georgia,serif;margin:12px 0 24px;letter-spacing:-.7px}small,label{display:block;color:#216364;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}audio,select{width:100%}select,button{color:inherit;background:#fdfcf8;border:1px solid #c2cec6;border-radius:5px;font:inherit;cursor:pointer;padding:9px}
+audio{margin:11px 0 16px;height:40px}button:hover,select:hover{border-color:#1b6666}button[aria-pressed=true]{color:white;background:#16575a;border-color:#16575a}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:20px}.choices button{font-size:13px;min-height:44px}
+#bars{display:flex;gap:4px;margin:6px 0 22px}#bars>*{flex:1;padding:4px 2px;font:13px/1.6 system-ui}
+#paper{width:100%;display:block;box-shadow:0 2px 12px #203b3724;cursor:zoom-in}p,footer{font-size:12px;line-height:1.55;color:#425657}footer{margin-top:16px;border-top:1px solid #bccbc5;padding-top:12px}a{color:inherit}section{overflow:auto}#paper.zoom{width:1120px;cursor:zoom-out}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:12px;margin:4px auto}aside{position:static;padding:8px}h1{font-size:30px;margin:6px 0 12px}#track{width:100%}.choices{display:flex;flex-wrap:wrap;margin-bottom:12px}.choices button{padding:5px 8px;min-height:34px}audio{margin:8px 0}#bars{margin-bottom:12px}}
+</style>
+<main><aside><small>Chamber music &nbsp; / &nbsp; Listening proofs</small><h1>String quartet</h1>
+<label for="track">Performance</label><select id="track"></select>
+<audio id="sound" controls preload="auto"></audio>
+<label>Listen to</label><div id="options" class="choices"></div>
+<label>Jump to a bar</label><div id="bars"></div>
+<label for="part">Page</label><select id="part"><option>Full score</option><option>Violin I</option><option>Violin II</option><option>Viola</option><option>Cello</option></select>
+<p id="note"></p>
+<footer>Recordings adapted from <a href="https://doi.org/10.5281/zenodo.15708701">QuartSet</a> by Erika Rumbold and George Tzanetakis, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts are level matched for listening. The sampled score uses TimGM6mb.</footer>
+</aside><section><img id="paper" alt="Engraved score"></section></main>
+<script>
+const items=/*DATA*/;
+const $=id=>document.getElementById(id), sound=$("sound"), track=$("track"), part=$("part");
+const labels=["Recording","Written score","Harmonic fit","Violin I","Violin II","Viola","Cello","Residual"];
+const descriptions=["The original mono performance.","Sampled strings play the engraved notes with the inferred tempo map and a short grace-note lead-in.","Tracked harmonics retain phase from the recording. This is a reconstruction of the sound attached to the notes."];
+let active=0,gen=0;
+function score(){ $("paper").src="data:image/png;base64,"+items[track.selectedIndex].pages[part.selectedIndex]; }
+function choose(i,restart=false){
+ const current=items[track.selectedIndex], stamp=++gen, elapsed=restart?0:sound.currentTime,playing=!sound.paused;
+ active=i;
+ sound.pause();sound.src="data:audio/mpeg;base64,"+current.audio[i];
+ sound.onloadedmetadata=()=>{if(stamp===gen)sound.currentTime=Math.min(elapsed,sound.duration)};
+ if(playing)sound.play().catch(()=>{});
+ [...$("options").children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ $("note").textContent=descriptions[i]||(i===7?"Original minus harmonic fit, amplified for inspection.":"Estimated from the mono mix. Shared overtones can leak across players.");
+}
+function change(){
+ $("bars").replaceChildren();
+ items[track.selectedIndex].bars.forEach((s,i)=>{const b=document.createElement("button");b.textContent=i+1;b.onclick=()=>sound.currentTime=s;$("bars").append(b)});
+ choose(active,true);score();
+}
+items.forEach(a=>track.add(new Option(a.title)));
+labels.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>choose(i);$("options").append(b)});
+track.onchange=change;part.onchange=score;$("paper").onclick=()=> $("paper").classList.toggle("zoom");
+sound.ontimeupdate=()=>{let idx=items[track.selectedIndex].bars.filter(t=>t<=sound.currentTime).length-1;[...$("bars").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===idx))};
+change();
+</script></html>

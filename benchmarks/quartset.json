@@ -1,0 +1,63 @@
+{
+  "dataset": "QuartSet v1",
+  "doi": "10.5281/zenodo.15708701",
+  "archive": "QuartSet.zip",
+  "archive_bytes": 795285369,
+  "archive_md5": "ba8e1b46c837dfa63d4c33db5cb3fe8a",
+  "clips": [
+    {
+      "role": "development",
+      "id": "1788-0",
+      "input": {
+        "member": "wav/1788-0.wav",
+        "bytes": 7174224,
+        "crc32": "2a87a154",
+        "path": "development/input.wav",
+        "sha256": "2165cdf590b4319cf8b7ed779d3de09a3166c3f93967db0bbc251a33cd4debbb",
+        "frames": 1793536,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 40.66975056689343
+      },
+      "reference": {
+        "member": "krn/1788-0.krn",
+        "bytes": 1613,
+        "crc32": "20cc6a40"
+      }
+    },
+    {
+      "role": "performance",
+      "id": "1792-0",
+      "input": {
+        "member": "wav/1792-0.wav",
+        "bytes": 7440396,
+        "crc32": "45a627d6",
+        "path": "sealed/input.wav",
+        "sha256": "9ee5afa793f9cc75b14211a6bb8ef9b278bf3a8e6ffa198c0d75231a2b683650",
+        "frames": 1860079,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 42.178662131519275
+      },
+      "reference": {
+        "member": "krn/1792-0.krn",
+        "bytes": 1613,
+        "crc32": "20cc6a40"
+      }
+    },
+    {
+      "role": "transfer",
+      "id": "2482-0",
+      "input": {
+        "member": "wav/2482-0.wav",
+        "bytes": 3817996,
+        "crc32": "6885165b"
+      },
+      "reference": {
+        "member": "krn/2482-0.krn",
+        "bytes": 1497,
+        "crc32": "5188a466"
+      }
+    }
+  ]
+}

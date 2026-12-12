@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahler II · Hear the score edits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#192f39;font:16px/1.5 system-ui,sans-serif}
+main{width:min(870px,92%);margin:38px auto}header,.row,.deck{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{border-bottom:1px solid #bec9c5;padding-bottom:19px}
+label,small,.tag{font:600 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#256860}
+h1{font:normal clamp(34px,6vw,58px) Georgia,serif;margin:26px 0 10px;letter-spacing:-.7px}p{margin:8px 0 22px;color:#42565c}
+button,select{cursor:pointer;background:#fffdfa;border-radius:6px;border:1px solid #abc2be;color:#18323a;font:inherit;padding:9px 14px;max-width:100%}
+button:hover,select:hover{border-color:#227363}button[aria-pressed=true],#play{background:#145e57;color:white;border-color:#145e57}
+.deck{margin:15px 0}.deck div{display:flex;flex-wrap:wrap;gap:6px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:18px;border:1px solid #c1cdca;border-radius:10px;background:#fffdfa}
+.box.playing{border-color:#176f63;box-shadow:inset 0 0 0 1px #176f63}
+.name{font:normal clamp(21px,4vw,36px) Georgia,serif;margin:8px 0}
+#track{position:relative;cursor:pointer;height:65px;background:#dde6e1;border-radius:7px;overflow:hidden}
+#hl{position:absolute;background:#edc487;top:0;bottom:0}#cursor{position:absolute;top:0;bottom:0;background:#112f32;width:3px}
+#track input{width:100%;margin:0;height:100%;opacity:0;position:absolute;cursor:ew-resize}
+#track:focus-within{outline:2px solid #217867}#play{min-width:110px}time{font-variant-numeric:tabular-nums}
+footer,.muted{font-size:14px;color:#54656b}footer{margin-top:24px;padding-top:16px;border-top:1px solid #bec9c5}a{color:#14645d}
+@media(max-width:600px){main{margin:16px auto}body{font-size:14px}.box{padding:12px}.cards{gap:7px}button{padding:8px 10px}}
+</style>
+<main><header><label for="part">G. Mahler · Symphony no. 2</label><select id="part"></select></header>
+<h1>Hear the score edits</h1>
+<p>One written change per movement. Switch between the two renderings at the same instant, isolate the note, or listen to the concert.</p>
+<div class="row"><span class="tag" id="bar"></span><span class="muted" id="stamp"></span></div>
+<div class="deck"><button id="play">Play</button><button id="restart">Restart</button><button id="loop" aria-pressed="true">Loop</button><time id="time"></time></div>
+<div id="track"><div id="hl"></div><div id="cursor"></div><input id="seek" type="range" min="0" max="9.99" step=".01" aria-label="Seek through passage"></div>
+<div class="deck" id="buttons"></div><div class="cards"><section id="a" class="box"></section><section id="b" class="box"></section></div>
+<p class="muted" id="note"></p>
+<p>The gold interval marks the selected note. The alternative restores its earlier written proposal, keeping the final gain and oscillator phases fixed. The surrounding parts stay the same. The two syntheses are deliberately constrained, so expect a more mechanical sound than the high-detail reconstruction.</p>
+<details><summary>How to read the evidence</summary><p>Each example was the largest local drop in waveform loss among changes to an existing written note. The counts come from 60 draws of a faster spectral model with varying instrument and mix estimates. They describe uncertainty under that model. Other draws can favor a different instrument, duration, or rest. The final waveform check can disagree with the samples.</p></details>
+<footer>DuPage Symphony Orchestra with soloists and chorus · Barbara Schubert, conductor · 22 May 2004 · Recorded by Eric Pancer · <a href="https://archive.org/details/dupageso-2004-05-22">Concert source</a></footer>
+</main><script>
+const data=/*STUDIES*/, $=id=>document.getElementById(id);
+let ctx,buffers=[],refs=[],gains=[],active=0,base=0,pos=0,playing=false,repeat=true,record,rev=0;
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+data.forEach((v,i)=>$('part').add(new Option(v.movement,i)));$('part').value=3;
+['Selected','Alternative','Solo A','Solo B','Concert'].forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>choose(i);$('buttons').append(b)});
+function choose(i){
+ active=i;Array.from($('buttons').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ gains.forEach((g,j)=>g.gain.setTargetAtTime(i===j?1:0,ctx.currentTime,.008));
+ $('a').classList.toggle('playing',i===0||i===2);$('b').classList.toggle('playing',i===1||i===3)
+}
+function details(v,i){
+ return '<small>'+(i?'B · Alternative':'A · Selected')+'</small><div class="name">'+v.name+' · '+v.pitch+'</div><div>'+v.duration+' quarter notes</div><div class="muted">'+record.votes[i]+' of '+record.total+' draws</div>'
+}
+function load(){
+ pause();rev++;buffers=[];pos=0;record=data[+$('part').value];choose(0);
+ $('a').innerHTML=details(record.selected,0);$('b').innerHTML=details(record.other,1);
+ $('bar').textContent='Bar '+record.bar+' · Site '+record.index;
+ $('stamp').textContent='Attack at '+clock(record.seconds)+' in the recording';
+ $('hl').style.left=((record.seconds-record.start)*10)+'%';$('hl').style.width=record.duration*10+'%';
+ $('note').textContent='At the original search step this edit lowered the local audio cost by '+(-record.audio_change).toFixed(3)+' and total cost by '+(-record.energy_change).toFixed(3)+'.';
+}
+function now(){return playing?Math.max(0,ctx.currentTime-base):pos}
+function pause(){
+ if(!playing)return;pos=now()%10;playing=false;refs.forEach(s=>s.stop());refs=[];gains=[];$('play').textContent='Play'
+}
+async function play(){
+ const gen=rev;ctx=ctx||new AudioContext({sampleRate:48000});await ctx.resume();
+ if(!buffers.length){$('play').disabled=true;
+ try{const b=await Promise.all(record.audio.map(s=>{const x=atob(s),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return ctx.decodeAudioData(a.buffer)}));if(gen!==rev)return;buffers=b}
+ finally{$('play').disabled=false}}
+ if(playing||gen!==rev)return;
+ const t=ctx.currentTime+.03;base=t-pos;playing=true;
+ refs=buffers.map((b,i)=>{let s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=repeat;s.loopStart=.023;s.loopEnd=10.023;g.gain.value=(i===active)?1:0;gains.push(g);s.connect(g).connect(ctx.destination);s.start(t,.023+pos);return s});
+ $('play').textContent='Pause'
+}
+function seek(t){let p=playing;pause();pos=t;if(p)play()}
+function tick(){
+ if(playing&&!repeat&&now()>=10){pause();pos=0}
+ const t=now()%10;$('cursor').style.left=t*10+'%';$('time').textContent=clock(record.start+t);
+ if(document.activeElement!==$('seek'))$('seek').value=t;requestAnimationFrame(tick)
+}
+$('part').onchange=load;$('play').onclick=()=>playing?pause():play();$('restart').onclick=()=>seek(0);
+$('seek').onchange=()=>seek(+$('seek').value);
+$('loop').onclick=()=>{let p=playing;pause();repeat=!repeat;$('loop').setAttribute('aria-pressed',repeat);if(p)play()};
+load();tick();
+</script></html>
