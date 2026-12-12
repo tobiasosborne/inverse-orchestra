@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oboe listening room · Inverse Orchestra</title>
+<style>
+:root {color-scheme:light dark;--paper:#f8f6f1;--ink:#172e30;--muted:#516669;--line:#c8d2cf;--accent:#006854;--panel:#fff;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#101b1e;--ink:#ecf3f4;--muted:#aec4c1;--line:#3a5257;--accent:#83e5ca;--panel:#18282c;--on:#102a25}}
+*{box-sizing:border-box}body{max-width:680px;margin:auto;padding:32px 16px;font:16px/1.5 system-ui;background:var(--paper);color:var(--ink)}
+h1{font:normal clamp(30px,6vw,46px) Georgia,serif;letter-spacing:-.03em;margin:12px 0}
+.kicker,small,footer{font-size:13px;color:var(--muted)}.kicker{letter-spacing:.14em;text-transform:uppercase;font-weight:650}
+main{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(15px,4vw,25px)}
+p{margin:8px 0 16px}.row{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer}
+select{max-width:100%;width:100%;margin-top:5px}button{flex:1;font-weight:550;min-width:60px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{border-color:var(--accent)}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+#listen button{font:32px Georgia,serif;height:86px}
+.label{font-size:14px;font-weight:600}progress{width:100%;height:8px;accent-color:var(--accent)}
+footer{margin-top:26px}a{color:inherit}summary{cursor:pointer}details{margin:20px 0}
+#status{font-weight:600;color:var(--accent);margin-bottom:6px}#err{color:var(--muted)}
+</style>
+<header><div class="kicker">Inverse Orchestra &nbsp; / &nbsp; Listening study 01</div>
+<h1>Can you hear the difference?</h1>
+<p>One oboe, eight seconds. One sample is the recording and the other is a reconstruction. Listen to A, B and X, then decide which sample X matches.</p></header>
+<main>
+<label class="label" for="model">Choose a reconstruction</label>
+<select id="model">
+<option value="2">Harmonics fitted to this performance</option>
+<option value="1">Player trained on other music</option>
+<option value="3">Fourier approximation of this recording</option>
+</select>
+<div class="row"><button id="start" class="primary">Start 16 blind trials</button><button id="open">Listen with labels</button></div>
+<section id="session" hidden>
+<p id="status" role="status"></p>
+<progress id="progress" max="8" value="0" aria-label="Playback position"></progress>
+<div class="row" id="listen"><button id="a">A</button><button id="b">B</button><button id="x">X</button></div>
+<div class="row"><button id="pause">Pause</button><button id="restart">From start</button></div>
+<div id="decide"><div class="label">Which sample matches X?</div>
+<div class="row"><button id="xa">X matches A</button><button id="xb">X matches B</button></div>
+<small>Hear all three before answering. The audio loops continuously. You can switch as often as you like.</small></div>
+<div class="row"><button id="quit">End session</button></div>
+</section>
+<div id="result" role="status"></div><div id="err" role="alert"></div>
+</main>
+<details><summary>What is being tested?</summary>
+<p>Every sample has the same RMS level and edge fades. Use headphones at a comfortable volume. The original and reconstruction change places randomly each trial. X is an independent fair choice. No scores appear until trial 16. No data leaves this device.</p>
+<p>The player learns harmonic balance from Iowa oboe scales and a separate chorale. It borrows pitch, loudness and phase from the test performance. The second version follows up to 40 harmonics and refines their amplitudes and phases against this recording. The Fourier control retains 256 complex bins per frame.</p>
+<p>Choose one comparison before starting. Repeated attempts or trying several comparisons make a chance high score more likely. An inconclusive result cannot prove that the two sounds are identical.</p></details>
+<footer>Excerpt from <i>Aus meines Herzens Grunde</i> · Oboe, performer 08 ·
+<a href="https://doi.org/10.5281/zenodo.15463260">ChoraleBricks v1.0.1</a> by Stefan Balke, Axel Berndt and Meinard Müller ·
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpted, resynthesized and level matched. Base samples by Kira Wharton, <a href="https://theremin.music.uiowa.edu/MISoboe.html">University of Iowa</a>.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), rate=@@RATE@@, trials=16, size=rate*8;
+const raw=atob("@@PCM@@"), samples=new Int16Array(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
+const keys=["a","b","x"], coin=()=>crypto.getRandomValues(new Uint8Array(1))[0]&1;
+let ctx, buffers=[], voices=[], gains=[], origin=0, selected=-1, heard, order, answer, count, hits, blind, model;
+function prepare(){
+  if(ctx)return;
+  ctx=new AudioContext();
+  for(let i=0;i<4;i++){
+    const buffer=ctx.createBuffer(1,size,rate);
+    buffer.getChannelData(0).set(Float32Array.from(samples.subarray(i*size,(i+1)*size),v=>v/32768));
+    buffers.push(buffer);
+  }
+}
+function stop(){
+  voices.forEach(v=>{v.stop();v.disconnect()});
+  gains.forEach(g=>g.disconnect());
+  voices=[];gains=[];selected=-1;
+}
+function select(i){
+  if(i<0||i>=voices.length)return;
+  const t=ctx.currentTime;
+  gains.forEach((g,k)=>{
+    const a=g.gain;a.cancelScheduledValues(t);a.setValueAtTime(a.value,t);
+    a.linearRampToValueAtTime(0,t+.008);a.linearRampToValueAtTime(i===k?1:0,t+.017);
+    $(keys[k]).setAttribute("aria-pressed",k===i?"true":"false");
+  });
+  selected=i;
+}
+function play(){
+  stop();
+  origin=ctx.currentTime+.03;
+  order.forEach(index=>{
+    const v=ctx.createBufferSource(),g=ctx.createGain();
+    v.buffer=buffers[index];v.loop=true;g.gain.value=0;v.connect(g).connect(ctx.destination);v.start(origin);
+    voices.push(v);gains.push(g);
+  });
+  select(0);
+}
+function tick(){
+  if(voices.length && ctx.state==="running" && ctx.currentTime>=origin){
+    $("progress").value=(ctx.currentTime-origin)%8;
+    if(selected>=0 && gains[selected].gain.value>.99)heard.add(selected);
+    $("xa").disabled=$("xb").disabled=heard.size<3;
+  }
+  requestAnimationFrame(tick);
+}
+function round(){
+  heard=new Set();$("xa").disabled=$("xb").disabled=true;
+  order=[0,model];
+  if(blind){
+    if(coin())order.reverse();
+    answer=coin();order.push(order[answer]);
+  }
+  $("status").textContent=blind?"Trial "+(count+1)+" of "+trials:"Open listening";
+  $("x").hidden=$("decide").hidden=!blind;
+  $("a").textContent=blind?"A":"Original";$("b").textContent=blind?"B":"Synth";
+  play();
+}
+async function start(test){
+  try{
+    prepare();await ctx.resume();
+    $("err").textContent="";$("result").textContent="";
+    blind=test;count=hits=0;model=Number($("model").value);
+    $("session").hidden=false;$("start").disabled=$("open").disabled=$("model").disabled=true;
+    $("pause").textContent="Pause";round();
+  }catch(e){end();$("err").textContent="Audio playback failed. Open this file in a browser with Web Audio enabled. "+e.message}
+}
+function end(){
+  stop();$("session").hidden=true;$("start").disabled=$("open").disabled=$("model").disabled=false;
+}
+function tail(score){
+  let ways=1,total=0;
+  for(let i=0;i<=trials;i++){
+    if(i>=score)total+=ways;
+    ways=ways*(trials-i)/(i+1);
+  }
+  return total/2**trials;
+}
+function vote(choice){
+  if(!blind||heard.size<3||!voices.length)return;
+  if(choice===answer)hits++;
+  if(++count<trials){round();return}
+  end();
+  const p=tail(hits);
+  $("result").textContent=$("model").selectedOptions[0].textContent+" · "+hits+" of "+trials+" correct. One-sided chance probability p = "+p.toPrecision(3)+". "+
+    (p<.05?"Evidence of an audible difference in this session.":"Inconclusive. This does not establish that the sounds are indistinguishable.");
+}
+$("start").onclick=()=>start(true);$("open").onclick=()=>start(false);$("quit").onclick=end;
+keys.forEach((id,i)=>$(id).onclick=()=>select(i));
+$("xa").onclick=()=>vote(0);$("xb").onclick=()=>vote(1);
+$("pause").onclick=async()=>{
+  if(ctx.state==="running"){await ctx.suspend();$("pause").textContent="Resume"}
+  else{await ctx.resume();$("pause").textContent="Pause"}
+};
+$("restart").onclick=()=>{const i=selected;play();select(i)};
+tick();
+</script>
+</html>
