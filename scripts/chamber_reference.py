@@ -14,6 +14,7 @@ from pathlib import Path
 import mido
 import numpy as np
 
+from orchestra.parts import PARTS
 from symphony.score import PPQ, Attack, Chair
 
 from .beethoven_grade import Measure, WrittenNote, WrittenScore
@@ -23,7 +24,8 @@ NOTE_FILENAME = re.compile(r"Notes_(\d+)_([a-z]+)_(\d\d)_.+\.txt")
 MIDI_NAME = re.compile(r"Sco_(\d\d)_.+\.mid")
 DIAGNOSTIC_PPQ = 96
 GRACE_CANDIDATE_QUARTERS = Fraction(1, 8)
-SHIFT_CONTROLS = (-12, -7, -5, -2, 0, 2, 5, 7, 12)
+SHIFT_CONTROLS = tuple(range(-12, 13))
+CHAIR_PROGRAMS = frozenset(PARTS[i].gm for i in INSTRUMENTS.values())
 
 
 class MidiLayoutError(ValueError):
@@ -263,6 +265,13 @@ def read_midi(path, chairs):
         if len(channels) != 1 or len(tracks) >= len(chairs):
             raise MidiLayoutError(f"Unexpected MIDI track layout in {Path(path).name}")
         chair = chairs[len(tracks)]
+        channel = next(iter(channels))
+        if channel != len(tracks) or any(c != channel for _, c, _ in programs):
+            raise MidiLayoutError(f"URMP channel and track order disagree for {chair.code}")
+        # Some scores use the same keyboard or ensemble patch for everyone.
+        # A specific named orchestral patch provides independent evidence.
+        if any(p in CHAIR_PROGRAMS and p != chair.part.gm for _, _, p in programs):
+            raise MidiLayoutError(f"MIDI program contradicts the supplied roster for {chair.code}")
         tracks.append(
             {
                 "track": index,
@@ -451,7 +460,7 @@ def _sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def load_reference(row, root, *, shift_controls=False):
+def load_reference(row, root, *, shift_controls=True):
     """Load only the supplied row from an explicit local root, with digest checks."""
     note_paths, midi_path = _reference_paths(row, root)
     chairs = chairs_for(row["instruments"])
@@ -476,6 +485,28 @@ def load_reference(row, root, *, shift_controls=False):
         )
         for chair, t in zip(chairs, tracks, strict=True)
     }
+    if shift_controls and midi.diagnostics.get("score_midi_layout_supported"):
+        uncertain = []
+        for name, summary in alignments.items():
+            if not summary["performance_attacks"] and not summary["midi_attacks"]:
+                continue
+            votes = summary["midi_vs_hz_semitone_offset_controls"]
+            if votes["0"] <= max(v for k, v in votes.items() if k != "0"):
+                uncertain.append(name)
+        if uncertain:
+            # Never transpose, permute or drop a desk to make an export match.
+            midi = MidiReference(
+                (),
+                (),
+                frozenset(),
+                (),
+                (),
+                {
+                    **midi.diagnostics,
+                    "score_midi_layout_supported": False,
+                    "score_midi_layout_error": f"Concert pitch is ambiguous for {uncertain}",
+                },
+            )
     report = {
         "recording": row["id"],
         "work": row["work"],

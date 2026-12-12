@@ -252,3 +252,41 @@ def test_local_development_reference_audit():
         for t in recording["performance_midi_ordered_pitch_agreement"].values():
             v = t["midi_vs_hz_semitone_offset_controls"]
             assert v["0"] == max(v.values())
+
+
+def test_reject_transposing_xml(tmp_path):
+    reference = _reference(tmp_path)
+    score = _xml(tmp_path)
+    score.write_text(
+        score.read_text().replace(
+            "</attributes>", "<transpose><chromatic>-2</chromatic></transpose></attributes>"
+        )
+    )
+    with pytest.raises(ValueError, match="concert-pitch"):
+        grade_musicxml(score, reference)
+
+
+@pytest.mark.parametrize("problem", ("program", "channel", "pitch"))
+def test_contradicted_midi_mapping_keeps_performance_grade(tmp_path, problem):
+    first = tmp_path / "Notes_1_vn_99_Synthetic.txt"
+    last = tmp_path / "Notes_2_vc_99_Synthetic.txt"
+    path = tmp_path / "Sco_99_Synthetic_vn_vc.mid"
+    first.write_text("0 261.6256 0.5\n")
+    last.write_text("0 130.8128 0.5\n")
+    _midi(path, [[(0, p, 80), (480, p, 0)] for p in (60, 48)])
+    midi = mido.MidiFile(path)
+    for k, track in enumerate(midi.tracks[1:]):
+        for event in track:
+            if event.is_meta:
+                continue
+            if problem == "program" and event.type == "program_change":
+                event.program = (42, 40)[k]
+            if problem == "channel":
+                event.channel = 1 - k
+            if problem == "pitch" and event.type == "note_on":
+                event.note += 2
+    midi.save(path)
+    ref = load_reference(_manifest([first, last, path], ["vn", "vc"]), tmp_path)
+    assert not ref.midi.diagnostics["score_midi_layout_supported"]
+    assert not ref.midi.notes
+    assert grade_attacks(ref.attacks, ref)["section100"]["correct"] == 2

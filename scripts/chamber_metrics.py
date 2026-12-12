@@ -179,7 +179,10 @@ def grade_musicxml(
     if path is None:
         return grade_written(None, reference)
     mapping = reference.part_map if part_map is None else part_map
-    ids = {p.attrib["id"] for p in _tree(path).findall("part")}
+    tree = _tree(path)
+    if tree.find(".//attributes/transpose") is not None:
+        raise ValueError("Chamber grading requires concert-pitch MusicXML without transposition")
+    ids = {p.attrib["id"] for p in tree.findall("part")}
     missing = ids - mapping.keys()
     if missing:
         raise ValueError(f"Provide a part map for predicted MusicXML IDs {sorted(missing)}")

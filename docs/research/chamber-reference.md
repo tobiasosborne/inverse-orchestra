@@ -10,7 +10,7 @@ The primary metric is `section100`. It requires equal pitch and section with sta
 
 ## Written MusicXML
 
-The grader reads only the written notes exported in the concert-pitch MusicXML. It accepts a part map from XML IDs to `(section, desk)`. The default IDs are `Chair.code` values such as `S08D02`. The parser uses exact rational note offsets and durations, joining explicitly tied segments. Grace and unpitched XML notes are logged as diagnostics and excluded from pitched scoring.
+The grader reads the concert-pitch MusicXML and rejects transposing parts. It accepts a part map from XML IDs to `(section, desk)`. The default IDs are `Chair.code` values such as `S08D02`. The parser uses exact rational note offsets and durations, joining explicitly tied segments. Grace and unpitched XML notes are logged as diagnostics and excluded from pitched scoring.
 
 | Metric family | Required equality |
 | --- | --- |
@@ -26,9 +26,9 @@ When the MIDI declares a meter at tick zero, the nominal grid starts there and a
 
 ## Development reconciliation
 
-The ten recordings span nine works and 33 player tracks. All ten score files are synchronous, type-1 MIDI at 960 ticks per quarter. Their active note tracks and MIDI channel numbers follow the ordered roster. Several program codes refer to piano or a generic string ensemble, so programs serve as diagnostics. Where present, titles such as a clarinet or horn's transposed name do not change MIDI pitch interpretation.
+The ten recordings span nine works and 33 player tracks. All ten score files are synchronous, type-1 MIDI at 960 ticks per quarter. Their active note tracks and MIDI channel numbers follow the ordered roster. Several program codes refer to piano or a generic string ensemble. The reader accepts these non-specific patches. It rejects a program that explicitly names a different instrument from the twelve supported classes. It also checks the channel against track position. Where present, titles such as a clarinet or horn's transposed name do not change MIDI pitch interpretation.
 
-Comparing the ordered, unshifted pitch sequences within each fixed chair gave 5,593 matches among 5,684 performed annotations and 5,713 MIDI attacks. Among maximum-length sequence correspondences, 5,494 pairs were forced and 99 were ambiguous. Zero transposition produced the unique best match count in all 33 tracks among offsets of 0, ±2, ±5, ±7 and ±12 semitones. These controls are limited to reference auditing. They never alter either reference or any grade. The audit also records timing discrepancies between forced pairs using the raw MIDI tempo map. It estimates no timing map from those pairs. The 277 annotations whose frequencies were at least 35 cents from the rounded pitch remain in the acoustic denominator.
+Comparing the ordered, unshifted pitch sequences within each fixed chair gave 5,593 matches among 5,684 performed annotations and 5,713 MIDI attacks. Among maximum-length sequence correspondences, 5,494 pairs were forced and 99 were ambiguous. Zero transposition produced the unique best match count in all 33 tracks among every integer offset from −12 to +12 semitones. Before the transfer study we expanded this check from nine shifts to 25, with identical coverage on development. If zero fails to win uniquely on a nonempty track, or if the channel or instrument checks fail, exclude the entire recording from written scoring and retain its full acoustic grade. No shifts or permutations are applied. The audit also records timing discrepancies between forced pairs using the raw MIDI tempo map. It estimates no timing map from those pairs. The 277 annotations whose frequencies were at least 35 cents from the rounded pitch remain in the acoustic denominator.
 
 | Development score check | Notes |
 | --- | ---: |
