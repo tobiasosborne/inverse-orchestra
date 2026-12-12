@@ -43,7 +43,7 @@ def fit(x, y):
     # Keep rare and common instruments on equal footing in this test of colour.
     mean = x.mean(axis=0)
     scale = x.std(axis=0).clip(0.05)
-    model = LogisticRegression(alpha=48.0, class_weight="balanced", max_iter=400, tol=1.0e-6)
+    model = LogisticRegression(alpha=48.0, class_weight="balanced", max_iter=2400, tol=1.0e-6)
     model.fit((x - mean) / scale, y)
     if not np.array_equal(model.classes_, SECTIONS):
         raise ValueError("Instrument order changed")

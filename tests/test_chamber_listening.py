@@ -10,18 +10,18 @@ def _block(onsets):
     m[:, 0] = onsets
     m[:, 1] = m[:, 0] + 0.12
     m[:, 2] = 60
-    return dict(
-        sha256="c" * 64,
-        meta=m,
-        repair=np.ones(n),
-        instruments=np.array(["violin", "oboe"]),
-        prob=np.eye(n, 2),
-        emb=np.eye(n, 4),
-        shape=np.zeros((n, 24)),
-        hidden=np.zeros((n, 176)),
-        env=np.ones(70),
-        beat=np.zeros((2, 70)),
-    )
+    return {
+        "sha256": "c" * 64,
+        "meta": m,
+        "repair": np.ones(n),
+        "instruments": np.array(["violin", "oboe"]),
+        "prob": np.eye(n, 2),
+        "emb": np.eye(n, 4),
+        "shape": np.zeros((n, 24)),
+        "hidden": np.zeros((n, 176)),
+        "env": np.ones(70),
+        "beat": np.zeros((2, 70)),
+    }
 
 
 def test_close_pitches_get_distinct_observations():
