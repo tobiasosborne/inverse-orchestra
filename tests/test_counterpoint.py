@@ -75,3 +75,28 @@ def test_finished_run_cannot_be_overwritten(monkeypatch, tmp_path):
     monkeypatch.setattr(runner, "OUT", tmp_path)
     with pytest.raises(FileExistsError):
         runner.run()
+
+
+def test_doubled_chord_ties_crossing_a_spine_split(tmp_path):
+    from scripts.counterpoint_reference import read
+
+    p = tmp_path / "split.krn"
+    body = """**kern **kern **kern **kern
+*staff1 *staff2 *staff3 *staff4
+*M4/4 *M4/4 *M4/4 *M4/4
+*k[] *k[] *k[] *k[]
+1c 1d 1e [1F+[1A
+= = = =
+* * * *^
+1d 1e 1f 2A] 1F]
+. . . 2G .
+* * * *v *v
+== == == ==
+*- *- *- *-
+""".replace(" ", "\t").replace("+", " ")
+    p.write_text(body)
+    notes = read(p)["Cello"]["notes"]
+    assert sorted((a, b, p) for a, b, p, *_ in notes) == [(0, 6, 57), (0, 8, 53), (6, 2, 55)]
+    p.write_text(body.replace("2A]", "2F]"))
+    with pytest.raises(ValueError, match="ambiguous"):
+        read(p)

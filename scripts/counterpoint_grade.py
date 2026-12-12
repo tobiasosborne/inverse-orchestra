@@ -8,11 +8,11 @@ from pathlib import Path
 from experiments.counterpoint.reading import ARMS
 
 from .counterpoint_data import OUT, REFERENCES
+from .counterpoint_reference import read
 from .counterpoint_round import PRED, verify
 from .external_duet_grade import paired
 from .quartet_data import archive, digest, dump
 from .quartet_grade import marks, summarize
-from .quartet_reference import read
 from .strings_grade import xml
 
 
@@ -70,6 +70,7 @@ def grade(seal):
     result = {
         "seal": seal,
         "grader": digest(Path(__file__)),
+        "reader": digest(Path("scripts/counterpoint_reference.py")),
         "entries": rows,
         "all": aggregate(rows),
         "distinct": aggregate(list(unique.values())),
