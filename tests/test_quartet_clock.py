@@ -87,3 +87,65 @@ def test_independent_subvoices_and_chord_ties(tmp_path):
     p.write_text(p.read_text().replace("2C", "4C"))
     with pytest.raises(ValueError, match="Inconsistent measure"):
         read(p)
+
+
+def test_note_continuations_keep_stable_chairs():
+    from experiments.quartet.links import pair_features, voices
+
+    d = example()
+    d["hidden"] = d["emb"] = np.ones((48, 8))
+    x, src, dest = pair_features(d)
+    assert np.isfinite(x).all() and (src < dest).all()
+    notes = [
+        Tone(
+            i, i // 2 * 0.5, i // 2 * 0.5 + 0.45, 65 + (i % 2), 1, 1, i // 2 * 12, i // 2 * 12 + 12
+        )
+        for i in range(6)
+    ]
+    links = np.zeros((6, 6))
+    links[np.arange(4), np.arange(2, 6)] = 5
+    hints = np.array([[0.9, 0.1, 0, 0], [0.1, 0.9, 0, 0]] + [[0.5, 0.5, 0, 0]] * 4)
+    assignment = voices(notes, hints, links)
+    assert [assignment[j] for j in range(6)] == [0, 1, 0, 1, 0, 1]
+
+
+def test_articulations_do_not_change_midi_values():
+    from experiments.quartet.accents import structure
+    from experiments.quartet.rhythm import marked_grid, onset_examples, release_examples
+
+    path = Path((3, 4), 4, 0.04 + np.arange(13) * 0.5)
+    d = example()
+    extra = structure(d, [path])
+    assert np.isfinite(extra).all()
+    x, i, j, grid = onset_examples(d, path)
+    assert len(x) == len(i) == len(j) and np.isfinite(x).all()
+    assert set(grid).issuperset({0, 3, 4, 8, 12, 16, 20, 21, 24})
+    slots, beats = marked_grid(path, np.array([0, 4, 12, 24, 27]))
+    assert beats == {0}
+    assert set(slots[:8]) == {0, 4, 8, 12, 16, 20, 24, 27}
+    values, rows, ends = release_examples(
+        d, path, np.array([0]), np.array([0]), np.array([24]), slots
+    )
+    assert np.isfinite(values).all() and (ends <= 24).all() and (rows == 0).all()
+    line = [Tone(i, i / 12, (i + 1) / 12, 65 + i, 1, 1, 2 * i, 2 * i + 2) for i in range(6)]
+    score, _ = assemble(path, [line, [], [], []], beats)
+    edition = QuartetEdition(score, path, d["env"])
+    triplets = [v for v in edition.notes[IDS[0], 0] if v.tuplet]
+    assert len(triplets) == 6 and {t.denom for t in triplets} == {16}
+
+
+def test_grouped_choice_and_onset_padding():
+    from experiments.quartet.council import Choice, add_edge
+
+    x = [np.array([[0, 1], [0, 2], [0, 0]], float), np.array([[1, 4], [1, 1]], float)]
+    labels = [np.array([0.1, 0.91, 0]), np.array([0.8, 0.4])]
+    rank = Choice.learn(x, labels)
+    assert [int(rank.scores(m).argmax()) for m in x] == [1, 0]
+    d = example()
+    d["meta"][:, 0] += 0.5
+    d["hidden"] = d["emb"] = np.ones((48, 8))
+    edge = {k: v.copy() for k, v in d.items() if isinstance(v, np.ndarray)}
+    edge["meta"][0, :2] = [-0.02, 0.37]
+    padded = add_edge(d, edge)
+    assert len(padded["meta"]) == 49 and len(d["meta"]) == 48
+    assert padded["meta"][-1, 0] == 0 and edge["meta"][0, 0] < 0

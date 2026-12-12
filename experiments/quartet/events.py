@@ -130,9 +130,20 @@ def snap(path, a, b, p):
     return x, y, boundaries, triplets
 
 
-def estimate(d, path, staff):
+def estimate(d, path, staff, values=None, links=None, weight=1.0):
     idx, a, b, p, prob = extract(d)
-    x, y, grid, triplets = snap(path, a, b, p)
+    if values is None:
+        x, y, grid, triplets = snap(path, a, b, p)
+    else:
+        from .rhythm import finalize, predict_onsets
+
+        start, slots, triplets = predict_onsets(values[0], d, path)
+        x, grid = start / 2, slots / 2
+        t = path.time(grid / Q)
+        error = np.abs(t - (b + 0.023)[:, None])
+        error += 0.024 * ((grid[None, :] - x[:, None]) % 6 != 0)
+        error[grid[None, :] <= x[:, None]] = np.inf
+        y = grid[error.argmin(axis=1)]
     # At most four single-player lines. Retain the strongest pitch at a
     # duplicate attack unless the waveform supplies independently timed peaks.
     keep = []
@@ -165,7 +176,12 @@ def estimate(d, path, staff):
         for i in keep
     ]
     extra = -1.85 * np.log(staff[keep] + 0.02) if staff is not None else None
-    allocation = track(notes, FAMILY, prob, [None] * 4, limit=48, acoustic_cost=extra)
+    if links is None:
+        allocation = track(notes, FAMILY, prob, [None] * 4, limit=48, acoustic_cost=extra)
+    else:
+        from .links import voices
+
+        allocation = voices(notes, staff[keep], links[np.ix_(keep, keep)], weight=weight)
     parts = [[n for j, n in enumerate(notes) if allocation.get(j) == which] for which in range(4)]
     period = (path.times[-1] - path.times[0]) / path.length
     for line in parts:
@@ -175,6 +191,8 @@ def estimate(d, path, staff):
                 n.y = following.x
             if n.y <= n.x:
                 raise ValueError("Nonpositive duration")
+    if values is not None and values[1] is not None:
+        finalize(values[1], d, path, parts, slots)
     return parts, grid, triplets
 
 

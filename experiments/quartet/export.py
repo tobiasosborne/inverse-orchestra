@@ -25,11 +25,13 @@ def tokens(chords, a, b, meter, tuplets):
             continue
         if start < tick:
             yield from bar_tokens(chords, start, tick, meter)
-        # Split notes and rests into three equal eighths. Ties are carried
-        # through all subdivisions, preserving the original attack identity.
-        for t in range(tick, tick + Q, 4):
-            sounding = next((ch for ch in chords if ch.a <= t < ch.b), None)
-            yield Token(t, 4, 8, False, sounding, True)
+        # Split thirds only when a sixteenth triplet actually needs it.
+        for group in range(tick, tick + Q, 4):
+            cut = any(group + 2 in (ch.a, ch.b) for ch in chords)
+            step, denom = (2, 16) if cut else (4, 8)
+            for t in range(group, group + 4, step):
+                sounding = next((ch for ch in chords if ch.a <= t < ch.b), None)
+                yield Token(t, step, denom, False, sounding, True)
         start = tick + Q
     if start < b:
         yield from bar_tokens(chords, start, b, meter)
