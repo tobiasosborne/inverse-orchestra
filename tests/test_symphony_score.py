@@ -80,3 +80,30 @@ def test_reject_ambiguous_or_corrupted_coordinates():
         replace(s.attacks[0], pitch=70.1)
     with pytest.raises(ValueError):
         Chair(-1)
+
+
+def test_out_of_bounds_times_are_not_clamped():
+    s = example()
+    for tick in (-1, 301, float("nan"), [0, 50, 301]):
+        with pytest.raises(ValueError, match="Clock query"):
+            s.time(tick)
+    assert s.time(300) == 8
+
+
+def test_auditable_wire_format_allows_a_short_ending_and_rejects_interior_holes():
+    s = example()
+    short = replace(s.bars[-1], stop=288)
+    end = replace(s, bars=s.bars[:-1] + (short,), clock=(*s.clock[:-1], (288, 7.8)))
+    assert end.bars[-1].short
+    with pytest.raises(ValueError, match="excerpt boundary"):
+        replace(s, bars=(s.bars[0], replace(s.bars[1], numerator=7), *s.bars[2:]))
+
+
+def test_release_length_and_onset_error_are_distinct():
+    s = example()
+    assert not s.validate_evidence(0.001)["outside"]
+    # Preserve the wrong original association in the ledger for inspection.
+    wrong = replace(s, attacks=(replace(s.attacks[0], start=100, end=101), *s.attacks[1:]))
+    assert wrong.alignment()["outside"] == [0]
+    with pytest.raises(ValueError, match="evidence"):
+        wrong.validate_evidence(0.25)

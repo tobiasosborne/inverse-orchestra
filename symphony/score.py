@@ -4,11 +4,13 @@ import bisect
 import json
 from collections import Counter
 from dataclasses import asdict, dataclass
+from functools import cached_property
 from math import isfinite
 from typing import ClassVar
 
 import numpy as np
 
+from experiments.provenance import _atomic_file
 from orchestra.parts import ORDER, PARTS
 
 PPQ = 24
@@ -91,7 +93,7 @@ class Attack:
 
 @dataclass(frozen=True)
 class Bar:
-    """Concert key and signature. Only a pickup may have a shorter extent."""
+    """Concert key and signature. A pickup or a clipped final bar can be short."""
 
     start: int
     stop: int
@@ -109,8 +111,6 @@ class Bar:
             raise ValueError("Invalid time signature")
         if self.start < 0 or self.stop <= self.start or self.stop - self.start > self.full:
             raise ValueError("Invalid measure length")
-        if self.short and self.start != 0:
-            raise ValueError("Only the opening bar can be a pickup")
         if not -7 <= self.fifths <= 7 or self.mode not in ("major", "minor"):
             raise ValueError("Invalid key signature")
 
@@ -166,6 +166,8 @@ class Score:
             or any(a.stop != b.start for a, b in zip(self.bars, self.bars[1:]))
         ):
             raise ValueError("Missing or noncontiguous measures")
+        if any(bar.short for bar in self.bars[1:-1]):
+            raise ValueError("A short measure must be at an excerpt boundary")
         if len(self.clock) < 2 or self.clock[0][0] != 0 or self.clock[-1][0] != self.bars[-1].stop:
             raise ValueError("Performance clock must span the edition")
         for i, (tick, t) in enumerate(self.clock):
@@ -203,9 +205,43 @@ class Score:
         bar = bisect.bisect_right(self.bars, tick, key=lambda b: b.start) - 1
         return bar, tick - self.bars[bar].start
 
+    @cached_property
+    def _knots(self):
+        points = np.array(self.clock, dtype=float).T.copy()
+        points.setflags(write=False)
+        return points
+
     def time(self, tick):
-        # Linear interpolation in the score's local tempo segments.
-        return np.interp(tick, *zip(*self.clock, strict=True))
+        q = np.asarray(tick)
+        if not np.all((q >= 0) & (q <= self.bars[-1].stop)):
+            raise ValueError("Clock query outside the score")
+        return np.interp(q, *self._knots)
+
+    def alignment(self, tolerance=0.10):
+        """Measure attack drift independently from held length and score order."""
+        if not isfinite(tolerance) or tolerance < 0:
+            raise ValueError("Expected finite nonnegative tolerance")
+        heard = np.array([a.start for _, a in self.rows()])
+        written = self.time([n.start for n in self.notes])
+        error = abs(heard - written)
+        return {
+            "attacks": len(heard),
+            "tolerance_seconds": tolerance,
+            "outside": [self.notes[i].attack for i in np.flatnonzero(error > tolerance + 1e-8)],
+            "maximum_seconds": float(error.max(initial=0)),
+            "median_seconds": float(np.median(error)) if len(error) else None,
+        }
+
+    def validate_evidence(self, tolerance):
+        """Require acoustic correspondence for an inferred draft before publication.
+
+        A score edited later can deliberately move a note. Keep the original
+        attack available for auditing instead of silently shifting its time.
+        """
+        report = self.alignment(tolerance)
+        if report["outside"]:
+            raise ValueError(f"Attack evidence too far from the grid: {report['outside'][:5]}")
+        return report
 
     def rows(self):
         for note in self.notes:
@@ -217,9 +253,9 @@ class Score:
 
     def save(self, path):
         payload = {"format": self.FORMAT, "ticks_per_quarter": PPQ, **asdict(self)}
-        with path.open("x") as f:
-            json.dump(payload, f, allow_nan=False, sort_keys=True, separators=(",", ":"))
-            f.write("\n")
+        raw = json.dumps(payload, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n"
+        with _atomic_file(path) as f:
+            f.write(raw.encode("utf-8"))
 
     @classmethod
     def load(cls, path):
