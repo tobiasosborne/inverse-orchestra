@@ -89,3 +89,15 @@ def test_musicnet_panel_one_vote_per_score_and_all_seeds():
         rows.append({"id": str(i), "composer": "a", "scores": scores})
     summary = aggregate(rows, "100")
     assert summary["comparisons"]["one"]["delta"] == pytest.approx(1 / 6)
+
+
+def test_tuning_intervention_modifies_frequency_without_changing_stretch():
+    from scripts.hammer_tuning import adjust
+
+    hz = np.array([[440, 881, 1325], [330, 661, 994]])
+    up = adjust(hz, 10, 20, 1)
+    down = adjust(hz, 10, 20, -1)
+    np.testing.assert_allclose(up * down, hz**2)
+    np.testing.assert_allclose(up[:, 1] / up[:, 0], hz[:, 1] / hz[:, 0])
+    assert np.all(up > hz)
+    np.testing.assert_array_equal(adjust(hz, 10, 10, 1), hz)
