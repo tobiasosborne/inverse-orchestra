@@ -54,6 +54,8 @@ On [eleven previously unseen quartet movements](docs/research/adaptation.md), re
 
 Try the [oboe listening test](docs/research/oboe.md) to hear how a player learned on other music compares with fitting individual harmonics to the performance. The same CPU experiment holds out pitches, dynamics, registers and key signatures.
 
+[Night Ferry](docs/research/night-ferry.md) takes the next step. Freeze eight wind models learned from one chorale and have them play an original score in a simulated hall. The new performance can be rendered with the fitted parameters and MIDI alone.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.
