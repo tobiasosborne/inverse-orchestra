@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Turning Stair · Inverse Orchestra</title>
+<style>
+:root { color-scheme:light; --ink:#142e31; --muted:#506866; --paper:#f8f6ee; --line:#cbd1c7;
+        --coral:#a33c32; --string:#287b77; --wind:#545997; --brass:#a45a11; }
+* {box-sizing:border-box}
+body {font:16px/1.35 system-ui,sans-serif; margin:0; color:var(--ink); background:var(--paper)}
+main {width:min(1120px,94%); margin:auto; padding:24px 0 34px}
+header, .bar, .row, .gate, .modes, nav, footer {display:flex; align-items:center; gap:12px}
+header, footer {justify-content:space-between}
+header {border-top:3px solid; padding:12px 0 6px}
+.kicker, label, #time, #position {font:600 .76rem ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em}
+h1 {font:normal clamp(38px,6.6vw,78px)/1 Georgia,serif; margin:12px 0 6px; letter-spacing:-.047em}
+h2 {font:normal 1.5rem Georgia,serif; margin:0}
+p {margin:.3rem 0 0; color:var(--muted)}
+button, select {color:inherit; font:inherit; background:none; border:1px solid var(--line); padding:9px 14px; cursor:pointer; border-radius:5px}
+button:hover,select:hover {background:#fff; border-color:var(--ink)}
+button[aria-pressed=true], #play {background:var(--ink); color:white; border-color:var(--ink)}
+button:focus-visible,select:focus-visible,.lane:focus-visible {outline:3px solid var(--coral); outline-offset:2px}
+.gate {border-block:1px solid var(--line); margin:23px 0 16px; padding:14px 0; flex-wrap:wrap}
+.modes {margin-right:auto; gap:7px; flex-wrap:wrap}
+#hint {flex-basis:100%; margin:0; font-size:.92em}
+#play {min-width:100px}
+#time {min-width:94px; letter-spacing:0}
+#position {color:var(--coral); min-width:55px}
+.bar {margin:18px 0; flex-wrap:wrap}
+input[type=range] {flex:1; min-width:80px; accent-color:var(--coral)}
+nav {flex-wrap:wrap; margin-bottom:13px; gap:6px}
+nav button {font-size:.9em; padding:5px 12px}
+#hall {margin-left:auto}
+.row {gap:0; border-top:1px solid #dfe1d9; height:30px}
+.row[data-top=true] {border-top:1px solid #aeb8af}
+.row button {min-width:121px; width:121px; border:none; font-size:.9em; padding:4px 8px; text-align:left; height:100%; border-radius:0}
+.row button::before {content:""; display:inline-block; width:8px; height:8px; background:var(--color); border-radius:50%; margin-right:9px}
+.lane {flex:1; height:100%; display:block; position:relative; cursor:crosshair}
+.lane i, .lane b {position:absolute; display:block}
+.lane i {height:6px; border-radius:2px; background:var(--color)}
+.lane b {height:100%; width:1px; background:#d8ddd5}
+.lane span {position:absolute; bottom:6px; font-size:.77em; color:var(--muted)}
+.row.muted {opacity:.33}
+#chart {position:relative; border-bottom:1px solid var(--line)}
+#pin {position:absolute; top:28px; bottom:0; width:2px; background:var(--coral); pointer-events:none; z-index:2}
+#pin::before {content:""; position:absolute; top:0; left:-3px; border:4px solid transparent; border-top-color:var(--coral)}
+footer {align-items:baseline; margin-top:16px; color:var(--muted); font-size:.87rem; flex-wrap:wrap}
+@media(max-width:600px) {
+ main {padding-top:10px} .kicker {font-size:.58rem;letter-spacing:0} button,select {font-size:.84rem; padding:8px}
+ .row button {min-width:92px; width:92px; font-size:.78rem; padding:4px 0}
+ .row button::before {margin-right:5px} #hall {margin-left:0} .row {height:28px}
+ .bar {gap:6px} #position {display:none} #play {min-width:65px} #time {min-width:74px;font-size:.67rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker">Inverse Orchestra &nbsp; / &nbsp; Listening room</span><span class="kicker">13 players &nbsp;·&nbsp; 16 bars</span></header>
+<h1>The Turning Stair</h1>
+<p>Follow the tune from violin to oboe to horn and back, above the plucked strings.</p>
+<section class="gate" aria-label="Performance">
+  <div class="modes" id="takes"></div>
+  <select id="contrast" aria-label="Blind comparison"><option value="1">Motion test</option><option value="2">Violin test</option></select>
+  <button id="blind">Start blind pair</button>
+  <p id="hint" aria-live="polite"></p>
+</section>
+<div class="bar">
+  <button id="play">Play</button><button id="restart">Restart</button>
+  <input id="seek" type="range" min="0" max="34" value="0" step="0.01" aria-label="Time in seconds">
+  <span id="time"></span><span id="position"></span>
+</div>
+<nav aria-label="Listen to a section">
+  <button data-range="0,13">Ensemble</button><button data-range="0,5">Strings</button>
+  <button data-range="5,9">Woodwinds</button><button data-range="9,13">Brass</button>
+  <button id="hall" aria-pressed="true">Hall</button>
+</nav>
+<div id="chart"><div id="pin"></div></div>
+<footer><span>Choose a player to listen alone. Click a note to jump. Space plays or pauses.</span><span>Generated from fitted parameters at 24 kHz</span></footer>
+</main>
+<script>
+const data=@@DATA@@;
+const session=data.session, chairs=Object.keys(session.players), n=chairs.length, sr=session.sample_rate;
+const get=id=>document.getElementById(id), total=session.seconds;
+const takes=["Performance","Motion off","New violin"];
+const description=[
+  "Measured spectra and noise with individual phrasing, vibrato and tuning.",
+  "The same instruments, noise and dynamics, with the player motion set to zero.",
+  "Only Violin I changes. The new player uses a gentler attack, less brightness and faster, narrower vibrato."
+];
+const sliders=document.querySelectorAll("nav button[data-range]");
+let choice=0, focus=[0,n], pair=null, playing=false, start=0, offset=0, ctx, send, buses=[], buffers=[], sources=[];
+function element(tag,parent,cls=""){const el=document.createElement(tag);el.className=cls;parent.appendChild(el);return el}
+function time(){return playing ? Math.min(total,offset+Math.max(0,ctx.currentTime-start)) : offset}
+function layout(){
+  get("seek").max=total;
+  for(let k=-1;k<n;k++){
+    const row=element("div",get("chart"),"row"), label=element("button",row), lane=element("div",row,"lane");
+    row.dataset.top=k===5||k===9;
+    row.style.setProperty("--color",k<0?"var(--ink)":k<5?"var(--string)":k<9?"var(--wind)":"var(--brass)");
+    label.textContent=k<0?"All players":chairs[k];
+    label.onclick=()=>select(k<0||focus[0]===k&&focus[1]===k+1?[0,n]:[k,k+1]);
+    lane.onclick=e=>seek(total*(e.clientX-lane.getBoundingClientRect().left)/lane.clientWidth);
+    session.bars.forEach((s,j)=>{
+      if(k<0&&j%2===0&&j<16){const b=element("span",lane);b.style.left=s/total*100+"%";b.textContent=j+1}
+      if(k>=0){const line=element("b",lane);line.style.left=s/total*100+"%"}
+    });
+    if(k<0)continue;
+    const notes=session.notes.filter(ev=>ev.chair===chairs[k]), center=notes.reduce((s,e)=>s+e.pitch,0)/notes.length;
+    notes.forEach(ev=>{
+      const note=element("i",lane);
+      note.style.left=ev.start_s/total*100+"%";note.style.width=(ev.duration_s-.035)/total*100+"%";
+      note.style.top=Math.min(21,Math.max(2,12-(ev.pitch-center)*.9))+"px";
+      note.title=chairs[k]+" · MIDI "+ev.pitch+" · "+ev.articulation;
+    });
+  }
+}
+function select(which){
+  focus=which;
+  document.querySelectorAll(".row").forEach((row,i)=>{
+    const k=i-1;
+    row.classList.toggle("muted",k>=0&&(k<focus[0]||k>=focus[1]));
+    row.firstChild.setAttribute("aria-pressed",k>=0&&focus[0]===k&&focus[1]===i);
+  });
+  sliders.forEach(b=>b.setAttribute("aria-pressed",b.dataset.range===focus.join(",")));
+  levels();
+}
+function choose(index){
+  choice=index;
+  get("takes").replaceChildren();
+  (pair||[0,1,2]).forEach((i,j)=>{
+    const b=element("button",get("takes"));
+    b.textContent=pair?["A","B"][j]:takes[i]; b.setAttribute("aria-pressed",i===index);
+    b.onclick=()=>choose(i);
+  });
+  get("hint").textContent=pair?"Compare both takes at the same moment. Reveal the order when you are ready.":description[index];
+  levels();
+}
+function ramp(node,value){
+  const g=node.gain,t=ctx.currentTime;
+  g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(value,t+.020);
+}
+function levels(){
+  if(!ctx)return;
+  buses.forEach((bus,i)=>{
+    const chair=i%n;
+    const active=choice===1?i>=n&&i<2*n:choice===2&&chair===0?i===2*n:i<n;
+    ramp(bus,active&&chair>=focus[0]&&chair<focus[1]?data.levels[choice]:0);
+  });
+  ramp(send,get("hall").getAttribute("aria-pressed")==="true"?session.room:0);
+}
+function buffer(pcm,channels=1){
+  const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(pcm):Uint8Array.from(atob(pcm),ch=>ch.charCodeAt(0));
+  const values=new Int16Array(bytes.buffer);
+  const out=ctx.createBuffer(channels,values.length/channels,sr);
+  for(let j=0;j<channels;j++){const v=out.getChannelData(j);for(let i=0;i<v.length;i++)v[i]=values[i*channels+j]/32767}
+  return out;
+}
+function build(){
+  ctx=new AudioContext({sampleRate:sr});
+  const direct=ctx.createGain(), room=ctx.createConvolver();
+  send=ctx.createGain();send.channelCount=1;send.channelCountMode="explicit";
+  direct.connect(ctx.destination);direct.connect(send);
+  room.normalize=false;room.buffer=buffer(data.hall,2);
+  send.connect(room).connect(ctx.destination);
+  data.tracks.forEach((track,i)=>{
+    const bus=ctx.createGain(),pan=ctx.createStereoPanner();
+    bus.gain.value=0;pan.pan.value=session.pan[chairs[i%n]];
+    bus.connect(pan).connect(direct);buses.push(bus);buffers.push(buffer(track));
+  });
+  data.tracks=null; levels();
+}
+function pause(){
+  offset=time();playing=false;
+  sources.forEach(s=>{s.stop();s.disconnect()});sources=[]; get("play").textContent="Play";
+}
+async function play(){
+  if(!ctx)build();
+  await ctx.resume();
+  if(playing)return;
+  if(offset>=total-.005)offset=0;
+  start=ctx.currentTime+.035;
+  sources=buffers.map((b,i)=>{
+    const s=ctx.createBufferSource();s.buffer=b;s.connect(buses[i]);s.start(start,offset);return s;
+  });
+  playing=true;get("play").textContent="Pause";
+}
+function seek(seconds){
+  const resume=playing;
+  pause();offset=Math.min(total,Math.max(0,seconds));if(resume)play();
+}
+function stamp(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function tick(){
+  const t=time();
+  if(playing&&t>=total)pause();
+  get("seek").value=t;get("time").textContent=stamp(t)+" / "+stamp(total);
+  const bar=session.bars.filter(x=>x<=t).length;
+  get("position").textContent="Bar "+Math.max(1,Math.min(bar,16));
+  const lane=document.querySelector(".lane");
+  get("pin").style.left=lane.offsetLeft+lane.clientWidth*t/total+"px";
+  requestAnimationFrame(tick);
+}
+get("blind").onclick=()=>{
+  const btn=get("blind");
+  if(pair){
+    const labels=pair.map(i=>takes[i]);pair=null;choose(choice);
+    get("hint").textContent="A was "+labels[0]+". B was "+labels[1]+".";
+    btn.textContent="Start blind pair";
+  }else{
+    pair=[0,Number(get("contrast").value)];
+    if(Math.random()<.5)pair.reverse();
+    choose(pair[0]);btn.textContent="Reveal pair";
+  }
+  get("contrast").disabled=Boolean(pair);
+};
+sliders.forEach(b=>b.onclick=()=>select(b.dataset.range.split(",").map(Number)));
+get("hall").onclick=()=>{const b=get("hall");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");levels()};
+get("seek").oninput=e=>seek(+e.target.value);
+get("play").onclick=()=>playing?pause():play();
+get("restart").onclick=()=>seek(0);
+document.onkeydown=e=>{
+  if(e.code==="Space"&&!["BUTTON","SELECT","INPUT"].includes(e.target.tagName)){e.preventDefault();get("play").click()}
+};
+layout();select(focus);choose(0);tick();
+</script>
+</body>
+</html>
