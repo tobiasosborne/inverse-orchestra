@@ -15,5 +15,6 @@ These are historical observations from local runs. Measurements describe the cod
 | [Oboe range and listening](oboe.md) | Does more capacity help on unheard notes? | A frequency-aware instrument predicted held-out pitches better than a table of recordings. |
 | [Pitch decisions and room response](layers.md) | When should synthesis change a note? | Several checks limited the loss from a bad room calibration. The plain detector still led. |
 | [Night Ferry](night-ferry.md) | Can the same instruments play an entirely new piece? | Eight models frozen before composition played all 517 attacks of an original miniature without access to the recordings. |
+| [Quartet clocks](quartet-clock.md) | Can competing pulse paths survive new repertoire? | The primary system improved on seven of eight works. Global pitch and duration errors still defeated entire movements. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

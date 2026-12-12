@@ -31,7 +31,8 @@ For a real recording, follow the [installation and transcription guide](docs/get
 ## What works today
 
 - **Chamber music.** The current specialist decoders produce printable scores, parts, MusicXML, MIDI and decision records. The [wind experiments](docs/research/wind.md) and [string experiments](docs/research/strings.md) document where the methods needed revision.
-- **Blind transfer remains open.** On the first Mozart excerpt the frozen model recovered all 99 attacks by pitch, player, elapsed musical position and duration. Incorrect meter left only 20 correct written events. On the other two excerpts it scored zero exact written events. All three passed the structural test *after* development against those examples.
+- **New quartet works.** The [clock and voice study](docs/research/quartet-clock.md) increased exact written-note F1 from 5.02% to 24.05% on 82 clips from eight previously unused works. No complete score was correct.
+- **Earlier pilot.** On the first Mozart excerpt the frozen model recovered all 99 attacks by pitch, player, elapsed musical position and duration. Incorrect meter left only 20 correct written events. On the other two excerpts it scored zero exact written events. All three passed the structural test *after* development against those examples.
 - **Orchestral music.** An early system rendered all five Mahler movements. Its separate [Beethoven benchmark](docs/research/mahler.md) reached 11.3% written-note F1. The Mahler score is an experimental draft.
 
 ## Where the work lives
