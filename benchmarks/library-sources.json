@@ -1,0 +1,449 @@
+{
+  "iowa": [
+    {
+      "name": "Violin",
+      "role": "train",
+      "page": "MISviolin2012.html",
+      "url": "Strings/violin2012/Violin.arco.mono.1644.1.zip",
+      "sha256": "83e14e83e5e6878dcf0983a03ca1ddec7ce9da5bd10110c90d06f7626a3b9b87"
+    },
+    {
+      "name": "Violin",
+      "role": "pizzicato",
+      "page": "MISviolin2012.html",
+      "url": "Strings/violin2012/Violin.pizz.mono.1644.1.zip",
+      "sha256": "c3527f8f2eded34cdef9f681c51933f746273229a7e8da8b36f681a97f9314bb"
+    },
+    {
+      "name": "Viola",
+      "role": "train",
+      "page": "MISviola2012.html",
+      "url": "Strings/viola2012/Viola.arco.mono.1644.1.zip",
+      "sha256": "277ff3d7a43baedf6bc98f1f297d90fc051f818ffc350afff6886a40ebb615b7"
+    },
+    {
+      "name": "Viola",
+      "role": "pizzicato",
+      "page": "MISviola2012.html",
+      "url": "Strings/viola2012/Viola.pizz.mono.1644.1.zip",
+      "sha256": "0af3eb4a6f278ea6ef56caf067232dda5e891be2d6b881c23741b40382fb407c"
+    },
+    {
+      "name": "Cello",
+      "role": "train",
+      "page": "MIScello2012.html",
+      "url": "Strings/cello2012/Cello.arco.mono.1644.1.zip",
+      "sha256": "a8f2e59a250bd7593175124066b3beabd49d12812a34f2723243e13153801766"
+    },
+    {
+      "name": "Cello",
+      "role": "pizzicato",
+      "page": "MIScello2012.html",
+      "url": "Strings/cello2012/Cello.pizz.mono.1644.1.zip",
+      "sha256": "8e21554a5704dc0c2b8e39ab4622857ceba01cfa98c35850d5229f36948c4b81"
+    },
+    {
+      "name": "Double bass",
+      "role": "train",
+      "page": "MISdoublebass2012.html",
+      "url": "Strings/doublebass2012/Bass.arco.mono.1644.1.zip",
+      "sha256": "c0e49fd0cc9a458cfce618b79744e2d069c288d92ab3e2cccebb226769e77210"
+    },
+    {
+      "name": "Double bass",
+      "role": "pizzicato",
+      "page": "MISdoublebass2012.html",
+      "url": "Strings/doublebass2012/Bass.pizz.mono.1644.1.zip",
+      "sha256": "37acdd71ef9bf8ba0c8b919011f953100bdae20cb38a322efab0c4a5a429f1a3"
+    },
+    {
+      "name": "Flute",
+      "role": "train",
+      "page": "MISflute.html",
+      "url": "Woodwinds/flute/flute.vib.zip",
+      "sha256": "645eca301f679677e0de93ccdd1781ec5c255cb37bfa37afa21c26a56bf6f4f9"
+    },
+    {
+      "name": "Oboe",
+      "role": "train",
+      "page": "MISoboe.html",
+      "url": "Woodwinds/oboe/oboe.zip",
+      "sha256": "ec68c95509d539543b2ff25e7f7137c2d0f84132aaaf8acc0b6e8cb7fa3c3d3b"
+    },
+    {
+      "name": "Clarinet",
+      "role": "train",
+      "page": "MISBbclarinet.html",
+      "url": "Woodwinds/Bbclarinet/BbClar.zip",
+      "sha256": "3c01b5331fc69a4476a69d5210f89c748b686723f42c8c8097a4e6b3d40fd876"
+    },
+    {
+      "name": "Bassoon",
+      "role": "train",
+      "page": "MISbassoon.html",
+      "url": "Woodwinds/bassoon/Bassoon.zip",
+      "sha256": "38db67cf7a5193b81de6179123d03784beded64d543235d68ebe9d75c160b001"
+    },
+    {
+      "name": "Horn",
+      "role": "train",
+      "page": "MISFrenchhorn.html",
+      "url": "Brass/frenchhorn/Horn.zip",
+      "sha256": "99c2cb783797c01cc7e22dc1385b0e1c6fd6432ca82a039259ecd29f6bc34242"
+    },
+    {
+      "name": "Trumpet",
+      "role": "train",
+      "page": "MISBbtrumpet.html",
+      "url": "Brass/Bbtrumpet/Trumpet.novib.zip",
+      "sha256": "ef7949baf708b1737c739490f170b95290385b9e948d6e7a7f5fd6f291ef09c3"
+    },
+    {
+      "name": "Trombone",
+      "role": "train",
+      "page": "MIStenortrombone.html",
+      "url": "Brass/tenortrombone/TenorTrombone.zip",
+      "sha256": "175725e27f9e3a89efc5e6c4cd70ba3e07443afe47a09b89807ee8a1eb8e2020"
+    },
+    {
+      "name": "Tuba",
+      "role": "train",
+      "page": "MIStuba.html",
+      "url": "Brass/tuba/tuba.zip",
+      "sha256": "bc682e0bdc8289d833ed22e6695021e52086b76ad47ed9d8796030abd6681901"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulG.G3B3.aiff",
+      "sha256": "50c53128788531062b239f5007fb48cf17c4e8b4474f9caf871163993d46b80d"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulG.B3B4.aiff",
+      "sha256": "962d27fccc8bbdc30ef4734d99afe58060a1930308ab9c9b00867b1de54ac770"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulG.C5G5.aiff",
+      "sha256": "60a2859cde464365a5cf9c3e627dbbef531d219918f8b1cd7e13976eb95efeb9"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulD.D4A4.aiff",
+      "sha256": "412bc9f34bc2ba15242aacc18eff105277d746cb52878c478f7704c5f6b079b6"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulD.Bb4C6.aiff",
+      "sha256": "d7dd7ee936e790f83e500c73ab2b99fedc3f15490e64ee82e8eeb60301b6a537"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulD.D6.aiff",
+      "sha256": "1010427c6450fe7d4c7ef50ce02a0cd868b06b77ac5ba8e2817e0245e2b61595"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulA.A4B4.aiff",
+      "sha256": "d314f949de13cd2326e539131e59d8c63fd9c044bc1000baac0684b0d5c3b57b"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulA.C5C6.aiff",
+      "sha256": "6cd86026a7786f6052bb78467e2428fe79c2e95a128b1f89637e10d28d1e3c67"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulA.Db6Ab6.aiff",
+      "sha256": "c0da38204683b7f36bfe60c2a809b4ab3d8f51b1ed9d60f88dd2f885f5f820e4"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulE.E5B5.aiff",
+      "sha256": "aec7ba76149b5bf7fd7cdaf5631a619966bc91ea472a7effaf50726811f4812f"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulE.C6Gb7.aiff",
+      "sha256": "cee2b64078e54e68395234278d259a470b530568e5615003d08530359fef422b"
+    },
+    {
+      "name": "Violin",
+      "role": "transfer",
+      "page": "MISviolin.html",
+      "url": "Strings/violin/Violin.arco.mf.sulE.Ab7A7.aiff",
+      "sha256": "4d68687e7ba87a770e58dbdf149f8ee22171dd704c1516f36c8eca5e4c8fdf3a"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulC.mf.C3B3.aiff",
+      "sha256": "c718be7173117c1aa0fc0039a2df54191bc3c40582bf4fed1376f482c2f52e1e"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulC.mf.C4B4.aiff",
+      "sha256": "20f56a6320ba515a834f4e8b98d646e455be8c17320ab962774b9be305abf67b"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulG.mf.G3B3.aiff",
+      "sha256": "531cdc507259bdf51a74a7cc42429077e75e0b945e4d5e95a716a327cfc0f97a"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulG.mf.C4B4.aiff",
+      "sha256": "41ba41e8011514508594e19dab5098c38370940825c16cd0940875b49c918a35"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulG.mf.C5G5.aiff",
+      "sha256": "d5ea5f621a04ed0610f1ad050f1b36cfa1e24fc775c9cfd4ad0504bc0d64bed7"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulD.mf.D4B4.aiff",
+      "sha256": "eefd4a8d9e913da891c716439d5bfd4112a3c51210037c48f5f316051fb7f2ef"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulD.mf.C5B5.aiff",
+      "sha256": "40a089ff05154a70d1919eb8422a91b13631e39c3d1432e0a5e92a2c56f41f6b"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulD.mf.C6Eb6.aiff",
+      "sha256": "3a234777cb8559d396c3cd77dc0c0a835b4158ad22a2b5e924139629c56bf4da"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulA.mf.A4B4.aiff",
+      "sha256": "53bcbf77a8b92d7cca0bc4bc58e242bfe14ef5b1d866b3e9d32fca74594b2284"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulA.mf.C5B5.aiff",
+      "sha256": "38ddcccf6fff4d35f3ef99e73bf7b76a04cee0f6916339243b6e295e225441d5"
+    },
+    {
+      "name": "Viola",
+      "role": "transfer",
+      "page": "MISviola.html",
+      "url": "Strings/viola/Viola.arco.sulA.mf.C6Ab6.aiff",
+      "sha256": "aa24fbf2311eef8063f17d857b517277936ebdac48beaa78749a4fc4efb76052"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulC.C2Ab2.aiff",
+      "sha256": "8942170087befce24773228679e3a8961c34b8d684ce287db0e551f3a3236fb4"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulC.A2Gb3.aiff",
+      "sha256": "3289772e71ff803b1904625704cf9351ca6e390449799943abc910661cd2fc16"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulC.C4Gb4.aiff",
+      "sha256": "d6db2d2dd3a92979c0b28de8f3b0453ab53f3e7427c7aa80fd9acd11fb3f240f"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulG.G2Bb2.aiff",
+      "sha256": "549afb3c833c7f0ecbf8bf8898719c49c57437c2170baafed84e673ac122c59d"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulG.B2A3.aiff",
+      "sha256": "4565c2165d0afe874cd6d39872160f242b153d987d94ef79dc562e04df09a7c2"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulG.Bb3Eb4.aiff",
+      "sha256": "2c48c01cdd866a90c8d3f21890c728e6e006a89b2e92826098974a9388541cf5"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulG.E4G4.aiff",
+      "sha256": "77080024dcad2790e9f160caa53b1b66e3c476ecec43ec979e0754edf5f7abf9"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulD.D3B3.aiff",
+      "sha256": "a42352e65954ae2b8ffe427a9044b8ad1f2b7c04b8623c30e205ece0a7485ce5"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulD.C4Bb4.aiff",
+      "sha256": "0eb5b4bf2f38999cbf2b697cc277564ed84d3bac1986201607ace1e34a6efb50"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulD.B4Eb5.aiff",
+      "sha256": "3e33b437e3d7c202b00ad5b582640c67245cf46cf710800a676f0f2dcfeb4183"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulA.A3B3.aiff",
+      "sha256": "59d2457357d62df927a0b4ff80e685df8c8b028386322576ac3efa562c61bf9c"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulA.C4C5.aiff",
+      "sha256": "4d2da113625445434f331e0d453e47f82be01b83795e99b29d43f8551b12d4fc"
+    },
+    {
+      "name": "Cello",
+      "role": "transfer",
+      "page": "MIScello.html",
+      "url": "Strings/cello/Cello.arco.mf.sulA.C5Ab5.aiff",
+      "sha256": "874f6da697ccc8d0d598aa30903f521e7b3e177545da70d1a85c3bd31c90fe97"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulE.E1B1.aiff",
+      "sha256": "661b339e4c4aacc0c58712013bd8a473b21b52f3b6f1bb4d603bf2787d25a5a8"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulE.C2B2.aiff",
+      "sha256": "b77c407360344334fffe418d63152f6377b66fe7afca47b7dd10b7b5263fffd8"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulE.C3D3.aiff",
+      "sha256": "7d21b87de057aff7f66206524d052dccee97a7584f60df2157755a5ff2444ca4"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulA.A1B1.aiff",
+      "sha256": "4300fad3045d8490e85dd4b734cae766958a6e8ae359b6feefc1618975a0a263"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulA.C2B2.aiff",
+      "sha256": "e1ae947a051268e52a51e74130c89b32b987fa0ebd26976f449f919df53e8f92"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulA.C3A3.aiff",
+      "sha256": "0ba2324b7a02588a1bd12c856235b3911009597f97799a683c1530dd1217fb94"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulD.D2B2.aiff",
+      "sha256": "392f2c1e14663b42ad2a238aff4a6b079d845dd6713fafe65fc63d6d7a5ae1f3"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulD.C3B3.aiff",
+      "sha256": "ec81c6d27f9ccdedf33f50ccb960a28d397abf59e92e2ef3723d758f5ffe6944"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulD.C4D4.aiff",
+      "sha256": "8bbd8c567b91b6d50edbb706371fe6cd411ae5fae30d55d599fe59ad536ade35"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulG.G2B2.aiff",
+      "sha256": "76285057cbe140e12c47326485371076244be810d349c85cab1db4817ca66811"
+    },
+    {
+      "name": "Double bass",
+      "role": "transfer",
+      "page": "MISdoublebass.html",
+      "url": "Strings/doublebass/Bass.arco.mf.sulG.C3B3.aiff",
+      "sha256": "9b062e95e5b647aa362ced0ae3d890404f1fba2d48fc1aec31a700b30336db43"
+    }
+  ],
+  "tinysol": {
+    "TinySOL.tar.gz": "a537e5de4f64edf0a56032369f66fc76adcb67db875e466f54cad2999e00364c",
+    "TinySOL_metadata.csv": "925727f1036cb3d574856470be6b04af5c9961102902a23cc8eafc7907d040da"
+  }
+}
