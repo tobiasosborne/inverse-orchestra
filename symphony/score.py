@@ -1,0 +1,234 @@
+"""A written note points to its acoustic event. Pitch, instrument and identity have one owner."""
+
+import bisect
+import json
+from collections import Counter
+from dataclasses import asdict, dataclass
+from math import isfinite
+from typing import ClassVar
+
+import numpy as np
+
+from orchestra.parts import ORDER, PARTS
+
+PPQ = 24
+
+
+def _integer(value):
+    return type(value) is int
+
+
+def ticks(quarters):
+    value = float(quarters) * PPQ
+    if not isfinite(value) or abs(round(value) - value) > 1.0e-6:
+        raise ValueError(f"{quarters} quarters cannot be represented on this grid")
+    return round(value)
+
+
+@dataclass(frozen=True, order=True)
+class Chair:
+    section: int
+    desk: int = 1
+
+    def __post_init__(self):
+        if not (
+            _integer(self.section)
+            and 0 <= self.section < len(PARTS)
+            and _integer(self.desk)
+            and self.desk > 0
+        ):
+            raise ValueError("Invalid section or desk")
+
+    @property
+    def code(self):
+        return f"S{self.section:02d}D{self.desk:02d}"
+
+    @property
+    def part(self):
+        return PARTS[self.section]
+
+    @property
+    def label(self):
+        suffix = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
+        return (
+            f"{self.part.name} {suffix[self.desk - 1] if self.desk <= len(suffix) else self.desk}"
+        )
+
+
+@dataclass(frozen=True)
+class Attack:
+    """One proposed sounding attack. Coincident doubles have distinct indices."""
+
+    start: float
+    end: float
+    pitch: int
+    chair: Chair
+    velocity: int
+    confidence: float
+    affinity: float
+    source: int = -1
+
+    def __post_init__(self):
+        if not (isfinite(self.start) and isfinite(self.end) and 0 <= self.start < self.end):
+            raise ValueError("Invalid acoustic interval")
+        if (
+            not isinstance(self.chair, Chair)
+            or not _integer(self.pitch)
+            or not 0 <= self.pitch <= 127
+        ):
+            raise ValueError("Invalid chair or pitch")
+        if not _integer(self.velocity) or not 1 <= self.velocity <= 127:
+            raise ValueError("Expected MIDI velocity from 1 through 127")
+        if not (0 <= self.confidence <= 1 and 0 <= self.affinity <= 1):
+            raise ValueError("Invalid attack or part confidence")
+        if not _integer(self.source) or self.source < -1:
+            raise ValueError("Invalid observation index")
+
+    @property
+    def part(self):
+        return self.chair.section
+
+
+@dataclass(frozen=True)
+class Bar:
+    """Concert key and signature. Only a pickup may have a shorter extent."""
+
+    start: int
+    stop: int
+    numerator: int
+    denominator: int
+    fifths: int = 0
+    mode: str = "major"
+
+    def __post_init__(self):
+        if not all(
+            map(_integer, (self.start, self.stop, self.numerator, self.denominator, self.fifths))
+        ):
+            raise ValueError("Expected integer ticks, meter and key")
+        if self.denominator not in (1, 2, 4, 8, 16, 32) or self.numerator < 1:
+            raise ValueError("Invalid time signature")
+        if self.start < 0 or self.stop <= self.start or self.stop - self.start > self.full:
+            raise ValueError("Invalid measure length")
+        if self.short and self.start != 0:
+            raise ValueError("Only the opening bar can be a pickup")
+        if not -7 <= self.fifths <= 7 or self.mode not in ("major", "minor"):
+            raise ValueError("Invalid key signature")
+
+    @property
+    def full(self):
+        return PPQ * 4 * self.numerator // self.denominator
+
+    @property
+    def short(self):
+        return self.stop - self.start < self.full
+
+    @property
+    def meter(self):
+        return self.numerator, self.denominator
+
+
+@dataclass(frozen=True)
+class Written:
+    """Absolute written ticks, before splitting a note at barlines or into ties."""
+
+    attack: int
+    start: int
+    stop: int
+    voice: int = 1
+    detached: bool = False
+
+    def __post_init__(self):
+        if not all(map(_integer, (self.attack, self.start, self.stop, self.voice))):
+            raise ValueError("Non-integer note coordinates")
+        if (
+            self.attack < 0
+            or not 0 <= self.start < self.stop
+            or self.voice < 1
+            or type(self.detached) is not bool
+        ):
+            raise ValueError("Invalid written note")
+
+
+@dataclass(frozen=True)
+class Score:
+    """An immutable assignment of acoustic attacks to written positions and voices."""
+
+    FORMAT: ClassVar[str] = "inverse-orchestra/symphony-1"
+    bars: tuple[Bar, ...]
+    clock: tuple[tuple[int, float], ...]
+    attacks: tuple[Attack, ...]
+    notes: tuple[Written, ...]
+
+    def __post_init__(self):
+        if (
+            not self.bars
+            or self.bars[0].start != 0
+            or any(a.stop != b.start for a, b in zip(self.bars, self.bars[1:]))
+        ):
+            raise ValueError("Missing or noncontiguous measures")
+        if len(self.clock) < 2 or self.clock[0][0] != 0 or self.clock[-1][0] != self.bars[-1].stop:
+            raise ValueError("Performance clock must span the edition")
+        for i, (tick, t) in enumerate(self.clock):
+            if (
+                not _integer(tick)
+                or not isfinite(t)
+                or (i and (tick <= self.clock[i - 1][0] or t <= self.clock[i - 1][1]))
+            ):
+                raise ValueError("Nonmonotonic performance clock")
+        seen = set()
+        busy = {}
+        ends = {}
+        for n in sorted(self.notes, key=lambda x: x.start):
+            if n.attack in seen or n.attack >= len(self.attacks) or n.stop > self.bars[-1].stop:
+                raise ValueError("Duplicate attack or note outside score")
+            seen.add(n.attack)
+            a = self.attacks[n.attack]
+            line = a.chair, n.voice
+            if line in busy and busy[line][1] > n.start and busy[line] != (n.start, n.stop):
+                raise ValueError("Overlapping spans in one voice")
+            busy[line] = n.start, n.stop
+            key = a.chair, a.pitch
+            if ends.get(key, -1) > n.start:
+                raise ValueError("Ambiguous unison within one desk")
+            ends[key] = n.stop
+
+    @property
+    def chairs(self):
+        active = {self.attacks[n.attack].chair for n in self.notes}
+        return tuple(sorted(active, key=lambda c: (ORDER.index(c.section), c.desk)))
+
+    def locate(self, tick):
+        if not 0 <= tick < self.bars[-1].stop:
+            raise ValueError("Position outside the score")
+        bar = bisect.bisect_right(self.bars, tick, key=lambda b: b.start) - 1
+        return bar, tick - self.bars[bar].start
+
+    def time(self, tick):
+        # Linear interpolation in the score's local tempo segments.
+        return np.interp(tick, *zip(*self.clock, strict=True))
+
+    def rows(self):
+        for note in self.notes:
+            yield note, self.attacks[note.attack]
+
+    def ledger(self):
+        """Keep desk identities and multiplicities through independent export checks."""
+        return Counter((a.chair.code, n.voice, n.start, n.stop, a.pitch) for n, a in self.rows())
+
+    def save(self, path):
+        payload = {"format": self.FORMAT, "ticks_per_quarter": PPQ, **asdict(self)}
+        with path.open("x") as f:
+            json.dump(payload, f, allow_nan=False, sort_keys=True, separators=(",", ":"))
+            f.write("\n")
+
+    @classmethod
+    def load(cls, path):
+        data = json.loads(path.read_text())
+        if data.get("format") != cls.FORMAT or data.get("ticks_per_quarter") != PPQ:
+            raise ValueError("Unsupported score encoding")
+        return cls(
+            tuple(Bar(**b) for b in data["bars"]),
+            tuple(map(tuple, data["clock"])),
+            tuple(Attack(**{**a, "chair": Chair(**a["chair"])}) for a in data["attacks"]),
+            tuple(Written(**n) for n in data["notes"]),
+        )
