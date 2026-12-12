@@ -40,6 +40,17 @@ The [duet reader](research/duet-cross.md) accepts audio without a score, tempo, 
 
 The string and wind publishers write a concert score, instrumental parts, MusicXML, MIDI and a decision record. The string command can also write a phase-informed harmonic reconstruction and its residual. Use `--no-sound` to skip this step. The short-form engraver aims to fit one page per part. For orchestral excerpts use the workflow below.
 
+## Transcribe a chamber group
+
+The [chamber build and usage guide](research/chamber.md) covers a single recording with up to six estimated players. It includes a local training recipe and a standalone transcription command. Run the recipe first. The reader can work without a performer list, or take repeated player names.
+
+```bash
+python -m scripts.chamber_transcribe my-recording.wav --out outputs/my-chamber-study
+python -m scripts.chamber_transcribe duet.wav --out outputs/my-duet-study --player flute --player clarinet
+```
+
+Open the conductor score in `edition/conductor.pdf` inside the chosen folder. Check the alternative meters in `report.json`. The output is a study draft requiring review.
+
 ## Prepare the orchestral models
 
 The section classifier is trained locally. The repository excludes both the fitted weights and training recordings. Review the [resource terms](resources.md) before downloading the Beethoven Symphony Excerpt Dataset.

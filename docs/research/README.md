@@ -41,5 +41,10 @@ These are historical observations from local runs. Measurements describe the cod
 | [Printed beat units](denomination.md) | Can conventions resolve equivalent units? | A learned prior helped on songs, with uncertain transfer to quartets. |
 | [Written values](values.md) | Can we infer duration independently of the observed release? | Short contacts improved while long notes regressed. |
 | [Chamber grading](chamber-reference.md) | How much score information does the MIDI establish? | The performed and written references support different decisions. |
+| [New orchestral attack reader](polyphony.md) | Does better timing help detect more notes? | Releases improved while section F1 on the historical passages fell. |
+| [Chamber workflow](chamber.md) | Can a recording supply its own list of players? | One command estimates the ensemble, prints a study edition and synthesizes playback. |
+| [Paired instrument training](portfolio.md) | What does a synthesized tone add? | Combining predictions helped slightly on development, with an inconclusive interval. |
+| [Hearing unisons](beating.md) | Can one pitch reveal two players? | Phase and partial structure helped in ranking. Chorus and hidden octaves remain confounders. |
+| [Chamber beat tracking](chamber-meter.md) | Can a first cue or held note move the bar grid? | Nominal bar and onset agreement improved markedly on the ten development examples. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

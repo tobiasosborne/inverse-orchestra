@@ -16,6 +16,9 @@ The model projects discuss training-data provenance in their repositories. Model
 
 ## Recordings and evaluation data
 
+- [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html) for the [orchestral bank](research/library.md) and [paired training studies](research/portfolio.md). The [source inventory](../benchmarks/library-sources.json) records the exact files.
+- [University of Rochester Multi-Modal Music Performance](https://labsites.rochester.edu/air/projects/URMP.html) for chamber mixture tests. See [selection and attribution](../benchmarks/chamber-transfer.md) and [local preparation](research/chamber.md).
+
 - [KRAISLER v1.0](https://doi.org/10.5281/zenodo.21082251) by Hyemi Kim, Jiyun Park, Sein Lee, Taegyun Kwon, Sunjae Won and Juhan Nam ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The [duet study](research/duet.md) uses violin and piano performances, stems, room simulations and separate performance and score annotations.
 - [MusicNet v1](https://zenodo.org/records/5120004) by John Thickstun, Zaid Harchaoui and Sham M. Kakade ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The [duet](../benchmarks/external-duet.md), [violin](../benchmarks/phrase.md), [solo piano](../benchmarks/hammer-transfer.md) and [tuning](../benchmarks/piano-tuning.md) studies use disjoint panels from a [pinned mirror](https://huggingface.co/datasets/DreamyWanderer/MusicNet/tree/15078b3037afe83bdcacb9cea14232e4debffd2b).
 

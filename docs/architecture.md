@@ -28,13 +28,19 @@ The branches share code but run as different experiments. The complete feedback 
 
 [Chorale decoding](../orchestra/chorale.py) fits a comparatively regular set of ordered monophonic lines. [String decoding](../strings/players.py) distinguishes several players of the same instrument. Its beam search remembers each player’s last attack through silence, and allows voice crossings. Short windows of exposed harmonics yield estimates of tuning, spectral shape, vibrato and attack.
 
+The [general chamber reader](../experiments/chamber/read.py) adds pitch-dependent player profiles to a search over simultaneous lines. Its inventory stage can estimate the roster or take one from a caller. The application stores each selected observation, including its performed interval, in a [shared score](../symphony/score.py). [Ordered placement](../symphony/placement.py) gives each written note a reference to its original attack. A same-key conflict that cannot fit on the chosen grid remains in the audit.
+
 For the larger orchestral baseline, [section classification](../orchestra/evidence.py) and [voice allocation](../orchestra/notation.py) work at section level. A section is not an individual musician. That distinction matters for divisi and unisons.
 
 ### 3. Decide what to write
 
 [Event](../orchestra/evidence.py) carries performance time and pitch. [Grid](../orchestra/pulse.py) relates musical ticks to recording seconds. [Score and Chord](../orchestra/notation.py) describe parts and written spans. [Interpretation](../orchestra/interpret.py) tests pulse levels, meter, phrase boundaries, releases and repeated figures. [Edition](../edition/notation.py) shares rhythmic decisions between MusicXML and LilyPond. Separate checks read the exported files back and compare the recovered events.
 
+[The symphonic edition](../symphony/engraving/) reads integer ticks at 24 per quarter note. It exports a concert score, transposed parts and separate performance and score MIDI. Independent readers join ties and check pitches, bar spans and voices. A score-bound [editorial plan](../symphony/expression/) can add suggestions to the printed pages without changing the sealed attacks.
+
 ### 4. Render and compare
+
+- [Section playback](../symphony/performance/) expands written desks to individual musicians. Readback follows the score clock, while performance mode schedules the selected attacks by their estimated sounding times.
 
 - [The additive library](../inverse/ensemble.py) keeps family profiles, player controls and performed note events separate. [The substitution experiment](player-library.md) tests this boundary.
 - [Instrument templates](../inverse/instruments.py) estimate harmonic envelopes for attack and sustain, conditioned on pitch and velocity.
