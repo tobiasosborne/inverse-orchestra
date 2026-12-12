@@ -55,3 +55,19 @@ def test_tied_chord_across_a_bar(tmp_path):
 def test_a_downbeat_cannot_match_twice():
     result = click_f1([0.99, 1.02], [1.0])
     assert result["correct"] == 1 and result["recall"] == 0.5
+
+
+def test_portable_runner_identity():
+    from pathlib import Path
+
+    import pytest
+
+    from scripts.duet_score import archived_runner, code
+
+    sources = code()
+    assert all(not Path(k).is_absolute() for k in sources)
+    sources["/previous/checkout/scripts/duet_score.py"] = sources.pop("scripts/duet_score.py")
+    assert not archived_runner({"source": sources})
+    sources["experiments/duet/pulse.py"] = "changed"
+    with pytest.raises(ValueError):
+        archived_runner({"source": sources, "git": "0" * 40})

@@ -1,8 +1,11 @@
 """Write the duet drafts from frozen estimates, before opening evaluation references."""
 
 import argparse
+import hashlib
 import json
+import re
 import subprocess
+import tempfile
 import time
 import traceback
 from collections import Counter
@@ -24,7 +27,7 @@ def code():
     paths = [Path("experiments/duet") / (k + ".py") for k in ("pulse", "score", "write")]
     paths.extend(
         [
-            Path(__file__),
+            Path("scripts/duet_score.py"),
             Path("benchmarks/duet-notation.md"),
             Path("orchestra/export.py"),
             Path("orchestra/notation.py"),
@@ -99,18 +102,60 @@ def score(role):
     print("Written seal", sha(out / "written.json"))
 
 
+def archived_runner(freeze):
+    """Earlier seals used an absolute runner path. Verify its historical blob."""
+    current = code()
+    recorded = dict(freeze["source"])
+    runner = "scripts/duet_score.py"
+    for filename in list(recorded):
+        path = Path(filename)
+        if path.is_absolute() and path.parts[-2:] == ("scripts", "duet_score.py"):
+            if runner in recorded:
+                raise ValueError("Duplicate runner")
+            recorded[runner] = recorded.pop(filename)
+    if current == recorded:
+        return False
+    old = recorded.pop(runner, None)
+    current.pop(runner)
+    revision = freeze["git"]
+    if current != recorded or not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Inference source changed")
+    source = subprocess.check_output(["git", "show", revision + ":" + runner])
+    if hashlib.sha256(source).hexdigest() != old:
+        raise ValueError("Historical runner hash mismatch")
+    return True
+
+
+def reproduce(args):
+    out, key = args
+    with tempfile.TemporaryDirectory() as name:
+        dest = Path(name)
+        with np.load(out / "predictions" / (key + ".npz")) as f:
+            events = f["fusion"]
+        with np.load(CACHE / (key + ".npz")) as f:
+            log = publish(dict(f), events, dest)
+        dump(dest / "ledger.json", log)
+        for file in ("ledger.json", "score.musicxml", "playback.mid"):
+            if sha(dest / file) != sha(out / "notation" / key / file):
+                raise ValueError("Replayed score changed")
+
+
 def check(role):
     seal = verify(role)
     out = folder(role)
     record = json.loads((out / "written.json").read_text())
     freeze = json.loads((out / "notation" / "freeze.json").read_text())
-    if freeze["source"] != code() or freeze["seal"] != sha(out / "seal.json"):
+    if freeze["seal"] != sha(out / "seal.json"):
         raise ValueError("Initial state changed")
     if record["files"] != digests(out):
         raise ValueError("Notation files changed")
     for key in seal["files"]:
         if not (out / "notation" / key / "ledger.json").exists():
             raise ValueError("Missing notation")
+    if archived_runner(freeze):
+        validator()
+        with ProcessPoolExecutor(5) as pool:
+            list(pool.map(reproduce, [(out, k) for k in seal["files"]]))
     return record
 
 
