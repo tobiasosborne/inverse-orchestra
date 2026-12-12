@@ -6,6 +6,11 @@ mkdir -p outputs/joint runs/joint
 python -m scripts.fetch models mahler bsed
 python -m orchestra.listen data/mahler/{1..5}.mp3 -o runs/mahler
 python -m orchestra.listen data/bsed/BSED_1.0/02_Audio/wav_44100_440Hz/BSED-??_[1-4]_*.wav -o runs/bsed
+if [[ ! -f weights/sections.npz ]]; then python -m orchestra.train; fi
+if [[ ! -f runs/inverse/instruments.npz ]]; then
+    python -m experiments.fetch --phenicx
+    python -m inverse.instruments
+fi
 python -m joint.observations dev test mahler
 python -m joint.engine dev
 python -m joint.engine test

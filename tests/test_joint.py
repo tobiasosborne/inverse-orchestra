@@ -81,3 +81,14 @@ def test_eighth_pulse_and_detachment_round_trip(tmp_path):
     midi(s, tmp_path / "s.mid")
     active = [e for e in mido.MidiFile(tmp_path / "s.mid").tracks[1] if e.type.startswith("note_")]
     assert [a.time for a in active] == [240, 240]
+
+
+def test_demo_follows_audio_at_both_octaves():
+    from scripts.demo import PITCHES, infer, synthesize
+
+    for hz, pitch in [(220, 57), (440, 69)]:
+        result = infer(synthesize(hz))
+        assert result.before.tolist() == [0]
+        assert result.chosen.tolist() == [PITCHES.index(pitch)]
+        score, _ = result.score({"env": np.ones(48)})
+        assert [event.pitch for _, _, event in score.rows()] == [pitch]

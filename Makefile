@@ -3,7 +3,7 @@ RUFF ?= ruff
 export OMP_NUM_THREADS ?= 2
 export OPENBLAS_NUM_THREADS := 1
 
-.PHONY: check lint test check-repo models
+.PHONY: check lint test check-repo models demo
 check: check-repo lint test
 
 check-repo:
@@ -19,3 +19,6 @@ test:
 
 models:
 	$(PYTHON) -m scripts.fetch models
+
+demo:
+	$(PYTHON) -m scripts.demo

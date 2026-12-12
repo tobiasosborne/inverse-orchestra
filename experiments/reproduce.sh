@@ -7,6 +7,7 @@ mkdir -p outputs/research runs/explore
 python -m scripts.fetch models mahler bsed
 python -m experiments.fetch --phenicx
 python -m orchestra.listen data/bsed/BSED_1.0/02_Audio/wav_44100_440Hz/BSED-??_[1-4]_*.wav -o runs/bsed
+if [[ ! -f weights/sections.npz ]]; then python -m orchestra.train; fi
 python -m orchestra.listen data/mahler/{1..5}.mp3 -o runs/mahler
 python -m experiments.bounds
 python -m experiments.bank
