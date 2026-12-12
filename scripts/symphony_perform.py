@@ -16,7 +16,7 @@ BANK = Path("runs/library/bank.npz")
 PANEL = Path("benchmarks/symphony-editions.json")
 
 
-def perform(ledger, destination, bank=BANK, workers=6):
+def perform(ledger, destination, bank=BANK, workers=6, *, preset="orchestra"):
     score = Score.load(ledger)
     card = destination / "report.json"
     if card.exists():
@@ -25,14 +25,16 @@ def perform(ledger, destination, bank=BANK, workers=6):
         if (
             report["ledger"] != sha(ledger)
             or report["bank"] != sha(bank)
+            or report.get("preset", "orchestra") != preset
             or recorded != report["files"]
+            or json.loads((destination / "manifest.json").read_text())["config"]["preset"] != preset
         ):
             raise ValueError(f"Existing performance has changed: {destination}")
         return report
     if destination.exists() and any(destination.iterdir()):
         raise FileExistsError("Choose a fresh output folder")
     player = OrchestraRenderer(
-        PerformanceConfig(bank_path=str(bank), mode="readback", max_workers=workers)
+        PerformanceConfig(bank_path=str(bank), mode="readback", preset=preset, max_workers=workers)
     )
     result = player.render(
         score,
@@ -61,6 +63,8 @@ def perform(ledger, destination, bank=BANK, workers=6):
         "ledger": sha(ledger),
         "bank": sha(bank),
         "mode": result.manifest.mode,
+        "preset": preset,
+        "players": result.manifest.n_players,
         "files": {name: sha(destination / name) for name in ("mix.wav", "manifest.json")},
         "attacks": len(score.notes),
         "desks": len(score.chairs),

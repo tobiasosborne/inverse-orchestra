@@ -80,10 +80,10 @@ def publish_draft(
         if score != recorded:
             raise ValueError("Score serialization changed the transcription")
         plan = infer_expression(score) if marks else None
-        problem = root / "edition"
+        edition_dir = root / "edition"
         publish(
             recorded,
-            problem,
+            edition_dir,
             title=title,
             composer=composer,
             subtitle="Automatic study draft",
@@ -92,8 +92,8 @@ def publish_draft(
             pdf=pdf,
             expression=plan,
         )
-        digest = file_sha256(problem / "audit.json")
-        audit = audit_publication(recorded, problem, expected_audit_sha256=digest)
+        digest = file_sha256(edition_dir / "audit.json")
+        audit = audit_publication(recorded, edition_dir, expected_audit_sha256=digest)
         if audit["score_sha256"] != file_sha256(ledger):
             raise ValueError("The edition and ledger have different sources")
         card = {
@@ -105,7 +105,7 @@ def publish_draft(
             "parts": {c.code: c.label for c in score.chairs},
         }
         if playback:
-            card["playback"] = perform(ledger, root / "readback", workers=workers)
+            card["playback"] = perform(ledger, root / "readback", workers=workers, preset="chamber")
         dump(root / "report.json", card)
         root.rename(dest)
     return card

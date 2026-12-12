@@ -39,3 +39,21 @@ def test_local_study_draft_reopens_and_refuses_overwrite(tmp_path):
     )
     with pytest.raises(FileExistsError):
         main(["missing.wav", "--out", str(destination)])
+
+
+def test_chamber_study_uses_a_single_player_per_line(tmp_path, monkeypatch):
+    from scripts import chamber_transcribe
+
+    def audition(ledger, path, *, workers, preset):
+        assert preset == "chamber" and workers == 2
+        return {"players": len(Score.load(ledger).chairs)}
+
+    s = Score(
+        (Bar(0, 96, 4, 4),),
+        ((0, 0.0), (96, 2.0)),
+        (Attack(0.0, 0.39, 75, Chair(8), 65, 0.9, 0.9),),
+        (Written(0, 0, 24),),
+    )
+    monkeypatch.setattr(chamber_transcribe, "perform", audition)
+    report = publish_draft(s, {}, tmp_path / "take", workers=2, pdf=False)
+    assert report["playback"]["players"] == 1
