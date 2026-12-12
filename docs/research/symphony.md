@@ -71,3 +71,25 @@ python -m scripts.symphony_round --profile "$PROFILE" --out outputs/symphony/rep
 ```
 
 A fresh experiment produces its own receipts. The original volume commands require the exact [five historical ledgers](../../benchmarks/symphony-editions.json), their input files, the original prediction folders and the corresponding Git history. With that local archive, `python -m scripts.symphony_check` verifies the two pinned reports, all movement predictions, publications and readback files. Run `python -m scripts.symphony_editions --out outputs/symphony/new-book` to re-engrave them or `python -m scripts.symphony_perform --out outputs/symphony/new-playback` to use the current player. New playback differs from the original because the motion seed is anchored to the written note. Keep all generated material local.
+
+## Repeated attacks at the same written position
+
+A [second placement pass](../../symphony/placement.py) starts from the same
+detected events, desks and tempo curves. It preserves any legal ordering of
+same-key attacks. When they collide, it finds distinct slots in time order
+within 135 ms. The objective first keeps as many notes as possible, then
+favors supported attacks and the original rhythmic interpretation. A dense
+run of at least four distinct attacks can request finer subdivisions. An
+unplaceable event stays in the ledger with a reason in the decision report.
+
+On these five drafts, the ordinary grid left two unresolved bass attacks in
+the finale. With the local subdivisions, all 56,215 observations appeared
+once in the exported notes. The pass moved 302 proposed positions, including
+the ones that originally collided. The largest displacement from the recorded
+attack was 119 ms rounded up. Reopening XML and MIDI succeeded for all five
+movements. This checks conservation of the observations. A detected tremolo,
+a false reattack or an incorrect instrument can still be musically wrong.
+
+Run `python -m scripts.symphony_placement` with the original archive. It
+creates a separate comparison under `outputs/symphony/reassigned`. It
+leaves the first predictions, volume and audio intact.
