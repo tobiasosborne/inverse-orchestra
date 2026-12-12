@@ -16,6 +16,9 @@ The model projects discuss training-data provenance in their repositories. Model
 
 ## Recordings and evaluation data
 
+- [KRAISLER v1.0](https://doi.org/10.5281/zenodo.21082251) by Hyemi Kim, Jiyun Park, Sein Lee, Taegyun Kwon, Sunjae Won and Juhan Nam ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The [duet study](research/duet.md) uses violin and piano performances, stems, room simulations and separate performance and score annotations.
+- [MusicNet v1](https://zenodo.org/records/5120004) by John Thickstun, Zaid Harchaoui and Sham M. Kakade ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The [Beethoven](../benchmarks/external-duet.md) and [Bach](../benchmarks/phrase.md) studies use disjoint panels from a [pinned mirror](https://huggingface.co/datasets/DreamyWanderer/MusicNet/tree/15078b3037afe83bdcacb9cea14232e4debffd2b).
+
 - [QuartSet v1](https://doi.org/10.5281/zenodo.15708701) by Erika Rumbold and George Tzanetakis. The [string manifest](../benchmarks/quartset.json) contains selection metadata and checksums. The cited dataset uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [ChoraleBricks v1.0.1](https://doi.org/10.5281/zenodo.15463260) by Stefan Balke, Axel Berndt and Meinard Müller. The [wind protocols](evaluation.md) mix isolated performances and fit separate templates. The cited dataset uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Beethoven Symphony Excerpt Dataset](https://zenodo.org/records/20344500) for orchestral training and evaluation. The record lists noncommercial terms. Section weights trained on this corpus stay local.

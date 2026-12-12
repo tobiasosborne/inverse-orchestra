@@ -44,15 +44,17 @@ def staff(draft, k):
     return "\n".join(lines)
 
 
-def lily(draft, title, *, original=False):
+def lily(draft, title, *, original=False, external=False):
     heading = (
         "Original arrangement   /   Inverse Orchestra"
         if original
         else "Automatic transcription   /   Review copy"
     )
-    footer = "VIOLIN AND PIANO" if original else "KRAISLER   ·   Kim et al.   ·   CC BY 4.0"
+    footer = (
+        "VIOLIN AND PIANO" if original or external else "KRAISLER   ·   Kim et al.   ·   CC BY 4.0"
+    )
     return rf'''\version "2.25.12"
-% {CREDIT}
+% {"" if external else CREDIT}
 #(set-global-staff-size 16.4)
 \header {{
   title = "{title}"
@@ -165,9 +167,9 @@ def performance(events, env, dest):
         raise ValueError("Performance attack mismatch")
 
 
-def print_score(draft, dest, title, *, original=False):
+def print_score(draft, dest, title, *, original=False, external=False):
     path = dest / "score.ly"
-    path.write_text(lily(draft, title, original=original))
+    path.write_text(lily(draft, title, original=original, external=external))
     pdf = compile_file(path)
     text = path.with_suffix(".log").read_text()
     verify_attacks(draft, path.with_suffix(".midi"))

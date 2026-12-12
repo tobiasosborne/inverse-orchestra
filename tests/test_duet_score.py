@@ -71,3 +71,25 @@ def test_portable_runner_identity():
     sources["experiments/duet/pulse.py"] = "changed"
     with pytest.raises(ValueError):
         archived_runner({"source": sources, "git": "0" * 40})
+
+
+def test_external_draft_preserves_score_without_benchmark_credit(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import pytest
+
+    from scripts import duet_draft
+    from scripts.duet_publish import lily
+
+    data, events = simple()
+    draft = arrange(data, events)
+    monkeypatch.setattr(
+        duet_draft, "validator", lambda: SimpleNamespace(assertValid=lambda _: None)
+    )
+    external = duet_draft.export(draft, tmp_path / "outside")
+    original = duet_draft.export(draft, tmp_path / "benchmark", kraisler=True)
+    assert "KRAISLER" not in external.read_text() and "KRAISLER" in original.read_text()
+    assert "KRAISLER" not in lily(draft, "Duet", external=True)
+    assert written(original, external)["written"]["f1"] == 1
+    with pytest.raises(FileExistsError):
+        duet_draft.transcribe(tmp_path / "absent.wav", tmp_path / "outside")

@@ -21,6 +21,9 @@ The [model fetcher](../scripts/fetch.py) verifies the files against [the pinned 
 Choose one command below and replace the example path with a recording you may process. Save each run in a new directory.
 
 ```bash
+# Violin and piano, with a grand staff and separate performance MIDI
+python -m scripts.duet_draft local/duet.wav --out outputs/duet-example
+
 # Up to four mostly monophonic string players
 python -m strings.transcribe local/take.wav -o outputs/strings-example
 
@@ -33,7 +36,9 @@ python -m edition.publish local/winds.wav -o outputs/winds-example \
     --players Trombone Oboe Horn Clarinet
 ```
 
-The chamber publishers write a concert score, instrumental parts, MusicXML, MIDI and a decision record. The string command can also write a phase-informed harmonic reconstruction and its residual. Use `--no-sound` to skip this step. The short-form engraver aims to fit one page per part. For orchestral excerpts use the workflow below.
+The [duet reader](research/duet-cross.md) accepts audio without a score, tempo, key or bar labels. Native grouping uses the fetched acoustic models. The optional `--detector fusion` requires the [duet models](research/duet.md#reproduce) and [boundary fit](research/reattack.md) trained locally. Open `score.pdf` to inspect the draft. Edit `score.musicxml` or audition the written timing in `playback.mid`. The less quantized `performance.mid` keeps the acoustic attack times. A structural check cannot tell whether the opening beat or the bar length is correct.
+
+The string and wind publishers write a concert score, instrumental parts, MusicXML, MIDI and a decision record. The string command can also write a phase-informed harmonic reconstruction and its residual. Use `--no-sound` to skip this step. The short-form engraver aims to fit one page per part. For orchestral excerpts use the workflow below.
 
 ## Prepare the orchestral models
 
