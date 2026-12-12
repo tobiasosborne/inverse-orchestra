@@ -1,0 +1,77 @@
+# Getting started
+
+Run commands from the repository root. Python 3.12 on Linux is the tested environment. Run [the CPU demo and tests](../README.md#try-a-one-note-experiment) first if you only want to explore the score search.
+
+## Transcribe a recording
+
+Use a fresh virtual environment. The following example uses CPU wheels. A matching CUDA build of PyTorch and torchaudio 2.9.1 can replace the CPU install on a suitable GPU.
+
+```bash
+sudo apt-get install g++ make libfftw3-dev libfluidsynth3 libsndfile1 python3-venv \
+    curl unzip fonts-ebgaramond fonts-lato ghostscript
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchaudio==2.9.1
+python -m pip install -r experiments/research-requirements.txt
+python -m scripts.fetch models
+```
+
+The [model fetcher](../scripts/fetch.py) verifies the files against [the pinned digests](../scripts/models.sha256). It writes to `weights/`. The LilyPond Python package provides the engraver. The publisher loads EB Garamond and Lato from the standard Debian font directories. Listening comparisons also use FFmpeg, Poppler and the TimGM6mb SoundFont.
+
+Choose one command below and replace the example path with a recording you may process. Save each run in a new directory.
+
+```bash
+# Up to four mostly monophonic string players
+python -m strings.transcribe local/take.wav -o outputs/strings-example
+
+# The same specialist with a known lineup in arbitrary order
+python -m strings.transcribe local/take.wav -o outputs/strings-roster \
+    --players Viola Violin Cello Violin
+
+# A wind chorale with one distinct instrument per line
+python -m edition.publish local/winds.wav -o outputs/winds-example \
+    --players Trombone Oboe Horn Clarinet
+```
+
+The chamber publishers write a concert score, instrumental parts, MusicXML, MIDI and a decision record. The string command can also write a phase-informed harmonic reconstruction and its residual. Use `--no-sound` to skip this step. The short-form engraver aims to fit one page per part. For orchestral excerpts use the workflow below.
+
+## Prepare the orchestral models
+
+The section classifier is trained locally. The repository excludes both the fitted weights and training recordings. Review the [resource terms](resources.md) before downloading the Beethoven Symphony Excerpt Dataset.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+python -m scripts.fetch bsed
+python -m orchestra.listen data/bsed/BSED_1.0/02_Audio/wav_44100_440Hz/BSED-??_[1-4]_*.wav -o runs/bsed
+python -m orchestra.train
+python -m orchestra.transcribe local/orchestra.wav -o outputs/orchestra-example
+python -m scripts.validate outputs/orchestra-example
+```
+
+The [joint search](../joint/transcribe.py) additionally needs instrument profiles built with FluidSynth, TimGM6mb, FluidR3 and PHENICX. Install the system TimGM6mb bank before running these commands. On Debian the package is `timgm6mb-soundfont`.
+
+```bash
+python -m experiments.fetch --phenicx
+python -m inverse.instruments
+python -m joint.transcribe local/orchestra.wav -o outputs/joint-example
+```
+
+The full experiments use much more storage and compute. Inspect each runner before starting it. The inverse runner also processes external music previews. Run the individual modules if you want to limit the scope.
+
+| Experiment | Runner |
+| --- | --- |
+| Synthetic training and instrument ablations | `bash experiments/reproduce.sh` |
+| Performance fitting and recording chain | `bash inverse/reproduce.sh` |
+| Score edits inside the render loop | `bash joint/reproduce.sh` |
+
+## Local directories
+
+| Path | What goes there |
+| --- | --- |
+| `local/` | Your input recordings |
+| `data/` | Downloaded datasets and banks |
+| `weights/` | Pretrained and locally fitted parameters |
+| `runs/` | Acoustic caches, intermediate arrays, compiled solvers and logs |
+| `outputs/` | Editions, comparisons, grading reports and local archives |
+
+These directories are ignored. Some scripts reuse files keyed by the recording hash. Use a new cache directory when the model, settings or analysis code changes. See [evaluation](evaluation.md) for reproduction of the quartet studies.

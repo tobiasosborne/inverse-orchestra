@@ -9,7 +9,7 @@ def main():
     include = [
         Path(p)
         for p in (
-            "docs/research/research.md",
+            "docs/research/simulation.md",
             "README.md",
             "requirements.txt",
             "LICENSE",

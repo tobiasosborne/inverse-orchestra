@@ -31,7 +31,7 @@ def source():
         Path(p)
         for p in (
             "docs/research/inverse.md",
-            "docs/research/research.md",
+            "docs/research/simulation.md",
             "README.md",
             "LICENSE",
             "pyproject.toml",

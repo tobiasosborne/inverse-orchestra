@@ -1,11 +1,55 @@
 # Inverse Orchestra
 
-**Can we recover a playable orchestral score by learning to play a recording back?**
+[![Source and tests](https://github.com/tobiasosborne/inverse-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/tobiasosborne/inverse-orchestra/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
+
+**Can we recover a playable score by learning to play a recording back?**
 
 Inverse Orchestra is a research project on automatic music transcription and sound synthesis. Its long-term test is Mahler’s Second Symphony, from a concert recording to an engraved conductor’s score and individual parts on a single workstation.
 
-We start with a mixture, infer notes and players, and compare a synthesized performance with the recording. The score is an editable intermediate representation. We evaluate it independently of the audio reconstruction.
+The system proposes notes, assigns them to players and infers written rhythm. It can render competing scores and compare them with the recording in the time and frequency domains. A convincing reconstruction can still put a note on the wrong staff, so we grade the written score separately.
 
-## Repository policy
+[Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Research plan](docs/roadmap.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 
-The original source in this repository is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, third-party scores, model weights, sound banks, fonts and generated editions stay outside Git. Their respective terms apply separately.
+## Try a one-note experiment
+
+On Ubuntu with Python 3.12, Git, Make and a C++17 compiler, run the following from the repository root. This CPU demo needs no recordings, sound banks or neural checkpoints.
+
+```bash
+sudo apt-get install g++ make libfftw3-dev libfluidsynth3 python3-venv
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
+python -m pip install -r requirements-test.txt
+make demo
+make check
+```
+
+The [demo](scripts/demo.py) generates a 440 Hz tone. Two candidate scores disagree by an octave. The initial prior favors A3. The waveform comparison selects A4. Listen to the target and fitted WAVs in `outputs/demo/` and open the resulting MusicXML or MIDI. This controlled test exercises one decision inside the score search.
+
+For a real recording, follow the [installation and transcription guide](docs/getting-started.md). The string and wind pipelines can also take an unordered list of players.
+
+## What works today
+
+- **Chamber music.** The current specialist decoders produce printable scores, parts, MusicXML, MIDI and decision records. The [wind experiments](docs/research/wind.md) and [string experiments](docs/research/strings.md) document where the methods needed revision.
+- **Blind transfer remains open.** On the first Mozart excerpt the frozen model recovered all 99 attacks by pitch, player, elapsed musical position and duration. Incorrect meter left only 20 correct written events. On the other two excerpts it scored zero exact written events. All three passed the structural test *after* development against those examples.
+- **Orchestral music.** An early system rendered all five Mahler movements. Its separate [Beethoven benchmark](docs/research/mahler.md) reached 11.3% written-note F1. The Mahler score is an experimental draft.
+
+## Where the work lives
+
+| Directory | Responsibility |
+| --- | --- |
+| [orchestra](orchestra/) | Acoustic evidence, instruments, pulse, score representation and orchestral baseline |
+| [strings](strings/) | Individual string players, crossing voices, timbre and harmonic reconstruction |
+| [edition](edition/) | Written rhythm, spelling, transposition, engraving and round-trip checks |
+| [inverse](inverse/) | Instrument profiles, oscillators, room and mixing experiments |
+| [joint](joint/) | Discrete score edits, performance inference and native waveform scoring |
+| [experiments](experiments/) | Synthetic training, calibration, transfer tests and ablations |
+| [benchmarks](benchmarks/) · [scripts](scripts/) · [tests](tests/) | Input manifests, independent graders, reproduction commands and regression tests |
+
+## Next experiment
+
+Learn reusable instrument models and adapt a small number of parameters to an unfamiliar recording. Fit on one passage and measure whether the adapted player predicts the next passage better than the shared model. See the [milestones and acceptance criteria](docs/roadmap.md).
+
+## Contributing and license
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from the project root using the Python environment described in docs/research/research.md.
+# Run from the project root using the Python environment described in docs/research/simulation.md.
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=2

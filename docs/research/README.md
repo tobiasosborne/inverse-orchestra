@@ -1,0 +1,15 @@
+# Experiment reports
+
+These are historical observations from local runs. Measurements describe the code, recordings and evaluation choices used at the time. Reproduction commands now live in [getting started](../getting-started.md) and [evaluation](../evaluation.md). Local artifact paths are relative to the project root and are excluded from Git.
+
+| Study | Question | Main observation |
+| --- | --- | --- |
+| [Mahler II baseline](mahler.md) | How far can a general decoder get? | A plausible full score still lost most written events on a separate Beethoven test. |
+| [Synthetic training](simulation.md) | Can mixed virtual instruments improve identification? | Real attacks helped a simple classifier. Gains in the complete system were small. |
+| [Inverse synthesis](inverse.md) | Can explicit instruments and a recording chain recreate a performance? | Flexible oscillators reduced reconstruction error. Performance fidelity and score fidelity diverged. |
+| [Joint inference](joint.md) | Can the sound of an edit guide the score search? | Local waveform checks helped slightly. Pulse interpretation dominated written accuracy. |
+| [Wind quartet pilot](chorale.md) | Can a constrained ensemble decoder resolve unisons? | A full development excerpt passed. New pieces revealed meter and timbre errors. |
+| [Wind editions](wind.md) | Can those notes become playable parts? | The revised editions recovered the measured rhythms. Editorial choices still differed. |
+| [String quartet study](strings.md) | Can we follow two players of the same instrument? | Transfer failed before refinement. The revised readings passed the structural test on these examples. |
+
+The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.
