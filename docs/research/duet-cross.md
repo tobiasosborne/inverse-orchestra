@@ -15,6 +15,23 @@ Native grouping is the default for new material. It led the [blind transfer test
 
 The output includes an editable MusicXML file, an engraved PDF, score playback with a local tempo curve, and a separate performance MIDI. The two event arrays in `events.npz` record onset seconds, offset seconds, MIDI pitch and instrument (0 piano, 1 violin). `audit.json` includes the audio digest, detector, bar grid, pulse times, page count, warnings and hashes. The reader checks MusicXML against the schema, reassembles tied notes, and compares MIDI and engraved attacks with the score ledger. The first use retrieves the MusicXML schema. The program does not infer a source license from an anonymous recording.
 
+## Audition the recovered music
+
+With the [player fits](phrase.md#reproduce) available, the [readback renderer](../../scripts/duet_readback.py) performs a score from its `playback.mid` alone. It never opens the input recording, raw detector events, the source score or a reference edition. This makes the consequences of missing notes, missing dynamics and quantization audible.
+
+```bash
+python -m scripts.duet_readback outputs/draft/playback.mid --out outputs/draft/reperformed
+```
+
+The renderer integrates the conductor's tempo changes, including changes inside sustained notes. It expects synchronous MIDI tracks named `Violin`, `Piano RH` and `Piano LH`. It keeps each written attack, adds 350 ms of lead-in, releases the bow slightly early and lets each piano note ring for up to 230 ms after its written end, damping repeated keys. The new sound comes from a learned neural violin, fitted piano, and a fresh room simulation. Context is the default bow model. Select `--player phrase` for variation. The score MIDI currently uses uniform velocity, so an expressive performance can lose much of its dynamic contour.
+
+We checked the [Night Ferry](phrase.md) Fusion reading of the Phrase take and the dry KRAISLER 20 draft independently against the MusicXML and merged MIDI. All 285 and 697 written attacks respectively agreed in pitch, staff and count. The scheduled MIDI attacks agreed with the independent MIDI clock to within 10 nanoseconds. Both 24-bit stereo renders peak at 0.89. This checks faithful playback of the recovered drafts. It cannot certify which notes were initially correct.
+
+| Score input | SHA-256 of first readback |
+| --- | --- |
+| `outputs/phrase/roundtrip/fusion/phrase/playback.mid` | `53a124e36d5f1a9a873062c791a8be69ab21cc6e0dfc79c246be0612c6cde3ab` |
+| `outputs/duet/cross/test/20/dry/metre/playback.mid` | `35d81453d8e1c64f9478f66e7f1b8df83868910b6b1352292947edb9d2d3d8f2` |
+
 ## What reached the page
 
 This is development on the previously opened [KRAISLER](duet.md) panel. Each of 12 performances has dry, studio and hall mixes. The following F1 percentages average mixes within each performance, then performances equally. Onset here requires exact pitch, player, bar and rational position. Written also requires exact duration after collapsing ties. Hands includes the piano staff, and spelling adds the written note name, alteration and octave.
