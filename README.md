@@ -58,6 +58,8 @@ Try the [oboe listening test](docs/research/oboe.md) to hear how a player learne
 
 [Night Ferry](docs/research/night-ferry.md) takes the next step. Freeze eight wind models learned from one chorale and have them play an original score in a simulated hall. The new performance can be rendered with the fitted parameters and MIDI alone.
 
+The [violin and piano arrangement](docs/research/duet.md#from-one-mixed-recording-to-a-new-duet) learns the two player profiles from a single mixed WAV after automatic separation and transcription. It uses no source audio at playback.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.

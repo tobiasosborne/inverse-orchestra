@@ -86,3 +86,29 @@ Look under `outputs/duet/editions/{dev,test}/ID/condition/` for the printed scor
 | Performance seal, 62b7ffd | `d7c43cb9c14be8c00d33d684cb5fa0a0676c35a2d2be20b4de0f2ce6acd4d08b` |
 | Written seal, e2a352a | `52b472b9a6902d5fcfbaff495ca393a7da8e27692494443f165b7d0521d853da` |
 | Results | `83129544646557e165da471d183a31e34b00fee576da3b456f5dffbfa3103210` |
+
+## From one mixed recording to a new duet
+
+The [one-file transcriber](../../scripts/duet_transcribe.py) accepts a WAV after local training. In the first end-to-end replay, a renamed 50-second development mixture (excerpt 13, dry) produced the identical score MusicXML and performance MIDI as the benchmark. This version commits the result to one reading. Check the audio before trusting the bars.
+
+```bash
+python -m scripts.duet_transcribe runs/duo/mixes/13-dry.wav --out outputs/duet/replay
+python -m scripts.duet_players outputs/duet/replay
+python -m scripts.night_ferry
+python -m scripts.night_duet
+python -m scripts.duet_concert
+```
+
+The [second calibration](../../scripts/duet_players.py) reads only the two estimated sources, fused event times and estimated pulse. It receives no isolated reference recordings or human annotations of excerpt 13. The earlier separation and recognition models learned from eight other excerpts featuring these players. Excerpt 13 was used for development, so it is not an independent transfer benchmark.
+
+The [fitter](../../experiments/duet/players.py) estimates partial amplitudes at attack and sustain, local tuning, piano string inharmonicity and decay, violin vibrato, relative entry timing and variations in tempo. It downweights partials likely shared with another note and smooths across pitches. Of 452 predicted events, 235 piano notes and 163 violin notes supplied usable measurements. The 22 KiB parameter file contains 3,954 numbers. It retains neither audio frames nor the source melody.
+
+The [arrangement](../../scripts/night_duet.py) adapts the original [wind octet](night-ferry.md). Its melody draws on the oboe, flugelhorn and flute. The pianist takes the clarinet figure and bass clarinet line with occasional additional tones. The [renderer](../../experiments/duet/concert.py) generates detuned piano partials, simulated pedaling and hammer attacks, violin bow noise and slides, and new timing deviations. The phrasing plan and stereo room are artistic choices. The room decay was set to 1.52 seconds. None of these are claims about the musicians' intentions or a recovered hall.
+
+The result lasts 47.07 seconds. All 304 attacks have matching MIDI and printed pitches and times. The bank did not contain a matching pitch anchor for 87 attacks. These use interpolated or clamped neighboring profiles. An isolated run with only the bank, new MIDI and synthesis code produced a byte-identical WAV and performance log. This is a feasibility demonstration. It cannot tell us how those musicians would actually play this arrangement.
+
+- The bank SHA-256 is `05fd29bb820fd47319e78e377611759a994a866320577747757ad87e81f912b9`.
+- The new MIDI SHA-256 is `256833d3ab0cf8fc1b3c6f07c3ea8d19cc061b7a78078aa91d0fe7131efc0217`.
+- The performance WAV SHA-256 is `c5d4b5bc9aeaeda94b38981150bf7f173a0ef5d304cd794b65f5e701ea9c5b95`.
+
+The score, MIDI and lossless performance are under `outputs/duet/night-ferry/`. For a different piece the [player](../../scripts/duet_concert.py) takes `--midi` and `--out`. Use a fixed-tempo concert-pitch MIDI with three named tracks, `Violin`, `Piano RH` and `Piano LH`. The built-in conducting plan is used only for the default piece.

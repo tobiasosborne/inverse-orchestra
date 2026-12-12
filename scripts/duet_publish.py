@@ -44,14 +44,20 @@ def staff(draft, k):
     return "\n".join(lines)
 
 
-def lily(draft, title):
+def lily(draft, title, *, original=False):
+    heading = (
+        "Original arrangement   /   Inverse Orchestra"
+        if original
+        else "Automatic transcription   /   Review copy"
+    )
+    footer = "VIOLIN AND PIANO" if original else "KRAISLER   ·   Kim et al.   ·   CC BY 4.0"
     return rf'''\version "2.25.12"
 % {CREDIT}
 #(set-global-staff-size 16.4)
 \header {{
   title = "{title}"
   subtitle = "Violin and piano"
-  composer = "Automatic transcription   /   Review copy"
+  composer = "{heading}"
   tagline = ##f
 }}
 \paper {{
@@ -64,7 +70,7 @@ def lily(draft, title):
   evenHeaderMarkup = ##f
   oddFooterMarkup = \markup \fill-line {{
       \small "INVERSE ORCHESTRA"
-      \small "KRAISLER   ·   Kim et al.   ·   CC BY 4.0"
+      \small "{footer}"
       \fromproperty #'page:page-number-string
   }}
   evenFooterMarkup = \oddFooterMarkup
@@ -159,9 +165,9 @@ def performance(events, env, dest):
         raise ValueError("Performance attack mismatch")
 
 
-def print_score(draft, dest, title):
+def print_score(draft, dest, title, *, original=False):
     path = dest / "score.ly"
-    path.write_text(lily(draft, title))
+    path.write_text(lily(draft, title, original=original))
     pdf = compile_file(path)
     text = path.with_suffix(".log").read_text()
     verify_attacks(draft, path.with_suffix(".midi"))
