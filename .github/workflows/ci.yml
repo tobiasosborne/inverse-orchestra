@@ -34,7 +34,7 @@ jobs:
       - name: Install CPU dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libfluidsynth3
+          sudo apt-get install -y --no-install-recommends g++ libfftw3-dev libfluidsynth3
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
           python -m pip install -r requirements-test.txt
       - name: Check source style and shell syntax
