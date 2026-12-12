@@ -8,6 +8,7 @@ from orchestra.parts import PERC
 from symphony.score import PPQ
 
 from ._files import output_file
+from .expressive import expression_events
 from .pitch import (
     CLEFS,
     check_transpositions,
@@ -202,10 +203,23 @@ def _note(measure, token, voice, chair, interval, source_bar, hidden):
                 element(element(notations, "articulations"), "staccato")
 
 
-def _part(layout, chair, interval, tempos, marks, playback, compact):
+def _expression(measure, offset, kind, level):
+    direction = element(measure, "direction", placement="below")
+    item = element(direction, "direction-type")
+    if kind == "level":
+        element(element(item, "dynamics", enclosure="bracket"), level)
+    else:
+        element(item, "wedge", type=level, number=1)
+    if offset:
+        element(direction, "offset", offset)
+
+
+def _part(layout, chair, interval, tempos, marks, playback, compact, expression):
     part = ET.Element("part", id=part_id(chair))
     empty_runs = rest_runs(layout, chair, set(tempos) | set(marks)) if compact else {}
     score = layout.score
+    annotations = iter(expression)
+    item = next(annotations, None)
     for i, bar in enumerate(score.bars):
         attrs = {"implicit": "yes"} if bar.short else {}
         measure = element(part, "measure", number=layout.number(i), **attrs)
@@ -213,6 +227,10 @@ def _part(layout, chair, interval, tempos, marks, playback, compact):
             measure, bar, score.bars[i - 1] if i else None, chair, interval, empty_runs.get(i)
         )
         _direction(measure, tempos.get(i), marks.get(i), playback[i] if playback else ())
+        while item is not None and item[0] < bar.stop:
+            tick, kind, value = item
+            _expression(measure, tick - bar.start, kind, value)
+            item = next(annotations, None)
         voices = layout.voices(chair, i)
         if voices:
             for j, (voice, chords) in enumerate(sorted(voices.items())):
@@ -242,6 +260,7 @@ def write_musicxml(
     chair=None,
     transpositions=None,
     rehearsal_interval=16,
+    expression=None,
 ):
     """Write all chairs, or one optional player part with compressed empty measures."""
     layout = Layout(score)
@@ -251,6 +270,7 @@ def write_musicxml(
     if type(rehearsal_interval) is not int or rehearsal_interval < 0:
         raise ValueError("Rehearsal interval must be a nonnegative integer")
     chairs = layout.chairs if chair is None else (chair,)
+    events = expression_events(score, expression)
     path = Path(path)
     page_data = ET.Element("header")
     element(element(page_data, "work"), "work-title", title)
@@ -259,7 +279,14 @@ def write_musicxml(
     identity = element(page_data, "identification")
     if composer:
         element(identity, "creator", composer, type="composer")
-    element(element(identity, "encoding"), "software", "Inverse Orchestra")
+    encoding = element(identity, "encoding")
+    element(encoding, "software", "Inverse Orchestra")
+    if expression is not None:
+        element(
+            encoding,
+            "encoding-description",
+            "Editorial dynamics and wedges inferred from the mixed ensemble envelope.",
+        )
     if not written:
         element(element(page_data, "defaults"), "concert-score")
     _roster(page_data, chairs, layout)
@@ -281,6 +308,7 @@ def write_musicxml(
                 marks if i == 0 else {},
                 playback if i == 0 else (),
                 chair is not None,
+                events.get(part_id(player), ()),
             )
             ET.indent(part, space="  ", level=1)
             stream.write(b"  " + ET.tostring(part, encoding="utf-8") + b"\n")

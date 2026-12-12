@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -11,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from pypdf import PdfReader
 
+from symphony.expression import ExpressionPlan, validate_expression
 from symphony.score import PPQ
 
 from ._audit import require
@@ -23,6 +25,7 @@ from .rhythm import Layout
 from .xml_audit import audit_musicxml
 
 FORMAT = "inverse-orchestra/publication-1"
+EXPRESSIVE_FORMAT = "inverse-orchestra/publication-2"
 
 
 def _file_hash(path):
@@ -65,7 +68,9 @@ def _pdf_check(path, chair, transpositions):
         return len(reader.pages)
 
 
-def _pdfs(score, stage, presentation, transpositions, workers, timeout, keep_sources, condense):
+def _pdfs(
+    score, stage, presentation, transpositions, workers, timeout, keep_sources, condense, expression
+):
     layout = Layout(score)
     sources = stage / "sources"
     sources.mkdir()
@@ -77,7 +82,12 @@ def _pdfs(score, stage, presentation, transpositions, workers, timeout, keep_sou
         relative = Path("conductor.pdf") if chair is None else Path("parts") / f"{chair.code}.pdf"
         path = sources / relative.with_suffix(".ly")
         generated = source(
-            layout, chair=chair, condense=condense, transpositions=transpositions, **presentation
+            layout,
+            chair=chair,
+            condense=condense,
+            transpositions=transpositions,
+            expression=expression,
+            **presentation,
         )
         jobs.append((chair, relative, write_source(path, generated)))
 
@@ -97,6 +107,7 @@ def _pdfs(score, stage, presentation, transpositions, workers, timeout, keep_sou
                 condense=condense,
                 transpositions=transpositions,
                 prefer_turns=False,
+                expression=expression,
                 **presentation,
             )
             if alternate != lily.read_text():
@@ -114,13 +125,20 @@ def _pdfs(score, stage, presentation, transpositions, workers, timeout, keep_sou
     return reports
 
 
-def _structured_files(score, stage, presentation, transpositions, part_musicxml):
+def _structured_files(score, stage, presentation, transpositions, part_musicxml, expression):
     reports = {}
     for written, name in ((False, "concert.musicxml"), (True, "written.musicxml")):
         path = write_musicxml(
-            score, stage / name, written=written, transpositions=transpositions, **presentation
+            score,
+            stage / name,
+            written=written,
+            transpositions=transpositions,
+            expression=expression,
+            **presentation,
         )
-        reports[name] = audit_musicxml(score, path, written=written, transpositions=transpositions)
+        reports[name] = audit_musicxml(
+            score, path, written=written, transpositions=transpositions, expression=expression
+        )
     for playback, name in ((False, "score.mid"), (True, "playback.mid")):
         path = write_midi(score, stage / name, playback=playback)
         reports[name] = audit_midi(score, path, playback=playback)
@@ -134,12 +152,28 @@ def _structured_files(score, stage, presentation, transpositions, part_musicxml)
                 written=True,
                 chair=chair,
                 transpositions=transpositions,
+                expression=expression,
                 **presentation,
             )
             reports[relative.as_posix()] = audit_musicxml(
-                score, path, written=True, chair=chair, transpositions=transpositions
+                score,
+                path,
+                written=True,
+                chair=chair,
+                transpositions=transpositions,
+                expression=expression,
             )
     return reports
+
+
+def _expression_summary(plan):
+    return {
+        "format": plan.FORMAT,
+        "velocity_scope": plan.VELOCITY_SCOPE,
+        "evidence_contours": len(plan.supports),
+        "dynamics": len(plan.dynamics),
+        "hairpins": len(plan.hairpins),
+    }
 
 
 def publish(
@@ -157,6 +191,7 @@ def publish(
     condense=True,
     part_musicxml=False,
     pdf=True,
+    expression=None,
 ):
     """Write all artifacts and their audit to a new or empty destination directory.
 
@@ -168,6 +203,8 @@ def publish(
     if not isfinite(timeout) or timeout <= 0:
         raise ValueError("The per-file engraving timeout must be positive")
     check_transpositions(score.chairs, transpositions)
+    if expression is not None:
+        validate_expression(score, expression, replay=True)
     directory = Path(directory)
     if directory.exists() and (not directory.is_dir() or any(directory.iterdir())):
         raise FileExistsError(f"Publication destination is not empty: {directory}")
@@ -180,7 +217,11 @@ def publish(
     }
     with TemporaryDirectory(prefix=f".{directory.name}-", dir=directory.parent) as temp:
         stage = Path(temp)
-        reports = _structured_files(score, stage, presentation, transpositions, part_musicxml)
+        reports = _structured_files(
+            score, stage, presentation, transpositions, part_musicxml, expression
+        )
+        if expression is not None:
+            expression.save(stage / "expression.json")
         if pdf:
             reports.update(
                 _pdfs(
@@ -192,6 +233,7 @@ def publish(
                     timeout,
                     keep_sources,
                     condense,
+                    expression,
                 )
             )
         files = {
@@ -200,7 +242,7 @@ def publish(
             if path.is_file()
         }
         manifest = {
-            "format": FORMAT,
+            "format": FORMAT if expression is None else EXPRESSIVE_FORMAT,
             "presentation": presentation,
             "score_sha256": score_hash(score),
             "measures": len(score.bars),
@@ -215,6 +257,8 @@ def publish(
             "files_sha256": files,
             "audits": reports,
         }
+        if expression is not None:
+            manifest["expression"] = _expression_summary(expression)
         (stage / "audit.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
@@ -222,13 +266,81 @@ def publish(
     return manifest
 
 
-def audit_publication(score, directory):
+def _check_audit_report(manifest, name, actual):
+    stored = manifest["audits"].get(name)
+    require(
+        json.dumps(stored, sort_keys=True) == json.dumps(actual, sort_keys=True),
+        f"Stored audit differs for {name}",
+    )
+
+
+def _publication_files(directory, manifest, score):
+    declared = manifest["files_sha256"]
+    require(isinstance(declared, dict), "Publication file manifest must be an object")
+    actual = set()
+    for path in directory.rglob("*"):
+        require(not path.is_symlink(), f"Unexpected publication symlink {path}")
+        name = path.relative_to(directory).as_posix()
+        if path.is_file() and name != "audit.json":
+            actual.add(name)
+    require(actual == declared.keys(), "Publication files differ from the declared file set")
+    core = {"concert.musicxml", "written.musicxml", "score.mid", "playback.mid"}
+    require(core <= actual, "Publication lacks a core artifact")
+    pdfs = {"conductor.pdf", *(f"parts/{chair.code}.pdf" for chair in score.chairs)}
+    actual_pdfs = {name for name in actual if name.endswith(".pdf")}
+    require(
+        not actual_pdfs or actual_pdfs == pdfs, "Publication has an incomplete or extra PDF roster"
+    )
+    part_xml = {f"parts/{chair.code}.musicxml" for chair in score.chairs}
+    actual_part_xml = {
+        name for name in actual if name.startswith("parts/") and name.endswith(".musicxml")
+    }
+    require(
+        not actual_part_xml or actual_part_xml == part_xml,
+        "Publication has an incomplete or extra MusicXML roster",
+    )
+    source_files = {
+        f"sources/{Path(pdf).with_suffix(extension).as_posix()}"
+        for pdf in actual_pdfs
+        for extension in (".ly", ".log")
+    }
+    has_sources = any(name.startswith("sources/") for name in actual)
+    artifacts = core | actual_pdfs | actual_part_xml
+    expected = artifacts | (source_files if has_sources else set())
+    if manifest["format"] == EXPRESSIVE_FORMAT:
+        expected.add("expression.json")
+    require(actual == expected, "Publication contains an unexpected artifact")
+    require(
+        manifest["audits"].keys() == artifacts,
+        "Publication has an incomplete or extra audit report",
+    )
+    for file, digest in declared.items():
+        require(_file_hash(directory / file) == digest, f"Publication hash mismatch for {file}")
+    return actual
+
+
+def audit_publication(score, directory, *, expected_audit_sha256=None):
     """Recheck the file hashes and score contents of an already published edition."""
     directory = Path(directory)
-    manifest = json.loads((directory / "audit.json").read_text(encoding="utf-8"))
-    require(manifest.get("format") == FORMAT, "Unknown publication format")
+    audit = directory / "audit.json"
+    require(not audit.is_symlink(), "Unexpected audit.json symlink")
+    raw = audit.read_bytes()
+    if expected_audit_sha256 is not None:
+        require(
+            hashlib.sha256(raw).hexdigest() == expected_audit_sha256,
+            "Publication audit.json hash mismatch",
+        )
+    manifest = json.loads(raw)
+    require(manifest.get("format") in (FORMAT, EXPRESSIVE_FORMAT), "Unknown publication format")
     require(
         manifest.get("score_sha256") == score_hash(score), "Publication has a different score hash"
+    )
+    require(
+        type(manifest["measures"]) is int
+        and manifest["measures"] == len(score.bars)
+        and type(manifest["written_attacks"]) is int
+        and manifest["written_attacks"] == len(score.notes),
+        "Publication score totals differ from the input",
     )
     player_info = manifest["players"]
     require(
@@ -243,36 +355,55 @@ def audit_publication(score, directory):
             transpositions[chair] = interval
     check_transpositions(score.chairs, transpositions)
 
-    required = {"concert.musicxml", "written.musicxml", "score.mid", "playback.mid"}
-    files = manifest["files_sha256"]
-    require(required <= files.keys(), "Publication lacks a core artifact")
-    for file, digest in files.items():
-        path = (directory / file).resolve()
+    files = _publication_files(directory, manifest, score)
+    expression = None
+    if manifest["format"] == EXPRESSIVE_FORMAT:
+        expression = ExpressionPlan.load(directory / "expression.json")
+        validate_expression(score, expression, replay=True)
         require(
-            path.is_relative_to(directory.resolve()) and path.is_file(),
-            f"Missing publication file {file}",
+            manifest["expression"] == _expression_summary(expression),
+            "Publication expression totals differ",
         )
-        require(_file_hash(path) == digest, f"Publication hash mismatch for {file}")
-    for name in sorted(required):
-        require(name in manifest["audits"], f"Missing audit report for {name}")
+    else:
+        require("expression" not in manifest, "Unexpected expression in baseline publication")
     for written, file in ((False, "concert.musicxml"), (True, "written.musicxml")):
-        audit_musicxml(score, directory / file, written=written, transpositions=transpositions)
+        result = audit_musicxml(
+            score,
+            directory / file,
+            written=written,
+            transpositions=transpositions,
+            expression=expression,
+        )
+        _check_audit_report(manifest, file, result)
     for playback, file in ((False, "score.mid"), (True, "playback.mid")):
-        audit_midi(score, directory / file, playback=playback)
+        result = audit_midi(score, directory / file, playback=playback)
+        _check_audit_report(manifest, file, result)
     if "conductor.pdf" in files:
-        _pdf_check(directory / "conductor.pdf", None, transpositions)
-        for chair in score.chairs:
-            relative = f"parts/{chair.code}.pdf"
-            require(relative in files, f"Publication lacks {relative}")
-            _pdf_check(directory / relative, chair, transpositions)
+        for chair in (None, *score.chairs):
+            name = "conductor.pdf" if chair is None else f"parts/{chair.code}.pdf"
+            pages = _pdf_check(directory / name, chair, transpositions)
+            stored = manifest["audits"][name]
+            require(
+                type(stored.get("pages")) is int and stored["pages"] == pages,
+                f"Wrong stored PDF count for {name}",
+            )
+            log = f"sources/{Path(name).with_suffix('.log').as_posix()}"
+            if log in files:
+                details = (directory / log).read_text(encoding="utf-8")
+                warnings = re.findall(r"^.*\bwarning:.*$", details, re.MULTILINE | re.IGNORECASE)
+                require(
+                    stored.get("warnings") == warnings, f"Stored PDF warnings differ for {name}"
+                )
     for chair in score.chairs:
         relative = f"parts/{chair.code}.musicxml"
         if relative in files:
-            audit_musicxml(
+            result = audit_musicxml(
                 score,
                 directory / relative,
                 written=True,
                 chair=chair,
                 transpositions=transpositions,
+                expression=expression,
             )
+            _check_audit_report(manifest, relative, result)
     return manifest

@@ -9,6 +9,8 @@ from itertools import pairwise
 from math import isclose, isfinite
 
 from orchestra.parts import PERC
+from symphony.expression import validate_expression
+from symphony.expression.plan import LEVELS, WEDGES
 from symphony.score import PPQ
 
 from ._audit import compare, require
@@ -146,6 +148,9 @@ class _PartReader:
         self.pending = {}
         self.ledger = Counter()
         self.tempo = {}
+        self.dynamics = Counter()
+        self.hairpins = Counter()
+        self.pending_wedges = {}
         self.rest_runs = {}
         self.empty = set()
         self.start = Fraction(0)
@@ -184,6 +189,7 @@ class _PartReader:
         self.segments += 1
 
     def _tempo(self, elem, cursor, context):
+        require(elem.get("dynamics") is None, f"Unexpected playback dynamics in {context}")
         rate = elem.get("tempo")
         if rate is None:
             return
@@ -195,6 +201,51 @@ class _PartReader:
             f"Invalid tempo in {context}",
         )
         self.tempo[position] = rate
+
+    def _direction(self, elem, cursor, length, context):
+        require(elem.find("sound") is None, f"Unsupported direction sound in {context}")
+        editorial = [
+            item
+            for group in elem.findall("direction-type")
+            for item in group
+            if item.tag in ("dynamics", "wedge")
+        ]
+        if not editorial:
+            return
+        require(self.state.divisions > 0, f"Missing divisions in {context}")
+        tick = cursor + Fraction(elem.findtext("offset", "0")) / self.state.divisions
+        require(
+            0 <= tick < length
+            and elem.get("placement") == "below"
+            and elem.findtext("staff", "1") == "1"
+            and elem.find("voice") is None,
+            f"Wrong expressive direction position in {context}",
+        )
+        position = self.start + tick
+        for item in editorial:
+            if item.tag == "dynamics":
+                require(
+                    len(item) == 1 and item[0].tag in LEVELS and item.get("enclosure") == "bracket",
+                    f"Malformed editorial dynamic in {context}",
+                )
+                self.dynamics[position, item[0].tag] += 1
+            else:
+                marker = item.get("number", "1")
+                kind = item.get("type")
+                if kind in WEDGES:
+                    require(
+                        marker not in self.pending_wedges,
+                        f"Overlapping editorial wedges in {context}",
+                    )
+                    self.pending_wedges[marker] = position, kind
+                else:
+                    require(
+                        kind == "stop" and marker in self.pending_wedges,
+                        f"Unexpected editorial wedge stop in {context}",
+                    )
+                    start, direction = self.pending_wedges.pop(marker)
+                    require(start < position, f"Non-monotonic editorial wedge in {context}")
+                    self.hairpins[start, position, direction] += 1
 
     def measure(self, measure, index, length):
         context = f"{self.code} measure {measure.get('number')}"
@@ -216,7 +267,7 @@ class _PartReader:
             elif elem.tag == "sound":
                 self._tempo(elem, cursor, context)
             elif elem.tag == "direction":
-                require(elem.find("sound") is None, f"Unsupported direction sound in {context}")
+                self._direction(elem, cursor, length, context)
             elif elem.tag == "barline":
                 final_barline |= elem.findtext("bar-style") == "light-heavy"
             elif elem.tag == "backup":
@@ -230,6 +281,9 @@ class _PartReader:
             else:
                 require(elem.tag == "note", f"Unexpected {elem.tag} in {context}")
                 require(elem.find("grace") is None, f"Unexpected grace in {context}")
+                require(
+                    elem.find("notations/dynamics") is None, f"Unexpected note dynamic in {context}"
+                )
                 require(elem.findtext("staff", "1") == "1", f"Wrong staff in {context}")
                 require(self.state.divisions > 0, f"Missing divisions in {context}")
                 duration = _read_duration(elem, self.state.divisions, context)
@@ -372,6 +426,7 @@ def _check_part(part, reader, score, chair, written, overrides, activity):
         require(reader.state.interval == transposition_fields, f"Wrong transposition in {context}")
         require(final == (i == len(measures) - 1), f"Wrong final barline in {context}")
     require(not reader.pending, f"Unclosed ties in {reader.code}")
+    require(not reader.pending_wedges, f"Unclosed editorial wedges in {reader.code}")
     require(
         reader.empty == set(range(len(measures))) - activity,
         f"Wrong empty measures in {reader.code}",
@@ -392,7 +447,7 @@ def _check_part(part, reader, score, chair, written, overrides, activity):
             )
 
 
-def audit_musicxml(score, path, *, written=False, chair=None, transpositions=None):
+def audit_musicxml(score, path, *, written=False, chair=None, transpositions=None, expression=None):
     """Audit the reopened score without consulting the writer's tokens or XML helpers."""
     check_transpositions(score.chairs, transpositions)
     chairs = score.chairs or (None,)
@@ -400,12 +455,23 @@ def audit_musicxml(score, path, *, written=False, chair=None, transpositions=Non
         require(chair in chairs, f"Unknown player {chair}")
         chairs = (chair,)
     expected, activity = _expected_ledgers(score, chairs, written, transpositions)
+    if expression is not None:
+        validate_expression(score, expression)
+    dynamics, hairpins = {}, {}
+    if expression is not None:
+        for mark in expression.dynamics:
+            dynamics.setdefault(mark.chair, Counter())[Fraction(mark.tick, PPQ), mark.level] += 1
+        for mark in expression.hairpins:
+            hairpins.setdefault(mark.chair, Counter())[
+                Fraction(mark.start, PPQ), Fraction(mark.stop, PPQ), mark.direction
+            ] += 1
     expected_tempo = {
         Fraction(start, PPQ): 60 * (stop - start) / (PPQ * (b - a))
         for (start, a), (stop, b) in pairwise(score.clock)
     }
     roster = {}
     parts = notes = segments = multirests = 0
+    dynamics_count = hairpins_count = 0
     concert = False
     with open(path, "rb") as stream:
         parse = ET.iterparse(stream, events=("start", "end"))
@@ -434,6 +500,16 @@ def audit_musicxml(score, path, *, written=False, chair=None, transpositions=Non
                 reader = _PartReader(code, roster[code])
                 _check_part(elem, reader, score, chair, written, transpositions, activity[code])
                 compare(reader.ledger, expected[code], f"MusicXML written attacks in {code}")
+                compare(
+                    reader.dynamics,
+                    dynamics.get(code, Counter()),
+                    f"MusicXML editorial dynamics in {code}",
+                )
+                compare(
+                    reader.hairpins,
+                    hairpins.get(code, Counter()),
+                    f"MusicXML editorial wedges in {code}",
+                )
                 wanted = expected_tempo if parts == 0 else {}
                 require(
                     reader.tempo.keys() == wanted.keys(), f"Wrong tempo anchor locations in {code}"
@@ -449,10 +525,12 @@ def audit_musicxml(score, path, *, written=False, chair=None, transpositions=Non
                 notes += reader.ledger.total()
                 segments += reader.segments
                 multirests += len(reader.rest_runs)
+                dynamics_count += reader.dynamics.total()
+                hairpins_count += reader.hairpins.total()
                 root.remove(elem)
     require(parts == len(chairs), "Missing MusicXML parts")
     require(concert == (not written), "Wrong concert-score flag")
-    return {
+    report = {
         "attacks": notes,
         "parts": parts,
         "measures": len(score.bars),
@@ -460,3 +538,6 @@ def audit_musicxml(score, path, *, written=False, chair=None, transpositions=Non
         "tempo_changes": len(expected_tempo),
         "multiple_rests": multirests,
     }
+    if expression is not None:
+        report.update(editorial_dynamics=dynamics_count, editorial_hairpins=hairpins_count)
+    return report

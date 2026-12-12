@@ -10,6 +10,7 @@ from orchestra.parts import PERC
 
 from ._files import output_file
 from .clefs import clef_changes
+from .expressive import expression_events, lily_commands, lily_voice
 from .pitch import (
     NATURALS,
     STEPS,
@@ -197,7 +198,7 @@ def _voice(layout, chair, voice, voices, interval, runs, clefs):
     )
 
 
-def _staff(layout, chair, interval, solo, runs):
+def _staff(layout, chair, interval, solo, runs, expression):
     drum = chair is not None and chair.section == PERC
     context = "DrumStaff" if drum else "Staff"
     labels = ""
@@ -213,6 +214,8 @@ def _staff(layout, chair, interval, solo, runs):
     body = "\n    ".join(
         _voice(layout, chair, voice, voices, interval, runs, clefs) for voice in voices
     )
+    if expression:
+        body += "\n    " + lily_voice(part_id(chair), layout.score.bars[-1].stop, expression)
     return (
         rf'\new {context} = "{part_id(chair)}" \with {{'
         + "\n    "
@@ -281,17 +284,28 @@ def source(
     rehearsal_interval=16,
     condense=True,
     prefer_turns=True,
+    expression=None,
 ):
     """Create one complete LilyPond file including notes, layout, and running heads."""
     solo = chair is not None
     chairs = (chair,) if solo else layout.chairs
+    annotations = expression_events(layout.score, expression)
+    annotated = any(part_id(chair) in annotations for chair in chairs)
+    commands = lily_commands() if annotated else ""
     tempos = visible_tempos(layout.score)
     marks = rehearsal_marks(layout, rehearsal_interval)
     runs = rest_runs(layout, chair, set(marks) | set(tempos)) if solo else {}
     groups = []
     for _, family in groupby(chairs, key=lambda member: member.part.family if member else ""):
         staves = [
-            _staff(layout, member, transposition(member, solo, transpositions), solo, runs)
+            _staff(
+                layout,
+                member,
+                transposition(member, solo, transpositions),
+                solo,
+                runs,
+                annotations.get(part_id(member), ()),
+            )
             for member in family
         ]
         if len(staves) == 1:
@@ -306,6 +320,11 @@ def source(
     running_role = role[:33] + "…" if len(role) > 34 else role
     header_subtitle = rf"subtitle = \markup {{ {_quoted(subtitle)} }}" if subtitle else ""
     header_composer = rf"composer = {_quoted(composer)}" if composer else ""
+    editorial = (
+        '\n  subsubtitle = \\markup \\small \\italic "Editorial dynamics and hairpins"'
+        if annotated
+        else ""
+    )
     remove = r"\RemoveEmptyStaves" if not solo and condense else ""
     page_turns = prefer_turns and solo and runs and len(layout.score.bars) >= 60
     page_breaker = "page-breaking = #ly:page-turn-breaking" if page_turns else ""
@@ -315,7 +334,7 @@ def source(
     return rf'''\version "2.25.12"
 \language "nederlands"
 
-#(set-global-staff-size {size:.2f})
+{commands}#(set-global-staff-size {size:.2f})
 #(set-default-paper-size "{"a4" if solo else "a3"}")
 
 \paper {{
@@ -348,7 +367,7 @@ def source(
 
 \header {{
   title = \markup {{ \fontsize #3 \bold {_quoted(title)} }}
-  {header_subtitle}
+  {header_subtitle}{editorial}
   instrument = \markup {{ \smallCaps {_quoted(role)} }}
   {header_composer}
   pdfsubject = {_quoted(pdf_subject(chair, transpositions))}
