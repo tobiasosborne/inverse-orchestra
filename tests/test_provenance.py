@@ -167,3 +167,21 @@ def test_cache_refuses_same_audio_from_another_producer_or_without_provenance(tm
     np.savez_compressed(new_path, values=[42], audio_sha256=first_key.audio_sha256)
     with pytest.raises(ValueError, match="Cache provenance does not match"):
         second.load(second_key)
+
+
+def test_cache_checks_payload_as_well_as_recording_and_producer(tmp_path):
+    audio = make_file(tmp_path, "audio.wav")
+    source = make_file(tmp_path, "source.py")
+    cache = AudioCache(tmp_path, "observations", source=[source], weights=[], schema="v1")
+    key = cache.key(audio)
+    path = cache.store(key, {"spectrum": np.arange(12)})
+    assert cache.load(key)["spectrum"].shape == (12,)
+    with np.load(path) as f:
+        arrays = dict(f)
+    arrays["spectrum"] = arrays["spectrum"].reshape(3, 4)
+    np.savez_compressed(path, **arrays)
+    with pytest.raises(ValueError, match="contents changed"):
+        cache.load(key)
+    source.write_text("changed")
+    with pytest.raises(ValueError, match="Producer changed"):
+        cache.key(audio)

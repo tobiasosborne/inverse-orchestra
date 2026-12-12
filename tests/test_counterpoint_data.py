@@ -25,3 +25,21 @@ def test_padding_requires_an_unexplained_entrance():
     assert not padding(d)
     d["repair"][:] = 0
     assert not padding(d)
+
+
+def test_missing_edge_or_wrong_digest_rejected():
+    from scripts.counterpoint_data import unpack
+
+    main = {
+        "env": np.ones(50),
+        "repair": np.array([0.4]),
+        "meta": np.array([[0.4]]),
+        "sha256": "key",
+    }
+    with pytest.raises(ValueError, match="Wrong audio"):
+        unpack(main, "different")
+    with pytest.raises(ValueError, match="edge"):
+        unpack(main, "key")
+    complete = {**main, "edge_meta": np.ones((2, 12))}
+    data, edge = unpack(complete, "key")
+    assert set(data) == set(main) and edge["meta"].shape == (2, 12)

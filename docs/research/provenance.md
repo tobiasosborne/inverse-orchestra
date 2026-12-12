@@ -53,7 +53,9 @@ if arrays is None:
     cache.store(key, arrays)
 ```
 
-The cache streams the audio hash once per key and reuses the source and weight bundle digest. Its NPZ also contains the key, so a cache entry copied from a different producer or configuration is rejected even when the audio is identical. Cache entries are immutable and can be reopened after a concurrent writer publishes first. Construct a new cache object whenever changing the producer, weights or settings in a process. Scope a run to the files and versions the decoder actually reads.
+The cache streams the audio hash once per key. A versioned bundle includes source, weights, settings, Python and NumPy. It checks the source and weight file identities again on access and refuses to continue when a dependency changes in place. Each NPZ contains the key and an integrity digest over the array names, shapes, types and bytes. This detects a corrupted payload even when the key survives. An independently retained run seal is still needed because someone with write access could replace both the data and the internal digest.
+
+The quartet and orchestral readers take private snapshots when they need to decode the same source several times. The source must retain its digest through extraction before any new features are published. Retain the original recording digest separately from the evidence cache key. Mono recordings supply no additional stereo observations. Recreate cache objects when changing a producer or its settings.
 
 ## Reproduce the section weights
 
