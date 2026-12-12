@@ -22,7 +22,7 @@ def voice_count(d):
     return int(np.clip(np.quantile(occupied[occupied > 0], 0.82, method="higher"), 1, 6))
 
 
-def rank(d, *, limit=5, portfolio=None, share=0.25, repeat_cost=0.65):
+def rank(d, *, limit=5, portfolio=None, share=0.25, repeat_cost=2.4):
     """Choose instrumentation for a set of independently inferred lines.
 
     Conventional string, wind and brass ensembles receive a soft prior.
