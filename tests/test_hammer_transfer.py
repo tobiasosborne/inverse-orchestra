@@ -101,3 +101,23 @@ def test_tuning_intervention_modifies_frequency_without_changing_stretch():
     np.testing.assert_allclose(up[:, 1] / up[:, 0], hz[:, 1] / hz[:, 0])
     assert np.all(up > hz)
     np.testing.assert_array_equal(adjust(hz, 10, 10, 1), hz)
+
+
+def test_confirmation_compares_same_works_and_thresholds(monkeypatch, tmp_path):
+    from scripts import tuning_test as study
+
+    entries = []
+    assert len(study.methods()) == 42
+    for i in ("1", "2"):
+        scores = {method: {"f1": 0.0} for method in study.methods()}
+        for name in study.GROUPS["all-pretrained"]:
+            scores["tuned_" + name]["f1"] = float(i == "1")
+        entries.append({"id": i, "scores": scores})
+    result = study.summarize(entries)["all-pretrained"]
+    assert result["paired"]["delta"] == 0.5
+    assert result["paired"]["wins"] == 1
+    assert result["paired"]["ties"] == 1
+    monkeypatch.setattr(study, "DEST", tmp_path)
+    monkeypatch.setattr(study, "download", lambda *a: pytest.fail("Unexpected label request"))
+    with pytest.raises(FileNotFoundError):
+        study.grade()
