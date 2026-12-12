@@ -84,9 +84,28 @@ def _pdfs(score, stage, presentation, transpositions, workers, timeout, keep_sou
     def build(job):
         chair, relative, lily = job
         pdf, warnings = engrave_file(lily, timeout=timeout)
+        report = {}
+        # A long run of rests can make the requested opening turn impossible.
+        # Retry ordinary spacing on the same ledger without shrinking the music.
+        if chair is not None and any(
+            "first page turn" in w or "over-full page" in w for w in warnings
+        ):
+            report["page_turn_warnings"] = warnings
+            alternate = source(
+                layout,
+                chair=chair,
+                condense=condense,
+                transpositions=transpositions,
+                prefer_turns=False,
+                **presentation,
+            )
+            if alternate != lily.read_text():
+                write_source(lily, alternate)
+                pdf, warnings = engrave_file(lily, timeout=timeout)
+                report["layout"] = "ordinary"
         pages = _pdf_check(pdf, chair, transpositions)
         pdf.replace(stage / relative)
-        return relative.as_posix(), {"pages": pages, "warnings": warnings}
+        return relative.as_posix(), {**report, "pages": pages, "warnings": warnings}
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         reports = dict(pool.map(build, jobs))

@@ -280,6 +280,7 @@ def source(
     transpositions=None,
     rehearsal_interval=16,
     condense=True,
+    prefer_turns=True,
 ):
     """Create one complete LilyPond file including notes, layout, and running heads."""
     solo = chair is not None
@@ -306,7 +307,7 @@ def source(
     header_subtitle = rf"subtitle = \markup {{ {_quoted(subtitle)} }}" if subtitle else ""
     header_composer = rf"composer = {_quoted(composer)}" if composer else ""
     remove = r"\RemoveEmptyStaves" if not solo and condense else ""
-    page_turns = solo and runs and len(layout.score.bars) >= 60
+    page_turns = prefer_turns and solo and runs and len(layout.score.bars) >= 60
     page_breaker = "page-breaking = #ly:page-turn-breaking" if page_turns else ""
     turn_engraver = r"\consists Page_turn_engraver" if page_turns else ""
     rehearsal_font = -1 if solo else 0

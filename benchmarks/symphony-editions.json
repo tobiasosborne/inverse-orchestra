@@ -1,0 +1,56 @@
+{
+  "candidate": "joint",
+  "series": [
+    {
+      "attacks": 17173,
+      "audio": "e30a5bff10d4368224bddadae27857e6c77cc96ad287ec5a8bc14d99fd579a4e",
+      "chairs": 26,
+      "directory": "outer-early",
+      "ledger": "8ec27ccbd87ad5efad05e706a5bcb7e4d9b63d24c3cce5f35a967c541cdc6070",
+      "movement": 1,
+      "performance": 17266,
+      "seal": "3af8e4813d9d9eb5a6e2d5c79371f60f9e7b68c989d5b0db8dce4aedf24c066f"
+    },
+    {
+      "attacks": 8746,
+      "audio": "16f9e387236d87991eef900f444cb7ae5e8d109ef4cc0a5d75c2caefd2558035",
+      "chairs": 21,
+      "directory": "mahler-first",
+      "ledger": "67358988eb276646c22753e8805ac6177a2a00b61828bee99684583c4e4dbcf1",
+      "movement": 2,
+      "performance": 8812,
+      "seal": "75838557f78e2ad1299107eaa2aa83ddd1110908c135af39da310e9aeb83aa54"
+    },
+    {
+      "attacks": 12923,
+      "audio": "c8a67410bf380664b689b1373f0a8275503bc273c8290435ea2ad680e03ffd3e",
+      "chairs": 20,
+      "directory": "outer-early",
+      "ledger": "c55069aeefbea62df6e992061a9401e69c55e8a19dcd25abc2d5475b96c68224",
+      "movement": 3,
+      "performance": 12933,
+      "seal": "3af8e4813d9d9eb5a6e2d5c79371f60f9e7b68c989d5b0db8dce4aedf24c066f"
+    },
+    {
+      "attacks": 953,
+      "audio": "0b43bc92a315478f2abfb0156081abb6107680125a5bdbf9eb166e5956b2a54c",
+      "chairs": 22,
+      "directory": "urlicht-retry",
+      "ledger": "2c2a91611e9b29df0b1e51c45a2e49cbcf4a02512261e5400dfc51251ec629f8",
+      "movement": 4,
+      "performance": 954,
+      "seal": "a65c92651523d39a8360a79a9128c79b56a1ef4cf808c2097c575a2d06a00def"
+    },
+    {
+      "attacks": 16135,
+      "audio": "dc1abdbca544b345633cd3d8fe65b15ceb2635d3b0d525e3d1c009e773558626",
+      "chairs": 24,
+      "directory": "finale-first",
+      "ledger": "2cdb64d3d8041cd8aa7e85dcd28ab0c3a2adbf7b559b9b436ce98109b3f8285d",
+      "movement": 5,
+      "performance": 16250,
+      "seal": "faf5588d3c50f19c7f6dedcccc89d803dd61053303819ec81f2c6cb7729a4817"
+    }
+  ],
+  "version": 1
+}
