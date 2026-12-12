@@ -36,6 +36,7 @@ For the larger orchestral baseline, [section classification](../orchestra/eviden
 
 ### 4. Render and compare
 
+- [The additive library](../inverse/ensemble.py) keeps family profiles, player controls and performed note events separate. [The substitution experiment](player-library.md) tests this boundary.
 - [Instrument templates](../inverse/instruments.py) estimate harmonic envelopes for attack and sustain, conditioned on pitch and velocity.
 - [Waveform reconstruction](../inverse/wave.py) optimizes oscillator controls against samples and several Fourier resolutions. [The mixing desk](../inverse/desk.py) models gain, filtering, dynamics, effects and sends.
 - [Score proposals](../joint/score.py) and [native search](../joint/infer.cpp) compare alternative pitches, times, parts and omissions. [PCM evaluation](../joint/pcm.hpp) tests proposed changes against the waveform.

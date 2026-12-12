@@ -46,9 +46,11 @@ For a real recording, follow the [installation and transcription guide](docs/get
 | [experiments](experiments/) | Synthetic training, calibration, transfer tests and ablations |
 | [benchmarks](benchmarks/) · [scripts](scripts/) · [tests](tests/) | Input manifests, independent graders, reproduction commands and regression tests |
 
-## Next experiment
+## Build the orchestra
 
-Learn reusable instrument models and adapt a small number of parameters to an unfamiliar recording. Fit on one passage and measure whether the adapted player predicts the next passage better than the shared model. See the [milestones and acceptance criteria](docs/roadmap.md).
+Run `make players` for the [eight-player experiment](docs/player-library.md). Estimate the brightness of one violin from a solo, then listen to the change in the ensemble. The notes and the other players stay fixed.
+
+The next test is whether a player model adapted to one passage improves transcription of an unheard passage from a real recording. See the [milestones and acceptance criteria](docs/roadmap.md).
 
 ## Contributing and license
 

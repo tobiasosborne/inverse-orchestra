@@ -10,7 +10,7 @@ Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse a
 - Establish an additive baseline from [harmonic profiles](../inverse/instruments.py). Measure exposure and uncertainty when another player shares a partial. Save shared parameters and recording-specific adjustments separately.
 - Test transposition, unison, silence, crossed voices and repeated attacks using original synthetic signals. A saved state should replay deterministically within a reported tolerance.
 
-**First deliverable.** Render one phrase with interchangeable players and isolate the effect of replacing one performer. Preserve the same written score throughout.
+**Progress.** The [eight-player control](player-library.md) renders a fixed phrase with interchangeable players and verifies exact replay. The remaining work is to estimate uncertain partials in real mixtures and share the player state with the transcription decoders.
 
 ## 2. Test adaptation on unheard music
 
