@@ -76,3 +76,24 @@ def test_held_waveforms_require_whole_panel_seal(tmp_path, monkeypatch):
     f.write_bytes(b"overwritten")
     with pytest.raises(ValueError, match="Changed performance"):
         predict.verify()
+
+
+def test_grade_counts_only_unbroken_links_and_balances_by_work():
+    from scripts.phrase_grade import ARMS, DRAWS, metrics, summarize
+
+    truth = np.zeros((4, len(TIMES)))
+
+    def score(penalty):
+        forecast = np.broadcast_to(
+            truth + np.array([0, 0, 9, 9])[:, None] + penalty, (DRAWS, *truth.shape)
+        )
+        samples = {k: forecast if k != "context" else forecast[:1] for k in ARMS}
+        return metrics(np.array([1, 2, 4, 5]), samples, truth)
+
+    a, b = score(0), score(2)
+    assert a["links"] == 2
+    assert a["scores"]["phrase"]["delta_crps"] == 0
+    assert a["scores"]["phrase"]["iqr"] == 9
+    result = summarize([summarize([a, a, a]), summarize([b])])
+    assert result["scores"]["context"]["crps"] == 5.5
+    assert result["scores"]["phrase"]["crps"] == pytest.approx(5.5)
