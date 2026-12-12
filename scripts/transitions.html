@@ -55,8 +55,12 @@ p{margin:8px 0}[hidden]{display:none!important}
 "use strict";
 const data=@@DATA@@;
 const $=id=>document.getElementById(id), lengthSec=data.seconds;
-const versions=["Piano","Previous","Common","Context"];
-const choices=["","The neural violin you heard before, with its original attack and release.","Every join follows the same shape learned across 883 examples.","The shape depends on the interval, note lengths, gap and neighboring pitches."];
+const versions=data.versions||["Piano","Previous","Common","Context"];
+const choices=data.choices||["","The neural violin you heard before, with its original attack and release.","Every join follows the same shape learned across 883 examples.","The shape depends on the interval, note lengths, gap and neighboring pitches."];
+if(data.versions){
+ const option=document.createElement("option");option.textContent="Blind · Context vs Phrase";
+ $("blind").append(option);
+}
 const spans=[[0,lengthSec],[9.85,13.3],[27.2,30.48],[37.22,40.46]];
 let ctx,decoded,loading,streams=[],mix=[],started=0,at=0,raf,solo=false,blind=false,order=[1,2,3],selected=2,cue=0;
 function choose(i){
@@ -150,7 +154,7 @@ $("solo").onclick=()=>{solo=!solo;choose(selected)};
 $("blind").onchange=()=>{
  const mode=$("blind").selectedIndex;
  if(!mode){reveal();return}
- blind=true;order=mode===2?[2,3]:[1,2,3];
+ blind=true;order=mode===3?[1,3]:mode===2?[2,3]:[1,2,3];
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  selected=0;buttons();
 };
@@ -168,7 +172,28 @@ data.melody.forEach(([p,t,h])=>{
  $("strip").insertBefore(el,$("needle"));
 });
 $("strip").onclick=e=>{const box=$("strip").getBoundingClientRect();move((e.clientX-box.left)*lengthSec/box.width)};
-if(data.study){
+if(data.bach){
+ const d=data.bach;
+ $("metrics").innerHTML='<div class="tools"><strong style="font-size:20px">Bach · Solo violin</strong><select id="measure" aria-label="Measurement"><option value="iqr">Variation at the join</option><option value="crps">Forecast error</option><option value="mae">Single-take error</option><option value="delta_crps">Successive changes</option></select></div><p><small>'+d.joins.toLocaleString("en-US")+' joins · 9 recordings · 3 works · Equal weight per work</small></p><div id="plot"></div><p id="caption"></p><aside>Each take used the annotated pitches and times. The recorded audio was withheld. These measurements do not establish which version sounds best.</aside>';
+ const describe={
+   iqr:"Middle 50% of transition levels in dB. The recordings have greater variation than the original Context model predicts.",
+   crps:"Forecast error in dB across a 120 ms window. Lower is better. Both sets of 12 takes improved on Context for all three works.",
+   mae:"Mean absolute error in dB. A single varied take moves farther from the particular performance in the recording.",
+   delta_crps:"Forecast error in dB for the change between consecutive joins. Linking movements had a small advantage across "+d.links.toLocaleString("en-US")+" pairs."
+ };
+ function chart(metric){
+  $("plot").innerHTML="";
+  const ceiling=metric==="iqr"?7:5, values=["context","independent","phrase"].map(k=>d.scores[k][metric]);
+  if(metric==="iqr")values.push(d.actual_iqr);
+  values.forEach((value,i)=>{
+   const label=i===3?"Recordings":versions[i+1];
+   $("plot").insertAdjacentHTML("beforeend",'<span>'+label+'</span><div class="track"><div class="fill" style="background:var(--chart-'+[1,4,2,3][i]+','+["#5276ae","#b67227","#0a7e6a","#694d88"][i]+');width:'+value*100/ceiling+'%"></div></div><output>'+value.toFixed(3)+'</output>');
+  });
+  $("caption").textContent=describe[metric];
+ }
+ $("measure").onchange=e=>chart(e.target.value);
+ chart("iqr");
+}else if(data.study){
  const d=data.study;
  $("metrics").innerHTML='<h3>Level error around the change of note</h3><small>'+d.count+' transitions · '+d.tracks+' recordings · 0 to 5 dB · Lower is better</small><div id="plot"></div><p>Each recording has equal weight. The model was given note pitches and timing, then compared with the withheld dry violin.</p><aside>These errors measure loudness relative to the surrounding notes. They do not measure perceived realism. The same violinist played every excerpt.</aside>';
  ["original","common","context"].forEach((name,i)=>{

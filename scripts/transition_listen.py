@@ -13,11 +13,11 @@ from .transition_play import DEST
 from .transition_predict import ARMS
 
 
-def media(folder):
+def media(folder, arms=ARMS):
     tracks = []
     with tempfile.TemporaryDirectory() as working:
         length = None
-        for name in ("piano", *(k + "-solo" for k in ARMS)):
+        for name in ("piano", *(k + "-solo" for k in arms)):
             wav = folder / (name + ".wav")
             info = sf.info(wav)
             if info.channels != 2 or info.samplerate != 44100 or length not in (info.frames, None):
@@ -55,6 +55,10 @@ def page(folder, target=None):
     }
     if target and target.exists():
         state["study"] = json.loads(target.read_text())["aggregate"]["all"]
+    generate(folder, state)
+
+
+def generate(folder, state):
     page = Path(__file__).with_name("transitions.html").read_text()
     (folder / "listen.html").write_text(
         page.replace("@@DATA@@", json.dumps(state, separators=(",", ":")))
