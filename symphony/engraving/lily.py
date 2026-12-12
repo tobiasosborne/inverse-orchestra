@@ -106,6 +106,7 @@ def _token(token, interval, bar, hidden, drum):
     chord = token.chord
     if chord is None:
         return ("s" if hidden else "r") + duration
+    detached = token.start == chord.start and all(tone.note.detached for tone in chord.tones)
     pitch = []
     unsupported = []
     for tone in chord.tones:
@@ -116,13 +117,13 @@ def _token(token, interval, bar, hidden, drum):
                 unsupported.append(sounding)
         else:
             name = _pitch(*interval.spell(tone.attack.pitch, bar.fifths, bar.mode))
-        if len(chord.tones) > 1 and token.start == chord.start and tone.note.detached:
+        if not detached and token.start == chord.start and tone.note.detached:
             name += r"-\staccato"
         pitch.append(name)
 
     text = pitch[0] if len(pitch) == 1 else "<" + " ".join(pitch) + ">"
     text += duration
-    if len(pitch) == 1 and token.start == chord.start and chord.tones[0].note.detached:
+    if detached:
         text += "-."
     if token.stop < chord.stop:
         text += "~"
@@ -305,6 +306,10 @@ def source(
     header_subtitle = rf"subtitle = \markup {{ {_quoted(subtitle)} }}" if subtitle else ""
     header_composer = rf"composer = {_quoted(composer)}" if composer else ""
     remove = r"\RemoveEmptyStaves" if not solo and condense else ""
+    page_turns = solo and runs and len(layout.score.bars) >= 60
+    page_breaker = "page-breaking = #ly:page-turn-breaking" if page_turns else ""
+    turn_engraver = r"\consists Page_turn_engraver" if page_turns else ""
+    rehearsal_font = -1 if solo else 0
     size = 20 if solo else max(10.5, min(18, 19.5 * (18 / len(chairs)) ** 0.45))
     return rf'''\version "2.25.12"
 \language "nederlands"
@@ -313,6 +318,7 @@ def source(
 #(set-default-paper-size "{"a4" if solo else "a3"}")
 
 \paper {{
+  {page_breaker}
   top-margin = {14 if solo else 16}\mm
   bottom-margin = {15 if solo else 17}\mm
   left-margin = {16 if solo else 18}\mm
@@ -356,8 +362,8 @@ def source(
    {score_body}
   >>
   \layout {{
-    \context {{ \Staff {remove} \override MultiMeasureRest.expand-limit = #1 }}
-    \context {{ \DrumStaff {remove} \override MultiMeasureRest.expand-limit = #1 }}
+    \context {{ \Staff {remove} {turn_engraver} \override MultiMeasureRest.expand-limit = #1 }}
+    \context {{ \DrumStaff {remove} {turn_engraver} \override MultiMeasureRest.expand-limit = #1 }}
     \context {{
       \Score
       \override BarNumber.break-visibility = ##(#f #f #t)
@@ -366,6 +372,7 @@ def source(
       \override MetronomeMark.font-size = #-1
       \override MetronomeMark.padding = #2.5
       \override RehearsalMark.self-alignment-X = #LEFT
+      \override RehearsalMark.font-size = #{rehearsal_font}
       \override RehearsalMark.padding = #2.5
       \override SpacingSpanner.common-shortest-duration = #(ly:make-moment 1/8)
     }}
