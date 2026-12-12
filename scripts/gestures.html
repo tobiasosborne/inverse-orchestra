@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry · Inside the octet</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:0 auto;color:var(--foreground,#253944);font:14px/1.45 var(--font-sans,system-ui)}
+header,.line,.transport,.choices,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+strong{font:normal 27px Georgia,serif;letter-spacing:-.7px}small,.hint,footer{font-size:12px;opacity:.81}
+button{color:inherit;background:var(--card,#f9fafb);font:inherit;border:1px solid var(--border,#ccd5d8);border-radius:9px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--chart-2,#008879)}
+button[aria-pressed=true],#play{background:var(--primary,#29485c);color:var(--primary-foreground,white);border-color:transparent}
+.transport{margin:12px 0}.transport input{flex:1;min-width:50px}
+output{font:12px var(--font-mono,monospace);font-variant-numeric:tabular-nums}
+input{accent-color:var(--chart-2,#008879);margin:0;cursor:pointer}
+.choices button{flex:1;white-space:nowrap;font-size:13px;font-weight:560}
+#play{min-width:76px}#status{margin:8px 0;min-height:21px;font-size:13px}
+#lanes{margin:12px 0 9px;display:grid;grid-template-columns:112px minmax(0,1fr) 100px 40px;gap:12px;align-items:center}
+#lanes label{font-size:13px}#lanes input{width:100%}#lanes output{text-align:right}
+.track{height:28px;position:relative;background:var(--secondary,#edf1f1);border-radius:5px;overflow:hidden;cursor:pointer}
+.shape{position:absolute;height:100%;width:100%}.needle{position:absolute;top:0;width:2px;height:100%;background:var(--foreground,#122321)}
+#focus button{background:transparent;font-size:12px;border:0;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+#focus{margin-top:5px;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+footer{font-size:11px;margin-top:12px;border-top:1px solid var(--border,#ccd5d8);padding-top:8px}
+a{color:inherit}
+@media(max-width:500px){strong{font-size:23px}button{padding:7px 8px}#lanes{grid-template-columns:85px 1fr 64px 32px;gap:9px 5px}#lanes label,.choices button{font-size:12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}.choices.blind{grid-template-columns:1fr 1fr 1fr}#focus button{padding:5px 2px}.transport{gap:6px}#play{min-width:62px}#clock{font-size:11px}}
+</style>
+<header><div><strong>Night Ferry</strong><br><small>Wind octet · Listening study 02</small></div><button id="blind">Compare blind</button></header>
+<div class="transport"><button id="play">Play</button><input id="seek" type="range" min="0" max="@@DURATION@@" step=".01" value="0" aria-label="Playback position"><output id="clock">0:00 / 0:46</output></div>
+<div class="choices" id="choices"></div>
+<div id="status" role="status"></div>
+<div id="faders">
+<div id="lanes"></div>
+<div class="line"><small>Layer gain in dB. The notes stay fixed.</small><button id="reset">Reset</button></div>
+<div id="focus"><small>Jump to</small><button data-pos="0">The first breath</button><button data-pos="6.8">Oboe entry</button><button data-pos="20.7">Ensemble breath</button></div>
+</div>
+<footer>Original piece and synthesized sounds · Calibration from ChoraleBricks v1.0.1 by Stefan Balke, Axel Berndt and Meinard Müller (<a href="https://doi.org/10.5281/zenodo.15463260">source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Offline MP3 preview.</footer>
+<script>
+"use strict";
+const files=@@MEDIA@@, plots=@@PLOTS@@, duration=@@DURATION@@, $=id=>document.getElementById(id);
+const labels=["With gestures","Original","Delayed","Details only"];
+const descriptions=["Breathing, articulation and movement follow each player’s part.","The first rendition, including its original sustained air noise.","Exactly the same gestures, shifted 430 ms late.","Only the added sounds, amplified by 19 dB."];
+let raf,ctx,ready,buffers=[],voices=[],mix=[],startedAt=0,position=0,selected=0,order=[0,1,2,3],blind=false;
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function draw(){
+ const t=voices.length?Math.min(duration,ctx.currentTime-startedAt):position;
+ if(voices.length && t>=duration){stop();position=0}
+ $("seek").value=t;$("clock").textContent=fmt(t)+" / "+fmt(duration);
+ document.querySelectorAll(".needle").forEach(e=>e.style.left=(100*t/duration)+"%");
+ if(voices.length)raf=requestAnimationFrame(draw);
+}
+function gains(){
+ const mode=order[selected];
+ mix.forEach((g,i)=>{
+  const layer=(i-1)%3,link=(mode===0||mode===3)?i<=3:mode===2&&i>3;
+  const gain=i===0?Number(mode!==3):link?10**(((blind?0:Number($("gain"+layer).value))+(mode===3?19:0))/20):0;
+  g.gain.setTargetAtTime(gain*.76,ctx.currentTime,.009);
+ });
+}
+function options(){
+ $("choices").innerHTML="";$("choices").classList.toggle("blind",blind);
+ order.forEach((type,i)=>{
+  const button=document.createElement("button");button.textContent=blind?"ABC"[i]:labels[type];
+  button.onclick=()=>{selected=i;highlight()};$("choices").append(button);
+ });
+ $("faders").hidden=blind;
+ $("blind").textContent=blind?"Reveal order":"Compare blind";highlight();
+}
+function highlight(){
+ Array.from($("choices").children).forEach((el,i)=>el.setAttribute("aria-pressed",i===selected));
+ $("status").textContent=blind?"Switch between A, B and C. Which sounds most like musicians playing together?":descriptions[order[selected]];
+ gains();
+}
+function stop(){
+ if(voices.length)position=Math.max(0,Math.min(duration,ctx.currentTime-startedAt));
+ cancelAnimationFrame(raf);
+ voices.forEach((v,i)=>{
+  const then=ctx.currentTime, g=mix[i];
+  g.gain.cancelScheduledValues(then);g.gain.setTargetAtTime(0,then,.002);
+  v.onended=()=>{v.disconnect();g.disconnect()};v.stop(then+.017);
+ });
+ voices=[];mix=[];$("play").textContent="Play";
+}
+function start(){
+ if(position>=duration-.01)position=0;
+ const t=ctx.currentTime+.018;startedAt=t-position;
+ for(let i=0;i<7;i++){
+  const src=ctx.createBufferSource(),g=ctx.createGain(),idx=i>3?i-3:i;
+  src.buffer=buffers[idx];g.gain.value=0;src.connect(g).connect(ctx.destination);
+  const offset=position-(i>3 ? .43 : 0);
+  src.start(t+Math.max(0,-offset),Math.max(0,offset));
+  voices.push(src);mix.push(g);
+ }
+ gains();$("play").textContent="Pause";draw();
+}
+async function load(){
+ const decoded=await Promise.all(files.map(async file=>{
+  const raw=atob(file),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  return ctx.decodeAudioData(bytes.buffer);
+ }));
+ if(decoded.some(b=>Math.abs(b.duration-duration)>.12||b.numberOfChannels!==2||b.length!==decoded[0].length))throw new Error("Unaligned preview");
+ buffers=decoded;
+}
+$("play").onclick=async()=>{
+ if(voices.length){stop();return}
+ $("play").disabled=true;$("play").textContent="Loading…";
+ try{
+  if(!ctx)ctx=new AudioContext();
+  await ctx.resume();if(!ready)ready=load();await ready;start();
+ }catch(e){stop();ready=null;$("status").textContent="Audio unavailable. Open the local listening page in a browser. "+e.message}
+ finally{$("play").disabled=false}
+};
+function seek(t){const playing=voices.length>0;stop();position=t;if(playing)start();else draw()}
+$("seek").oninput=e=>seek(Number(e.target.value));
+document.querySelectorAll("#focus button").forEach(b=>b.onclick=()=>seek(Number(b.dataset.pos)));
+$("blind").onclick=()=>{
+ if(!blind){
+  order=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  blind=true;selected=0;options();
+ }else{
+  const reveal=order.map((type,i)=>"ABC"[i]+" = "+labels[type]).join(" · ");
+  selected=order[selected];order=[0,1,2,3];blind=false;options();$("status").textContent=reveal;
+ }
+};
+["Breaths","Articulation","Keys & valves"].forEach((s,i)=>{
+ const values=plots[i], lane=document.createElement("div");lane.className="track";
+ const svg='<svg class="shape" viewBox="0 0 '+values.length+' 30" preserveAspectRatio="none"><path fill="none" stroke="var(--chart-'+[2,1,4][i]+',#278578)" stroke-width="1" d="'+values.map((v,k)=>"M"+k+" "+(15-v)+"v"+(2*v)).join(" ")+'"/></svg>';
+ lane.innerHTML=svg+'<i class="needle"></i>';lane.onclick=e=>{const r=lane.getBoundingClientRect();seek(duration*(e.clientX-r.left)/r.width)};
+ const label=document.createElement("label");label.textContent=s;label.htmlFor="gain"+i;
+ const slider=document.createElement("input");slider.type="range";slider.id="gain"+i;slider.min="-30";slider.max="12";slider.value="0";
+ const out=document.createElement("output");out.textContent="0";
+ slider.oninput=()=>{out.textContent=Number(slider.value)>0?"+"+slider.value:slider.value;gains()};
+ $("lanes").append(label,lane,slider,out);
+});
+$("reset").onclick=()=>document.querySelectorAll("#lanes input").forEach(s=>{s.value=0;s.oninput()});
+options();draw();
+</script>
+</html>

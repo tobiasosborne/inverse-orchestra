@@ -203,7 +203,8 @@ def room(stems, seconds, seed):
     return mix
 
 
-def perform(bank, events, seconds, conduct=None, seed=617, hall=1.55):
+def dry_stems(bank, events, seconds, conduct=None, seed=617):
+    """Freeze the performance before adding optional sounds or applying room response."""
     schedule, horizon = plan(events, seconds, bank["timing"], conduct, seed)
     stems = np.zeros((len(PARTS), round(RATE * horizon)), dtype=np.float32)
     ledger = []
@@ -223,6 +224,11 @@ def perform(bank, events, seconds, conduct=None, seed=617, hall=1.55):
                     "outside": bool(not voice["pitches"][0] <= e["pitch"] <= voice["pitches"][-1]),
                 }
             )
+    return stems, ledger
+
+
+def perform(bank, events, seconds, conduct=None, seed=617, hall=1.55):
+    stems, ledger = dry_stems(bank, events, seconds, conduct, seed)
     wet = room(stems, hall, seed + 200)
     audio = wet * (0.91 / max(abs(wet).max(), 1e-10))
     return audio, ledger

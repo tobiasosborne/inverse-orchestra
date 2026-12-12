@@ -58,3 +58,21 @@ python -m scripts.wind_play --midi local/another.mid --out outputs/octet/another
 ```
 
 The first performance used MIDI SHA-256 `150db56471f58309456df0aa50552375c320ac2fe7836c7e9932456c63864322`. Its WAV SHA-256 was `7bbfc5c223b1046166ef965e604fa8d8f4617fb584025ee2e470259019453c5d`. These identify a particular environment. The isolated replay used `experiments/oboe.py`, `experiments/wind.py`, `experiments/perform.py` and `scripts/wind_play.py` with NumPy, SciPy, SoundFile and Mido.
+
+## Do gestures make the performance more convincing?
+
+The original rendition has air noise during each note. Players also make sounds between notes. A listener described an uncanny quality and suggested the missing breaths and small mechanical sounds. This motivated a new listening experiment. The original waveform remains the control. No listener preference is assumed.
+
+```bash
+python -m scripts.wind_gestures fit
+python -m scripts.wind_gestures render
+python -m scripts.gesture_page
+```
+
+Open `outputs/octet/gestures/listen.html` in a browser. The preview needs FFmpeg at build time and uses synchronized embedded MP3 tracks. The 24-bit WAVs in the same folder are lossless. The player can switch among the first rendition, the new one and a timing control that shifts all the added sounds 430 ms late. **Compare blind** randomizes their order and hides the layer controls. **Details only** plays the additions in isolation with extra gain. Each slider works in dB. The opening, the oboe re-entry near 7.6 s and the ensemble breath around 21.6 s are especially useful for comparison.
+
+The [gesture model](../../experiments/gestures.py) estimates nine broad frequency bands per player from low-tonality frames in the calibration gaps after subtracting a local background estimate. These gaps have no breath labels. Reverberation and key movement may contribute to this estimate. Only spectral proportions, relative level and support counts are retained. The model generates new noise. The timing, attack shapes, breath placement, movement resonances and balances are simulation choices. It models breath opportunities using pauses and the preceding breath-load state. It simulates key or valve contact during some pitch changes and a softer sliding sound for the trombone. Constant microphone hiss and unrelated recording damage stay outside the instrument model.
+
+The [renderer](../../scripts/wind_gestures.py) produced 43 inhalations, 517 articulation sounds and 325 movements. Three independent random streams per chair let us change these additions without changing a note. They pass through the same virtual room and seating as the tonal parts. Combined RMS changed by less than 0.001 dB. The original MIDI, note ledger, wind bank and baseline WAV were checked against the first run. The new air profile SHA-256 is `ff42ad7b23a0f47ab41ceade639eaf14dd0929ded9feb2d667484dee93142df8`. The new performance WAV SHA-256 is `51798d88929b25717a942a544d97a6b7cde56a523c44f344f2fa3e77b8a794bc`.
+
+This is a playback experiment. The transcription objective cannot use these sounds to justify changing the score.
