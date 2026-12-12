@@ -112,3 +112,9 @@ The result lasts 47.07 seconds. All 304 attacks have matching MIDI and printed p
 - The performance WAV SHA-256 is `c5d4b5bc9aeaeda94b38981150bf7f173a0ef5d304cd794b65f5e701ea9c5b95`.
 
 The score, MIDI and lossless performance are under `outputs/duet/night-ferry/`. For a different piece the [player](../../scripts/duet_concert.py) takes `--midi` and `--out`. Use a fixed-tempo concert-pitch MIDI with three named tracks, `Violin`, `Piano RH` and `Piano LH`. The built-in conducting plan is used only for the default piece.
+
+## Meter sensitivity after opening the panel
+
+A seven-speed experiment varied playback pitch and speed together and mapped the resulting beat evidence back to the original time base. Averaging the pulse probabilities gave 3.18% exact written F1 on the now-examined panel. Requiring stronger evidence for a new bar increased that to 8.35% using the original speed alone. It recovered the initial meter in 8 of 24 mixes and no complete bar grid. These are diagnostic variants chosen after observing meter failures. Other exploratory combinations of speed pooling, downbeat cost, tempo smoothing and beat unit traded off accuracy across the development and test materials. None has an independent test.
+
+Run `python -m scripts.duet_tempo` and `python -m scripts.duet_tempo_check` after grading for the two fixed diagnostic comparisons. They write to `outputs/duet/tempo-review/` and leave both seals intact.

@@ -82,3 +82,11 @@ The sealed first run used `c6e4f3b`. These SHA-256 digests identify the run, inc
 | Development predictions | `775f24b461551f201995ecc7303a798a237ca63295e830d036af47ec5c26ffcf` |
 | Test predictions | `5e46e1c60678bcee3278edd18c1870819c15eb22d871d8127b2633d411340702` |
 | Test results | `8cf52980940e5bf5102121413b66df67195172e9170500e486d9347471fdd73a` |
+
+## Development follow-up on tuning ambiguity
+
+After grading, a [review script](../../scripts/quartet_review.py) compares two interpretations of the same sounding frequencies when the global tuning estimate is at least 32 cents from the assigned pitches. It uses a broad concert-A prior and a penalty for accidentals in the key signature. It never uses the reference to generate an alternative. The decision rule was motivated by the observed K. 590 failure. It can prefer an incorrect easier key on a genuinely remote-key performance.
+
+On the now-examined panel it suggested a shift on exactly the ten K. 590 clips. Holding timing and player identity fixed, lowering the written pitches one semitone raised their mean written F1 from 0.31% to 54.11%. It suggested no changes on the 39 earlier validation clips. These are development results. No first prediction was changed. Independently, 64 of 82 test excerpts had a close rival pulse path near double or half the primary scale. These warnings included 25 of the 29 factor-of-two errors and many false alarms. They are unsuitable for automatic correction.
+
+After grading, run `python -m scripts.quartet_review` and `python -m scripts.quartet_review --dev`. See `outputs/clock/review/` for the alternative scores and both diagnostics.
