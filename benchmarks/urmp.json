@@ -1,0 +1,1304 @@
+{
+  "dataset": "URMP",
+  "source": "https://labsites.rochester.edu/air/projects/URMP.html",
+  "repository": "Eredis02/URMP",
+  "revision": "58177a0f0f816e621b3d5d304c5fd1a03c035a86",
+  "entries": [
+    {
+      "id": "01",
+      "work": "Jupiter",
+      "instruments": [
+        "vn",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "01_Jupiter_vn_vc/AuMix_01_Jupiter_vn_vc.wav",
+          "bytes": 9023456,
+          "sha256": "7c996b978c75c8761ea51e45be897cecc45619a1c2832653c9aa7db0720ae59b"
+        },
+        {
+          "path": "01_Jupiter_vn_vc/Sco_01_Jupiter_vn_vc.mid",
+          "bytes": 1463,
+          "git_blob": "a492c614bde13abc9b2e8309dcd521849c0b2a7b"
+        },
+        {
+          "path": "01_Jupiter_vn_vc/Notes_1_vn_01_Jupiter.txt",
+          "bytes": 2108,
+          "git_blob": "5c21e4b4c607a64039c3d7a5ca5f9504bd2277c2"
+        },
+        {
+          "path": "01_Jupiter_vn_vc/Notes_2_vc_01_Jupiter.txt",
+          "bytes": 1238,
+          "git_blob": "de4b5c6e66ce3376151649528ee70ca3646bced9"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "work": "Sonata",
+      "instruments": [
+        "vn",
+        "vn"
+      ],
+      "files": [
+        {
+          "path": "02_Sonata_vn_vn/AuMix_02_Sonata_vn_vn.wav",
+          "bytes": 6630668,
+          "sha256": "85d4ecf6ceb4196e413d0bde959eeb58eea770bebcee81d04e70883993c96748"
+        },
+        {
+          "path": "02_Sonata_vn_vn/Sco_02_Sonata_vn_vn.mid",
+          "bytes": 1324,
+          "git_blob": "11289a8a2368bf6204667736d8ffbb8b94604a79"
+        },
+        {
+          "path": "02_Sonata_vn_vn/Notes_1_vn_02_Sonata.txt",
+          "bytes": 1873,
+          "git_blob": "6f1348ae64d21dd241e63f384305232f9c187d79"
+        },
+        {
+          "path": "02_Sonata_vn_vn/Notes_2_vn_02_Sonata.txt",
+          "bytes": 1144,
+          "git_blob": "87a59baa55335ebb065c09fd5702066ddf1cb727"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "work": "Dance",
+      "instruments": [
+        "fl",
+        "cl"
+      ],
+      "files": [
+        {
+          "path": "03_Dance_fl_cl/AuMix_03_Dance_fl_cl.wav",
+          "bytes": 13982012,
+          "sha256": "c8fb8103ae03d9a05511ef71efa6d4d158e57034f34014108b450358e85c91ab"
+        },
+        {
+          "path": "03_Dance_fl_cl/Sco_03_Dance_fl_cl.mid",
+          "bytes": 4519,
+          "git_blob": "c4633c208d4309b2c9020e0970476e1ac5590fb8"
+        },
+        {
+          "path": "03_Dance_fl_cl/Notes_1_fl_03_Dance.txt",
+          "bytes": 5863,
+          "git_blob": "901ea1edaed77003ae0cfe127a2122159e274e58"
+        },
+        {
+          "path": "03_Dance_fl_cl/Notes_2_cl_03_Dance.txt",
+          "bytes": 4447,
+          "git_blob": "e5be27395ae9c5b2138ca38b2c21e783503ad7e2"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "work": "Allegro",
+      "instruments": [
+        "fl",
+        "fl"
+      ],
+      "files": [
+        {
+          "path": "04_Allegro_fl_fl/AuMix_04_Allegro_fl_fl.wav",
+          "bytes": 22630652,
+          "sha256": "9b27481348fabc0e149a5e5d7dbfb5ea12e31c92b9a73b8dbe731f8d3ffc2236"
+        },
+        {
+          "path": "04_Allegro_fl_fl/Sco_04_Allegro_fl_fl.mid",
+          "bytes": 10354,
+          "git_blob": "e659f3147be4129b2caf9d303e52f30adb6f7765"
+        },
+        {
+          "path": "04_Allegro_fl_fl/Notes_1_fl_04_Allegro.txt",
+          "bytes": 18197,
+          "git_blob": "daf8ac61467e03a530fc1475c11f3d1bdb985502"
+        },
+        {
+          "path": "04_Allegro_fl_fl/Notes_2_fl_04_Allegro.txt",
+          "bytes": 9689,
+          "git_blob": "5ceeb40f177dbcd13f70b90afd136213584fd539"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "work": "Entertainer",
+      "instruments": [
+        "tpt",
+        "tpt"
+      ],
+      "files": [
+        {
+          "path": "05_Entertainer_tpt_tpt/AuMix_05_Entertainer_tpt_tpt.wav",
+          "bytes": 12540572,
+          "sha256": "43eaad01d55ece2b5da17b21fb3c744340a4c52fa83a251b54bb4ec8cbf79297"
+        },
+        {
+          "path": "05_Entertainer_tpt_tpt/Sco_05_Entertainer_tpt_tpt.mid",
+          "bytes": 4446,
+          "git_blob": "230cf41f1773fda3e63bef5d549877590316ad9a"
+        },
+        {
+          "path": "05_Entertainer_tpt_tpt/Notes_1_tpt_05_Entertainer.txt",
+          "bytes": 5912,
+          "git_blob": "74e0a6a1e021dcfb76743cd6a5edb3ce48d1b33e"
+        },
+        {
+          "path": "05_Entertainer_tpt_tpt/Notes_2_tpt_05_Entertainer.txt",
+          "bytes": 4905,
+          "git_blob": "b93ad734b9b578789b425641d4795a5be0ffb0c8"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "work": "GString",
+      "instruments": [
+        "tpt",
+        "tbn"
+      ],
+      "files": [
+        {
+          "path": "07_GString_tpt_tbn/AuMix_07_GString_tpt_tbn.wav",
+          "bytes": 38842046,
+          "sha256": "fb6154aba70a7fecf8954c49cf807a0578cf8a775b6525ff71853058f11621a0"
+        },
+        {
+          "path": "07_GString_tpt_tbn/Sco_07_GString_tpt_tbn.mid",
+          "bytes": 5209,
+          "git_blob": "816c0c2551e8cc23d2cfc421543e12c0286f08a3"
+        },
+        {
+          "path": "07_GString_tpt_tbn/Notes_1_tpt_07_GString.txt",
+          "bytes": 6718,
+          "git_blob": "cb2d477f9887227e77c530b3a75b2ee55ff5dcbf"
+        },
+        {
+          "path": "07_GString_tpt_tbn/Notes_2_tbn_07_GString.txt",
+          "bytes": 6684,
+          "git_blob": "a2509970dde0ecc07a2161a8d82a827ce18b556b"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "work": "Spring",
+      "instruments": [
+        "fl",
+        "vn"
+      ],
+      "files": [
+        {
+          "path": "08_Spring_fl_vn/AuMix_08_Spring_fl_vn.wav",
+          "bytes": 5045084,
+          "sha256": "71fbf6e35fd27d0bb9c51519e51189440df9a3bd9a02b5b7a83bc62ba030c3b4"
+        },
+        {
+          "path": "08_Spring_fl_vn/Sco_08_Spring_fl_vn.mid",
+          "bytes": 1930,
+          "git_blob": "37b963e1b5ac4530770786695fe780ace63441cc"
+        },
+        {
+          "path": "08_Spring_fl_vn/Notes_1_fl_08_Spring.txt",
+          "bytes": 2501,
+          "git_blob": "a39f21c644c414e77f17f45c0cc9c96e439f4990"
+        },
+        {
+          "path": "08_Spring_fl_vn/Notes_2_vn_08_Spring.txt",
+          "bytes": 2134,
+          "git_blob": "536494ae0fb70b4f5c9ba76ce21defa641d5d2c3"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "work": "Jesus",
+      "instruments": [
+        "tpt",
+        "vn"
+      ],
+      "files": [
+        {
+          "path": "09_Jesus_tpt_vn/AuMix_09_Jesus_tpt_vn.wav",
+          "bytes": 28636652,
+          "sha256": "8894739866432fa2369a3edc988c9baedc28aee333c979676e7779a47d885439"
+        },
+        {
+          "path": "09_Jesus_tpt_vn/Sco_09_Jesus_tpt_vn.mid",
+          "bytes": 6415,
+          "git_blob": "bc26df375cf9a04a626a8eb94396e1bccda151f9"
+        },
+        {
+          "path": "09_Jesus_tpt_vn/Notes_1_tpt_09_Jesus.txt",
+          "bytes": 5125,
+          "git_blob": "0a883c288d8ef0e930d9087fdacb64ae1bfd2c8b"
+        },
+        {
+          "path": "09_Jesus_tpt_vn/Notes_2_vn_09_Jesus.txt",
+          "bytes": 11312,
+          "git_blob": "d01988a15efa83cf65dc6d3102da8e1592949c85"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "work": "Maria",
+      "instruments": [
+        "ob",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "11_Maria_ob_vc/AuMix_11_Maria_ob_vc.wav",
+          "bytes": 15005435,
+          "sha256": "965d81c53372b00c71b35297ea109266aab728c8127c1b38e9f0c46385e2b4ef"
+        },
+        {
+          "path": "11_Maria_ob_vc/Sco_11_Maria_ob_vc.mid",
+          "bytes": 4356,
+          "git_blob": "2479861c85ff522ac4b00986d664d9fe36b97ab5"
+        },
+        {
+          "path": "11_Maria_ob_vc/Notes_1_ob_11_Maria.txt",
+          "bytes": 2547,
+          "git_blob": "124d0e7c35f22588338e37c629db80508612494a"
+        },
+        {
+          "path": "11_Maria_ob_vc/Notes_2_vc_11_Maria.txt",
+          "bytes": 8242,
+          "git_blob": "fae80cc59d282c35627f63c4b4d8c1d690a6e3e4"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "work": "Spring",
+      "instruments": [
+        "vn",
+        "vn",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "12_Spring_vn_vn_vc/AuMix_12_Spring_vn_vn_vc.wav",
+          "bytes": 18854078,
+          "sha256": "28043b76f28ab8170c9a5971ff2a86db43e8b37317d79365a8f846336dc5ee2e"
+        },
+        {
+          "path": "12_Spring_vn_vn_vc/Sco_12_Spring_vn_vn_vc.mid",
+          "bytes": 9562,
+          "git_blob": "7a2ead042c69600095dbe74c09d87db7053e28dd"
+        },
+        {
+          "path": "12_Spring_vn_vn_vc/Notes_1_vn_12_Spring.txt",
+          "bytes": 10002,
+          "git_blob": "bc8cad3fe7c1272a7f023cc1768fa431ec968992"
+        },
+        {
+          "path": "12_Spring_vn_vn_vc/Notes_2_vn_12_Spring.txt",
+          "bytes": 7816,
+          "git_blob": "6e1cb29ccde224f2b9615a1b7a68f53dc149856e"
+        },
+        {
+          "path": "12_Spring_vn_vn_vc/Notes_3_vc_12_Spring.txt",
+          "bytes": 6279,
+          "git_blob": "3e0b2536e661c7ae58888d90f2ea7bcd1c64b0b7"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "work": "Hark",
+      "instruments": [
+        "vn",
+        "vn",
+        "va"
+      ],
+      "files": [
+        {
+          "path": "13_Hark_vn_vn_va/AuMix_13_Hark_vn_vn_va.wav",
+          "bytes": 6726764,
+          "sha256": "8b33b30b433c9e5494f30f565e8f8369b30d613c482ddf8d5b26cdd86af479a0"
+        },
+        {
+          "path": "13_Hark_vn_vn_va/Sco_13_Hark_vn_vn_va.mid",
+          "bytes": 2184,
+          "git_blob": "fdc32b4ca4eb0bdc018840ba313b685dfa120c58"
+        },
+        {
+          "path": "13_Hark_vn_vn_va/Notes_1_vn_13_Hark.txt",
+          "bytes": 1734,
+          "git_blob": "ec93bf4f3b7a1259978a2ef63da5ebef3759649f"
+        },
+        {
+          "path": "13_Hark_vn_vn_va/Notes_2_vn_13_Hark.txt",
+          "bytes": 1665,
+          "git_blob": "4059d85ba9244220eac9d4cdd42a41c21a1eac92"
+        },
+        {
+          "path": "13_Hark_vn_vn_va/Notes_3_va_13_Hark.txt",
+          "bytes": 1597,
+          "git_blob": "1c4a1854911711c56b3ad5373f6cd41a08ecdc72"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "work": "Waltz",
+      "instruments": [
+        "fl",
+        "fl",
+        "cl"
+      ],
+      "files": [
+        {
+          "path": "14_Waltz_fl_fl_cl/AuMix_14_Waltz_fl_fl_cl.wav",
+          "bytes": 13362194,
+          "sha256": "6086574552170865093bd48445cce2d96cab582de2a44a82ff9872856af47336"
+        },
+        {
+          "path": "14_Waltz_fl_fl_cl/Sco_14_Waltz_fl_fl_cl.mid",
+          "bytes": 7495,
+          "git_blob": "eb6c9d2cef7ec49a93dc37900a00b0fb3a51bca5"
+        },
+        {
+          "path": "14_Waltz_fl_fl_cl/Notes_1_fl_14_Waltz.txt",
+          "bytes": 6785,
+          "git_blob": "80e93c8cdace93c4e52eebad9b831a0266d61201"
+        },
+        {
+          "path": "14_Waltz_fl_fl_cl/Notes_2_fl_14_Waltz.txt",
+          "bytes": 4927,
+          "git_blob": "d052a9081e4933aab63ed1956f0a9db5a1bdbcf8"
+        },
+        {
+          "path": "14_Waltz_fl_fl_cl/Notes_3_cl_14_Waltz.txt",
+          "bytes": 6272,
+          "git_blob": "9f376d5438ed0580f15a832f49daf9c53939a293"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "work": "Surprise",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "tbn"
+      ],
+      "files": [
+        {
+          "path": "15_Surprise_tpt_tpt_tbn/AuMix_15_Surprise_tpt_tpt_tbn.wav",
+          "bytes": 7639676,
+          "sha256": "fc03fb491c2d47358ed5ebe3c8c5f7a229e84766d58c1624403c717f7912cbde"
+        },
+        {
+          "path": "15_Surprise_tpt_tpt_tbn/Sco_15_Surprise_tpt_tpt_tbn.mid",
+          "bytes": 3018,
+          "git_blob": "a8350a2150eda2b07e2a5f52fb98294969bcd38c"
+        },
+        {
+          "path": "15_Surprise_tpt_tpt_tbn/Notes_1_tpt_15_Surprise.txt",
+          "bytes": 2792,
+          "git_blob": "8dc442e5a5f489a3b255522ed91e146ed089a667"
+        },
+        {
+          "path": "15_Surprise_tpt_tpt_tbn/Notes_2_tpt_15_Surprise.txt",
+          "bytes": 2355,
+          "git_blob": "7bf46630ed697c3461ff0ea6113caa3cbced6b4f"
+        },
+        {
+          "path": "15_Surprise_tpt_tpt_tbn/Notes_3_tpt_15_Surprise.txt",
+          "bytes": 1491,
+          "git_blob": "b1dda03e4704f8ce0129debf609e11c0957c08b2"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "work": "Nocturne",
+      "instruments": [
+        "vn",
+        "fl",
+        "cl"
+      ],
+      "files": [
+        {
+          "path": "17_Nocturne_vn_fl_cl/AuMix_17_Nocturne_vn_fl_cl.wav",
+          "bytes": 13770602,
+          "sha256": "aac1a4896260425c40605ca18a24a3342ba2a05af12891afeb7ae973d6b83cbc"
+        },
+        {
+          "path": "17_Nocturne_vn_fl_cl/Sco_17_Nocturne_vn_fl_cl.mid",
+          "bytes": 3355,
+          "git_blob": "5f1795796f5095660e710d950ce4575bfd736843"
+        },
+        {
+          "path": "17_Nocturne_vn_fl_cl/Notes_1_vn_17_Nocturne.txt",
+          "bytes": 3161,
+          "git_blob": "3e0f37efb3793522719fe21e9fa847712f271db8"
+        },
+        {
+          "path": "17_Nocturne_vn_fl_cl/Notes_2_fl_17_Nocturne.txt",
+          "bytes": 2473,
+          "git_blob": "e2191e32fb4e4fc80be688aa37df8db9442231d3"
+        },
+        {
+          "path": "17_Nocturne_vn_fl_cl/Notes_3_cl_17_Nocturne.txt",
+          "bytes": 2154,
+          "git_blob": "c9f2ef6a86c4ba77518eb5c24afff5a78b240a2a"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "work": "Nocturne",
+      "instruments": [
+        "vn",
+        "fl",
+        "tpt"
+      ],
+      "files": [
+        {
+          "path": "18_Nocturne_vn_fl_tpt/AuMix_18_Nocturne_vn_fl_tpt.wav",
+          "bytes": 13770602,
+          "sha256": "78140828b7610f8f096a90cfdbf24a71f44e99f9dd06b7f518a57a1091ce5943"
+        },
+        {
+          "path": "18_Nocturne_vn_fl_tpt/Sco_18_Nocturne_vn_fl_tpt.mid",
+          "bytes": 3347,
+          "git_blob": "50d3f3404b21414355acb13aa18c3fde5c1cdb23"
+        },
+        {
+          "path": "18_Nocturne_vn_fl_tpt/Notes_1_vn_18_Nocturne.txt",
+          "bytes": 3115,
+          "git_blob": "e5f46324aa5c72b46b0765d7a7c73a8363348202"
+        },
+        {
+          "path": "18_Nocturne_vn_fl_tpt/Notes_2_fl_18_Nocturne.txt",
+          "bytes": 2473,
+          "git_blob": "e2191e32fb4e4fc80be688aa37df8db9442231d3"
+        },
+        {
+          "path": "18_Nocturne_vn_fl_tpt/Notes_3_tpt_18_Nocturne.txt",
+          "bytes": 2154,
+          "git_blob": "332bf73852abb393fc66c1903ffac74acdfca441"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "work": "Pavane",
+      "instruments": [
+        "cl",
+        "vn",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "19_Pavane_cl_vn_vc/AuMix_19_Pavane_cl_vn_vc.wav",
+          "bytes": 19204829,
+          "sha256": "3d4c76fd98ad3a826bb6e85e05513f06c7bdf310653aef33fa219f9ed44f04dd"
+        },
+        {
+          "path": "19_Pavane_cl_vn_vc/Sco_19_Pavane_cl_vn_vc.mid",
+          "bytes": 6480,
+          "git_blob": "78889677b66b00364e6b5b79bb6fcde0e9b897a5"
+        },
+        {
+          "path": "19_Pavane_cl_vn_vc/Notes_1_cl_19_Pavane.txt",
+          "bytes": 4888,
+          "git_blob": "9195d575f9db8df91f478933195a59853ec2cb92"
+        },
+        {
+          "path": "19_Pavane_cl_vn_vc/Notes_2_vn_19_Pavane.txt",
+          "bytes": 4922,
+          "git_blob": "c33de95dbcb5fd9f46688eaf2b5b1e1022dee804"
+        },
+        {
+          "path": "19_Pavane_cl_vn_vc/Notes_3_vc_19_Pavane.txt",
+          "bytes": 5589,
+          "git_blob": "a9a41b63d25d79beb7fc01aa47ca3eaeddfad41d"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "work": "Pavane",
+      "instruments": [
+        "tpt",
+        "vn",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "20_Pavane_tpt_vn_vc/AuMix_20_Pavane_tpt_vn_vc.wav",
+          "bytes": 19204829,
+          "sha256": "03d85c297c991f90b7441fa2b7400f05a6e2799e6d2c8dda6ee6afa0cf47a793"
+        },
+        {
+          "path": "20_Pavane_tpt_vn_vc/Sco_20_Pavane_tpt_vn_vc.mid",
+          "bytes": 6471,
+          "git_blob": "49f3b6f637bf5eeb7a05c7bff524bd643a1c5485"
+        },
+        {
+          "path": "20_Pavane_tpt_vn_vc/Notes_1_tpt_20_Pavane.txt",
+          "bytes": 4958,
+          "git_blob": "26ed45c6384b87286e556989cc40b09da24f181e"
+        },
+        {
+          "path": "20_Pavane_tpt_vn_vc/Notes_2_vn_20_Pavane.txt",
+          "bytes": 4922,
+          "git_blob": "c33de95dbcb5fd9f46688eaf2b5b1e1022dee804"
+        },
+        {
+          "path": "20_Pavane_tpt_vn_vc/Notes_3_vc_20_Pavane.txt",
+          "bytes": 5589,
+          "git_blob": "a9a41b63d25d79beb7fc01aa47ca3eaeddfad41d"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "work": "Rejouissance",
+      "instruments": [
+        "cl",
+        "tbn",
+        "tba"
+      ],
+      "files": [
+        {
+          "path": "21_Rejouissance_cl_tbn_tba/AuMix_21_Rejouissance_cl_tbn_tba.wav",
+          "bytes": 10916549,
+          "sha256": "f65c1b652e9ba5587c2fa557191484b5be8b5117c6cbe56c95a019628bc69620"
+        },
+        {
+          "path": "21_Rejouissance_cl_tbn_tba/Sco_21_Rejouissance_cl_tbn_tba.mid",
+          "bytes": 6081,
+          "git_blob": "7a30ffc62e569bb10b90ba95b95508fe60411b92"
+        },
+        {
+          "path": "21_Rejouissance_cl_tbn_tba/Notes_1_cl_21_Rejouissance.txt",
+          "bytes": 5215,
+          "git_blob": "48478f9f59f8bc2813a6632b1a09effa27bf118b"
+        },
+        {
+          "path": "21_Rejouissance_cl_tbn_tba/Notes_2_tbn_21_Rejouissance.txt",
+          "bytes": 4948,
+          "git_blob": "d9fefd6d5923fe3d04c3ac01b1093588a5d31853"
+        },
+        {
+          "path": "21_Rejouissance_cl_tbn_tba/Notes_3_tba_21_Rejouissance.txt",
+          "bytes": 4638,
+          "git_blob": "12e2f571e56549a96feb5f434da047fecb8be03c"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "work": "Pirates",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "24_Pirates_vn_vn_va_vc/AuMix_24_Pirates_vn_vn_va_vc.wav",
+          "bytes": 7173611,
+          "sha256": "fd58df23df5c5c796f4ed8d8241bfaf787f14eb1d7e8edfc8dc29a0e2a71dcfe"
+        },
+        {
+          "path": "24_Pirates_vn_vn_va_vc/Sco_24_Pirates_vn_vn_va_vc.mid",
+          "bytes": 5098,
+          "git_blob": "0d525106c0be144ecd3870e62037e8b09e209fd4"
+        },
+        {
+          "path": "24_Pirates_vn_vn_va_vc/Notes_1_vn_24_Pirates.txt",
+          "bytes": 3023,
+          "git_blob": "be8dd79b71d272bc8c1f03e1dbecce9bc4c411a8"
+        },
+        {
+          "path": "24_Pirates_vn_vn_va_vc/Notes_2_vn_24_Pirates.txt",
+          "bytes": 1991,
+          "git_blob": "c07f84f13d367358e00d126dca47a0606c925f20"
+        },
+        {
+          "path": "24_Pirates_vn_vn_va_vc/Notes_3_va_24_Pirates.txt",
+          "bytes": 3085,
+          "git_blob": "232620c1aff2d2b28c1cffca75d697965edc1cb2"
+        },
+        {
+          "path": "24_Pirates_vn_vn_va_vc/Notes_4_vc_24_Pirates.txt",
+          "bytes": 4062,
+          "git_blob": "d580233a9b9f27240f591f950e6f9b8279f031f8"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "work": "King",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "26_King_vn_vn_va_vc/AuMix_26_King_vn_vn_va_vc.wav",
+          "bytes": 12266699,
+          "sha256": "bcad8f0c7c330496625dc81294702dd60ca82938b7774fc1d325065b050eaaf5"
+        },
+        {
+          "path": "26_King_vn_vn_va_vc/Sco_26_King_vn_vn_va_vc.mid",
+          "bytes": 7527,
+          "git_blob": "40746827b544cd7f8f48e543f3270fbbba34f6a1"
+        },
+        {
+          "path": "26_King_vn_vn_va_vc/Notes_1_vn_26_King.txt",
+          "bytes": 5241,
+          "git_blob": "8042480786d4960abe145852ea4e4c43224d2997"
+        },
+        {
+          "path": "26_King_vn_vn_va_vc/Notes_2_vn_26_King.txt",
+          "bytes": 4824,
+          "git_blob": "fe3237a3a84ee9073aa21acb21f03f740f9a16af"
+        },
+        {
+          "path": "26_King_vn_vn_va_vc/Notes_3_va_26_King.txt",
+          "bytes": 4962,
+          "git_blob": "4e176e23039f05cdc8530c978bee9d908523baca"
+        },
+        {
+          "path": "26_King_vn_vn_va_vc/Notes_4_vc_26_King.txt",
+          "bytes": 3297,
+          "git_blob": "c1d433865b67a4fc07b2cb914b8f7f4ccc57488c"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "work": "Fugue",
+      "instruments": [
+        "fl",
+        "ob",
+        "cl",
+        "bn"
+      ],
+      "files": [
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/AuMix_28_Fugue_fl_ob_cl_bn.wav",
+          "bytes": 25138757,
+          "sha256": "6ed0e536afe4a9a0c67bec43b52a8f2060f92ba1f2b7f5625c91d81e2d543079"
+        },
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/Sco_28_Fugue_fl_ob_cl_bn.mid",
+          "bytes": 8397,
+          "git_blob": "dbb376cc29c1410736f14072148d3063fc3dd63d"
+        },
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/Notes_1_fl_28_Fugue.txt",
+          "bytes": 5771,
+          "git_blob": "ac03e0e2ee5c246bd6caab0aabbe61b57b8c70e6"
+        },
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/Notes_2_ob_28_Fugue.txt",
+          "bytes": 5936,
+          "git_blob": "a77ffe2e0892b1b115f3deb4763ed5bfff4c0668"
+        },
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/Notes_3_cl_28_Fugue.txt",
+          "bytes": 5063,
+          "git_blob": "31b7840729ee93e87acbe56c855bef62f4aefd0f"
+        },
+        {
+          "path": "28_Fugue_fl_ob_cl_bn/Notes_4_bn_28_Fugue.txt",
+          "bytes": 4356,
+          "git_blob": "d92e31839119a67641f8a60c5ccc8bbb774c27e9"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "work": "Fugue",
+      "instruments": [
+        "fl",
+        "fl",
+        "ob",
+        "cl"
+      ],
+      "files": [
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/AuMix_29_Fugue_fl_fl_ob_cl.wav",
+          "bytes": 24768788,
+          "sha256": "518cca771aabcd34b8229914bf97d21d38e6189b0ceb888353436c8394a4cffa"
+        },
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/Sco_29_Fugue_fl_fl_ob_cl.mid",
+          "bytes": 8412,
+          "git_blob": "aeda0cce2ad996e41ae544dfafc1f236317064de"
+        },
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/Notes_1_fl_29_Fugue.txt",
+          "bytes": 5614,
+          "git_blob": "4b88b75446edbd3d1219f9a842a7b7806b3beabe"
+        },
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/Notes_2_fl_29_Fugue.txt",
+          "bytes": 5973,
+          "git_blob": "971c6d61d0f2e288d3c528b6d53c8b71a2bbc75c"
+        },
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/Notes_3_ob_29_Fugue.txt",
+          "bytes": 5011,
+          "git_blob": "50cf2f11a7ef0668cf962e74f81e3920e8e84f13"
+        },
+        {
+          "path": "29_Fugue_fl_fl_ob_cl/Notes_4_cl_29_Fugue.txt",
+          "bytes": 4353,
+          "git_blob": "f600d4c8f794724444ea27d38eaccf1bff669325"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "work": "Slavonic",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "hn",
+        "tbn"
+      ],
+      "files": [
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/AuMix_31_Slavonic_tpt_tpt_hn_tbn.wav",
+          "bytes": 11776610,
+          "sha256": "83557e4f2ff4ac8d1c433f0343f2fad04a372a4820df7e6caaadf9bcf41fedca"
+        },
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/Sco_31_Slavonic_tpt_tpt_hn_tbn.mid",
+          "bytes": 9710,
+          "git_blob": "d6c6e71ef11c2b478db42136ee591d8881f0bd69"
+        },
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/Notes_1_tpt_31_Slavonic.txt",
+          "bytes": 6228,
+          "git_blob": "6007309c6611fea040b014418986d1bb4c7161a2"
+        },
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/Notes_2_tpt_31_Slavonic.txt",
+          "bytes": 5660,
+          "git_blob": "351c30851d399bd6f141cfd3a8ab8c9b63f4501b"
+        },
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/Notes_3_hn_31_Slavonic.txt",
+          "bytes": 5591,
+          "git_blob": "9f4c6f942b4dff3ffecae2156b999f925e5ee585"
+        },
+        {
+          "path": "31_Slavonic_tpt_tpt_hn_tbn/Notes_4_tbn_31_Slavonic.txt",
+          "bytes": 4931,
+          "git_blob": "7a9a8635fe422c21b259972c8ed0ab90bb6f51a5"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "work": "Fugue",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "32_Fugue_vn_vn_va_vc/AuMix_32_Fugue_vn_vn_va_vc.wav",
+          "bytes": 25004222,
+          "sha256": "0c789768bc6bb20ad369d5663195078129ca24e24d915adadb6aecc43689afc4"
+        },
+        {
+          "path": "32_Fugue_vn_vn_va_vc/Sco_32_Fugue_vn_vn_va_vc.mid",
+          "bytes": 8371,
+          "git_blob": "d8f470b8fb6fac90ed287da09b6418bed1cd1eea"
+        },
+        {
+          "path": "32_Fugue_vn_vn_va_vc/Notes_1_vn_32_Fugue.txt",
+          "bytes": 5727,
+          "git_blob": "7449f739bdf51bc90fd399fd194c271c9ca2113a"
+        },
+        {
+          "path": "32_Fugue_vn_vn_va_vc/Notes_2_vn_32_Fugue.txt",
+          "bytes": 5934,
+          "git_blob": "f4965cbc6bf1762b86ee9011ab3eb6de8b49f090"
+        },
+        {
+          "path": "32_Fugue_vn_vn_va_vc/Notes_3_va_32_Fugue.txt",
+          "bytes": 5039,
+          "git_blob": "838dc8583ed7bdc78be89d26d9dc1a69e64ec4c1"
+        },
+        {
+          "path": "32_Fugue_vn_vn_va_vc/Notes_4_vc_32_Fugue.txt",
+          "bytes": 4286,
+          "git_blob": "207c0a60ad641218861c71b0c96bfbe7b99a02ae"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "work": "Elise",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "hn",
+        "tbn"
+      ],
+      "files": [
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/AuMix_33_Elise_tpt_tpt_hn_tbn.wav",
+          "bytes": 6870908,
+          "sha256": "9070dff1cc44d9b57345d96ba3233b68a353d2641a96aca0db7ea43d130bf0e7"
+        },
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/Sco_33_Elise_tpt_tpt_hn_tbn.mid",
+          "bytes": 2597,
+          "git_blob": "fe60f609633afdbf4b6dbb341475c0d702a227db"
+        },
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/Notes_1_tpt_33_Elise.txt",
+          "bytes": 1569,
+          "git_blob": "a3de43decedace209758122ee4fc6bb9ab837303"
+        },
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/Notes_2_tpt_33_Elise.txt",
+          "bytes": 1828,
+          "git_blob": "217817fb7e8a8a8a059e2a192c9a51fd397e11c0"
+        },
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/Notes_3_hn_33_Elise.txt",
+          "bytes": 825,
+          "git_blob": "604c7beea83412e1232169b90b7b339b4509ae20"
+        },
+        {
+          "path": "33_Elise_tpt_tpt_hn_tbn/Notes_4_tbn_33_Elise.txt",
+          "bytes": 1531,
+          "git_blob": "08654c95f49c6ed5e26d9f7afe1adf699ebda09c"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "work": "Fugue",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "hn",
+        "tbn"
+      ],
+      "files": [
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/AuMix_34_Fugue_tpt_tpt_hn_tbn.wav",
+          "bytes": 25081100,
+          "sha256": "231d2d19eeabc36d54e8a4ade33839780d3387d17def61784d9ef65cf9c34679"
+        },
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/Sco_34_Fugue_tpt_tpt_hn_tbn.mid",
+          "bytes": 8322,
+          "git_blob": "fe963b6af6cedb9e915e3a9258d85716424bae36"
+        },
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/Notes_1_tpt_34_Fugue.txt",
+          "bytes": 5775,
+          "git_blob": "c4f4a670a90f419f0d56f01a14c676e8b292dc1d"
+        },
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/Notes_2_tpt_34_Fugue.txt",
+          "bytes": 5959,
+          "git_blob": "11a87b646954238dcfcb9aaf7623a6e1e3f9f778"
+        },
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/Notes_3_hn_34_Fugue.txt",
+          "bytes": 5086,
+          "git_blob": "2ef2564d1d9c252cefd4d344deb5c27fe6a1b1cb"
+        },
+        {
+          "path": "34_Fugue_tpt_tpt_hn_tbn/Notes_4_tbn_34_Fugue.txt",
+          "bytes": 4395,
+          "git_blob": "dfb26a7850b9d4bd81fef7c6ab680030a5c42531"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "work": "Rondeau",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "db"
+      ],
+      "files": [
+        {
+          "path": "35_Rondeau_vn_vn_va_db/AuMix_35_Rondeau_vn_vn_va_db.wav",
+          "bytes": 18460085,
+          "sha256": "f717578250b89dd99508d38183a9a249e38f9e81a91663a78db3ac844dc52ec6"
+        },
+        {
+          "path": "35_Rondeau_vn_vn_va_db/Sco_35_Rondeau_vn_vn_va_db.mid",
+          "bytes": 9978,
+          "git_blob": "1f1e04bf5b8474d2c9faecff28325a4667bb41cc"
+        },
+        {
+          "path": "35_Rondeau_vn_vn_va_db/Notes_1_vn_35_Rondeau.txt",
+          "bytes": 11070,
+          "git_blob": "2e0abb89a25ef86997c4cc75846700142b667aa1"
+        },
+        {
+          "path": "35_Rondeau_vn_vn_va_db/Notes_2_vn_35_Rondeau.txt",
+          "bytes": 5041,
+          "git_blob": "2923c9cf9db05a5fd5f51649f13acd61417c4ccc"
+        },
+        {
+          "path": "35_Rondeau_vn_vn_va_db/Notes_3_va_35_Rondeau.txt",
+          "bytes": 4995,
+          "git_blob": "b3549c7ff473ee2dea954d4664d60f9e0a6472f1"
+        },
+        {
+          "path": "35_Rondeau_vn_vn_va_db/Notes_4_db_35_Rondeau.txt",
+          "bytes": 3705,
+          "git_blob": "64f1f46ec7a9f3f206cf93a516522503f4caede2"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "work": "Rondeau",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/AuMix_36_Rondeau_vn_vn_va_vc.wav",
+          "bytes": 18460085,
+          "sha256": "c6927400692558e623a8b23216f5d44281b7f3bff9fa2d1c3470dbf02f9c202f"
+        },
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/Sco_36_Rondeau_vn_vn_va_vc.mid",
+          "bytes": 9978,
+          "git_blob": "1f1e04bf5b8474d2c9faecff28325a4667bb41cc"
+        },
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/Notes_1_vn_36_Rondeau.txt",
+          "bytes": 11070,
+          "git_blob": "2e0abb89a25ef86997c4cc75846700142b667aa1"
+        },
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/Notes_2_vn_36_Rondeau.txt",
+          "bytes": 5041,
+          "git_blob": "2923c9cf9db05a5fd5f51649f13acd61417c4ccc"
+        },
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/Notes_3_va_36_Rondeau.txt",
+          "bytes": 4995,
+          "git_blob": "b3549c7ff473ee2dea954d4664d60f9e0a6472f1"
+        },
+        {
+          "path": "36_Rondeau_vn_vn_va_vc/Notes_4_vc_36_Rondeau.txt",
+          "bytes": 3727,
+          "git_blob": "8f00a6b91447e41fc0515f7b169732a202787e15"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "work": "Rondeau",
+      "instruments": [
+        "fl",
+        "vn",
+        "va",
+        "cl"
+      ],
+      "files": [
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/AuMix_37_Rondeau_fl_vn_va_cl.wav",
+          "bytes": 18460085,
+          "sha256": "f1f753c5e1cd613e2991bdb10dd90ba553430457dd5807a60415f6feebccb13d"
+        },
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/Sco_37_Rondeau_fl_vn_va_cl.mid",
+          "bytes": 9961,
+          "git_blob": "031c62e64aedacb0262bcadf1e6ba2ef782319bc"
+        },
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/Notes_1_fl_37_Rondeau.txt",
+          "bytes": 11212,
+          "git_blob": "1e6669964526acc77c404566907efdd72d8ad43b"
+        },
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/Notes_2_vn_37_Rondeau.txt",
+          "bytes": 5041,
+          "git_blob": "2923c9cf9db05a5fd5f51649f13acd61417c4ccc"
+        },
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/Notes_3_va_37_Rondeau.txt",
+          "bytes": 4995,
+          "git_blob": "b3549c7ff473ee2dea954d4664d60f9e0a6472f1"
+        },
+        {
+          "path": "37_Rondeau_fl_vn_va_cl/Notes_4_cl_37_Rondeau.txt",
+          "bytes": 3749,
+          "git_blob": "d8e875b473d5dbb86a8bdce1a9a7d7f23979bf59"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "work": "Jerusalem",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "vc",
+        "db"
+      ],
+      "files": [
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/AuMix_38_Jerusalem_vn_vn_va_vc_db.wav",
+          "bytes": 17153180,
+          "sha256": "d1305ff2edd174ed4c40800cb984632799addb438c43933f506d87697cfc1491"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Sco_38_Jerusalem_vn_vn_va_vc_db.mid",
+          "bytes": 7324,
+          "git_blob": "b4f2f4c65e7d19beb7e9e63ed79163c10a36e575"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Notes_1_vn_38_Jerusalem.txt",
+          "bytes": 3950,
+          "git_blob": "29d650dbfd623de28fdf3ced3fe317af51687b41"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Notes_2_vn_38_Jerusalem.txt",
+          "bytes": 4134,
+          "git_blob": "e8ef20fe8a9dbcbe786b4766e371ca0d8970db89"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Notes_3_va_38_Jerusalem.txt",
+          "bytes": 3861,
+          "git_blob": "54b79f9c49343c22fca64b65d2e643a2ef6861d5"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Notes_4_vc_38_Jerusalem.txt",
+          "bytes": 3233,
+          "git_blob": "00589073aef77f268d3104ebb49363db8655faea"
+        },
+        {
+          "path": "38_Jerusalem_vn_vn_va_vc_db/Notes_5_db_38_Jerusalem.txt",
+          "bytes": 2727,
+          "git_blob": "0636c41313d608abc41b50751dafc6b899b54619"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "work": "Miserere",
+      "instruments": [
+        "fl",
+        "fl",
+        "ob",
+        "cl",
+        "bn"
+      ],
+      "files": [
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/AuMix_40_Miserere_fl_fl_ob_cl_bn.wav",
+          "bytes": 5751389,
+          "sha256": "2aa7f296bfb93975b1e8dab351373d32391987e7879b18f64876701de0bdcd2f"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Sco_40_Miserere_fl_fl_ob_cl_bn.mid",
+          "bytes": 1830,
+          "git_blob": "653c0b5296bc2c46d2c1777534f197166e55f7cc"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Notes_1_fl_40_Miserere.txt",
+          "bytes": 705,
+          "git_blob": "5d065a21650a744819b924e1775810fba423389e"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Notes_2_fl_40_Miserere.txt",
+          "bytes": 751,
+          "git_blob": "26364655993198ce2ca6c437935596b2e3c85904"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Notes_3_ob_40_Miserere.txt",
+          "bytes": 772,
+          "git_blob": "d2e1a46d46ab5343ecc639084dce9e87690a838b"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Notes_4_cl_40_Miserere.txt",
+          "bytes": 772,
+          "git_blob": "18bb8ef7fda940db903378f60b3b295e7e3c5562"
+        },
+        {
+          "path": "40_Miserere_fl_fl_ob_cl_bn/Notes_5_bn_40_Miserere.txt",
+          "bytes": 659,
+          "git_blob": "5af4317fd97e465d2d7783539f052b2cb3267bf2"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "work": "Arioso",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "hn",
+        "tbn",
+        "tba"
+      ],
+      "files": [
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/AuMix_42_Arioso_tpt_tpt_hn_tbn_tba.wav",
+          "bytes": 36723131,
+          "sha256": "666db6de31c4402d6b5661c07b4768528e25ca32becd75a236a10700c3729ed5"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Sco_42_Arioso_tpt_tpt_hn_tbn_tba.mid",
+          "bytes": 11400,
+          "git_blob": "6973065bdd351280e25a5f4152257f732f0dc068"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Notes_1_tpt_42_Arioso.txt",
+          "bytes": 8343,
+          "git_blob": "c6573b04548bd1ec2f214dd7368f49820a3399ee"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Notes_2_tpt_42_Arioso.txt",
+          "bytes": 4897,
+          "git_blob": "b07fd191d78df0875fbab23dac3c719626e2d950"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Notes_3_hn_42_Arioso.txt",
+          "bytes": 5371,
+          "git_blob": "9c8114f1e9507fc17059bf73900dbf62959dde2b"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Notes_4_tbn_42_Arioso.txt",
+          "bytes": 4726,
+          "git_blob": "bd94a7558f87d7cb139c4c42855d20dff1d0c7dd"
+        },
+        {
+          "path": "42_Arioso_tpt_tpt_hn_tbn_tba/Notes_5_tba_42_Arioso.txt",
+          "bytes": 4018,
+          "git_blob": "4a1d99f6d9affab155541567e2589b58a5ba0d16"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "work": "Chorale",
+      "instruments": [
+        "tpt",
+        "tpt",
+        "hn",
+        "tbn",
+        "tba"
+      ],
+      "files": [
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/AuMix_43_Chorale_tpt_tpt_hn_tbn_tba.wav",
+          "bytes": 7697333,
+          "sha256": "391b8c67c867e9a4ab22f1eec10ba0228dc912a659d04a1f998f83ece0124a50"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Sco_43_Chorale_tpt_tpt_hn_tbn_tba.mid",
+          "bytes": 5001,
+          "git_blob": "ed90a5e3254a5423ebc0d6b5c95cb86c43066148"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Notes_1_tpt_43_Chorale.txt",
+          "bytes": 2655,
+          "git_blob": "4fc8f8c52f351981e66663411229dbf6a7af3b6f"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Notes_2_tpt_43_Chorale.txt",
+          "bytes": 2723,
+          "git_blob": "0ee0ab2c28bed5c774f3ca6dfdec490f6afbaef4"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Notes_3_hn_43_Chorale.txt",
+          "bytes": 2769,
+          "git_blob": "91cb756ed85e85c62f928c70cd21d08cffb951f0"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Notes_4_tbn_43_Chorale.txt",
+          "bytes": 1633,
+          "git_blob": "b9d88265c98fc28cc838afc2aa1a74db467b3567"
+        },
+        {
+          "path": "43_Chorale_tpt_tpt_hn_tbn_tba/Notes_5_tba_43_Chorale.txt",
+          "bytes": 1597,
+          "git_blob": "51a4741e0766eaee1649a90f4e90bc16fa48e460"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "work": "K515",
+      "instruments": [
+        "vn",
+        "vn",
+        "va",
+        "va",
+        "vc"
+      ],
+      "files": [
+        {
+          "path": "44_K515_vn_vn_va_va_vc/AuMix_44_K515_vn_vn_va_va_vc.wav",
+          "bytes": 32432444,
+          "sha256": "f34884aaf903e63b173bec47760c69aa1aca88716f511e2afb3c0ee1ad5f9130"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Sco_44_K515_vn_vn_va_va_vc.mid",
+          "bytes": 24161,
+          "git_blob": "2d5f044b71c95e9cc9fed9a439aa569d6e99b2c5"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Notes_1_vn_44_K515.txt",
+          "bytes": 14591,
+          "git_blob": "deae32f2e153741d4f606695d1e0c41fd9ea6c10"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Notes_2_vn_44_K515.txt",
+          "bytes": 10612,
+          "git_blob": "a9279fc0a7bab0a6ca04076fb5b74f98cce333a6"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Notes_3_va_44_K515.txt",
+          "bytes": 10950,
+          "git_blob": "525a4c075703e6bc2b1a2473062127ef33d28e48"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Notes_4_va_44_K515.txt",
+          "bytes": 12156,
+          "git_blob": "3f25e57995c1b9588f1739adb82f5807014b0a02"
+        },
+        {
+          "path": "44_K515_vn_vn_va_va_vc/Notes_5_vc_44_K515.txt",
+          "bytes": 8335,
+          "git_blob": "249c64fd1d6148a2bd39f6b3c970677496071b6f"
+        }
+      ]
+    }
+  ]
+}
