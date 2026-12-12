@@ -32,4 +32,4 @@ To use locally fitted harmonic envelopes from [inverse.instruments](../inverse/i
 python -m scripts.players --profiles runs/inverse/instruments.npz -o outputs/players-fitted
 ```
 
-The target and the estimate use the same synthesizer with known timing and phase. There is only one unknown parameter. This is a positive control for the software. The [real-recording experiment](roadmap.md#2-test-adaptation-on-unheard-music) must still demonstrate that adaptation improves transcription of a different passage.
+The target and the estimate use the same synthesizer with known timing and phase. There is only one unknown parameter. This is a positive control for the software. The [quartet trial](research/adaptation.md) found better harmonic predictions but no improvement in written transcription. The [oboe study](research/oboe.md) separates transferable harmonic shape from performance-specific reconstruction.

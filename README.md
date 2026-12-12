@@ -52,6 +52,8 @@ Run `make players` for the [eight-player experiment](docs/player-library.md). Es
 
 On [eleven previously unseen quartet movements](docs/research/adaptation.md), recording-specific profiles predicted harmonic levels more accurately. They failed to improve written staff assignment. See the [milestones and acceptance criteria](docs/roadmap.md).
 
+Try the [oboe listening test](docs/research/oboe.md) to hear how a player learned on other music compares with fitting individual harmonics to the performance. The same CPU experiment holds out pitches, dynamics, registers and key signatures.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.
