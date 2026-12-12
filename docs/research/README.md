@@ -17,5 +17,6 @@ These are historical observations from local runs. Measurements describe the cod
 | [Night Ferry](night-ferry.md) | Can the same instruments play an entirely new piece? | Eight models frozen before composition played all 517 attacks of an original miniature without access to the recordings. |
 | [Quartet clocks](quartet-clock.md) | Can competing pulse paths survive new repertoire? | The primary system improved on seven of eight works. Global pitch and duration errors still defeated entire movements. |
 | [Violin and piano](duet.md) | Can source separation recover both instruments at unisons? | Fusing two acoustic views raised player-aware onset F1 on all eight excerpts. Notation still failed. |
+| [Violin follow-up](bow.md) | How much can a player carry over to new music? | Spectral prediction benefited from measured movement. The autonomous performance uses a learned response and a library of relative gestures. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.

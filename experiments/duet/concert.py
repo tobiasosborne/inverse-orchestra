@@ -100,7 +100,7 @@ def room(stems, rt, seed):
     return direct
 
 
-def perform(bank, rows, step, plan=None, seed=SEED):
+def dry(bank, rows, step, plan=None, seed=SEED):
     rng = np.random.default_rng(seed)
     when, attacks, end = timing(rows, step, bank["timing"], plan, rng)
     stems = np.zeros((3, round((when[end] + 2.7) * RATE)), np.float32)
@@ -151,5 +151,10 @@ def perform(bank, rows, step, plan=None, seed=SEED):
                     "observed": bool(p in voice["anchors"]),
                 }
             )
+    return stems, trace
+
+
+def perform(bank, rows, step, plan=None, seed=SEED):
+    stems, trace = dry(bank, rows, step, plan, seed)
     x = room(stems, 1.52, seed + 7)
     return x * (0.89 / max(1e-8, abs(x).max())), trace

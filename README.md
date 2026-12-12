@@ -60,6 +60,8 @@ Try the [oboe listening test](docs/research/oboe.md) to hear how a player learne
 
 The [violin and piano arrangement](docs/research/duet.md#from-one-mixed-recording-to-a-new-duet) learns the two player profiles from a single mixed WAV after automatic separation and transcription. It uses no source audio at playback.
 
+[The violin follow-up](docs/research/bow.md) compares that first player with a neural instrument trained on individual bow strokes. The piano, hall and note timings stay fixed.
+
 ## Contributing and license
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before publishing experiments. Original project code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). Recordings, source scores, pretrained weights, sound banks and fonts stay outside Git. See [external resources](docs/resources.md) for attribution and acquisition.
