@@ -1,0 +1,35 @@
+{
+  "bank_seal": "dfeb910934a332b781753856bd40256e687cddbc264cd9c8701128b3a73ddc0f",
+  "controls": {
+    "calibrated": 0.25,
+    "smooth": 0.45,
+    "width": 6.0
+  },
+  "decoder": {
+    "attack": 4.0,
+    "change": 6.0,
+    "cut": 0.12,
+    "minimum": 3,
+    "off": 0.75,
+    "release": 4.0,
+    "width": 5
+  },
+  "fits": {
+    "a": "71a8d815cebf2887504918192fc8766a67d1bf688b9b76073b19ffe1fba782a2",
+    "b": "a6101dce6926e87fb4413478cdc67d4c1053182bcd8142cd376564b4494a3884",
+    "c": "bcb6be084ab0f645da3c441678d1d0be270465fcfa0a2ef879ad1a305cbfe026",
+    "cold": "27300cf4979180c450bed3161e14bfda660c3a986fa61a08dc88b0b50b33bc90",
+    "noctc": "33824b4a31096e40b2a30af66a161f001751a7434612a35ba8cf6947e037c687",
+    "nopiano": "e31d2eb11970ae85fdfa7b4179ca463adf53fd1137807bf8cc4e3d3aeb354323"
+  },
+  "learning_seal": "5baaa91ed2611c936e344b188d7f416a3fffbb9c012927f8924b6fd631f09e70",
+  "model": "c97be7217725451b643f57048612ffdacd4427bf4b6f99e6ba08fb9003b5e030",
+  "seals": {
+    "a": "7790a1afb9d8d48712c39c40701acbb6cf5da827fc1520e92eab19c76f508d76",
+    "b": "fb59805d6c9a6e4c8a11f868e4d227333e05f8d03210c13c94dec05ebc897c95",
+    "c": "bbf169a3e7fd8e22d6b73906e112cfb578a6a43b911610b01cf8604e803ec051",
+    "cold": "2b6dc1a8c7d1b127046fc20703d060911d1ebd55dbbe1cfe2eec9735e169f030",
+    "noctc": "a2a4566216635768d74f3cc27dfe94a0b62c259aa3df4d7a1af441184ba8d63b",
+    "nopiano": "62a7aaa7a06565d9f4f108b1761acfdf5313d4bcb007cd8f29318c9c26909297"
+  }
+}
