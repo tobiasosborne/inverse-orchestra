@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Missing pitches or missing players?](section-headroom.md) | How many misses can the candidate pool explain? | Of 5,344 missed section attacks, 1,588 had no nearby pitch. Additional attack proposals from other performances reduced F1 at every tested budget. |
 | [Play a MIDI file](play-midi.md) | Can the orchestra interpret a supplied score? | A concert-pitch MIDI bridge follows explicit tempo and gate events. The same 243-note miniature plays with four different sets of sounds. |
 | [Instrument motion](part-motion.md) | Does following an instrument through recurring material help? | The single-recording F1 fell from 55.02% to 54.60%. Changing only the section labels yielded no net additional hits. |
 | [Following both concerts](count-disputes.md) | Can audio alone locate changes in relative bar count? | The first Scherzo change spanned Amsterdam 4:31 to 5:11. Neither of the last two movements gave enough agreement to call a change. |

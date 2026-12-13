@@ -6,6 +6,9 @@ This is [development on BSED 13–20](../../benchmarks/part-motion.md). The desi
 
 ## Which notes should carry information?
 
+The [section audit](section-headroom.md) defines the assignment ceilings,
+including the effects of fixed multiplicity and suppression of close repeats.
+
 Start from [the earlier single-recording probabilities](corroboration.md). That model already considers immediate neighbors. We asked if there was enough new information to change its decisions in three ways.
 
 1. **Acoustic recalibration.** Learn an adjustment based on a section's odds, support for the pitch, strength of its rivals, position in the instrument's register and estimated sounding duration.
