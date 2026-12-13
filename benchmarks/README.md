@@ -9,6 +9,7 @@ A benchmark can be reproducible without putting copyrighted scores, recordings o
 
 ## Protocols by question
 
+For the last verified state, see the [handoff](../HANDOFF.md).
 For the order of experiments, start with the [roadmap](../ROADMAP.md).
 The [reports](../docs/research/README.md) distinguish development results
 from comparisons with predictions fixed before the reference was opened.

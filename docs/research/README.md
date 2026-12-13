@@ -1,5 +1,7 @@
 # Experiment reports
 
+[Project handoff](../../HANDOFF.md) · [Illustrated guide](../field-guide.html) · [Matched comparisons and prior work](frontier.md)
+
 These are historical observations from local runs. Measurements describe the code, recordings and evaluation choices used at the time. See [getting started](../getting-started.md) and [evaluation](../evaluation.md) for shared setup. The studies below include experiment-specific commands. Local artifact paths are relative to the project root and are excluded from Git.
 
 | Study | Question | Main observation |

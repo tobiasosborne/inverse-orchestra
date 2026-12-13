@@ -4,6 +4,8 @@
 
 **Can we recover a playable score by learning to play a recording back?**
 
+[Project handoff · 13 December 2026](HANDOFF.md) · [Listening guide](docs/field-guide.html) · [Benchmark comparison](docs/research/frontier.md)
+
 Inverse Orchestra is a research project on automatic music transcription and sound synthesis. Its long-term test is Mahler’s Second Symphony, from a concert recording to an engraved conductor’s score and individual parts on a single workstation.
 
 The system proposes notes, assigns them to players and infers written rhythm. It can render competing scores and compare them with the recording in the time and frequency domains. A convincing reconstruction can still put a note on the wrong staff, so we grade the written score separately.
@@ -14,9 +16,12 @@ examples, an F1 calculator, a glossary and an index of the experiments.
 The [listening edition](docs/workbench.md#standalone-listening-guide)
 can also embed the local audio comparisons and score pages.
 
-On [60 recordings compared with two public systems](docs/research/frontier.md),
-our strongest result was orchestral instrument assignment. The original
-Dettato note detector still led on the published PHENICX pitch test.
+On the [60-recording comparison](docs/research/frontier.md), the strongest
+result was orchestral instrument assignment. Across eight Beethoven
+excerpts, our section-and-onset F1 at 50 ms was 49.14% against 20.21%
+for Dettato and 21.64% for YourMT3+. On the published PHENICX pitch-only
+onset test, Dettato led 71.19% to 64.40%. The [synthesis experiments](docs/research/frontier.md#what-synthesis-contributes)
+remain separate from the default reader.
 
 ## [The road to Mahler II](ROADMAP.md)
 
@@ -26,7 +31,9 @@ The [DuPage volume](docs/research/symphony.md) has 288 conductor pages
 and 113 player parts. The [Amsterdam volume](docs/research/festival.md)
 has 300 conductor pages, 110 parts and 71 minutes of synthesized
 playback. Its finale uses a separately preserved recovery after an
-interrupted first attempt.
+interrupted first attempt. DuPage IV also required a retry. The revised
+Amsterdam Andante is a separate edition. The [handoff](HANDOFF.md#what-to-open)
+lists the local scores, synchronized players and offline guide.
 
 The original Andante readings chose 3/4 where the source uses 3/8.
 On a [previously examined 36-measure sample](docs/research/andante-reading.md),

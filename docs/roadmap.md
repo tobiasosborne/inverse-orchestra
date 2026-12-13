@@ -4,6 +4,11 @@
 
 ## Current decisions
 
+- The [handoff](../HANDOFF.md) records the verified implementation and
+  local outputs. The [direct comparison](research/frontier.md) separates
+  exact instrument, family and pitch-only tests. Keep all three measures
+  in future comparisons and report written placement separately.
+
 - [Missing notes](research/section-headroom.md) have different causes.
   Separate unheard pitch, missed doubling, wrong section, and repeated
   strokes. The [line model](research/part-motion.md) barely changed
@@ -11,7 +16,6 @@
   concentrated gains in one passage. Retain the single listener.
 - Two recordings can [flag a changing count](research/count-disputes.md).
   Test against cuts and changed repeats before letting this edit a clock.
-
 - Keep the single-recording reader as the benchmark. [Additional performances](research/corroboration.md)
   can supply section evidence, but can also agree on a mistake or erase
   a deliberately different passage. Report both the base and assisted runs.
@@ -77,6 +81,12 @@ which the same players change rooms and different players share a room.
 **Progress.** The [solo room study](research/layers.md) measured decay with a known probe and tested a music-only estimator on pauses. It kept the detector as the fallback when the fitted player disagreed. Next, estimate uncertainty in shared decay and section-specific early reflections on real ensembles. Check complete note edits against neighboring attacks before accepting them.
 
 ## 4. Close the score loop
+
+Account for [prior synthesis-based transcription](research/frontier.md#what-synthesis-contributes).
+A model with the wrong tone color can invent a quiet note at a harmonic
+of a real one. Include a control that changes only the instrument model
+and holds every written note fixed. Measure whether any proposed extra
+note still helps on audio withheld from fitting.
 
 Compare competing written hypotheses with the same renderer. Allow pitch, player, silence, doubling, release and barline changes. Limit each local optimization to a fixed compute budget so every hypothesis gets a comparable trial. Record rejected edits alongside accepted edits.
 

@@ -8,6 +8,11 @@ The same research should give us a second capability. Learn the sound of the mus
 
 ## Current result
 
+The [project handoff](HANDOFF.md) records the pause point, local editions
+and next decisions. The [matched comparison](docs/research/frontier.md)
+supports further work on section assignment. A higher section score
+alone does not establish that the written rhythm or player parts improved.
+
 We can engrave and replay every movement. A musician would still
 need substantial corrections to rehearse one. In the [first complete
 edition](docs/research/symphony.md) the second movement was read as
@@ -57,12 +62,12 @@ orchestra. Verify it on new compositions, including music without a harp.
    Track [simultaneous subdivisions](docs/research/subdivision.md) and
    [voice-local values](docs/research/gatescore.md) only after locating
    the pulse.
-2. **Listen for missing parts.** Keep a fixed proposal inventory to test
-   [votes from another performance](docs/research/corroboration.md).
-   Then measure the ceiling of that inventory and test a genuinely
-   independent source of quiet attacks. Count correct additions and
-   losses separately. Hold out works and players together whenever the
-   sources allow it.
+2. **Listen for missing parts.** The [capacity audit](docs/research/section-headroom.md)
+   separated absent pitches from missed assignments. Transferring extra
+   attacks from another recording reduced F1. Test independent evidence
+   for quiet winds and brass at pitches already heard in the strings.
+   Count correct additions and losses separately. Hold out works and
+   players together whenever the sources allow it.
 3. **Teach by playing.** Estimate register, transitions, articulation and
    room settings separately. Render unrelated teaching scores. Check
    [a different original score](benchmarks/selfplay.md) under matched

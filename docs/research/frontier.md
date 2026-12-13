@@ -81,6 +81,35 @@ The search separated performance MIDI, instrument-aware events, actual notation 
 - [Rubato](https://arxiv.org/abs/2605.24291) evaluates piano using time stamps and normalized notation edit distances. An [October 2026 piano preprint](https://arxiv.org/abs/2610.29928) learns position within the bar jointly with notation. Its direct modeling of downbeat phase is especially pertinent to the failures here. [A Dual Evaluation for Music Transcription](https://arxiv.org/abs/2608.04511) also treats playback and score similarity as different objectives.
 - Commercial reports deserve a separate category. [Klangio’s 2026 comparison](https://klang.io/blog/music-transcription-benchmark-2026/) reports 0.22 score F1 for the company on ten chosen BSED clips. Its test searches global shifts and scales on a 32nd-note grid. [Brasscribe](https://scribe.kalli.app/brasscribe/how-it-works/) describes a complete recording-to-band-score system and reports challenges with meter. [AudioClear’s December report](https://www.audioclear.app/blog/audioclear-aria-vs-songscription) includes only one URMP wind trio in its table. Vendor-selected subsets, closed products and their different scores preclude ranking them here.
 
+## What synthesis contributes
+
+Generating labeled training material, learning through reconstruction
+and rendering competing transcriptions at inference are three different
+uses of synthesis. The matched section results above use the existing
+listeners. They do not measure the effect of the [joint search](joint.md).
+
+- **Training examples.** [TUTTI](https://arxiv.org/abs/2609.00640) renders
+  synthetic scores with expressive variations. The 2026 MIREX entries by
+  [Lu et al.](https://futuremirex.com/portal/wp-content/uploads/2026/audio-to-score-transcription/Lu.pdf),
+  [Cummins et al.](https://futuremirex.com/portal/wp-content/uploads/2026/audio-to-score-transcription/Cummins.pdf)
+  and [Hidalgo-Centeno et al.](https://futuremirex.com/portal/wp-content/uploads/2026/audio-to-score-transcription/Hidalgo-Centeno.pdf)
+  use rendered quartet data. Their descriptions do not report rendering
+  alternative scores against the test recording to select edits.
+- **Learning through reconstruction.** [Sumino et al.](https://boblsturm.github.io/aimusic2020/papers/CSMC__MuMe_2020_paper_31.pdf)
+  used a differentiable piano renderer during training. [Shin et al.](https://arxiv.org/abs/2605.24193)
+  show how an audio-to-score-to-audio representation can reconstruct well
+  despite a systematic pitch shift.
+- **Searching on a recording.** [David Lu’s 2006 thesis](https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=3137)
+  compared synthesized candidate transcriptions with input audio. [Reis et al.](https://sharpmony.unex.es/doc/04775722.pdf)
+  evolved notes and harmonic profiles together to limit false notes caused
+  by timbre mismatch. [Berg-Kirkpatrick et al.](https://proceedings.neurips.cc/paper_files/paper/2014/hash/e51e118b28def0cabd5237b4e1fec499-Abstract.html)
+  learned recording-specific spectral profiles and envelopes for piano.
+
+In our earlier Beethoven experiment the waveform check lowered local
+audio cost on all 32 takes and added only three matches under that
+study’s written criterion. Whether fitting the player and room can
+improve **written orchestral decisions** on new music remains open.
+
 ## The claim we would test next
 
 Freeze all methods, select new orchestral works and halls by a public sampling rule and hold out all performances of each work. Run the same instrument vocabulary, exact onset tolerances, duration and unison policies for all systems. Have two musicians establish the same written reference, preserving disagreement and reporting coverage including silent bars. Score both the raw attacks and the exported sheets. Record correction time in rehearsal. Keep optional rosters and extra performances in separate comparisons.
