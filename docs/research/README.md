@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Independent orchestral votes](corroboration.md) | Can extra performances supply missing instrumental evidence? | On eight exposed Beethoven excerpts, one, two and four recordings gave 55.02%, 56.14% and 57.08% section-aware attack F1. |
 | [Counting through a sung phrase](song-clock.md) | Can the singer disambiguate changing meter? | Both first readings still failed the exact printed-note test. On simulations the reader often found the downbeat without recovering its index. |
 | [The same singer’s part in two concerts](bridge.md) | Does aligned vocal evidence travel? | Ordered pitch matches rose from 69 to 93 in DuPage and slipped from 114 to 111 in Amsterdam. The test ignores bar positions. |
 | [Withheld waveform samples](phase-fit.md) | Does phase matter when predicting a missing block of actual sound? | Separate partial phases helped identify stable pitches. Most changes to a strong score were still the same as the detector’s choices. |
