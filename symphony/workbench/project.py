@@ -177,6 +177,7 @@ def publish_study(
     workers=2,
     export_only=False,
     expected=None,
+    revision=None,
     root=ROOT,
 ):
     """Typeset and render one sealed prediction into a fresh output directory."""
@@ -209,13 +210,25 @@ def publish_study(
     with TemporaryDirectory(prefix=".study-", dir=destination.parent) as name:
         stage = Path(name)
         edition = stage / "edition"
+        digest = prediction.digest
+        if revision is not None:
+            from .revisions import revise
+
+            score, changes = revise(score, revision, root=root)
+            ledger = stage / "candidate.json"
+            score.save(ledger)
+            if Score.load(ledger) != score:
+                raise ValueError("Alternative score did not round-trip")
+            digest = file_sha256(ledger)
+            changes.update(source=prediction.digest, candidate=digest, revision=_revision(root))
+            _write(stage / "changes.json", changes)
         with chdir(root):
             publish(
                 score,
                 edition,
                 title=title,
                 composer=composer,
-                subtitle="Automatic study draft",
+                subtitle="Automatic study draft" if revision is None else "Editorial alternative",
                 pdf=not export_only,
                 part_musicxml=True,
                 score_paper="a4" if chamber else "a3",
@@ -225,15 +238,22 @@ def publish_study(
             )
             edition_digest = file_sha256(edition / "audit.json")
             report = audit_publication(score, edition, expected_audit_sha256=edition_digest)
-            if report["score_sha256"] != prediction.digest:
-                raise ValueError("The edition does not match the first prediction")
+            if report["score_sha256"] != digest:
+                raise ValueError("The edition does not match its ledger")
             publication = {
                 "format": PUBLICATION_FORMAT,
                 "profile": prediction.profile,
-                "ledger_sha256": prediction.digest,
+                "ledger_sha256": digest,
                 "edition_audit_sha256": edition_digest,
                 "export_only": export_only,
             }
+            if revision is not None:
+                publication.update(
+                    source_ledger_sha256=prediction.digest,
+                    changes_sha256=file_sha256(stage / "changes.json"),
+                    status="editorial alternative",
+                    changed_events=changes["changed_events"],
+                )
             if not export_only:
                 from scripts.symphony_perform import perform
                 from symphony.study import MovementInput, build_desk

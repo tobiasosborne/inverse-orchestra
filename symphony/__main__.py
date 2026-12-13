@@ -15,6 +15,7 @@ from .workbench.project import (
     require_fresh,
     save_credits,
 )
+from .workbench.revisions import PITCH_NAMES, RHYTHMS, UNITS, Revision
 
 
 def _sha256(text):
@@ -66,6 +67,25 @@ def _parser():
         "--expect-ledger", type=_sha256, help="Independently retained first ledger digest"
     )
     _presentation(presentation)
+    revision = commands.add_parser("revise", help="Publish another notation from a frozen hearing")
+    revision.add_argument("project", type=Path)
+    revision.add_argument(
+        "--out", type=Path, required=True, help="Fresh alternative study directory"
+    )
+    revision.add_argument("--expect-ledger", type=_sha256, help="First ledger digest")
+    revision.add_argument(
+        "--unit", choices=UNITS, default="original", help="Rescale or regroup musical time"
+    )
+    revision.add_argument(
+        "--rhythm", choices=RHYTHMS, default="original", help="Edit local rhythms"
+    )
+    revision.add_argument(
+        "--spelling",
+        choices=PITCH_NAMES,
+        default="original",
+        help="Fit key signatures or pitch spellings",
+    )
+    _presentation(revision)
     return parser
 
 
@@ -98,9 +118,10 @@ def _doctor(args):
 
 
 def _issue(args, project, destination, expected):
+    variant = Revision(args.unit, args.rhythm, args.spelling) if args.command == "revise" else None
     try:
         validate(publication_checks(args.export_only))
-        publish_study(
+        result = publish_study(
             project,
             destination,
             title=args.title,
@@ -108,13 +129,19 @@ def _issue(args, project, destination, expected):
             workers=args.workers,
             export_only=args.export_only,
             expected=expected,
+            revision=variant,
         )
     except Exception as err:
         command = ["python", "-m", "symphony", "publish", str(project), "--expect-ledger", expected]
+        if variant:
+            command[3] = "revise"
+            command.extend(
+                ("--unit", args.unit, "--rhythm", args.rhythm, "--spelling", args.spelling)
+            )
         if args.export_only:
             command.append("--export-only")
         default = project / ("exports" if args.export_only else "study")
-        if Path(destination) != default:
+        if variant or Path(destination) != default:
             command.extend(("--out", str(destination)))
         for flag, value in (
             ("--title", args.title),
@@ -126,6 +153,9 @@ def _issue(args, project, destination, expected):
         raise RuntimeError(
             f"Presentation failed: {err}\nFirst prediction remains sealed. Retry with {shlex.join(command)}"
         ) from err
+    if variant:
+        print(f"Alternative with {result['changed_events']} event edits")
+        print(f"Changes   {destination / 'changes.json'}")
     print(f"MusicXML  {destination / 'edition' / 'concert.musicxml'}")
     print(f"MIDI      {destination / 'edition' / 'score.mid'}")
     if not args.export_only:

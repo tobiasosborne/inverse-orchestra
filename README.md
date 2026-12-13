@@ -32,6 +32,14 @@ outputs/my-study` can retry a failed publication without another
 transcription. The public source tree excludes third-party audio,
 trained models and generated editions.
 
+Try [a different written interpretation](docs/workbench.md#compare-an-editorial-alternative)
+on the saved hearing. The two versions have separate scores, playbacks
+and records of the changes.
+
+```bash
+python -m symphony revise outputs/my-study --rhythm phase-lengths --out outputs/my-study/rhythm
+```
+
 ## Try a one-note experiment
 
 On Ubuntu with Python 3.12, Git, Make and a C++17 compiler, run the following from the repository root. This CPU demo needs no recordings, sound banks or neural checkpoints.

@@ -87,6 +87,55 @@ python -m symphony publish outputs/my-study --out outputs/my-study/reissue \
 
 If inference fails before it produces a score, the project contains `failure.json`. Use a new project for another reading.
 
+## Compare an editorial alternative
+
+Use the first ledger as the fixed acoustic observation. No audio read,
+pitch detector or reference is needed for this step. Select a fresh
+destination and one or more changes. For example, try a conductor delay
+estimate together with a different duration treatment.
+
+```bash
+python -m symphony revise outputs/my-study --out outputs/my-study/rhythm \
+  --rhythm phase-lengths
+```
+
+Open `rhythm/desk/index.html` under that project to inspect the score
+and hear its readback. The alternative goes in `candidate.json` beside
+the new `edition`. The `changes.json` file pairs each changed event with
+its original attack index, time in the bar, length, voice, detached flag
+and concert spelling. It lists changed bars and newly placed or newly
+unwritten attacks. The report binds the original and alternative
+ledgers by SHA-256. Use `--expect-ledger` with the original digest for
+an independent check. Use `--export-only` for MusicXML and MIDI.
+
+| Choice | Effect |
+| --- | --- |
+| `--unit shorter` or `--unit longer` | Halve or double the written values while keeping physical bar times. Place the same performance observations again on the resulting grid. |
+| `--unit regroup` | Try an equivalent-duration signature from the supported pairs, such as 3/4 and 6/8. Other meters retain their label. |
+| `--rhythm lengths` | Reconsider written stops on the original onsets. |
+| `--rhythm triplets` | Consider a ternary run separately on each desk. |
+| `--rhythm phase` or `phase-lengths` | First estimate local displacement of the ensemble pulse to guide triplet selection. The second choice also revises note values. |
+| `--spelling keys`, `letters` or `both` | Apply an independently fitted key path, explicit concert spellings or both. This requires the [local spelling model](research/orthography.md). |
+
+All unselected choices retain the original treatment. Local rhythm and
+spelling edits retain the written event set. Changing unit runs the
+placement search again and may change which attacks fit. A clipped
+final measure or a scale outside the grid is unsupported for rescaling.
+The investigations that motivated these choices used previously examined
+material. Review the effects on a new recording before relying on them.
+
+### Score versions
+
+The original format retains its exact serialized bytes when no
+pitch names are stored. Adding explicit names emits
+`inverse-orchestra/symphony-2`, which older readers reject. Each name
+must agree with the sounding MIDI pitch. The head of a tie determines
+its spelling, including over key changes. Transposition normally keeps
+the intended letter interval. If that would require more than a double
+accidental the player part receives an equivalent spelling. The
+MusicXML writer supports octaves 0–9. Unpitched percussion has no
+letter name.
+
 ## Integration check
 
 The local check used the first 16 seconds of the original synthetic miniature `outputs/colours/aubade/measured.wav`. Both profiles read copies outside the repository. The test supplied no roster or score. Credits appeared only in the published files. The two profiles ran with CUDA and each reached 4.70 GiB of reserved CUDA allocator memory.

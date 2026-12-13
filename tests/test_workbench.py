@@ -346,3 +346,71 @@ def test_runtime_restores_process_state_on_failure():
     assert torch.get_num_threads() == threads
     assert torch.backends.cudnn.deterministic == old
     assert random.getstate() == previous
+
+
+def test_revise_from_first_prediction_replays_without_input_and_writes_delta(
+    miniature, tmp_path, monkeypatch
+):
+    source, score = miniature
+    calls = _mock_reader(monkeypatch, score)
+    monkeypatch.setattr("symphony.__main__.prediction_checks", lambda *_: ())
+    monkeypatch.setattr("symphony.__main__.publication_checks", lambda *_: ())
+    initial = tmp_path / "project"
+    outcome = tmp_path / "proof"
+    assert main(["transcribe", str(source), "--out", str(initial), "--export-only"]) == 0
+    before = project.first_prediction(initial)
+    source.unlink()
+    args = [
+        "revise",
+        str(initial),
+        "--out",
+        str(outcome),
+        "--unit",
+        "shorter",
+        "--rhythm",
+        "phase-lengths",
+        "--export-only",
+        "--expect-ledger",
+        before.digest,
+    ]
+    assert main(args) == 0
+    assert len(calls) == 1 and project.first_prediction(initial) == before
+    change = json.loads((outcome / "changes.json").read_bytes())
+    proof = Score.load(outcome / "candidate.json")
+    assert change["source"] == before.digest and change["candidate"] == score_hash(proof)
+    assert proof.attacks == score.attacks and proof.bars[0].meter == (4, 8)
+    assert proof.clock[-1][1] == score.clock[-1][1]
+    assert change["changed_events"] == len(change["events"]) == 2
+    assert audit_publication(proof, outcome / "edition")["score_sha256"] == change["candidate"]
+    with pytest.raises(SystemExit):
+        main(args)
+    with pytest.raises(SystemExit):
+        main(
+            [
+                "revise",
+                str(initial),
+                "--out",
+                str(initial / "prediction" / "other"),
+                "--unit",
+                "longer",
+                "--export-only",
+            ]
+        )
+    assert project.first_prediction(initial) == before
+
+
+def test_revise_fails_for_unknown_methods_or_unpinned_model(miniature, tmp_path):
+    from symphony.workbench.revisions import WEIGHTS, Revision, revise
+
+    _, score = miniature
+    with pytest.raises(ValueError):
+        Revision()
+    with pytest.raises(ValueError):
+        Revision(unit="anything")
+    with pytest.raises(ValueError, match="Missing"):
+        revise(score, Revision(spelling="keys"), root=tmp_path)
+    path = tmp_path / WEIGHTS
+    path.parent.mkdir(parents=True)
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="checkpoint"):
+        revise(score, Revision(spelling="both"), root=tmp_path)
