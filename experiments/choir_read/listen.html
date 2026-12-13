@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four voices in the finale · Inverse Orchestra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142a3b;background:#f2efe8;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:28px auto 42px;--rail:175px}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #bcbbb4;padding-bottom:15px}
+.mark{display:flex;align-items:center;gap:3px;height:24px}.mark i{width:5px;border-radius:4px}
+.cap{text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:11px}
+header .cap:last-child{margin-left:auto;color:#535d64;text-align:right}
+h1{font:normal clamp(38px,6.7vw,72px)/1.08 Georgia,serif;letter-spacing:-.043em;margin:26px 0 10px}
+p{margin:0 0 22px;max-width:49em;color:#43535b}
+.box{overflow:hidden;background:#142a3b;color:#faf8ee;border-radius:15px;box-shadow:0 9px 22px #12253a19}
+.controls,.tools,.row,.scale{display:grid;grid-template-columns:var(--rail) 1fr}
+.controls{align-items:center;padding:17px 0 14px}
+.buttons,.scrub,.line,.tools>span{display:flex;align-items:center;gap:9px}
+.buttons,.line{padding-left:20px}.scrub{padding-right:20px}
+button,input{font:inherit;cursor:pointer}button{border:none;border-radius:8px;color:inherit;background:#284358;min-height:36px;font-size:13px;font-weight:650;padding:0 10px}
+button:focus-visible,input:focus-visible,.lane:focus-visible{outline:2px solid #ffdc84;outline-offset:3px}
+button:hover{background:#3a566a}button[aria-pressed=true]{color:#102a38;background:var(--ink,#f5d894)}
+#play,#reset{background:#f8eaca;color:#142a3b;border-radius:30px;font-size:17px;min-height:44px;width:44px}
+#reset{font-size:22px;background:#284358;color:#fff4d8}
+#seek{width:60%;flex:1;accent-color:#f5d894;height:26px;min-width:40px}
+time{font-variant-numeric:tabular-nums;font-size:14px;color:#e6e4da}#now{font-weight:650}
+.scale{height:28px;color:#c5cfcd;font-size:11px;letter-spacing:.04em}
+.scale span{padding-left:20px}.ticks{position:relative;margin-right:20px}
+.ticks i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.row{border-top:1px solid #ffffff20;min-height:101px;align-items:stretch}
+.line{flex-wrap:wrap;gap:3px 6px;padding-top:12px;padding-bottom:12px}
+.line b{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);width:100%}
+.line small{color:#e4e6df;font-size:11px;font-variant-numeric:tabular-nums;margin-left:4px}
+.line button{min-height:32px;font-size:12px;padding:0 8px}
+.lane{position:relative;margin-right:20px;cursor:crosshair;overflow:hidden}
+.lane.dim{opacity:.20}
+svg{display:block;width:100%;height:100%;position:absolute}
+.lane .cursor{position:absolute;inset:0 auto 0 0;background:#fff9e6;box-shadow:0 0 7px #ffffff90;width:2px;pointer-events:none}
+.lane text{font-family:system-ui;fill:var(--ink);font-weight:500;pointer-events:none}
+.tools{border-top:1px solid #ffffff20;font-size:13px}
+.tools>span{font-size:12px;color:#c4cfd2;gap:18px;padding:14px 12px 14px 0}
+.tools button{justify-self:start;margin:10px 0 10px 20px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:26px 0;color:#3a4d56}
+.meta h2{font:normal 23px/1.2 Georgia,serif;margin:0 0 8px;color:#142a3b}
+.meta p{font-size:14px;margin:0}#error{background:#ffde9a;color:#173044}
+@media(max-width:680px){
+main{margin-top:16px;--rail:107px}.cap{font-size:9px}.mark{gap:2px}.mark i{width:4px}
+p{font-size:14px}.buttons,.line,.scale span{padding-left:10px}.scrub{padding-right:10px}
+#play,#reset{min-height:38px;width:38px;font-size:15px;padding:0}.buttons{gap:7px}
+time{font-size:12px}.scrub{gap:4px}.lane,.ticks{margin-right:11px}
+.line b{font-size:14px}.line small{font-size:10px;margin:0;display:block}
+.line{gap:2px 4px;padding-top:7px;padding-bottom:7px}.line button{font-size:10px;padding:0 6px;min-height:31px}
+.row{min-height:88px}.tools button{margin-left:10px;font-size:11px}.tools>span{font-size:11px;gap:5px;line-height:1.35}
+.meta{display:block;margin:22px 4px}.meta>section{margin-bottom:20px}
+}
+</style>
+<main>
+<header><div class="mark"><i style="height:16px;background:#2c6279"></i><i style="height:24px;background:#ad6553"></i><i style="height:19px;background:#308776"></i><i style="height:12px;background:#b58838"></i></div><span class="cap">Inverse Orchestra</span><span class="cap">Listening study · SATB</span></header>
+<h1>Four voices in the finale</h1>
+<p>Explore a wordless reconstruction from Mahler’s Second Symphony. Play the four lines together or isolate one part. The notes follow the timing of the DuPage recording.</p>
+<div class="box">
+<div class="controls">
+<div class="buttons"><button id="play" aria-label="Play" title="Play or pause (space)">▶</button><button id="reset" aria-label="Return to start" title="Return to start">↺</button></div>
+<div class="scrub"><time id="now">0:00.0</time><input aria-label="Playback position" type="range" min="0" value="0" step=".01" id="seek"><time id="end"></time></div>
+</div>
+<div class="scale"><span>Excerpt time</span><div class="ticks" id="ticks"></div></div>
+<div id="parts"></div>
+<div class="tools"><button id="all">Hear all</button><span>Higher bars mean higher notes. The curve below each part shows its estimated dynamics.</span></div>
+<div id="error" role="alert"></div>
+</div>
+<div class="meta">
+<section><h2>What you hear</h2><p id="details"></p></section>
+<section><h2>What to listen for</h2><p>Listen for held notes, changes of register and places where an inner part drops out. The reader can confuse instruments with voices and combines unisons. It estimates dynamics from the whole mix.</p></section>
+</div>
+</main>
+<script>
+const data=__NOTES__,encoded=__SOUND__;
+const by=id=>document.getElementById(id),ink=['#f1bb98','#97dec6','#bfb6f4','#f3d683'];
+const names=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const name=n=>names[n%12]+(Math.floor(n/12)-1);
+const time=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
+const seek=by('seek'),play=by('play'),duration=data.duration;
+by('end').textContent=time(duration);seek.max=duration;
+by('details').textContent='The reader chose '+data.length+' seconds beginning at '+time(data.begin)+' in the recording. Twelve synthesized voices sing the estimated pitches on an open vowel, followed by a short room decay. No concert audio is included.';
+const parts=data.parts.map((label,i)=>{
+ let row=document.createElement('div');row.className='row';row.style.setProperty('--ink',ink[i]);
+ row.innerHTML='<div class="line"><b>'+label+' <small>—</small></b><button aria-pressed="false" aria-label="Mute '+label+'">Mute</button><button aria-pressed="false" aria-label="Solo '+label+'">Solo</button></div><div class="lane" title="Click to seek"><svg></svg><div class="cursor"></div></div>';
+ by('parts').appendChild(row);
+ let [mute,solo]=row.querySelectorAll('button'),lane=row.querySelector('.lane');
+ let state={lane,svg:row.querySelector('svg'),mute,solo,cursor:row.querySelector('.cursor'),read:row.querySelector('small'),events:data.events.filter(e=>e[3]===i)};
+ mute.onclick=()=>{state.muted=!state.muted;if(state.muted)state.isolated=false;mix()};
+ solo.onclick=()=>{state.isolated=!state.isolated;if(state.isolated)state.muted=false;mix()};
+ lane.onclick=e=>{let b=lane.getBoundingClientRect();jump((e.clientX-b.left)/b.width*duration)};
+ return state;
+});
+function draw(){
+ let narrow=window.innerWidth<680,step=narrow?6:4,marks=[],ticks=[];
+ for(let t=0;t<=data.length;t+=step){marks.push(t);ticks.push('<i style="left:'+100*t/duration+'%">'+t+'s</i>')}
+ by('ticks').innerHTML=ticks.join('');
+ parts.forEach((s,i)=>{
+ let w=s.lane.clientWidth,h=s.lane.clientHeight,x=t=>t*w/duration;
+ let low=Math.min([62,55,48,38][i],...s.events.map(e=>e[2]))-1;
+ let high=Math.max([76,69,62,54][i],...s.events.map(e=>e[2]))+1;
+ let py=p=>12+(high-p)/(high-low)*(h-42);
+ let chart=marks.map(t=>'<path stroke="#385164" d="M'+x(t)+' 0v'+h+'"/>');
+ for(let p=low;p<=high;p++)if(p%12===0)chart.push('<path stroke="#405668" stroke-dasharray="2,6" d="M0 '+py(p)+'h'+w+'"/>');
+ for(let [a,b,k,role,conf,v,z] of s.events){
+ let width=x(b)-x(a),top=py(k),color=ink[i],label=name(k);
+ chart.push('<rect x="'+x(a)+'" y="'+(top-3)+'" width="'+Math.max(.7,width-.45)+'" height="6" rx="1.5" fill="'+color+'" opacity="'+(.51+.49*Math.min(1,conf))+'"><title>'+label+' · '+a.toFixed(2)+'–'+b.toFixed(2)+' s · '+v+' → '+z+'</title></rect>');
+ if(width>28)chart.push('<text x="'+(x(a)+2)+'" y="'+(top-6)+'" font-size="10">'+label+'</text>');
+ chart.push('<path fill="'+color+'" opacity=".65" d="M'+x(a)+' '+(h-5)+'v-'+(v-25)*.21+' L'+x(b)+' '+(h-5-(z-25)*.21)+'V'+(h-5)+'Z"/>')
+ }
+ s.svg.innerHTML=chart.join('');
+ });
+}
+draw();window.addEventListener('resize',draw);
+let ctx,buffers=[],sources=[],gains=[],start=0,position=0,running=false,loading=false;
+function mix(){
+ const chosen=parts.some(s=>s.isolated);
+ parts.forEach((s,i)=>{
+ let live=!s.muted&&(!chosen||s.isolated);
+ s.lane.classList.toggle('dim',!live);
+ s.mute.setAttribute('aria-pressed',String(!!s.muted));s.solo.setAttribute('aria-pressed',String(!!s.isolated));
+ if(gains[i])gains[i].gain.setTargetAtTime(live?1:0,ctx.currentTime,.009);
+ })
+}
+by('all').onclick=()=>{parts.forEach(s=>s.muted=s.isolated=false);mix()};
+function display(){
+ seek.value=position;by('now').textContent=time(position);
+ parts.forEach(s=>{s.cursor.style.left='min(calc(100% - 2px), '+100*position/duration+'%)';
+ let e=s.events.find(r=>r[0]<=position&&r[1]>position);s.read.textContent=e?name(e[2]):'—'})
+}
+function stop(){
+ if(running)position=Math.max(0,Math.min(duration,ctx.currentTime-start));
+ running=false;sources.forEach(s=>{try{s.stop()}catch{}});sources=[];play.textContent='▶';play.setAttribute('aria-label','Play');display()
+}
+function run(){
+ if(position>=duration)position=0;
+ start=ctx.currentTime+.045-position;
+ sources=buffers.map((b,i)=>{let n=ctx.createBufferSource();n.buffer=b;n.connect(gains[i]);n.start(start+position,position);return n});
+ running=true;play.textContent='Ⅱ';play.setAttribute('aria-label','Pause')
+}
+function jump(t){let resume=running;if(resume)stop();position=Math.max(0,Math.min(duration,t));if(resume&&position<duration)run();display()}
+async function toggle(){
+ if(loading)return;
+ if(running){stop();return}
+ loading=true;
+ try{
+ if(!ctx){ctx=new AudioContext();gains=parts.map(()=>{let g=ctx.createGain();g.connect(ctx.destination);return g});mix()}
+ await ctx.resume();
+ if(!buffers.length){play.textContent='…';buffers=await Promise.all(encoded.map(s=>ctx.decodeAudioData(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)))}
+ run()
+ } catch(e){by('error').textContent='Playback unavailable. Open the choir WAV instead.'}finally{loading=false}
+}
+function tick(){if(running){position=Math.max(0,ctx.currentTime-start);if(position>=duration){stop();position=duration}display()}requestAnimationFrame(tick)}
+by('reset').onclick=()=>jump(0);play.onclick=toggle;seek.oninput=()=>jump(Number(seek.value));
+document.onkeydown=e=>{if(e.code==='Space'&&!['BUTTON','INPUT'].includes(e.target.tagName)){e.preventDefault();toggle()}};
+display();tick();
+</script>
+</html>
