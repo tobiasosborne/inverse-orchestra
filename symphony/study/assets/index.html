@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>%%TITLE%% · Study desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#study-main">Skip to study desk</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="#overview" id="home-link">Study desk</a>
+      <p class="edition-note">Automatic study draft</p>
+    </div>
+  </header>
+  <main class="frame" id="study-main">
+    <section id="overview">
+      <div class="overview-heading">
+        <p id="composer" class="composer"></p>
+        <h1 id="work-title">%%TITLE%%</h1>
+        <p>Follow the conductor's score with synchronized readback.</p>
+      </div>
+      <h2 class="overview-subhead" id="work-contents">Movements</h2>
+      <nav id="movement-cards" class="movement-cards" aria-labelledby="work-contents"></nav>
+      <noscript>
+        <p>JavaScript enables synchronized playback and page navigation. The source files are still available.</p>
+        <ul>%%STATIC_LINKS%%</ul>
+      </noscript>
+    </section>
+    <section id="workspace" hidden aria-labelledby="movement-title">
+      <div class="movement-heading">
+        <div>
+          <a class="back" href="#overview">← Movement index</a>
+          <h1 id="movement-title"></h1>
+          <p id="movement-summary" class="movement-summary"></p>
+        </div>
+        <nav class="movement-picker" id="movement-picker" aria-label="Choose movement"></nav>
+      </div>
+
+      <section class="transport" aria-label="Playback controls">
+        <button class="play" id="play" type="button" aria-label="Play">
+          <span id="play-glyph" aria-hidden="true">▶</span>
+          <span id="play-label">Play</span>
+        </button>
+        <div class="playhead">
+          <label class="sr-only" for="seek">Playback position</label>
+          <input type="range" min="0" max="1" step="0.01" value="0" id="seek">
+          <div class="times">
+            <time id="elapsed">0:00</time><span id="audio-state"></span><time id="duration">0:00</time>
+          </div>
+        </div>
+        <div class="track-control">
+          <label for="track" class="sr-only">Audio track</label>
+          <select id="track"></select>
+          <small id="sync-label" class="sync-label"></small>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+      <p id="notice" class="notice" role="status" hidden></p>
+
+      <div class="study-grid">
+        <section class="score-work" aria-label="Printed score">
+          <div class="score-toolbar">
+            <div class="pager">
+              <button id="page-prev" type="button" aria-label="Previous page" title="Previous page · Page Up">‹</button>
+              <label for="page">Page</label>
+              <input id="page" type="number" inputmode="numeric" min="1" value="1">
+              <span id="page-total"></span>
+              <button id="page-next" type="button" aria-label="Next page" title="Next page · Page Down">›</button>
+            </div>
+            <div class="paper-tools">
+              <button id="follow" type="button" aria-pressed="true" title="Follow the active bar during playback">Follow</button>
+              <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="zoom-reset" type="button" aria-label="Fit width">Width</button>
+              <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button id="fit-page" type="button" aria-pressed="false">Fit page</button>
+            </div>
+          </div>
+          <div class="sheet-viewport" id="sheet-viewport" tabindex="0" aria-label="Score page. Scroll within the page when zoomed.">
+            <figure class="paper" id="paper">
+              <img id="sheet" alt="" draggable="false">
+              <div id="anchors" class="anchors" aria-label="Printed page navigation points"></div>
+            </figure>
+          </div>
+          <p class="page-caption" id="page-caption"></p>
+        </section>
+        <aside class="guide" aria-label="Measure navigation and evidence">
+          <section class="guide-panel measure-panel" aria-labelledby="measure-heading">
+            <h2 id="measure-heading">Measure</h2>
+            <div class="measure-pager">
+              <button id="bar-prev" type="button" aria-label="Previous measure" title="Previous measure · Left arrow">‹</button>
+              <label class="sr-only" for="bar">Measure number</label>
+              <input id="bar" type="number" inputmode="numeric">
+              <button id="bar-next" type="button" aria-label="Next measure" title="Next measure · Right arrow">›</button>
+            </div>
+            <p class="measure-meta" id="measure-meta"></p>
+            <p class="mapping-note" id="mapping-note"></p>
+            <div class="loop-controls">
+              <button id="loop-start" type="button" title="Start the loop at this measure · [">Set A</button>
+              <button id="loop-stop" type="button" title="End the loop after this measure · ]">Set B</button>
+              <button id="loop" type="button" aria-pressed="false" title="Toggle loop · L">Loop</button>
+            </div>
+            <p id="loop-info" class="loop-info"></p>
+          </section>
+
+          <section class="guide-panel" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading">Score evidence</h2>
+            <dl class="evidence-grid">
+              <div><dt>Attacks</dt><dd id="attack-count">—</dd></div>
+              <div><dt>Note support</dt><dd id="confidence">—</dd></div>
+              <div><dt>Part affinity</dt><dd id="affinity">—</dd></div>
+              <div><dt>Onset drift P90</dt><dd id="drift">—</dd></div>
+            </dl>
+            <p class="small" id="score-evidence-note"></p>
+            <details class="evidence-details">
+              <summary>Reading the evidence</summary>
+              <p>Support and affinity are median detector scores on a 0–1 scale. Onset drift compares measured attacks with their written positions on the draft clock.</p>
+              <p id="clock-evidence"></p>
+              <p id="page-evidence"></p>
+            </details>
+          </section>
+
+          <section class="guide-panel" aria-labelledby="files-heading">
+            <h2 id="files-heading">Edition files</h2>
+            <ul id="edition-links" class="edition-links"></ul>
+            <details id="parts-box">
+              <summary id="parts-label">Player parts</summary>
+              <ul id="parts" class="parts"></ul>
+            </details>
+          </section>
+          <details class="keyboard guide-panel">
+            <summary>Keyboard shortcuts</summary>
+            <dl>
+              <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next measure</dd></div>
+              <div><dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>Previous or next page</dd></div>
+              <div><dt><kbd>[</kbd> <kbd>]</kbd> <kbd>L</kbd></dt><dd>Set loop points or toggle loop</dd></div>
+            </dl>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script id="desk-data" type="application/json">%%DATA%%</script>
+</body>
+</html>
