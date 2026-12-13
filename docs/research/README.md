@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
 | [Haydn transfer](classical.md) | Can the orchestra read a new complete movement? | The first reader recovered just 2 of 457 attacks with all written details in sampled part-and-measure cells. The performance contains repeated material. |
 | [Singing over an orchestra](singing.md) | Does a dominant singer detector follow a real soloist? | 89.32% pitch F1 on held-out alto mixtures, with low recall in a separate *Urlicht* diagnostic. |
 | [Meter ranking](metre-rank.md) | Do phrase boundaries, rests and note lengths identify the written unit? | On 17 exposed works with a roster, exact nominal span F1 increased from 5.31% to 34.48% during development. |
