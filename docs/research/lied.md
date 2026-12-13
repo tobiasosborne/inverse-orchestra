@@ -19,6 +19,13 @@ syllables, lyrics or a notated score.
 [Model hashes](../../benchmarks/lied-decision.json) ·
 [First forecast seal](../../benchmarks/lied-forecast.md)
 
+A [later sensitivity study](lied-sensitivity.md) removed exact piano
+unisons while retaining all nonsinging frames. Pitch F1 was still
+72.72%. Training on one rendition and evaluating the other with no
+validation gave 75.64% across the seven songs. Those checks reuse
+previously graded material. On orchestral music we found [different
+failure modes](aria.md).
+
 ## Listen to repeated notes
 
 Run `python -m scripts.lied_listen` after fitting or restoring the
