@@ -1,8 +1,10 @@
 from types import SimpleNamespace
 
 import mido
+import numpy as np
 import pytest
 
+from scripts.frontier_grade import aggregate, mapped, measure
 from scripts.frontier_listen import plain, write_pitch_midi
 
 
@@ -40,3 +42,34 @@ def test_overlapping_same_keys_keep_every_pitched_attack(tmp_path):
 def test_bad_onsets_and_pitches_fail_closed(tmp_path, row):
     with pytest.raises(ValueError):
         write_pitch_midi([row], tmp_path / "pitch.mid")
+
+
+def test_pitch_unisons_release_and_ensemble_vs_section():
+    ref = np.array([[0, 1.0, 66, 8], [0, 1.0, 66, 9]])
+    unknown = np.array([[0.03, 0.96, 66, 48]])
+    row = measure(ref, unknown, gm=True)
+    assert row["pitch50"] == [1, 1, 2]
+    assert row["section50"] == [0, 1, 2]
+    assert row["family50"] == [1, 1, 2]
+    example = np.array([[0.05, 1.15, 66, 40], [0.055, 1.1, 66, 41], [0.01, 0.70, 66, 41]])
+    matched = measure(ref, example, gm=True)
+    assert matched["section50"] == [2, 3, 2]
+    assert matched["section_offset50"] == [1, 3, 2]
+    assert measure(ref, np.empty((0, 4)))["pitch100"] == [0, 0, 2]
+
+
+def test_two_bass_programs_share_the_bass_label():
+    notes = np.array([[0, 0.3, 36, p] for p in (32, 43)])
+    assert mapped(notes, True)[:, 3].tolist() == [11, 11]
+
+
+def test_repeated_takes_do_not_outvote_other_works():
+    from scripts.frontier_grade import METRICS
+
+    yes = {k: [1, 1, 1] for k in METRICS}
+    no = {k: [0, 1, 1] for k in METRICS}
+    rows = [{"work": "A", "ours": yes, "other": no}] * 3 + [{"work": "B", "ours": no, "other": yes}]
+    m = aggregate(rows)["summary"]["section50"]
+    assert m["difference"] == 0 and m["ours"]["mean"] == 0.5
+    assert m["ours"]["recording_mean"] == 0.75 and m["wins"] == 1
+    assert m["interval"] == [-1.0, 1.0]
