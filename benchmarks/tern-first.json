@@ -1,0 +1,11 @@
+{
+  "stage": "synthetic development, one MIDI schedule",
+  "revision": "01ce446b05b0fee974b2200fa9794bf7ce6e87a8",
+  "model": "95c97431d9a7a555b855485ee4215e4159562d1d0119127e102543f7d9c7a83e",
+  "freeze": "e5e5ab96c403bdada771036d431a80d749723d8cef92b9d79660bc631df6fc42",
+  "forecast": "d061e8a4ec57040d54711b275d78cbf407d8cc9a49065582bcf9d2b9a26d1c52",
+  "recordings": 4,
+  "conditions": 5,
+  "successfully_exported": 20,
+  "failures": 0
+}
