@@ -1,0 +1,38 @@
+{
+  "revision": "8f2f713d32a16f94f9d2a9b8ac9624b9f04d5d42",
+  "stage": "development",
+  "primary": "phase-length",
+  "sync": "5d67972361f834941dc6ddb3310243e8411e135b3acfd13b69294dfedcc06e9c",
+  "dupage": {
+    "forecast": "d095efaa427760c1e02d6c6d0783c997dc7bec18039b421cf0aee7b385760677",
+    "failed": [
+      "loose",
+      "native-phase",
+      "paired",
+      "partner",
+      "phase",
+      "phase-length",
+      "preserved",
+      "preserved-peer",
+      "shared",
+      "shifted",
+      "shorter-phase"
+    ]
+  },
+  "amsterdam": {
+    "forecast": "71e9a578cefa7eea7fa21cbff8f2541b2876d8fe880dc5e17b0a74be4ac73cca",
+    "failed": [
+      "loose",
+      "native-phase",
+      "paired",
+      "partner",
+      "phase",
+      "phase-length",
+      "preserved",
+      "preserved-peer",
+      "shared",
+      "shifted",
+      "shorter-phase"
+    ]
+  }
+}
