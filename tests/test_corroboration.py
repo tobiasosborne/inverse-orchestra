@@ -158,3 +158,25 @@ def test_all_arms_use_the_identical_detector_on_rejection():
     for k in ("one", "self", "self_three", "three", "wrong", "copy", "rotated", "displaced"):
         np.testing.assert_array_equal(result["single"], result[k])
     assert len(result["single"]) == 6
+
+
+def test_grade_counts_surplus_doubling_and_reports_net_matches_only():
+    from scripts.corroboration_grade import aggregate, edits, grade
+    from scripts.corroboration_predict import ARMS
+
+    ref = np.array([[0.2, 0.6, 69, 8]])
+    a = np.array([[0.2, 0.6, 69, 8, 7, 0.9]])
+    b = np.vstack([a, [0.25, 0.6, 69, 8, 14, 0.8]])
+    one, two = grade(ref, a), grade(ref, b)
+    assert two["section100"] == [1, 2, 1]
+    two["edits"] = edits(a, b, one, two)
+    assert two["edits"] == {"added": 1, "removed": 0, "net_hits": 0}
+    one["edits"] = edits(a, a, one, one)
+    with pytest.raises(ValueError):
+        grade(ref, np.vstack([a, a]))
+    row = {name: two if name == "three" else one for name in ARMS}
+    with pytest.raises(ValueError):
+        aggregate([row] * 3)
+    result = aggregate([row] * 8)
+    assert result["paired"]["three - single"]["mean"] == pytest.approx(-1 / 3)
+    assert result["measures"]["three"]["sections"]["Violin"]["correct"] == 8
