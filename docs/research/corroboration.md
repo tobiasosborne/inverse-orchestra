@@ -82,7 +82,13 @@ time within 50 ms or 20% of reference duration, whichever is larger,
 to the 100 ms section test. The additional recordings change which
 proposals survive, keeping their original sounding ends. The wrong-work
 test uses pairs of excerpts selected by similar duration. The
-synchronizer rejected all 40 wrong-work queries. Removing local gating
+synchronizer rejected all 40 wrong-work queries. Repeating the same
+file hash checks only the duplicate guard. A re-encoded copy can
+bypass it. The time and section permutations supply stronger tests
+of specificity. A local fit trained under confidence weighting and
+tested at full weight is a stress test. The training listener used
+nested folds, whereas the deployed listener uses the full training
+panel, so calibration can also drift. Removing local gating
 helped moderately here, but the [missing-passage control](bridge.md)
 shows why blindly trusting the whole path can be dangerous.
 
