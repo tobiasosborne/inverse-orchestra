@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aubade in D minor · Inverse Orchestra</title>
+<style>
+:root{color-scheme:dark;--paper:#121e28;--text:#fff8e9;--muted:#a6bbc0;--line:#354956;--gold:#ffce81;--mint:#9ae3d8;--button:#1b2b36;--accent:var(--gold)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 9% -30%,#273c46,transparent 58%),var(--paper);min-height:100vh;color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,91vw);padding:3vh 0 2em;margin:auto}
+header,.row,.pair,nav,.controls,footer{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+.brand{display:flex;align-items:center;gap:14px}
+svg{display:block}
+h1{font:normal clamp(2.4rem,6vw,4.7rem)/1.15 Georgia,serif;letter-spacing:-.04em;margin:.4em 0 .11em}
+h1 i{font-weight:normal;color:var(--gold)}
+p{color:var(--muted);margin:0}
+button{color:inherit;border:1px solid var(--line);background:var(--button);border-radius:8px;font:inherit;font-weight:550;min-height:42px;padding:8px 15px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#26353e}
+button:focus-visible,input:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#panel{border:1px solid var(--line);background:#0b141c61;border-radius:16px;padding:18px 22px;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.take{display:flex;gap:15px;align-items:center;justify-content:center;min-height:72px;background:transparent}
+.take strong{font:normal 2.2rem/1 Georgia,serif}
+.take span{font-size:.9rem;font-weight:500;color:var(--muted)}
+.take[aria-pressed=true] span{color:inherit}
+nav,.controls{flex-wrap:wrap}
+nav{margin:18px 0 12px;gap:5px}
+nav button{font-size:.91rem;flex-grow:1;padding:6px;border-color:transparent;background:transparent}
+nav button:not(:first-child)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin:0 6px 2px 0}
+.controls{margin:12px 0 2px}
+#toggle{background:var(--text);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:9px;min-width:106px}
+#reset{padding:10px 12px}
+#clock{margin:0 auto 0 4px;line-height:1.3;font-size:.95rem;font-variant-numeric:tabular-nums}
+#bar{color:var(--muted);font-size:.81rem;display:block}
+button.small{font-size:.85rem;padding:9px 13px;color:var(--muted);background:transparent}
+#timeline{position:relative}
+canvas{display:block;width:100%;height:174px}
+#seek{opacity:0;cursor:crosshair;position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0}
+#timeline:focus-within{outline:2px solid var(--text)}
+#playhead{pointer-events:none;position:absolute;top:17px;bottom:2px;border-left:2px solid var(--text)}
+#playhead:before{content:"";position:absolute;left:-5px;border-top:7px solid var(--text);border-left:4px solid transparent;border-right:4px solid transparent}
+#guide{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}
+#guide button{background:transparent;text-align:left;padding:9px 12px;font-weight:450;font-size:.91rem}
+#guide b{display:block;color:var(--muted);font-size:.72rem;font-weight:550;letter-spacing:.08em;margin-bottom:3px}
+footer{align-items:flex-start;font-size:.83rem;color:var(--muted);gap:25px;padding-top:12px;border-top:1px solid var(--line)}
+footer p{max-width:640px}
+kbd{font:inherit;color:var(--text)}
+@media(max-width:680px){
+ main{padding-top:16px;width:93vw}
+ header{font-size:.66rem;letter-spacing:.075em}
+ h1{margin-top:.55em}
+ p{font-size:.89rem}
+ #panel{padding:11px 10px;margin-top:16px}
+ .pair{gap:8px}
+ .take{min-height:76px;flex-direction:column;gap:4px;padding:8px 1px}
+ .take strong{font-size:1.85rem}
+ .take span{font-size:.8rem}
+ nav{margin:10px 0 6px}
+ nav button{min-height:36px;font-size:.79rem;flex:1 0 25%;padding:5px 1px}
+ nav button:nth-child(-n+2){flex-basis:45%}
+ .controls{gap:7px}
+ #clock{margin-right:0;flex:1}
+ #guide{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+ #guide button{font-size:.81rem}
+ .controls button.small{flex:1 0 43%;padding:8px 4px}
+ footer {display:block}
+ footer span{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true">
+ <path fill="none" stroke="#ffce81" stroke-width="2.6" d="M2 10v7m5-12v17M12 0v27m5-21v15m5-12v9m5-13v17m5-14v11"/>
+</svg>Inverse Orchestra
+</div>
+<span>Listening room &nbsp; / &nbsp; 6/8</span>
+</header>
+<h1>Aubade <i>in D minor</i></h1>
+<p>One score, two orchestras. Switch takes as the music plays, or isolate an instrument.</p>
+<section id="panel" aria-label="Compare takes">
+<div class="pair">
+<button class="take" id="a" aria-pressed="true"><strong>A</strong><span>Take one</span></button>
+<button class="take" id="b" aria-pressed="false"><strong>B</strong><span>Take two</span></button>
+</div>
+<nav id="tracks" aria-label="Instruments"></nav>
+<div id="timeline">
+<canvas aria-hidden="true"></canvas>
+<div id="playhead"></div>
+<input type="range" min="0" step="0.01" value="0" id="seek" aria-label="Playback position">
+</div>
+<div class="controls">
+<button id="toggle">
+<svg width="14" height="16" viewBox="0 0 14 16"><path id="icon" fill="currentColor" d="M2 1L14 8L2 15Z"/></svg>
+<span>Play</span></button>
+<button id="reset" title="Return to the beginning" aria-label="Return to the beginning">
+<svg width="19" height="18" viewBox="0 0 19 18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 1v16M16 2L6 9l10 7Z"/></svg>
+</button>
+<div id="clock"><span id="time">0:00</span> / <span id="duration"></span><span id="bar">Bar 1 of 18</span></div>
+<button class="small" id="shuffle">Reshuffle</button>
+<button class="small" id="reveal">Reveal takes</button>
+</div>
+</section>
+<div id="guide" aria-label="Jump to an entrance">
+<button data-start="1"><b>BAR 01</b>Timpani &amp; roll</button>
+<button data-start="3"><b>BAR 03</b>Harp arpeggios</button>
+<button data-start="7"><b>BAR 07</b>Piccolo melody</button>
+<button data-start="11"><b>BAR 11</b>Drums &amp; cymbals</button>
+</div>
+<footer>
+<p>Both takes use the same timing and roll strokes. The ensemble shares a stereo room and an unchanged viola part. Solos are dry and mono. Each pair is matched in average power. Stripes mark rolls. All audio is synthesized.</p>
+<span><kbd>Space</kbd> &nbsp;Play or pause<br><kbd>A</kbd> &nbsp; <kbd>B</kbd> &nbsp;Switch takes</span>
+</footer>
+</main>
+<script>
+"use strict";
+const data = @@DATA@@;
+const el = id => document.getElementById(id);
+const labels = Object.keys(data.tracks);
+const colors = ['#ffce81','#9ae3d8','#c0b8ff','#f08e78'];
+const canvas = document.querySelector("canvas");
+let selected = 0, track = 0, secret = draw(), visible = false;
+let context, buffers, nodes = [], playing = false, startedAt = 0, offset = 0;
+const choose = () => track * 2 + (selected ^ secret);
+const seconds = v => Math.min(data.seconds, Math.max(0, v));
+const position = () => playing ? seconds(context.currentTime - startedAt) : offset;
+function draw(){return crypto.getRandomValues(new Uint8Array(1))[0] & 1}
+function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function decode(base64, channels) {
+  const b = atob(base64), raw = new Uint8Array(b.length);
+  for (let k=0;k<b.length;k++) raw[k] = b.charCodeAt(k);
+  const size = raw.length/(channels*2);
+  const samples = new DataView(raw.buffer);
+  const buf = context.createBuffer(channels,size,data.sr);
+  for (let c=0;c<channels;c++) {
+    const out = buf.getChannelData(c);
+    for (let k=0;k<size;k++) out[k]=samples.getInt16(2*(k*channels+c),true)/32768;
+  }
+  return buf;
+}
+function stop() {
+  if (!playing) return;
+  offset=position();
+  playing=false;
+  const now=context.currentTime;
+  for (const {source,gain} of nodes) {
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(0,now,.004);
+    source.stop(now+.035);
+  }
+  nodes=[];
+  refresh();
+}
+function start() {
+  if (playing) return;
+  if (!context) {
+    context=new AudioContext();
+    buffers=labels.flatMap((id,k)=>data.tracks[id].map(b=>decode(b,k?1:2)));
+    data.tracks=null;
+  }
+  context.resume();
+  if (offset >= data.seconds-.01) offset=0;
+  const now=context.currentTime+.015;
+  startedAt=now-offset;
+  nodes=buffers.map((buf,k)=>{
+    const source=context.createBufferSource(), gain=context.createGain();
+    source.buffer=buf;
+    gain.gain.value=0;
+    source.connect(gain).connect(context.destination);
+    if(k===choose()) gain.gain.setTargetAtTime(1,now,.004);
+    source.start(now,offset);
+    return {source,gain};
+  });
+  playing=true;
+  refresh();
+}
+function move(t) {
+  const resume=playing;
+  stop();
+  offset=seconds(t);
+  if(resume && offset<data.seconds-.01) start();
+  refresh();
+}
+function switchTo(k){selected=k;refresh();crossfade()}
+function crossfade() {
+  if (!playing) return;
+  const now=context.currentTime;
+  nodes.forEach(({gain},k)=>{
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(k===choose()?1:0,now,.006);
+  });
+}
+function refresh() {
+  ['a','b'].forEach((id,k)=>{
+    el(id).setAttribute("aria-pressed",String(k===selected));
+    el(id).querySelector('span').textContent=visible?(k^secret?'Measured bank':'Procedural baseline'):(k?'Take two':'Take one');
+  });
+  [...el("tracks").children].forEach((button,k)=>button.setAttribute("aria-pressed",String(k===track)));
+  el("reveal").textContent=visible?"Hide takes":"Reveal takes";
+  el("toggle").querySelector("span").textContent=playing?"Pause":"Play";
+  el("icon").setAttribute("d",playing?"M2 1h4v14H2zM9 1h4v14H9z":"M2 1L14 8L2 15Z");
+  plot();
+  stamp();
+}
+function stamp(){
+  const t=position();
+  el("time").textContent=time(t);
+  el("bar").textContent="Bar "+Math.max(1,data.bars.filter(s=>s<=t).length)+" of "+data.bars.length;
+  el("seek").value=t;
+  el("playhead").style.left=(t/data.seconds*100)+"%";
+}
+function loop(){
+  if(playing) {
+    stamp();
+    if(position()>=data.seconds) stop();
+  }
+  requestAnimationFrame(loop);
+}
+function plot() {
+  const w=canvas.clientWidth,h=canvas.clientHeight,r=window.devicePixelRatio || 1;
+  canvas.width=w*r;canvas.height=h*r;
+  const g=canvas.getContext("2d");g.scale(r,r);
+  const x = t=>w*t/data.seconds;
+  g.font="11px system-ui";g.fillStyle="#a6bbc0";g.strokeStyle="#30404c";
+  data.bars.forEach((start,k)=>{
+    const a=Math.round(x(start))+.5;
+    if(w>480 || k%2===0) g.fillText(String(k+1),a,11);
+    g.beginPath();g.moveTo(a,20);g.lineTo(a,h-3);g.stroke();
+  });
+  labels.slice(1).forEach((name,k)=>{
+    const notes=data.notes.filter(row=>row[0]===name);
+    const p=notes.map(row=>row[3]),lo=Math.min(...p),hi=Math.max(...p);
+    const base=22+k*38;
+    g.fillStyle="#202e39";g.fillRect(0,base,w,34);
+    g.globalAlpha=track===0 || track===k+1 ? 1 : .16;
+    g.fillStyle=colors[k];
+    for(const [,at,len,pitch,rate] of notes) {
+      const y=base+25-21*(pitch-lo)/Math.max(hi-lo,1);
+      const width=Math.max(2,x(len)-1);
+      if(rate){
+        for(let dx=0;dx<width;dx+=3) g.fillRect(x(at)+dx,y-1,2,7);
+      }else g.fillRect(x(at),y,width,5);
+    }
+    g.globalAlpha=1;
+  });
+}
+labels.forEach((name,k)=>{
+  const button=document.createElement("button");
+  button.textContent=name;
+  if(k) button.style.setProperty("--accent",colors[k-1]);
+  button.onclick=()=>{
+    track=k;
+    if(k && !playing) {
+      const first=Math.min(...data.notes.filter(([name])=>name===labels[k]).map(row=>row[1]));
+      if(offset<first-.3 || offset>=data.seconds-.01) offset=Math.max(0,first-.18);
+    }
+    refresh();crossfade();
+  };
+  el('tracks').appendChild(button);
+});
+document.querySelectorAll('#guide button').forEach((button,j)=>{
+  button.onclick=()=>{
+    const k=Number(button.dataset.start)-1;
+    const t=Math.max(0,data.bars[k]-.18);
+    if(track) track=j+1;
+    move(t);
+    if(!playing) start();
+  };
+});
+el("toggle").onclick=()=>playing?stop():start();
+el("reset").onclick=()=>move(0);
+el("a").onclick=()=>switchTo(0);el("b").onclick=()=>switchTo(1);
+el("reveal").onclick=()=>{visible=!visible;refresh()};
+let resetLabel;
+el("shuffle").onclick=()=>{
+  secret=draw();visible=false;switchTo(0);
+  el("shuffle").textContent="Reshuffled";
+  clearTimeout(resetLabel);
+  resetLabel=setTimeout(()=>{el("shuffle").textContent="Reshuffle"},1200);
+};
+el("seek").max=data.seconds;
+el("seek").oninput=e=>move(Number(e.target.value));
+el("duration").textContent=time(data.seconds);
+window.onresize=plot;
+window.addEventListener("keydown",event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.repeat) return;
+  if(event.code==="Space"){event.preventDefault();el("toggle").click()}
+  else if(event.key.toLowerCase()==="a") switchTo(0);
+  else if(event.key.toLowerCase()==="b") switchTo(1);
+});
+refresh();loop();
+</script>
+</body>
+</html>
