@@ -63,13 +63,22 @@ Op. 18 at −5.83 points.
 
 ## Why the low absolute scores matter
 
+The [reader](../../experiments/entrance/) compares coherence at several
+subdivisions. Exact quarter pulses are also coherent at every eighth,
+so a preference for a smaller unit can come entirely from the other
+tempo and pulse priors. A candidate cut beyond the end of the grid can
+also raise before the retained origin is tried. This did not occur on
+the 105 exports here. Both issues remain in the frozen version.
+
 The answer files use a score time axis independent of the WAV origin.
 Eighteen of the 21 first annotations have a nonzero musical coordinate,
 with a maximum lead-in of 14 quarter notes. The acoustic start of a
 performance need not encode those silent counts. Removing the source
 lead-in before scoring raises the revised onset F1 to 14.00%, compared
-to 9.53% for the original clock. Removing the lead-in from **both**
-sides gives 13.21% versus 13.20%. Most of the problem remains.
+to 9.53% for the original clock. This diagnostic treats the two sides
+asymmetrically and favors a reader that already trims its own lead-in.
+Removing the lead-in from **both** sides gives 13.21% versus 13.20%.
+Most of the problem remains.
 
 Another obstacle is representability. In Mozart K. 581 alone, 11,130 of
 11,161 annotated onsets are too far from the 24-tick grid under the
@@ -83,7 +92,10 @@ the reader.
 
 Even allowing the **answer-informed** diagnostic to pick a single scale
 and origin per performance locates only 29.46% of anchors within ⅛ quarter
-with either clock. The diagnostic tries the same eleven ratios and
+with either clock when works receive equal weight (30.50% pooled). The
+matched counts coincide for every performance because the search can
+undo both changes under test. It measures the remaining headroom after
+a global correction. The diagnostic tries the same eleven ratios and
 eight-quarter search radius as the [live audit](chamber-live.md),
 after subtracting each reference's first onset. It is the best among
 those candidates, not an unrestricted estimate. Unlike the earlier

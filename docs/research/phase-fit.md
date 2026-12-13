@@ -41,7 +41,10 @@ Every 400 ms from each recording midpoint, we offered all 69 MIDI pitches from 2
 | Phase-blind, past only | 10.24 | 46.78 | 81.09 | 70.81 | 97.86 | 97.57 | 93.59 |
 | Signed, wrong time | 5.67 | 13.37 | 48.93 | 48.46 | 17.43 | 12.83 | 11.80 |
 
-All entries are percentages. Passing means a gain of at least 0.01 in that loss, a common energy test without calibration to a shared false-alarm rate. Adjacent pitches can overlap heavily in a short magnitude spectrum. Octave rivals can explain many of the same harmonics even with phase. A positive gain from silence alone is a poor criterion for adding a note.
+The table pools cells, while the intervals below weight works equally.
+Several cells may describe the same sustained note, and the same pitch
+can supply rivals in both directions. All entries are percentages.
+Passing means a gain of at least 0.01 in that loss, a common energy test without calibration to a shared false-alarm rate. Adjacent pitches can overlap heavily in a short magnitude spectrum. Octave rivals can explain many of the same harmonics even with phase. A positive gain from silence alone is a poor criterion for adding a note.
 
 For uncertainty, average recordings of each work before averaging works equally. Resample those nine paired work differences 20,000 times with seed 6251. The signed AP advantage over phase-blind was +10.03 percentage points (95% interval +7.77 to +12.78), and over magnitude +7.04 (+4.96 to +9.38). Allowing drift gained +1.22 (+0.84 to +1.65) over stationary signed. The advantage over phase-blind for semitones was +5.23 (+1.99 to +8.50), but only +1.92 (−1.99 to +4.93) for octaves. These intervals describe this small panel with many related comparisons.
 
@@ -49,7 +52,15 @@ For uncertainty, average recordings of each work before averaging works equally.
 
 The [event reader](../../experiments/phase_fit/events.py) fits a chair's tuning and partial amplitude prior on the distant first 35% for late proposals, or last 35% for early proposals. Only the distant excerpt is resampled to estimate this prior. Up to five overlapping voices are modeled sequentially on each pair of flanks. Every rival receives the same remaining background. The reader scores up to three disjoint supports distributed across a proposal. Very short proposals include some surrounding audio.
 
-Here the disjointness applies to each acoustic comparison. The upstream detector heard the whole file, and different events may share wall-clock windows. The [chamber baseline](chamber.md) assumes the anonymous instrument inventory. Its pretrained detector has prior exposure to URMP solos, and these composition folds do not remove that history. Only the fixed grid excludes detector conditioning entirely.
+The five-voice limit means even the intact estimate may omit real
+neighbors in dense passages. A test near a file edge can get no onset
+comparison. Here the disjointness applies to each acoustic comparison. The upstream detector heard the whole file, and different events may share wall-clock windows. The [chamber baseline](chamber.md) assumes the anonymous instrument inventory. Its pretrained detector has prior exposure to URMP solos, and these composition folds do not remove that history. Only the fixed grid excludes detector conditioning entirely.
+
+The [calibration labels](../../scripts/revision_train.py) use one-to-one
+matching of individual pitch attacks with native rows favored in a tie.
+An edit's final value depends on how the entire set of accepted notes
+matches after the change. Optimizing those two quantities can give
+different rankings.
 
 ### When the right answer is available
 
