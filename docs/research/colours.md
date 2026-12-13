@@ -1,10 +1,14 @@
 # Aubade in D minor
 
-**The new timpani can sustain a roll from single strokes.** Fitting the
-resonances and their individual decay curves lowered mean body-spectrum
-distance from 0.510 to 0.138 on five withheld pitches. Every pitch average
-improved. The instrument also won on all 30 hits and all ten real rolls
-from a second recording set. Only single hits entered the fit.
+**Fitting single timpani strokes lowered the spectral error of held
+notes and scheduled rolls.** Mean body-spectrum distance fell from
+0.510 to 0.138 on five withheld pitches. Every pitch average improved.
+These were interpolation tests, with measured neighbours just one to
+three semitones away. The model also improved this distance for 30
+hits and ten rolls from a second set in the same library. Independence
+of the percussionist, drum and room between sets is unverified.
+The metric cannot tell us whether the rolls have the right rhythm or
+loudness, or whether a listener would prefer them.
 
 The [adapter](../../experiments/colours/play.py) also plays bass drum, snare
 drum, clash cymbals, harp and an experimental piccolo. The harp gains were
@@ -348,3 +352,26 @@ establishing perceived realism.
 | `aubade/fallback.wav` | `1542a0f4787044c6e4d1070ae40a5702208d8458b197d3e8c6a0933e73102fae` |
 | `aubade/measured.wav` | `499facfe06285496d9e0721da1685e48ce482186650541c7ef67efd1c7ea9d21` |
 | `aubade/listen.html` | `204aa2c319bd3c31474fe26c9e2a76318f3d97ef148534de8ed2a85f31e7d438` |
+
+
+## Full movement playback
+
+The [streaming command](../../scripts/colours_render.py) plays an existing
+score through the pitched and percussion banks. It verifies both banks,
+keeps the tails across block boundaries, then applies one peak adjustment
+to the whole stereo recording. Set the bank seal to the digest returned
+by the local fitting run. The performance mode uses the acoustic timing
+for each selected note. Readback follows the written timing in the score.
+
+```bash
+bank_seal=$(sha256sum runs/colours/bank/seal.json | cut -d' ' -f1)
+python -m scripts.colours_render outputs/classical/integrated/ledger.json \
+  --seal "$bank_seal" --mode performance --out outputs/colours/finale
+```
+
+With the [first Haydn prediction](../../benchmarks/classical-seal.json)
+the player scheduled 28,355 individual player events from 9,100 written
+attacks, including 69 estimated timpani strokes. The playback took 128
+seconds on one CPU worker for 340 seconds of audio. The player supplies
+no implicit rolls and this timing comparison says nothing about the
+accuracy of the percussion transcription.
