@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Andante moderato · Paired listening desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to listening desk</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <strong>Paired listening</strong>
+      <span>Inverse Orchestra</span>
+    </div>
+  </header>
+  <main class="frame" id="work">
+    <header class="work-head">
+      <p class="work-credit">Gustav Mahler · Symphony No. 2</p>
+      <h1>Andante moderato</h1>
+      <p class="work-subtitle">DuPage 2004 and Klemperer 1951 · Secondary 3/8 editions</p>
+    </header>
+    <noscript><p>JavaScript enables the paired clocks and local audio controls.</p></noscript>
+    <section class="transport" aria-label="Playback and loop controls">
+      <div class="transport-top">
+        <div class="transport-main">
+          <button type="button" class="play" id="play" aria-label="Play">
+            <span id="play-icon" aria-hidden="true">▶</span><span id="play-text">Play</span>
+          </button>
+          <div class="take-picker" role="group" aria-label="Performance">
+            <button type="button" class="take take-a" id="take-a" aria-pressed="true" title="Listen to DuPage · A">
+              <strong>A</strong> DuPage
+            </button>
+            <button type="button" class="take take-b" id="take-b" aria-pressed="false" title="Listen to Klemperer · B">
+              <strong>B</strong> Klemperer
+            </button>
+          </div>
+          <label class="sr-only" for="track">Audio source</label>
+          <select id="track">
+            <option value="recording">Original recordings</option>
+            <option value="readback">Score readbacks</option>
+          </select>
+        </div>
+        <div class="loop-buttons" role="group" aria-label="Loop markers">
+          <button id="mark-in" type="button" title="Set loop start · [">Set in</button>
+          <button id="mark-out" type="button" title="Set loop end · ]">Set out</button>
+          <button id="loop" type="button" aria-pressed="false" title="Toggle loop · L">Loop</button>
+        </div>
+      </div>
+      <div class="timeline">
+        <label class="sr-only" for="seek">Position on DuPage recording timeline</label>
+        <input id="seek" type="range" min="0" max="1" value="0" step="0.001">
+        <div class="timeline-labels">
+          <span id="time-a" class="ink-a">A · 0:00</span>
+          <span id="range-label">DuPage time axis</span>
+          <span id="time-b" class="ink-b">B · 0:00</span>
+        </div>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+    <p id="notice" role="status" hidden></p>
+
+    <section class="trace panel" aria-labelledby="trace-title">
+      <header class="trace-head">
+        <div>
+          <h2 id="trace-title">Where the score clocks diverge</h2>
+          <p>Written measure position in B minus A at the same waveform-aligned moment.</p>
+        </div>
+        <div class="live" aria-label="Current comparison">
+          <strong id="delta">Before the score clocks</strong>
+          <span id="paired-bars" hidden></span>
+          <span id="support">Waveform support</span>
+        </div>
+      </header>
+      <div class="trace-scroll">
+        <canvas id="chart" role="img" aria-label="Measure disagreement over DuPage recording time. The scrubber gives equivalent keyboard navigation."></canvas>
+      </div>
+      <div class="trace-key">
+        <span><i class="swatch drift"></i>Measure difference</span>
+        <span><i class="swatch review"></i>Reported review passages</span>
+        <span><i class="swatch weak"></i>Weaker waveform support</span>
+      </div>
+      <div class="review-row">
+        <span>Jump to review</span>
+        <div id="review-points"></div>
+      </div>
+    </section>
+
+    <section class="scores" aria-label="Paired conductor pages">
+      <article id="card-a" class="score-card panel score-a">
+        <header class="score-head">
+          <div><h2>A · DuPage</h2><p id="page-status-a">Before the opening</p></div>
+          <div class="bar-tools">
+            <div class="bar-entry"><label for="bar-a">Measure</label><input id="bar-a" type="number" inputmode="numeric"></div>
+            <button id="bar-loop-a" type="button">Loop measure</button>
+          </div>
+        </header>
+        <div class="page-preview" id="preview-a"><img id="image-a" alt="" draggable="false"></div>
+        <div class="page-links" id="links-a"></div>
+      </article>
+      <article id="card-b" class="score-card panel score-b">
+        <header class="score-head">
+          <div><h2>B · Klemperer</h2><p id="page-status-b">Before the opening</p></div>
+          <div class="bar-tools">
+            <div class="bar-entry"><label for="bar-b">Measure</label><input id="bar-b" type="number" inputmode="numeric"></div>
+            <button id="bar-loop-b" type="button">Loop measure</button>
+          </div>
+        </header>
+        <div class="page-preview" id="preview-b"><img id="image-b" alt="" draggable="false"></div>
+        <div class="page-links" id="links-b"></div>
+      </article>
+    </section>
+
+    <div class="methods">
+      <details class="panel">
+        <summary>Reading the alignment</summary>
+        <p>Waveform features align the two recordings. The curve shows where the separate score clocks put that moment. Review passages come from the earlier synchronization report.</p>
+        <p id="support-details"></p>
+        <p>Both editions use the preselected secondary 3/8 reading after an initial 3/4 reading.</p>
+        <p>Readbacks use each saved conductor clock. Original recordings play at their own speeds. Page ranges locate a measure approximately when the PDF has no number at that spot.</p>
+      </details>
+      <details class="panel">
+        <summary>Keyboard shortcuts</summary>
+        <dl class="shortcuts">
+          <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+          <div><dt><kbd>A</kbd> <kbd>B</kbd></dt><dd>Switch recording</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Seek five seconds on the DuPage axis</dd></div>
+          <div><dt><kbd>[</kbd> <kbd>]</kbd> <kbd>L</kbd></dt><dd>Set loop points or toggle loop</dd></div>
+        </dl>
+      </details>
+    </div>
+    <footer id="credits" class="credits" aria-label="Recording attribution"></footer>
+  </main>
+  <script id="duo-data" type="application/json">%%DATA%%</script>
+</body>
+</html>

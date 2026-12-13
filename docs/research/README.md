@@ -5,6 +5,7 @@ These are historical observations from local runs. Measurements describe the cod
 | Study | Question | Main observation |
 | --- | --- | --- |
 | [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
+| [Paired listening desk](duo-desk.md) | Where do the Andante readings disagree? | Four linked audio tracks let a listener switch performances and compare both drafts at matched times. |
 | [Two performances](performances.md) | Can a second recording reveal a local miscount? | The two clocks diverged by twelve bars. Restricting edits to large differences raised a conditional Amsterdam sample grade from 22.09% to 27.23%. |
 | [The 1951 Andante](andante-transfer.md) | Does the first orchestral clock transfer to a second recording? | The automatic unit was wrong. A predeclared shorter alternative reached 22.09% strict F1 in the reviewed cells. |
 | [The first count](entrance.md) | Does an independent estimate of scale and origin help? | On the exposed wind quintets, exact elapsed pitch-onset F1 rose from 24.23% to 57.74%. Printed bar agreement did not follow. |
