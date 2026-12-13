@@ -1,0 +1,19 @@
+{
+  "stage": "development on previously measured concerts",
+  "revision": "7f6d2c36002c84fbec8d23d119ad54e72c63f397",
+  "freeze": "ff8fc31aa2f834c2dad2a93040dfec1649448008c6a690f2cf6521e9d7ef97c6",
+  "forecast": "eaf75e39877e855c27bc868630eae06d45c8c56365ed1d82f0f202f599be5fd1",
+  "primary": "clock",
+  "controls": [
+    "uniform",
+    "straight",
+    "no_edits",
+    "no_solo"
+  ],
+  "metric": "exact",
+  "reference": "initial",
+  "first_readings": {
+    "amsterdam": "5c39788c0d318f0c911d59a6b6fea42544173e95070a891548be3e332e49fc1a",
+    "dupage": "2aad7e8d12b6f82d97a361371e0488f4ca01464c930eabb17333716f96d14a49"
+  }
+}
