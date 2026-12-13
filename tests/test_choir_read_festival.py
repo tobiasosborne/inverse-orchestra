@@ -16,7 +16,16 @@ from scripts.choir_read_grade import sample_set
 def test_allowlist_is_fixed_and_excludes_musical_references(monkeypatch, tmp_path):
     files = festival_choir.sources()
     assert len(set(files)) == len(files)
-    assert all(Path(k).is_file() for k in files)
+    # Check every allowed local asset by name. A clean checkout contains
+    # only the source files, while the actual runner hashes each asset.
+    assert {k for k in files if k.startswith("runs/")} == {
+        "runs/choir-read/calibration/config.json",
+        "runs/choir-read/ensemble/net.npz",
+        "runs/choir-read/fit/net.npz",
+        "runs/lied/bank/model.json",
+        *(f"runs/lied/bank/{code}.npz" for code in "abc"),
+    }
+    assert all(Path(k).is_file() for k in files if not k.startswith("runs/"))
     assert all(Path(k).parts[0] in ("experiments", "scripts", "runs") for k in files)
     assert {k for k in files if k.startswith("scripts/")} == {"scripts/festival_choir.py"}
     assert not set(files).intersection(festival_choir.host_sources())

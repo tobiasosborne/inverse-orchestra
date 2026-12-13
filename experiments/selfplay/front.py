@@ -12,7 +12,6 @@ from experiments.provenance import file_sha256
 from experiments.sections import trained
 from experiments.sections.detect import Evidence, events, infer, original
 from experiments.sections.views import VIEWS
-from orchestra.listen import Listener
 from orchestra.parts import PERC
 
 JOINT = "38c22fdf8232729b1d0ff833d05ba1975810351ad64086a28487ec2fde4ebb58"
@@ -40,6 +39,8 @@ def sources():
 
 
 def initialize(device):
+    from orchestra.listen import Listener
+
     if file_sha256(MANIFEST) != DIGEST:
         raise ValueError("Wrong detector")
     subprocess.run(["sha256sum", "-c", "--quiet", str(MANIFEST)], check=True)

@@ -68,7 +68,7 @@ and denominators.
 | Test | Observation |
 | --- | --- |
 | [24 unfamiliar chamber mixtures](docs/research/chamber-transfer.md) | The audio-only reader recovered the exact roster in 17. Section and onset F1 was 85.54%. Exact written span F1 on nominal MIDI bars was 4.55%. |
-| [Eight new live ensemble works](docs/research/clock-transfer.md) | On 21 movements the new time-origin rule regressed from 8.19% to 7.17% elapsed pitch-onset F1. Some source files begin with silent counts absent from the recordings. |
+| [Eight new live ensemble works](docs/research/clock-transfer.md) | Across 21 recordings of eight works the new time-origin rule regressed from 8.19% to 7.17% elapsed pitch-onset F1. Some source files begin with silent counts absent from the recordings. |
 | [The same Beethoven music in four performances](docs/research/corroboration.md) | On eight previously examined excerpts, section-aware attack F1 was 55.02% with one recording, 56.14% with two and 57.08% with four. This secondary task supplies the groupings. |
 | [A sung solo](docs/research/urlicht.md) | In the Amsterdam recording 114 of 129 expected pitches appeared in order among 138 proposals. The original printed part had zero exact hits. Order ignores time. |
 | [Four singing parts](docs/research/choir-read.md) | On the exposed DuPage finale, aligned pitch-set F1 reached 64.70%. Adding vocal part identity reduced it to 39.70%. The time reference here is an aligned MIDI realization. |
