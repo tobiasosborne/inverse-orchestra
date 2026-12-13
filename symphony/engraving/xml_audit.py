@@ -359,7 +359,7 @@ def _expected_ledgers(score, chairs, written, overrides):
         bar = score.bars[index]
         interval = transposition(attack.chair, written, overrides)
         spelling = (
-            interval.spell(attack.pitch, bar.fifths, bar.mode)
+            interval.spell(attack.pitch, bar.fifths, bar.mode, spelling=note.spelling)
             if attack.chair.section != PERC
             else None
         )

@@ -117,7 +117,11 @@ def _token(token, interval, bar, hidden, drum):
             if name == "tamtam":
                 unsupported.append(sounding)
         else:
-            name = _pitch(*interval.spell(tone.attack.pitch, bar.fifths, bar.mode))
+            name = _pitch(
+                *interval.spell(
+                    tone.attack.pitch, bar.fifths, bar.mode, spelling=tone.note.spelling
+                )
+            )
         if not detached and token.start == chord.start and tone.note.detached:
             name += r"-\staccato"
         pitch.append(name)

@@ -12,7 +12,6 @@ from statistics import median
 from typing import ClassVar
 
 from experiments.provenance import _atomic_file, manifest_digest
-from symphony.score import PPQ
 
 LEVELS = ("p", "mp", "mf", "f")
 WEDGES = ("crescendo", "diminuendo")
@@ -88,7 +87,7 @@ class Hairpin:
 
 
 def source_digest(score):
-    return manifest_digest({"format": score.FORMAT, "ticks_per_quarter": PPQ, **asdict(score)})
+    return manifest_digest(score.payload())
 
 
 @dataclass(frozen=True)

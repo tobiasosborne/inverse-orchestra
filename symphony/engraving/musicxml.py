@@ -152,7 +152,9 @@ def _write_pitch(note, chair, tone, interval, source_bar):
         element(position, "display-octave", 4)
     else:
         p = element(note, "pitch")
-        name, alter, octave = interval.spell(tone.attack.pitch, source_bar.fifths, source_bar.mode)
+        name, alter, octave = interval.spell(
+            tone.attack.pitch, source_bar.fifths, source_bar.mode, spelling=tone.note.spelling
+        )
         if not 0 <= octave <= 9:
             raise ValueError(
                 f"{part_name(chair)} pitch {name}{octave} is outside MusicXML octaves 0–9"

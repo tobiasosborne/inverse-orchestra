@@ -3,7 +3,7 @@
 import bisect
 import json
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import cached_property
 from math import isfinite
 from typing import ClassVar
@@ -11,9 +11,10 @@ from typing import ClassVar
 import numpy as np
 
 from experiments.provenance import _atomic_file
-from orchestra.parts import ORDER, PARTS
+from orchestra.parts import ORDER, PARTS, PERC
 
 PPQ = 24
+LETTERS = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11), strict=True))
 
 
 def _integer(value):
@@ -136,10 +137,25 @@ class Written:
     stop: int
     voice: int = 1
     detached: bool = False
+    # Written concert spelling at the start of this entire tied note.
+    spelling: tuple[str, int, int] | None = None
 
     def __post_init__(self):
         if not all(map(_integer, (self.attack, self.start, self.stop, self.voice))):
             raise ValueError("Non-integer note coordinates")
+        if self.spelling is not None:
+            if not isinstance(self.spelling, tuple) or len(self.spelling) != 3:
+                raise ValueError("Expected (step, alteration, octave) for a spelling")
+            step, alter, octave = self.spelling
+            if (
+                not isinstance(step, str)
+                or step not in LETTERS
+                or not _integer(alter)
+                or abs(alter) > 2
+                or not _integer(octave)
+                or not 0 <= octave <= 9
+            ):
+                raise ValueError("Invalid concert spelling")
         if (
             self.attack < 0
             or not 0 <= self.start < self.stop
@@ -154,6 +170,7 @@ class Score:
     """An immutable assignment of acoustic attacks to written positions and voices."""
 
     FORMAT: ClassVar[str] = "inverse-orchestra/symphony-1"
+    SPELLED_FORMAT: ClassVar[str] = "inverse-orchestra/symphony-2"
     bars: tuple[Bar, ...]
     clock: tuple[tuple[int, float], ...]
     attacks: tuple[Attack, ...]
@@ -185,6 +202,10 @@ class Score:
                 raise ValueError("Duplicate attack or note outside score")
             seen.add(n.attack)
             a = self.attacks[n.attack]
+            if n.spelling is not None:
+                letter, alter, octave = n.spelling
+                if a.part == PERC or 12 * (octave + 1) + LETTERS[letter] + alter != a.pitch:
+                    raise ValueError("Spelling does not represent the sounding pitch")
             line = a.chair, n.voice
             if line in busy and busy[line][1] > n.start and busy[line] != (n.start, n.stop):
                 raise ValueError("Overlapping spans in one voice")
@@ -251,8 +272,26 @@ class Score:
         """Keep desk identities and multiplicities through independent export checks."""
         return Counter((a.chair.code, n.voice, n.start, n.stop, a.pitch) for n, a in self.rows())
 
+    def with_spellings(self, spellings):
+        """Apply concert names in note order without changing events or durations."""
+        names = tuple(spellings)
+        if len(names) != len(self.notes):
+            raise ValueError("Expected one spelling for every written event")
+        notes = tuple(replace(n, spelling=name) for n, name in zip(self.notes, names, strict=True))
+        return replace(self, notes=notes)
+
+    def payload(self):
+        """Return one canonical record, preserving historical unspelled bytes."""
+        data = asdict(self)
+        named = any(n.spelling is not None for n in self.notes)
+        if not named:
+            for n in data["notes"]:
+                del n["spelling"]
+        version = self.SPELLED_FORMAT if named else self.FORMAT
+        return {"format": version, "ticks_per_quarter": PPQ, **data}
+
     def save(self, path):
-        payload = {"format": self.FORMAT, "ticks_per_quarter": PPQ, **asdict(self)}
+        payload = self.payload()
         raw = json.dumps(payload, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n"
         with _atomic_file(path) as f:
             f.write(raw.encode("utf-8"))
@@ -260,8 +299,21 @@ class Score:
     @classmethod
     def load(cls, path):
         data = json.loads(path.read_text())
-        if data.get("format") != cls.FORMAT or data.get("ticks_per_quarter") != PPQ:
+        version = data.get("format")
+        if version not in (cls.FORMAT, cls.SPELLED_FORMAT) or data.get("ticks_per_quarter") != PPQ:
             raise ValueError("Unsupported score encoding")
+        if version == cls.SPELLED_FORMAT:
+            if not all("spelling" in n for n in data["notes"]) or not any(
+                n["spelling"] is not None for n in data["notes"]
+            ):
+                raise ValueError("Incomplete spelling ledger")
+            for n in data["notes"]:
+                if n["spelling"] is not None:
+                    if not isinstance(n["spelling"], list):
+                        raise ValueError("Expected a written spelling triple")
+                    n["spelling"] = tuple(n["spelling"])
+        elif any("spelling" in n for n in data["notes"]):
+            raise ValueError("Unexpected spelling in legacy format")
         return cls(
             tuple(Bar(**b) for b in data["bars"]),
             tuple(map(tuple, data["clock"])),

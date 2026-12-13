@@ -37,7 +37,9 @@ def clef_changes(layout, chair, interval):
                 key = layout.score.bars[start]
                 heads |= chord.start >= bar.start
                 for tone in chord.tones:
-                    step, _, octave = interval.spell(tone.attack.pitch, key.fifths, key.mode)
+                    step, _, octave = interval.spell(
+                        tone.attack.pitch, key.fifths, key.mode, spelling=tone.note.spelling
+                    )
                     positions.append(octave * 7 + STEPS.index(step))
         transitions = {}
         candidate_costs = {}

@@ -13,7 +13,6 @@ from tempfile import TemporaryDirectory
 from pypdf import PdfReader
 
 from symphony.expression import ExpressionPlan, validate_expression
-from symphony.score import PPQ
 
 from ._audit import require
 from .lily import engrave_file, pdf_subject, source, write_source
@@ -37,7 +36,7 @@ def score_hash(score):
     """Hash the canonical Score.save encoding without modifying the prediction."""
     digest = hashlib.sha256()
     encoder = json.JSONEncoder(allow_nan=False, sort_keys=True, separators=(",", ":"))
-    payload = {"format": score.FORMAT, "ticks_per_quarter": PPQ, **asdict(score)}
+    payload = score.payload()
     for data in encoder.iterencode(payload):
         digest.update(data.encode("utf-8"))
     digest.update(b"\n")

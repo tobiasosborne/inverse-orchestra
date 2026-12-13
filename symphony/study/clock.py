@@ -2,7 +2,6 @@
 
 import json
 from bisect import bisect_right
-from dataclasses import asdict
 from itertools import pairwise
 from math import isfinite
 from pathlib import Path
@@ -95,7 +94,9 @@ def _saved_readback(score, score_hash, audio, info, folder):
     expected_score = score_hash
     if version == _LEGACY_VERSION:
         # Version 1 hashes the canonical ledger fields without PPQ or a trailing newline.
-        expected_score = stable_hash({"format": score.FORMAT, **asdict(score)})
+        expected_score = stable_hash(
+            {k: v for k, v in score.payload().items() if k != "ticks_per_quarter"}
+        )
     if expected_score != render["score_sha256"]:
         raise ValueError(f"Renderer score fingerprint disagrees in {folder}")
     origin = float(render["window_start_s"])

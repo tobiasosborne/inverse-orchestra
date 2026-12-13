@@ -90,8 +90,9 @@ class Transposition:
             common += 12
         return common, (written - common) // 12
 
-    def spell(self, pitch, fifths, mode):
-        step, _, octave = spell_concert(pitch, fifths, mode)
+    def spell(self, pitch, fifths, mode, *, spelling=None):
+        """Transpose the concert letter as well as the sounding pitch."""
+        step, _, octave = spelling or spell_concert(pitch, fifths, mode)
         _, enharmonic = self.signature(fifths)
         diatonic = 7 * (octave - self.octave_change) + STEPS.index(step)
         written_octave, written_step = divmod(diatonic - self.diatonic + enharmonic, 7)

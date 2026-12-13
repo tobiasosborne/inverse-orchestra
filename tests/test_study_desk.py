@@ -2,7 +2,7 @@ import json
 import re
 import shutil
 import subprocess
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 from time import monotonic
 from urllib.parse import unquote
@@ -146,7 +146,9 @@ def test_archived_render_receipt_and_wav_hash(bundle):
         "config_sha256": stable_hash(config),
         "sample_rate": 12000,
         "mode": "readback",
-        "score_sha256": stable_hash({"format": score.FORMAT, **asdict(score)}),
+        "score_sha256": stable_hash(
+            {k: v for k, v in score.payload().items() if k != "ticks_per_quarter"}
+        ),
         "window_start_s": 0.0,
         "window_end_s": 5.0,
     }

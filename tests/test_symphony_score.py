@@ -43,7 +43,7 @@ def test_doubled_attack_desk_identity_and_reproducibility(tmp_path):
     assert Score.load(path) == score
     with pytest.raises(FileExistsError):
         score.save(path)
-    path.write_text(path.read_text().replace("symphony-1", "symphony-2"))
+    path.write_text(path.read_text().replace("symphony-1", "symphony-unknown"))
     with pytest.raises(ValueError, match="encoding"):
         Score.load(path)
 
