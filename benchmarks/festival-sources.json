@@ -1,0 +1,40 @@
+{
+  "work": "Mahler, Symphony No. 2, Amsterdam, Holland Festival 1951",
+  "catalogue": "https://liberliber.it/autori/autori-m/gustav-mahler/sinfonia-n-2-in-do-minore-auferstehungssinfonie/",
+  "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "tracks": [
+    {
+      "id": 1,
+      "seconds": [
+        720,
+        1920
+      ],
+      "sources": [
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/flac/mahler_sinfonia_n2_ko_01_al_etc.flac",
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/mp3/mahler_sinfonia_n2_ko_01_al_etc.mp3"
+      ]
+    },
+    {
+      "id": 3,
+      "seconds": [
+        360,
+        1140
+      ],
+      "sources": [
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/flac/mahler_sinfonia_n2_ko_03_sc_etc.flac",
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/mp3/mahler_sinfonia_n2_ko_03_sc_etc.mp3"
+      ]
+    },
+    {
+      "id": 5,
+      "seconds": [
+        1200,
+        2640
+      ],
+      "sources": [
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/flac/mahler_sinfonia_n2_ko_05_fi_etc.flac",
+        "https://www.liberliber.eu/mediateca/musica/m/mahler/sinfonia_n2_in_do_minore/mp3/mahler_sinfonia_n2_ko_05_fi_etc.mp3"
+      ]
+    }
+  ]
+}

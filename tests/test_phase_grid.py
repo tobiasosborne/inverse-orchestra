@@ -1,0 +1,74 @@
+"""Clock bias is estimated from observations without moving a bar of the delivered score."""
+
+from dataclasses import replace
+from itertools import pairwise, product
+
+import numpy as np
+import pytest
+
+from experiments.bridge.sync import Match
+from experiments.phase_grid import estimate, revise, transported
+from experiments.phase_grid.timing import Phases, best_path
+from experiments.subdivision import revise as fixed
+from symphony.engraving import audit_midi, audit_musicxml, write_midi, write_musicxml
+from symphony.score import Score
+from tests.test_subdivision import conflicting, values
+
+
+def delayed(delay, *, count=3):
+    score, expected = conflicting((3, 8), figures=(count,), jitter=0.005)
+    return replace(
+        score,
+        attacks=tuple(replace(a, start=a.start + delay, end=a.end + delay) for a in score.attacks),
+    ), expected
+
+
+@pytest.mark.parametrize("delay", [-0.075, 0.075])
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_shared_lag_recovers_delayed_runs_without_moving_an_attack(delay, count, tmp_path):
+    source, expected = delayed(delay, count=count)
+    result, status = revise(source)
+    assert (
+        source.bars == result.bars
+        and source.clock == result.clock
+        and source.attacks == result.attacks
+    )
+    assert values(result) == expected
+    result.validate_evidence(0.135)
+    if count == 3:
+        assert values(fixed(source)[0]) != expected
+        assert np.median(status["lag_seconds"]) == pytest.approx(delay, abs=0.015)
+        audit_midi(result, write_midi(result, tmp_path / "clock.mid"))
+        audit_musicxml(result, write_musicxml(result, tmp_path / "clock.musicxml"))
+
+
+def test_minimum_lag_path_and_no_support():
+    rng = np.random.default_rng(92)
+    c = rng.random((4, 3))
+    shift = rng.random((3, 3))
+    path = best_path(c, shift)
+
+    def cost(ids):
+        return c[np.arange(4), list(ids)].sum() + sum(shift[i, j] for i, j in pairwise(ids))
+
+    assert cost(path) == pytest.approx(min(map(cost, product(range(3), repeat=4))))
+    score, _ = delayed(0.05)
+    assert np.all(estimate(score, use_attacks=False).lags == 0)
+    with pytest.raises(ValueError):
+        estimate(score, tempo_smoothing=-1)
+    with pytest.raises(ValueError):
+        Phases(np.array([1.0, 0.0]), np.zeros(2)).times(score)
+
+
+def test_transported_phase_ignores_whole_beats_and_abstains_outside_path():
+    score, _ = delayed(0)
+    a = np.linspace(0, 20, 60)
+    match = Match(a, a, np.ones_like(a), 0, True)
+    p = estimate(score)
+    shift, w = transported(score, score, match, p.centers, np.full(len(p.centers), 12))
+    np.testing.assert_allclose(shift, 0.0, atol=1.0e-10)
+    assert w.min() == 1
+    peer = (score, replace(match, accepted=False))
+    assert np.all(estimate(score, peer=peer).lags == p.lags)
+    empty = Score(score.bars, score.clock, (), ())
+    assert revise(empty)[0] == empty
