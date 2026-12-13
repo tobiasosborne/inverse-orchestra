@@ -6,6 +6,7 @@ These are historical observations from local runs. Measurements describe the cod
 | --- | --- | --- |
 | [Four lines in the finale](choir-read.md) | How much of the choir can a listener follow in context? | The four-line estimate reached 64.70% aligned pitch-set F1. Requiring the right voice too lowered F1 to 39.70%. |
 | [Offline listening library](study-library.md) | How can musicians find the relevant performances and parts? | One local page links the score books, movement readbacks, original works and comparison tools. |
+| [Can players teach the listener?](selfplay.md) | Does training on new synthetic performances help recover another composition? | Mean instrument and onset F1 rose from 46.81% to 48.36% across two rooms. Correct attack counts fell in both. |
 | [A Lantern in the Reeds](visiting.md) | Can models fitted to an existing concert play an original piece? | Two portable sets of 22 controls played a new score without source audio. The shared studio adjustment explained much of the measured gain. |
 | [Independent orchestral votes](corroboration.md) | Can extra performances supply missing instrumental evidence? | On eight exposed Beethoven excerpts, one, two and four recordings gave 55.02%, 56.14% and 57.08% section-aware attack F1. |
 | [Key and letter choices](orthography.md) | Can printed scores teach a listener to resolve enharmonic choices? | On disturbed string quartets, key signature agreement rose from 49.51% to 60.32%. Choosing a contextual letter had a separate effect on spelling. |
