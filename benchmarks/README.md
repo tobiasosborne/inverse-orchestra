@@ -15,7 +15,7 @@ from comparisons with predictions fixed before the reference was opened.
 
 | Question | Selection, split and decisions |
 | --- | --- |
-| Can the full reader recover Mahler II? | [Orchestral drafts](symphony-first.md), [conductor](conductor.md) and [long recordings](longform.md) |
+| Can the full reader recover Mahler II? | [Orchestral drafts](symphony-first.md), [Andante recording transfer](andante-transfer.md), [conductor](conductor.md) and [long recordings](longform.md) |
 | Is the new clock useful outside the development material? | [Nine live wind-quintet movements](chamber-live.md) and [input manifest](chamber-live-sources.json) |
 | What happens on a new full movement? | [Classical transfer](classical.md) and [isolated reader](classical-reader.md) |
 | Does player information help? | [Chamber mixtures](chamber-transfer.md), [decision rules](chamber-decision.md) and [player adaptation](adaptation.md) |
