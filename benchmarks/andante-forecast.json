@@ -1,0 +1,32 @@
+{
+  "acquisition": "68bab7b0b21eafeff2a1f435c2554272df802049279a25b5cc3ec05917fa3a10",
+  "audio": {
+    "channels": 2,
+    "format": "FLAC",
+    "frames": 110020231,
+    "rate": 192000
+  },
+  "decoded_wave_sha256": "a3c8469470bfef3486a2f3c3b357ccec9b5a5fd887eb8c3e37700c3eff6b2200",
+  "forecast_freeze": "074f39dd446fcba30f2fc3efda95c451a089ffdf1ea40c15ee316670656490da",
+  "forecast_seal": "db555d32a43f0bff3cf52a882af011c82f8a3c89b71525622698adbb1adb9b0c",
+  "ledger_sha256": {
+    "alternative": "1b154c14232482c48aeb40827dbf41ab0b89811f9002e4b0b7ea493935607f35",
+    "cautious": "1c2c1258a90aabeec8c8ac1bf5a06de091667604f17b350265b0f182baaf88bd",
+    "cautious-shorter": "2924bd660f5576d636066e9fd3f61c56bb40f1a35677f1075d82b5c885d6bfef",
+    "earlier": "1c2c1258a90aabeec8c8ac1bf5a06de091667604f17b350265b0f182baaf88bd",
+    "integrated": "1c2c1258a90aabeec8c8ac1bf5a06de091667604f17b350265b0f182baaf88bd",
+    "legacy": "e758a870fe8920917d0b60b1ca062e01223762af6efa9a191b3305d59a64592e",
+    "local": "f9b293ee530da742d5a30b7bb52ad46bfd55ed2b62aa77b9136e852868d49ae1",
+    "longer": "576d25484aff96e331c6f449d9b578267184cbd4fecf3bf3155a0ae7943f59fa",
+    "rank": "4df50aae601fecca5be88e5086a929f2e26fcf92c89405482bcc9908676bb94d",
+    "rank-shorter": "30a55a5b098e0eb187a8f523ceb057f6add1cd85d6b14ff6773d0fe449fc9b0a",
+    "regroup": "2e6a4c88ae0031f4957a1f935a04bb476f3641e45027bced135bc9b940663260",
+    "repair": "1c2c1258a90aabeec8c8ac1bf5a06de091667604f17b350265b0f182baaf88bd",
+    "retimed": "ae89b87fd26fa00412044b89bc70482c1ea5de7cc2b1cc73e9d0891c944488b8",
+    "shorter": "6ca4bf37a2b0327be3bffaa17ba0241a64f838bb068bdc09dd0c7377a4393303",
+    "untreated": "66b68b55183125806fc9569f58be2762d2e16dfb6eda2ec2fb046841ce500cef"
+  },
+  "pre_acquisition": "5a25ef38cedf629b81327513ac591b73949ffd6110e66c893302487a752e750a",
+  "primary": "integrated",
+  "source_sha256": "2ddad714e97a96c9b7be77b2e3ddd106f0f0637e9ed75e17a55ff44a5a040b59"
+}
