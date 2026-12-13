@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Urlicht · Vocal listening desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to vocal desk</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <strong>Vocal listening desk</strong>
+      <span>Private research listening</span>
+    </div>
+  </header>
+  <main class="frame" id="work">
+    <div class="work-head">
+      <header>
+        <p class="work-credit">Gustav Mahler · Symphony No. 2 · IV</p>
+        <h1>Urlicht</h1>
+        <p class="work-subtitle">A wordless contralto and the recovered orchestra</p>
+      </header>
+      <div class="take-picker" role="group" aria-label="Recording">
+        <button type="button" class="take" id="take-amsterdam" aria-pressed="true">Amsterdam 1951</button>
+        <button type="button" class="take" id="take-dupage" aria-pressed="false">DuPage 2004</button>
+      </div>
+    </div>
+    <noscript><p>JavaScript enables the local mixer and pitch chart.</p></noscript>
+    <section class="transport" aria-label="Playback controls">
+      <div class="transport-top">
+        <div class="transport-main">
+          <button type="button" class="play" id="play" aria-label="Play">
+            <span id="play-icon" aria-hidden="true">▶</span><span id="play-text">Play</span>
+          </button>
+          <div class="modes" role="group" aria-label="Audio source">
+            <button type="button" id="mode-original" aria-pressed="false">Original concert</button>
+            <button type="button" id="mode-performance" aria-pressed="true">Measured performance</button>
+            <button type="button" id="mode-readback" aria-pressed="false">Written readback</button>
+          </div>
+        </div>
+        <button id="ab" type="button" title="Switch to the previous source · A">A/B</button>
+      </div>
+      <div class="timeline">
+        <label class="sr-only" for="seek">Position in recording seconds</label>
+        <input id="seek" type="range" min="0" max="1" value="0" step="0.001">
+        <div class="timeline-labels">
+          <span id="elapsed">0:00.00</span>
+          <span id="transport-note">Recording time · approximate alignment</span>
+          <span id="length">0:00</span>
+        </div>
+      </div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+
+    <div class="workspace">
+      <section class="panel contour" aria-labelledby="contour-title">
+        <header class="panel-head">
+          <div>
+            <h2 id="contour-title">Vocal contour</h2>
+            <p class="subtle">Automatic pitch and timing drafts. Select a note or any point to seek.</p>
+          </div>
+          <div class="zoom-tools">
+            <button type="button" id="follow" aria-pressed="true" title="Follow the playhead">Follow</button>
+            <button type="button" id="view-prev" aria-label="Previous time window">‹</button>
+            <label class="sr-only" for="zoom">Contour zoom</label>
+            <select id="zoom">
+              <option value="0">Full take</option>
+              <option value="60">60 seconds</option>
+              <option value="24" selected>24 seconds</option>
+              <option value="8">8 seconds</option>
+            </select>
+            <button type="button" id="view-next" aria-label="Next time window">›</button>
+          </div>
+        </header>
+        <div class="plot">
+          <canvas id="chart" role="img" aria-label="Measured and written vocal attacks by time and pitch. Use previous and next note for keyboard navigation."></canvas>
+          <div class="legend">
+            <span><i class="swatch measured"></i>Measured timing</span>
+            <span><i class="swatch written"></i>Written timing</span>
+            <span><i class="swatch missing"></i>Unplaced attack</span>
+          </div>
+        </div>
+        <div class="opening" id="opening" hidden>
+          <p id="opening-text"></p><button id="cue-opening" type="button">Cue opening note</button>
+        </div>
+        <div class="note-review">
+          <div>
+            <h3 id="note-title">Review a note</h3>
+            <p id="note-detail" class="subtle">Choose the measured or written voice on the contour.</p>
+          </div>
+          <div class="note-buttons">
+            <button type="button" id="note-prev" aria-label="Previous vocal note">‹</button>
+            <button type="button" id="note-next" aria-label="Next vocal note">›</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="guide" aria-label="Mixer and released score">
+        <section class="panel mixer" aria-labelledby="mixer-title">
+          <h2 id="mixer-title">Synthetic stems</h2>
+          <p class="subtle" id="mixer-state">Published mix levels</p>
+          <div class="stems" role="group" aria-label="Stem audition">
+            <button id="mix-both" type="button" aria-pressed="true">Both</button>
+            <button id="mix-solo" type="button" aria-pressed="false">Voice</button>
+            <button id="mix-orchestra" type="button" aria-pressed="false">Orchestra</button>
+          </div>
+          <div class="fader">
+            <div><label for="gain-solo">Wordless voice</label><output id="db-solo" for="gain-solo">0.0 dB</output></div>
+            <input id="gain-solo" type="range" min="-36" max="0" step=".1" value="0">
+          </div>
+          <div class="fader">
+            <div><label for="gain-orchestra">Orchestra</label><output id="db-orchestra" for="gain-orchestra">0.0 dB</output></div>
+            <input id="gain-orchestra" type="range" min="-36" max="0" step=".1" value="0">
+          </div>
+          <button id="reset-gains" type="button">Restore matched gains</button>
+          <div class="monitor"><label for="output-level">Output</label><meter id="output-level" min="0" max="1" value="0">0</meter></div>
+        </section>
+        <section class="panel edition" aria-labelledby="edition-title">
+          <h2 id="edition-title">Released score</h2>
+          <p class="subtle" id="score-context"></p>
+          <div class="edition-links" id="score-links"></div>
+        </section>
+      </aside>
+    </div>
+    <details class="panel method">
+      <summary>What the syntheses represent</summary>
+      <p>The solo line is an automatic draft with pitch, onset and duration errors. The modes use a shared recording-time origin, so the position of individual attacks can differ.</p>
+      <p>Measured mode uses inferred vowel colours. The written readback uses a fixed vowel colour. The contralto is synthetic and wordless, with a pooled vocal model.</p>
+      <p>Keyboard: <kbd>Space</kbd> play or pause, <kbd>A</kbd> compare the previous source, and <kbd>←</kbd> <kbd>→</kbd> seek five seconds.</p>
+    </details>
+    <footer id="credits" class="credits" aria-label="Recording and model credits"></footer>
+  </main>
+  <script id="voice-data" type="application/json">%%DATA%%</script>
+</body>
+</html>
