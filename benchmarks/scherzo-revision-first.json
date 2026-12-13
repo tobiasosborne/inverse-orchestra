@@ -1,0 +1,9 @@
+{
+  "revision": "5143ad1b900526cd705bc9726bc22269809cbb5f",
+  "forecast": "e1d6b159da600e31cd295d4480ff8ffaa3ef99754c75da3c83708b10ddc430c0",
+  "freeze": "3c911b658e62e5940c93cdf7b9d54c1983830c6b33f4676672533cfe3d8194a4",
+  "stage": "development after MIDI comparison",
+  "primary": "shorter-both",
+  "control": "shorter-base",
+  "editions": 12
+}

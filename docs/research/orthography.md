@@ -1,6 +1,6 @@
 # Which key, which spelling?
 
-**Use the longer key estimate as a review candidate. Keep individual spelling suggestions separate.** On real quartet scores with simulated transcription errors, exact bar-signature agreement rose from **49.51% to 60.32%**. The unchanged engraver spelled **93.57%** of surviving notes correctly before revision and **93.52%** afterwards. A separate contextual proposal reached **95.73%**. That last result describes suggestions the engraver does not yet print.
+**Use the longer key estimate as a review candidate. Keep individual spelling suggestions separate.** On real quartet scores with simulated transcription errors, exact bar-signature agreement rose from **49.51% to 60.32%**. The unchanged engraver spelled **93.57%** of surviving notes correctly before revision and **93.52%** afterwards. A separate contextual proposal reached **95.73%**. That last result describes advisory suggestions. The [Andante follow-up](andante-reading.md) explicitly applies them to a new version of the ledger.
 
 Key changes remain difficult. The revision reduced the count on those quartets from 900 changes to 520 against 262 in the source scores. It located only 64 at the exact bar with the correct new signature.
 
