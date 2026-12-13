@@ -1,0 +1,13 @@
+{
+  "calibration": "f737b6e4d0545e865bea6d0045d6f802b4a31917e8930c1d15e7fdd6a81810e0",
+  "device": "cuda",
+  "forecasts": "db0ca8b1b75b8f0551b957aced2cee5a8a329e69cbeb127bca92c32e6be60bab",
+  "git": "395af914f90b4872fa67528d7e9f641b1efa718c",
+  "test_audio": "3c5d6dee9a23ecaec16c20d38ed7b6094585ddc309978b9a89daee8267cd765b",
+  "training": {
+    "158": "3a062f0b919ebddb787d970645f6e8ad952096c1fc5fceeb8941637462c0e159",
+    "241": "8bd1aa89092a6eb719db9c2361f6d2bf3089bfc39bcb4565b731c3fe40a584fb",
+    "763": "b30d7efa650d1fc58bcc27b1d356dd0b62406674d9c0693c502e4966609c2066"
+  },
+  "windows": 170
+}
