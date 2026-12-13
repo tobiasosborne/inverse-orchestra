@@ -1,0 +1,21 @@
+{
+  "acquisition": "ba2075fbd3955b2dd55756dd1b5bd1f26796fca08ffc7cf98d65678136f4dd92",
+  "decoded": {
+    "channels": 2,
+    "format": "FLAC",
+    "frames": 47125733,
+    "rate": 192000
+  },
+  "forecast_freeze": "6a906943b539addbe3a0e15140e827cd093f1bd0b19b72c24e630f83e0bd2187",
+  "forecast_seal": "e9d8b1576ae74805345cab77fab4c3d2952c7a7a09e1d5befb4805c44c1d7263",
+  "freeze": "dcd116c592e150ff9e7efe97a8a39a5bbc6f40c4c19f60ce24db8b4dd571e42b",
+  "ledgers": {
+    "combined": "4a1a690696a3d2abbbb0cbe90bbfded009516c95385a1a2d94ed83599f8d8a15",
+    "original": "3810f36b915755425793c22cb00281a61c9dde55600f36d18415a6d21207d9ba",
+    "solo": "c9f942d2fc9eb65cd2a609acc6804bfbf566d73da639b722e98a13a7a2422768"
+  },
+  "primary": "solo",
+  "source_sha256": "09fcc72240ced851e5262ebbcd8835fdddba5a416e509c52234156d86fbc6de3",
+  "tracks": "17c580c30fbfa73ab18a722ba85e2ce77125aaca009bb1e1810578a2d97ef36c",
+  "wave": "ff65dc1277839780bb3a734d15fe39fc25f4a7a5598518ee5548babf79752874"
+}
