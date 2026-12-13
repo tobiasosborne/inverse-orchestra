@@ -1,0 +1,10 @@
+{
+  "stage": "matched retrospective comparison",
+  "commit": "e75d795e3ce9861fc065e94de071d33bf4c12295",
+  "baseline": "dettato 2.0.1",
+  "benchmark_revision": "ba77769c335f8ebb04938fe9f50dc6d1590b4eb2",
+  "builder": "4ade4cd005b5f691bd60cab0411d6315605905059a973dfc65a2830c2590c127",
+  "scorer": "873d0046f9ef2dd91ccffa9ad006b648c38203df0315e6e5caf6c9ed9193d67c",
+  "forecast": "7a642d3c95df1624e2e5ab2327ca4c38078c3435bff0997c6e6583b3184d6e70",
+  "recordings": {"phenicx": 4, "bsed": 32, "urmp": 24}
+}
