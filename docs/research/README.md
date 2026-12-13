@@ -5,6 +5,7 @@ These are historical observations from local runs. Measurements describe the cod
 | Study | Question | Main observation |
 | --- | --- | --- |
 | [Four lines in the finale](choir-read.md) | How much of the choir can a listener follow in context? | The four-line estimate reached 64.70% aligned pitch-set F1. Requiring the right voice too lowered F1 to 39.70%. |
+| [Offline listening library](study-library.md) | How can musicians find the relevant performances and parts? | One local page links the score books, movement readbacks, original works and comparison tools. |
 | [A Lantern in the Reeds](visiting.md) | Can models fitted to an existing concert play an original piece? | Two portable sets of 22 controls played a new score without source audio. The shared studio adjustment explained much of the measured gain. |
 | [Independent orchestral votes](corroboration.md) | Can extra performances supply missing instrumental evidence? | On eight exposed Beethoven excerpts, one, two and four recordings gave 55.02%, 56.14% and 57.08% section-aware attack F1. |
 | [Simultaneous triplets and straight rhythms](subdivision.md) | Does a local subdivision fix a fast bass figure? | A DuPage draft recovered 34 more correct bass spans. All 34 used a different enharmonic spelling from the print. |

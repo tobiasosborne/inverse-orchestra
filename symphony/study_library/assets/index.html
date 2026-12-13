@@ -1,0 +1,181 @@
+<!doctype html>
+$marker
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$js_hash'; style-src 'sha256-$css_hash'; media-src file:; img-src file:; base-uri 'none'; form-action 'none'">
+  <title>Listening Library · Inverse Orchestra</title>
+  <style>$style</style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to library</a>
+  <header class="masthead wrap">
+    <div class="identity">
+      <span class="monogram" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><p>Inverse Orchestra</p><h1>Listening library</h1></div>
+    </div>
+    <nav aria-label="Library sections">
+      <a href="#mahler">Mahler II</a>
+      <a href="#desks">Listening desks</a>
+      <a href="#compositions">New compositions</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="feature-intro">
+        <p class="kind"><span class="dot original"></span> Original composition</p>
+        <h2 id="feature-title">A Lantern<br>in the Reeds</h2>
+        <p class="feature-description">A nocturne for wordless alto and chamber orchestra, composed by Inverse Orchestra.</p>
+        <div class="actions">$lantern_neutral</div>
+        <div class="hero-links">$lantern_desk $lantern_score</div>
+      </div>
+      <div class="cover">
+        <div class="picture" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="water"></div>
+          <div class="reeds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="cover-tracks">
+          <h3>Three renderings of one score</h3>
+          <ul class="choices">$lantern_variants</ul>
+          <p>The fitted versions transfer performance controls estimated from the two Mahler recordings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mahler" aria-labelledby="mahler-title">
+      <div class="section-head">
+        <div>
+          <p class="kind"><span class="dot draft"></span> Automatic transcription drafts</p>
+          <h2 id="mahler-title">Mahler · Symphony No. 2</h2>
+          <p>DuPage Symphony Orchestra with soloists and chorus · Barbara Schubert · 22 May 2004</p>
+        </div>
+        <div class="actions">$mahler_desk $mahler_book</div>
+      </div>
+      <div class="mahler-grid">
+        <div class="movement-panel">
+          <p class="section-note">The player reads the recovered score with synthesized instruments. Use a movement desk for synchronized pages, parts, and editable scores. Pitches, desks, and meter may need review.</p>
+          $mahler_movements
+        </div>
+        <figure class="score-preview">
+          <a href="$mahler_book_url" target="_blank" rel="noopener">
+            <img src="$mahler_page" alt="Opening page of the first movement of the DuPage conductor draft">
+          </a>
+          <figcaption>Opening page · DuPage conductor draft</figcaption>
+        </figure>
+      </div>
+    </section>
+    $festival
+
+    <section class="section" id="desks" aria-labelledby="desks-title">
+      <div class="section-head"><div><h2 id="desks-title">Listening desks</h2></div></div>
+      <div class="desk-grid">
+        <article class="desk-card">
+          <p class="kind"><span class="dot draft"></span> Two transcription drafts</p>
+          <h3>Andante moderato</h3>
+          <p>Switch between the 2004 DuPage and 1951 Amsterdam performances at roughly the same musical position. Compare their 3/8 score editions and see where the inferred clocks disagree.</p>
+          <div class="actions">$andante_pair</div>
+        </article>
+        <article class="desk-card">
+          <p class="kind"><span class="dot fitted"></span> Recording-fitted playback</p>
+          <h3>Urlicht</h3>
+          <p>Hear an original concert, wordless voice and orchestra in measured time, or the written readback. Vocal notes, vowel colours, and alignment are estimates. Amsterdam’s first recovered vocal onset is audible in measured time only.</p>
+          <div class="actions">$urlicht</div>
+        </article>
+        <article class="desk-card">
+          <p class="kind"><span class="dot draft"></span> Transcription review</p>
+          <h3>Haydn’s Symphony No. 100</h3>
+          <p>Audition two pairs of suspected repeats or compare their recovered pitches, parts, and timing for review.</p>
+          <div class="actions">$echo $haydn_play</div>
+        </article>
+        $refined
+      </div>
+      <article class="choir-panel" aria-labelledby="choir-title">
+        <div>
+          <p class="kind"><span class="dot draft"></span> Transcription study</p>
+          <h3 id="choir-title">Four voices from the DuPage chorus</h3>
+          <p>Solo each synthesized SATB line or hear the ensemble. The voice assignments come from the automatic DuPage chorus draft and need review.</p>
+          <div class="actions">$choir_desk</div>
+        </div>
+        <ul class="choices">$choir_variants</ul>
+      </article>
+    </section>
+
+    <section class="section" id="compositions" aria-labelledby="compositions-title">
+      <div class="section-head"><div><h2 id="compositions-title">New compositions</h2></div></div>
+      <article class="parts-card" aria-labelledby="lantern-scores-title">
+        <div>
+          <h3 id="lantern-scores-title">A Lantern in the Reeds</h3>
+          <p>Conductor and individual written parts for the same nocturne heard above.</p>
+          <div class="actions">$lantern_score $lantern_xml $lantern_written</div>
+        </div>
+        <details>
+          <summary>$lantern_parts_count individual parts</summary>
+          <ul class="parts">$lantern_parts</ul>
+        </details>
+      </article>
+      <div class="composition-grid">
+        <article class="desk-card">
+          <h3>Still Water, First Light</h3>
+          <p>Wordless alto and SATB miniature by Inverse Orchestra. Compare its connection between notes, fresher attacks, and vowel shaping.</p>
+          <ul class="choices">$first_light_variants</ul>
+          <div class="actions">$first_light_desk $first_light_xml</div>
+        </article>
+        <article class="desk-card">
+          <h3>The Turning Stair</h3>
+          <p>Original miniature by Inverse Orchestra, played by twelve synthesized instruments with learned resonances and note dynamics.</p>
+          <div class="actions">$turning_stair_play $turning_stair_desk</div>
+        </article>
+      </div>
+    </section>
+
+    <footer id="credits" class="section credits">
+      <h2>Sources and credits</h2>
+      <p>Local noncommercial research listening. The repository code is $license. Recordings, derived audio, and other source assets follow their individual terms.</p>
+      <ul>
+        <li><strong>DuPage Mahler II.</strong> DuPage Symphony Orchestra with soloists and chorus, conducted by Barbara Schubert. Recorded by Eric Pancer, 22 May 2004. <a href="https://archive.org/details/dupageso-2004-05-22">Internet Archive</a></li>
+        <li><strong>Amsterdam Mahler II.</strong> Concertgebouw Orchestra, Otto Klemperer, and Kathleen Ferrier in <em>Urlicht</em>. Holland Festival, 1951. The local excerpts come from the FLAC published by Liber Liber. <a href="https://liberliber.it/autori/autori-m/gustav-mahler/sinfonia-n-2-in-do-minore-auferstehungssinfonie/">Liber Liber catalogue</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></li>
+        <li><strong>Haydn.</strong> Das Orchester Tsumugi, Takashi Inoue, Fukuoka Symphony Hall, 10 March 2024. IMSLP file 907152. <a href="https://imslp.org/wiki/Symphony_No.100_%28Haydn%2C_Joseph%29">IMSLP source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><strong>Voice synthesis.</strong> Pooled vocal parameters from VocalSet v1.1 by Julia Wilkins, Prem Seetharaman, Alison Wahl, and Bryan Pardo, Northwestern University. <a href="https://zenodo.org/records/1203819">VocalSet v1.1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><strong>The Turning Stair.</strong> Instrument parameters fitted using Lawrence Fritts’ University of Iowa Musical Instrument Samples. <a href="https://theremin.music.uiowa.edu/MIS.html">University of Iowa</a></li>
+      </ul>
+      <p>Transcriptions, new compositions, and synthesized renderings by Inverse Orchestra.</p>
+      <p>Player shortcuts outside controls · Space plays or pauses · ← / → skip five seconds · M mutes.</p>
+    </footer>
+  </main>
+
+  <aside class="transport" aria-label="Library player">
+    <div class="transport-inner">
+      <div class="transport-controls">
+        <button id="transport-play" type="button" class="transport-play" aria-label="Play selected track" aria-keyshortcuts="Space" title="Play or pause (Space)">
+          <span class="play-icon" aria-hidden="true"></span>
+        </button>
+        <div class="now" id="now" aria-live="polite">
+          <strong id="track-title">$start_title</strong>
+          <span id="track-edition">$start_edition</span>
+        </div>
+      </div>
+      <div class="seek">
+        <label class="sr-only" for="seek">Playback position</label>
+        <input id="seek" type="range" min="0" max="1" value="0" step="0.01" disabled>
+        <span class="clock"><span id="elapsed">0:00</span><span aria-hidden="true"> / </span><span id="duration">$start_duration</span></span>
+      </div>
+      <div class="volume">
+        <button id="mute" class="mute" type="button" aria-label="Mute" aria-pressed="false" aria-keyshortcuts="M" title="Mute or unmute (M)">
+          <span aria-hidden="true">Mute</span>
+        </button>
+        <label for="volume" class="sr-only">Volume level</label>
+        <input id="volume" type="range" min="0" max="1" value="0.8" step="0.01">
+      </div>
+    </div>
+    <div id="audio-status" role="status" hidden></div>
+    <audio id="audio" data-initial-track="$start_key" preload="metadata"></audio>
+    <noscript><p class="script-message">Enable JavaScript for library playback. Score and desk links are available.</p></noscript>
+  </aside>
+
+  <script id="library-data" type="application/json">$tracks</script>
+  <script>$player</script>
+</body>
+</html>
