@@ -1,0 +1,31 @@
+{
+  "declared": 158,
+  "device": "cuda",
+  "freeze": "dcd116c592e150ff9e7efe97a8a39a5bbc6f40c4c19f60ce24db8b4dd571e42b",
+  "git": "08cf9927918d608b9e753fe71d7220e24d70242a",
+  "information": "one anonymous waveform, one dominant singer",
+  "methods": [
+    "solo",
+    "fixed",
+    "nominal",
+    "group",
+    "register",
+    "pitch",
+    "steady",
+    "motion",
+    "no_attack"
+  ],
+  "mounted_files": 149,
+  "primary": "solo",
+  "protocol": "ac8a99dc407f0fb6a8e3a965b090d7403b1cd45cdb364da87c1a8b10196775d8",
+  "runtime": {
+    "accelerator": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "driver": "581.57",
+    "environment_sha256": "06efc71924e722236a9682c8e5dfc08bee3eefdf9ec1c530edffaf58fcedf5c6",
+    "files": 23158,
+    "python_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "seed": 401,
+  "source": "5d96d837bce9d33f8951fd74fc9172bae057752672142705beeae939bc6159e4"
+}
