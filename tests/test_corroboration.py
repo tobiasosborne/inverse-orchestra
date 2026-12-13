@@ -139,3 +139,22 @@ def test_pairings_stay_inside_an_excerpt_and_are_symmetric():
         assert {k, *(p.key for p in rows)} == set(keys[i // 4 * 4 : i // 4 * 4 + 4])
     with pytest.raises(ValueError):
         list(partners(keys[:-1], 0, tables, paths))
+
+
+def test_all_arms_use_the_identical_detector_on_rejection():
+    from scripts.corroboration_predict import ARMS, score
+
+    local = table([0.24, 0.70, 0.97])
+    peer = Partner("B", local, replace(timing(), accepted=False))
+    result = score(
+        local,
+        np.ones(100),
+        "A",
+        [replace(peer, key=k) for k in "BCD"],
+        {1: model(), 3: model()},
+        peer,
+    )
+    assert set(result) == set(ARMS)
+    for k in ("one", "self", "self_three", "three", "wrong", "copy", "rotated", "displaced"):
+        np.testing.assert_array_equal(result["single"], result[k])
+    assert len(result["single"]) == 6
