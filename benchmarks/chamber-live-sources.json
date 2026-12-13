@@ -1,0 +1,180 @@
+{
+  "format": "chamber-live-sources/1",
+  "sample_rate": 44100,
+  "unordered_roster": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "musicnet": {
+    "record": "https://zenodo.org/records/5120004",
+    "catalogue_url": "https://zenodo.org/api/records/5120004/files/musicnet_metadata.csv/content",
+    "catalogue_sha256": "1308d938bafb594e3b0471f2bdda3630da352f881857f265f92114cf398de7ca",
+    "dataset_licence": "CC BY 4.0",
+    "creators": [
+      "John Thickstun",
+      "Zaid Harchaoui",
+      "Sham M. Kakade"
+    ],
+    "performance_credit": "Soni Ventorum Wind Quintet",
+    "score_midi_credit": "Oliver Seely"
+  },
+  "mirror": {
+    "repository": "DreamyWanderer/MusicNet",
+    "revision": "15078b3037afe83bdcacb9cea14232e4debffd2b"
+  },
+  "reference_midi_archive": {
+    "url": "https://zenodo.org/records/5120004/files/musicnet_midis.tar.gz?download=1",
+    "bytes": 2601302,
+    "md5": "b5fa98a113bfc51c8a445def9f24dc7e"
+  },
+  "print_catalogue": "https://www.idrs.org/scores/Lehrer2/Cambini/Introduction_Cambini.html",
+  "recordings": [
+    {
+      "id": "2075",
+      "work": "cambini-quintet-1",
+      "movement": 1,
+      "catalogue_seconds": 329,
+      "audio": {
+        "path": "data/train/2075.wav",
+        "bytes": 58037818,
+        "sha256": "8507f02fffc86fbe8c2eeb93484dbcf855c8bdc882699a9e1c0731d7a509b10f"
+      },
+      "labels": {
+        "path": "data/train/2075.csv",
+        "bytes": 199234,
+        "git_blob": "c4cafc7cabd65a528ae7d7d211f92c794c57d93e"
+      }
+    },
+    {
+      "id": "2076",
+      "work": "cambini-quintet-1",
+      "movement": 2,
+      "catalogue_seconds": 247,
+      "audio": {
+        "path": "data/train/2076.wav",
+        "bytes": 43660858,
+        "sha256": "d11c78f284056344f88e4a8a65ce10bd0398536992a22e33d71ba4be78d0cf7b"
+      },
+      "labels": {
+        "path": "data/train/2076.csv",
+        "bytes": 61812,
+        "git_blob": "efa2c0b0528e05c52d8afffd201b0dd6c66e6b7f"
+      }
+    },
+    {
+      "id": "2077",
+      "work": "cambini-quintet-1",
+      "movement": 3,
+      "catalogue_seconds": 250,
+      "audio": {
+        "path": "data/train/2077.wav",
+        "bytes": 44121658,
+        "sha256": "4670c84d30864332c65da030732d196b4549a54aa97271f37837d64841e5e608"
+      },
+      "labels": {
+        "path": "data/train/2077.csv",
+        "bytes": 114364,
+        "git_blob": "3dca17c5c39805c1149f368cdd71ae83022988b6"
+      }
+    },
+    {
+      "id": "2078",
+      "work": "cambini-quintet-2",
+      "movement": 1,
+      "catalogue_seconds": 355,
+      "audio": {
+        "path": "data/train/2078.wav",
+        "bytes": 62797882,
+        "sha256": "7612d1a8410e0072c625553de51655eec1b6c513c905335303bdcaaba927ebd1"
+      },
+      "labels": {
+        "path": "data/train/2078.csv",
+        "bytes": 177168,
+        "git_blob": "573290795ef664a1b018e95a57c7e840f40ddd2f"
+      }
+    },
+    {
+      "id": "2079",
+      "work": "cambini-quintet-2",
+      "movement": 2,
+      "catalogue_seconds": 278,
+      "audio": {
+        "path": "data/train/2079.wav",
+        "bytes": 49162810,
+        "sha256": "ccebed115bd0f4e6dd588311989849991c56938fa60f9174c1f0a18eccd0fe08"
+      },
+      "labels": {
+        "path": "data/train/2079.csv",
+        "bytes": 83588,
+        "git_blob": "a132582b0d2717fa8cff925537368989441ad2f7"
+      }
+    },
+    {
+      "id": "2080",
+      "work": "cambini-quintet-2",
+      "movement": 3,
+      "catalogue_seconds": 233,
+      "audio": {
+        "path": "data/train/2080.wav",
+        "bytes": 41260090,
+        "sha256": "1794d69f6039cb4371e5729fc0a2ffbcd4fc62cb4a01cc3353ee1e23fe5f2095"
+      },
+      "labels": {
+        "path": "data/train/2080.csv",
+        "bytes": 147252,
+        "git_blob": "10b7648bd7e3012b60f795283f0cb5bdccca981b"
+      }
+    },
+    {
+      "id": "2081",
+      "work": "cambini-quintet-3",
+      "movement": 1,
+      "catalogue_seconds": 299,
+      "audio": {
+        "path": "data/train/2081.wav",
+        "bytes": 52904506,
+        "sha256": "9e8da7bd4cc9ce00f9ed0f104a3342ec2c26708e02dc8695a9795e0e8a21c8fa"
+      },
+      "labels": {
+        "path": "data/train/2081.csv",
+        "bytes": 150802,
+        "git_blob": "7ba3bc6bc177281c7ce6c5bdb5fbcc3b35981317"
+      }
+    },
+    {
+      "id": "2082",
+      "work": "cambini-quintet-3",
+      "movement": 2,
+      "catalogue_seconds": 341,
+      "audio": {
+        "path": "data/train/2082.wav",
+        "bytes": 60295738,
+        "sha256": "c59cdb94ca095a731561a26f27959b05df9bedc38a0d8c93de2d79a53b391f74"
+      },
+      "labels": {
+        "path": "data/train/2082.csv",
+        "bytes": 105985,
+        "git_blob": "fed6f0ecee6a50758522b1bc77ac49bea07958b9"
+      }
+    },
+    {
+      "id": "2083",
+      "work": "cambini-quintet-3",
+      "movement": 3,
+      "catalogue_seconds": 245,
+      "audio": {
+        "path": "data/train/2083.wav",
+        "bytes": 43218490,
+        "sha256": "b3edfbcfd40000b08982bcc694c84c823e4ba06c93725e6a371688236652fa41"
+      },
+      "labels": {
+        "path": "data/train/2083.csv",
+        "bytes": 159046,
+        "git_blob": "acb34efc68cb83ca2eee6b235c08d020fd46b85e"
+      }
+    }
+  ]
+}
