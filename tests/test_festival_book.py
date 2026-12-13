@@ -67,3 +67,24 @@ def test_reject_same_line_overlap_or_no_placeable_part():
         replace_chorus(score(), x)
     with pytest.raises(ValueError, match="inside"):
         replace_chorus(score(), x[4:])
+
+
+def test_readback_uses_written_desks_and_normalizes_the_sum_once():
+    from scripts.study_performance import SR, balance, chorus_lines
+
+    _, full, _ = replace_chorus(score(), parts())
+    lines = chorus_lines(full)
+    assert [r.role for r in lines] == list("SATB")
+    assert [len(r.tones) for r in lines] == [1, 1, 1, 1]
+    assert lines[2].tones[0].start_s == float(
+        full.time(next(n.start for n, a in full.rows() if a.chair == CHOIR[2]))
+    )
+    x = np.zeros((SR, 2), np.float32)
+    x[: SR // 2] = 0.04
+    y = x.copy()
+    y[SR // 3 :] = 0.2
+    stems, _ = balance(x, y)
+    assert abs(stems["ensemble"]).max() <= 0.891
+    np.testing.assert_allclose(stems["ensemble"], stems["orchestra"] + stems["choir"], atol=1.0e-6)
+    with pytest.raises(ValueError):
+        balance(x, y[1:])
