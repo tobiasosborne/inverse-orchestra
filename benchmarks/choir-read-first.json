@@ -1,0 +1,10 @@
+{
+  "stage": "development on the previously exposed DuPage recording",
+  "source": "de863d663c2db3e1a6b9f25f82c37e469ba2545c",
+  "audio": "dc1abdbca544b345633cd3d8fe65b15ceb2635d3b0d525e3d1c009e773558626",
+  "primary": "fused",
+  "cutoff": 0.3,
+  "config": "2a3606f1b7e05307ad5ddf924fd916d406d858c2b391f3be5807a73484152649",
+  "freeze": "c4032a10af8213f38fbd264e5907a9c98d1c49e364e9935bf2a67650d81b4af5",
+  "forecast": "2da89ba9a94a058b42f17acf39db8b8d3cd3a0ffd39c11057a193ac500efdb42"
+}
