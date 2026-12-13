@@ -138,3 +138,28 @@ The three concurrent calls took 73–78 seconds each on CPU. The full command
 took 100.4 seconds wall time including the baseline, compression and
 verification. Peak resident memory was about 1.1 GiB per process. One
 compressed audit occupies 6.8 MiB. The upstream view extraction is excluded.
+
+## Produce a movement draft
+
+After preparing the pinned orchestral models and [conductor](conductor.md) and
+[unit](denomination.md) fits, place an audio file under an ignored path in the
+repository. Use a new directory for the study. This command accepts existing
+verified acoustic caches and writes the base reading by default. Include
+`--all-readings` to see the [ten comparisons](../../benchmarks/classical-reader.md).
+The separate classical transfer study has a stricter input gate and starts
+from a clean cache.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m scripts.movement_study read runs/concert.wav --out outputs/concert-study --all-readings
+python -m scripts.movement_study publish outputs/concert-study "$MOVEMENT_SEAL" \
+    --out outputs/concert-edition --title "Study score" --expression --workers 4
+python -m scripts.study_desk single outputs/concert-edition/ledger.json \
+    outputs/concert-edition/edition/conductor.pdf outputs/concert-edition/readback/mix.wav \
+    --out outputs/concert-desk
+```
+
+Set `MOVEMENT_SEAL` to the digest printed by the reading step. The publisher
+verifies the input history and every submitted file. It takes the saved
+score, optional display fields and instrument bank. Paper and WAV files,
+including any [editorial suggestions](expression.md), remain local.
