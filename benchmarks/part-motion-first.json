@@ -1,0 +1,12 @@
+{
+  "stage": "previously graded BSED excerpts 13-20",
+  "revision": "8ab812d01e9f977d5334c9c49cc16e6f2c4a563e",
+  "evidence": "1897dc9bff11e2e08d290a7e064d6a682fd6f8e5a207385609b978e74645943d",
+  "fit": "0f0af78403280172360679a4a461a0a345284576ad478a0a5bcc89aeff8db120",
+  "model": "1f61096239f0a58a2543ee5adc21a02c7b995376f87b5525ff8703f2553dc3c5",
+  "forecast": "7f23bd5c80066e4ca0731799045ef25c93a5883ea5d8061a8d8769c02c0548c5",
+  "primary": "both",
+  "control": "single",
+  "recordings": 32,
+  "conditions": 12
+}
