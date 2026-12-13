@@ -73,12 +73,15 @@ when rendering another line.
 from experiments.cantabile import Cantabile, Line, Player, Tone
 
 bank = Cantabile(sample_rate=24000, a4_hz=440)
-line = Line("A", (
-    Tone(0.30, 1.30, 57, "u", velocity=56, end_velocity=80, end_vowel="o"),
-    Tone(1.30, 2.15, 62, "a", velocity=82, legato=True),
-    Tone(2.15, 2.85, 62, "e", velocity=74),
-    Tone(3.21, 4.90, 60, "o", velocity=72, end_velocity=48, breath=True),
-))
+line = Line(
+    "A",
+    (
+        Tone(0.30, 1.30, 57, "u", velocity=56, end_velocity=80, end_vowel="o"),
+        Tone(1.30, 2.15, 62, "a", velocity=82, legato=True),
+        Tone(2.15, 2.85, 62, "e", velocity=74),
+        Tone(3.21, 4.90, 60, "o", velocity=72, end_velocity=48, breath=True),
+    ),
+)
 player = Player(vibrato_depth=0.78, tract_shift=-0.25, tilt_db_octave=-0.2)
 solo = bank.solo(line, seconds=5.5, player=player, seed=23)
 frequencies, energies = bank.template("A", 62, "a", 82, player=player)
@@ -125,8 +128,7 @@ lines = [
     Line.from_notes(role, [(0.3, 1.5, p), (1.5, 3.2, q)], vowels="oa")
     for role, p, q in zip("SATB", (69, 65, 62, 50), (70, 65, 62, 46))
 ]
-stereo = bank.choir(lines, counts={"S": 5, "A": 5, "T": 4, "B": 4},
-                    seconds=6.0, seed=520)
+stereo = bank.choir(lines, counts={"S": 5, "A": 5, "T": 4, "B": 4}, seconds=6.0, seed=520)
 ```
 
 `choir` returns stereo float32. A scalar count applies to every
