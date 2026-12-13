@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Im Dorfe · The singing line</title>
+<style>
+:root{color-scheme:light;--sheet:#f4f1e8;--card:#fffdf7;--ink:#172f35;--soft:#516568;--line:#c6cfcb;--teal:#026660;--burnt:#a34c29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,92vw);margin:auto;padding:2.4vh 0}
+header,.title,.tools,.transport,.status,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{font-weight:bold;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:13px}
+header span:first-child{display:flex;align-items:center;gap:9px}
+.title{padding:18px 0}
+h1{font:italic 4.7rem/1.12 Georgia,serif;letter-spacing:-.045em;margin:0}
+.title div:last-child{max-width:520px;color:var(--soft)}
+p{margin:0;color:var(--soft)}
+.eyebrow{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:var(--burnt);font-weight:bold}
+h2{font:normal 1.65rem/1.15 Georgia,serif;margin:2px 0 6px}
+button{color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:600;cursor:pointer;padding:9px 14px;min-height:43px;transition:background .1s}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--burnt);outline-offset:3px}
+.tools{flex-wrap:wrap;margin:3px 0 16px}
+.tools div{display:flex;align-items:center;gap:8px}
+.tools button{font-size:.87rem}
+.tools button b{font-weight:550;margin-right:8px;opacity:.8}
+section{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tabs button{text-align:left;padding:13px 15px}
+.tabs small{display:block;font-weight:450;color:var(--soft);font-size:.78rem}
+.tabs button[aria-pressed=true] small{color:#d8f8f2}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.status{font-size:.81rem;padding:13px 0;color:var(--soft)}
+.status span:first-child{display:flex;gap:15px;align-items:center}
+.status b{display:inline-flex;align-items:center;gap:6px;font-weight:550}
+.status b:before{content:"";display:inline-block;width:19px;height:7px;background:var(--teal);border-radius:2px}
+.status #guide:before{height:3px;background:var(--burnt)}
+#count{font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:228px;border-radius:8px;background:#eff3ef}
+#whole{height:56px;background:#f8f8f0}
+#bar{position:relative;margin:12px 0}
+#seek{position:absolute;inset:0;cursor:crosshair;margin:0;width:100%;height:100%;opacity:0}
+#bar:focus-within{outline:2px solid var(--burnt);outline-offset:2px}
+.transport{justify-content:flex-start;gap:10px}
+#play{background:var(--ink);border-color:var(--ink);color:white;min-width:102px;display:flex;align-items:center;gap:10px;justify-content:center}
+#start{display:flex;align-items:center;justify-content:center}
+#clock{font-variant-numeric:tabular-nums;color:var(--soft);font-size:.9rem}
+#hint{margin-left:auto;font-size:.82rem;color:var(--soft)}
+aside{font-size:.92rem;padding:14px 0}
+footer{align-items:flex-start;color:var(--soft);font-size:.78rem;border-top:1px solid var(--line);padding-top:10px}
+footer span{max-width:53%}
+a{color:var(--teal)}
+@media(max-width:730px){
+ .title{display:block;padding:12px 0}
+ h1{font-size:3.3rem}
+ h2{font-size:1.2rem;margin:10px 0 3px}
+ body{font-size:.92rem}
+ header{font-size:.64rem;letter-spacing:.09em}
+ section{padding:10px}
+ .tabs{grid-template-columns:1fr 1fr;gap:6px}
+ .tabs button{padding:7px 8px}
+ .tabs small{font-size:.73rem}
+ .tools{gap:7px;margin-bottom:10px}
+ .tools div{width:100%;gap:6px}
+ .tools div button{flex:1;padding:5px;font-size:.75rem}
+ .tools div button b{display:block}
+ #piano{flex:1;padding:6px;font-size:.8rem}
+ .status{font-size:.71rem}
+ .status span:first-child{gap:6px}
+ .status b:before{width:10px}
+ canvas{height:190px}
+ #whole{height:44px}
+ #hint{display:none}
+ footer{display:block}
+ footer span{display:block;max-width:none;padding-bottom:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span>
+<svg width="26" height="22" aria-hidden="true" viewBox="0 0 26 22"><path d="M1 7v8m5-12v16m5-19v22m5-16v10m5-13v16m4-11v6" stroke="#026660" fill="none" stroke-width="2"/></svg> Inverse Orchestra
+</span><span>Listening room &nbsp; / &nbsp; Voice</span>
+</header>
+<div class="title">
+<div><div class="eyebrow">Schubert &nbsp; · &nbsp; Winterreise, No. 17</div><h1>Im Dorfe</h1></div>
+<div><h2>One pitch, several attacks</h2>The first four annotated notes share a pitch. Switch readers while the music plays and listen for attacks that merge or move.</div>
+</div>
+<div class="tools">
+<div role="group" aria-label="Source performance">
+<button id="HU33"><b>1933</b>Hüsch &amp; Müller</button>
+<button id="SC06"><b>2006</b>Scarlata &amp; Denk</button>
+</div>
+<button id="piano" aria-pressed="false">Add annotated piano</button>
+</div>
+<section aria-label="Listen to synthesized notes">
+<div class="tabs" role="group" aria-label="Sung melody">
+<button id="original">Original reader<small>Frame estimates</small></button>
+<button id="smooth">Smoothed<small>Local pitch vote</small></button>
+<button id="adapted">Adapted reader<small>Pitch and attacks</small></button>
+<button id="reference">Annotation<small>Published alignment</small></button>
+</div>
+<div class="status">
+<span><b>Playing line</b><b id="guide">Annotation</b></span><span id="count"></span>
+</div>
+<canvas id="part" aria-label="The selected melody and aligned annotations in concert pitch"></canvas>
+<div id="bar"><canvas id="whole" aria-hidden="true"></canvas>
+<input type="range" min="0" value="0" step=".01" id="seek" aria-label="Position in excerpt"></div>
+<div class="transport">
+<button id="play"><svg width="13" height="15" viewBox="0 0 13 15" fill="white"><path id="icon" d="M1 1L12 7.5L1 14Z"/></svg><span>Play</span></button>
+<button id="start" aria-label="Return to first note"><svg width="14" height="16" viewBox="0 0 15 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M1 1v14m12-13L5 8l8 6Z"/></svg></button>
+<span id="clock"></span><span id="hint">Space to play or pause &nbsp; · &nbsp; 1–4 to switch</span>
+</div>
+</section>
+<aside id="description"></aside>
+<footer>
+<span>Development example. Every sound is synthesized. The optional piano follows the published piano notes and is identical across readers. No accompaniment labels enter the voice reader.</span>
+<span>From the <a href="https://zenodo.org/records/10839767">Schubert Winterreise Dataset</a> by Christof Weiß, Frank Zalkow, Vlora Arifi-Müller, Meinard Müller, Hendrik Vincent Koops, Anja Volk and Harald G. Grohganz, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Gerhard Hüsch and Hanns-Udo Müller performed in 1933. The 2006 performance by Randall Scarlata and Jeremy Denk was published by the Isabella Stewart Gardner Museum, Boston.</span>
+</footer>
+</main>
+<script>
+"use strict";
+const D=@@AUDIO@@;
+const el=id=>document.getElementById(id);
+const modes=["original","smooth","adapted","reference"];
+const about={
+ original:"The original reader estimates a pitch every 40 ms. A median filter and rounding turn those estimates into notes. Listen for interruptions during vibrato.",
+ smooth:"The smoothing control combines nearby pitches over time. That can steady a long note and merge quick attacks.",
+ adapted:"The adapted reader estimates each attack separately. In the 1933 excerpt it finds four starts at the same pitch, but the third comes early. In the 2006 excerpt it misses part of the repetition.",
+ reference:"The published notes come from a score aligned to each performance. They give a guide to pitch and timing. They cannot capture every detail of a singer’s entrance or release."
+};
+let take="HU33",mode="adapted",piano=false;
+let ctx,nodes=[],cache={},playing=false,offset=0,startTime=0;
+const time=()=>playing?Math.max(0,Math.min(D[take].seconds,ctx.currentTime-startTime)):offset;
+const active=name=>name===mode || (name==="keys" && piano);
+function decode(raw){
+ const s=atob(raw),bytes=new Uint8Array(s.length);
+ for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);
+ const view=new DataView(bytes.buffer),out=ctx.createBuffer(1,bytes.length/2,24000),data=out.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=view.getInt16(i*2,true)/32768;
+ return out;
+}
+function start(){
+ if(playing)return;
+ if(!ctx)ctx=new AudioContext();
+ ctx.resume();
+ if(!cache[take]){
+   const tracks={...D[take].parts,keys:D[take].keys};
+   cache[take]=Object.fromEntries(Object.entries(tracks).map(([k,v])=>[k,decode(v)]));
+ }
+ if(offset>=D[take].seconds-.01)offset=0;
+ const now=ctx.currentTime+.012;
+ startTime=now-offset;
+ nodes=Object.entries(cache[take]).map(([key,buffer])=>{
+   const source=ctx.createBufferSource(), gain=ctx.createGain();
+   source.buffer=buffer;gain.gain.value=0;
+   source.connect(gain).connect(ctx.destination);
+   if(active(key))gain.gain.setTargetAtTime(1,now,.005);
+   source.start(now,offset);
+   return {key,source,gain};
+ });
+ playing=true;
+ refresh();
+}
+function pause(){
+ if(!playing)return;
+ offset=time();playing=false;
+ for(const n of nodes){
+   n.gain.gain.cancelScheduledValues(ctx.currentTime);
+   n.gain.gain.setTargetAtTime(0,ctx.currentTime,.004);
+   n.source.stop(ctx.currentTime+.045);
+ }
+ nodes=[];
+ refresh();
+}
+function mix(){
+ if(playing)for(const n of nodes){
+  n.gain.gain.cancelScheduledValues(ctx.currentTime);
+  n.gain.gain.setTargetAtTime(active(n.key)?1:0,ctx.currentTime,.007);
+ }
+ refresh();
+}
+function seek(t){
+ const resume=playing;
+ pause();offset=Math.min(D[take].seconds,Math.max(0,t));
+ if(resume&&offset<D[take].seconds-.01)start();
+ else refresh();
+}
+function refresh(){
+ for(const id of modes)el(id).setAttribute("aria-pressed",String(mode===id));
+ for(const id of Object.keys(D))el(id).setAttribute("aria-pressed",String(take===id));
+ el("piano").setAttribute("aria-pressed",String(piano));
+ el("piano").textContent=piano?"Mute annotated piano":"Add annotated piano";
+ el("count").textContent=D[take].rows[mode].length+" notes";
+ el("description").textContent=about[mode];
+ el("seek").max=D[take].seconds;
+ el("play").querySelector("span").textContent=playing?"Pause":"Play";
+ el("icon").setAttribute("d",playing?"M1 1h4v13H1ZM8 1h4v13H8Z":"M1 1L12 7.5L1 14Z");
+ draw();
+}
+function plot(canvas,t,all){
+ const r=window.devicePixelRatio || 1,w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==Math.floor(w*r)||canvas.height!==Math.floor(h*r)){canvas.width=w*r;canvas.height=h*r}
+ const g=canvas.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const d=D[take],rows=d.rows[mode];
+ const span=all?d.seconds:(w>540?11:7);
+ const left=all?0:Math.min(d.seconds-span,Math.max(0,t-.30*span));
+ const margin=all?0:30,top=all?1:17;
+ const x=s=>margin+(w-margin)*(s-left)/span;
+ const y=p=>top+(h-top-4)*(69-p)/30;
+ if(!all){
+   g.font="11px system-ui";g.fillStyle="#516568";
+   for(let p=42;p<=66;p+=3){
+     const label=["C","E♭","F♯","A"][(p/3)%4]+(Math.floor(p/12)-1);
+     g.fillText(label,5,y(p)+3);
+     g.strokeStyle="#d2dfdb";g.beginPath();g.moveTo(margin,y(p));g.lineTo(w,y(p));g.stroke();
+   }
+   for(let s=Math.ceil(left);s<left+span;s++){
+     if(x(s)>w-18)continue;
+     g.fillText(s+"s",x(s)+3,13);
+     g.strokeStyle="#dfe8e4";g.beginPath();g.moveTo(x(s),top);g.lineTo(x(s),h);g.stroke();
+   }
+ }
+ g.save();g.beginPath();g.rect(margin,0,w-margin,h);g.clip();
+ const bars=(items,guide)=>{
+   for(const [a,b,p] of items){
+     if(a>left+span||b<left)continue;
+     const height=all?2:(guide?2:6);
+     g.fillStyle=guide?"#a34c29":(a<=t&&t<b?"#0e3635":"#068077");
+     g.fillRect(x(a),y(p)+(guide?3:-height/2-1),Math.max(1,x(b)-x(a)-(all ? .5 : 2)),height);
+   }
+ };
+ bars(rows,false);
+ if(!all)bars(d.rows.reference,true);
+ g.strokeStyle="#152d33";g.lineWidth=1.5;
+ g.beginPath();g.moveTo(x(t),top);g.lineTo(x(t),h);g.stroke();g.restore();
+}
+function clock(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function draw(){
+ const t=time();
+ el("seek").value=t;
+ el("clock").textContent=clock(t)+" / "+clock(D[take].seconds);
+ plot(el("part"),t,false);plot(el("whole"),t,true);
+}
+function tick(){
+ if(playing){draw();if(time()>=D[take].seconds)pause()}
+ requestAnimationFrame(tick);
+}
+for(const id of Object.keys(D))el(id).onclick=()=>{
+ if(id===take)return;
+ const resume=playing;
+ pause();take=id;offset=0;
+ if(resume)start();else refresh();
+};
+for(const id of modes)el(id).onclick=()=>{mode=id;mix()};
+el("piano").onclick=()=>{piano=!piano;mix()};
+el("play").onclick=()=>playing?pause():start();
+el("start").onclick=()=>seek(0);
+el("seek").oninput=e=>seek(Number(e.target.value));
+window.onresize=draw;
+window.addEventListener("keydown",event=>{
+ if(event.ctrlKey||event.metaKey||event.altKey||event.repeat)return;
+ if(event.code==="Space"){event.preventDefault();el("play").click()}
+ if(/^[1-4]$/.test(event.key)){mode=modes[Number(event.key)-1];mix()}
+});
+refresh();tick();
+</script>
+</body>
+</html>
