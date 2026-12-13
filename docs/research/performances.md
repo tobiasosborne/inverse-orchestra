@@ -91,6 +91,22 @@ a symphony and recordings enter multiple comparisons. This checks
 eligibility for matching, not note alignment accuracy, count correction
 or transfer to new repertoire.
 
+## Limits of the comparison
+
+The synchronization assumes the same traversal from beginning to end.
+A cut, an omitted repeat or a long pause can defeat that assumption.
+A high mean similarity can coexist with a bad local path. The choice of
+which clock to borrow uses local tempo smoothness. It can prefer a
+regular miscount over a genuine change of pace and cannot catch an
+error the two clocks share. Brief nonzero differences can disappear
+when estimating stable spans. The method also removes only fractional
+tuning offsets, so crossing a semitone boundary can break a real match.
+
+The [subsequent vocal experiment](bridge.md) checks a second alignment,
+relative register and local alternatives. It measures errors over
+deliberately removed passages. The original bar-count experiment above
+retains the first algorithm and all its original results.
+
 ## Local reproduction
 
 Use the two complete original study bundles. The experiment binds both
