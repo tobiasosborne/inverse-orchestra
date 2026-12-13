@@ -5,6 +5,7 @@ These are historical observations from local runs. Measurements describe the cod
 | Study | Question | Main observation |
 | --- | --- | --- |
 | [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
+| [The 1951 Andante](andante-transfer.md) | Does the first orchestral clock transfer to a second recording? | The automatic unit was wrong. A predeclared shorter alternative reached 22.09% strict F1 in the reviewed cells. |
 | [Live wind quintets](chamber-live.md) | Does the meter ranker transfer to nine new movements? | 84.71% acoustic pitch-onset F1. The new clock lowered exact elapsed onset F1 from 24.23% to 17.71%. |
 | [Low strings](foundation.md) | Can a separate listener recover missing bass notes? | Combined cello and bass F1 rose from 61.67% to 64.22%, with fewer correct hits. Keep the existing detector. |
 | [Local timing repairs](time-repair.md) | Can a brief tempo error displace an entire movement? | A first repair hurt Haydn. Two later changes raised elapsed pitch-onset F1 from 7.70% to 47.14% on sampled passages, with any printed-repeat comparison kept separate. |

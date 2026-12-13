@@ -128,9 +128,12 @@ performed-order diagnostic, pitch-onset F1 fell from 7.70% to 0.71%.
 Spelled part spans fell from 1.28% to zero. A fractional error at the
 start affects the entire movement.
 
-We then tested two choices **after seeing the failure**. One rounds a
-newly proposed pickup to a natural subdivision of the meter, so a compound
-pulse favors thirds. The other accepts only whole-bar count changes with
+We then tested two choices **after seeing the failure**. One re-estimates the pickup by extrapolating the incoming clock’s first
+tempo to the measured early onset. It snaps that interval to one
+denominator unit in compound meter and half a denominator unit in simple
+meter, capped at half a quarter in simple meter. The tolerance is 45%
+of that step. This can differ materially from rounding the proposed
+length itself. The other accepts only whole-bar count changes with
 no review flag, preserving the original pulse map over uncertain gaps.
 Neither changes any acoustic event or chair. Both are implemented in a
 [separate policy](../../experiments/pulse_policy/). These numbers require
@@ -144,6 +147,15 @@ no fitted offset, meter choice or search in the grader's unshifted score.
 | Natural pickup | 385 | ½ | 31.27 | 25.80 | 23.14 | 8.13 |
 | Conservative counts | 384 | ¾ | 2.45 | 2.45 | 2.45 | 0.00 |
 | Both | 384 | ½ | 47.14 | 38.17 | 35.00 | 15.13 |
+
+The complete windows cover 82 of 1,149½ quarters. Two sampled phrases
+appear twice in performance order. The score counts only the notes
+falling into the windows on each map, 588 of 9,100 originally and 634 of
+9,102 after both changes. A different set of predictions can enter these
+denominators as the count changes. The two opening windows still prefer
+shifts of +12 and −12 quarters in the separate answer-informed diagnostic,
+consistent with a repeated theme. Those shifts are never applied to the
+numbers in this table.
 
 The combined reading recovers 268 pitch onsets, 217 with the right section,
 199 with the right desk and 86 with the right spelling and length among

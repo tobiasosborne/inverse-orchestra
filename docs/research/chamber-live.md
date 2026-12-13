@@ -34,7 +34,7 @@ so their interpretation is descriptive. All changes below are in points.
 | Exact elapsed quarter onset | 24.23 | 17.71 | −6.52 | [−22.26, 2.69] |
 | Also match MIDI gate | 4.71 | 2.82 | −1.89 | [−5.96, 0.32] |
 | Instead match nominal note value | 11.36 | 8.29 | −3.06 | [−10.97, 1.81] |
-| Clock accuracy within ⅛ quarter | 16.28 | 7.89 | | |
+| Clock accuracy within ⅛ quarter | 16.28 | 7.89 | −8.39 | [−24.74, 0.00] |
 
 In pooled counts the primary reader found 20,758 correct acoustic attacks
 among 23,510 proposals and 24,820 annotations. The original clock wrote
@@ -70,6 +70,11 @@ predeclared score measures precise MIDI agreement. The nominal lengths
 and onset-only results help distinguish convention from counting errors.
 All sample times were usable and no malformed rows were encountered.
 
+Only 9,687 of 24,820 gates (39.03%) can be represented exactly under
+the declared test. Removing Quintet 1 changes the mean onset difference
+to approximately +1.35 points, removing Quintet 2 gives −9.78 and removing
+Quintet 3 gives −11.13. Movement 2077 drives the direction of the aggregate.
+
 Only 2077, 2080 and 2083 passed complete source reconciliation for the
 nominal MIDI bar check. Their aggregate nominal bar results cannot stand
 for the whole panel. No independently corroborated native print bars are
@@ -84,7 +89,7 @@ The title, roster order, movement number and the score are unavailable.
 
 | Information | Pitch at 100 ms | Also section | Exact section onset by clock | Also gate | Also named length |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Infer roster | 84.38 | 59.83 | 16.55 → 11.57 | 4.26 → 2.56 | 9.84 → 6.69 |
+| Infer roster | 84.38 | 59.83 | 16.55 → 11.57 | 4.26 → 2.56 | 9.85 → 6.69 |
 | Supply roster | 84.37 | 70.98 | 19.60 → 13.43 | 4.99 → 2.91 | 11.59 → 7.77 |
 
 ### Diagnostic after the first grade
