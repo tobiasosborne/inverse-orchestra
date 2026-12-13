@@ -1,0 +1,409 @@
+{
+  "catalogue": "https://zenodo.org/api/records/5120004/files/musicnet_metadata.csv/content",
+  "mirror": {
+    "repository": "DreamyWanderer/MusicNet",
+    "revision": "15078b3037afe83bdcacb9cea14232e4debffd2b"
+  },
+  "recordings": [
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 163086394,
+        "path": "data/train/1742.wav",
+        "sha256": "95032b6edd3e80ef96ea66aab1f275badaa664f9d455f6fa35e4bced79fe162f"
+      },
+      "ensemble": "Viola Quintet",
+      "id": "1742",
+      "labels": {
+        "bytes": 223532,
+        "git_blob": "02dfa6e75411f11e47a117c7f077b69d32eb0783",
+        "path": "data/train/1742.csv"
+      },
+      "movement": "2. Adagio",
+      "performer_credit": "European Archive",
+      "seconds": 924,
+      "work": "Schubert OP163"
+    },
+    {
+      "alignment_credit": "Reinier B. Bakels",
+      "audio": {
+        "bytes": 86321722,
+        "path": "data/train/1811.wav",
+        "sha256": "061386d7ea62c5b83d91a392e0e5ebc9cb34e9d3485e431aed5086d4baf3ba15"
+      },
+      "ensemble": "Clarinet Quintet",
+      "id": "1811",
+      "labels": {
+        "bytes": 106465,
+        "git_blob": "4e2f68ba4cc60b59b8b7f715415341fe09e14745",
+        "path": "data/train/1811.csv"
+      },
+      "movement": "2. Larghetto",
+      "performer_credit": "William McColl",
+      "seconds": 489,
+      "work": "Mozart K581"
+    },
+    {
+      "alignment_credit": "Reinier B. Bakels",
+      "audio": {
+        "bytes": 82220602,
+        "path": "data/train/1812.wav",
+        "sha256": "335a9b97b6445e017c1a81ea9e66a6c805caa605a92c6f925caa6e4a50d7fc02"
+      },
+      "ensemble": "Clarinet Quintet",
+      "id": "1812",
+      "labels": {
+        "bytes": 172637,
+        "git_blob": "e87d8720be472d07c1d4477efb1ee59250d3fe52",
+        "path": "data/train/1812.csv"
+      },
+      "movement": "3. Menuetto",
+      "performer_credit": "William McColl",
+      "seconds": 466,
+      "work": "Mozart K581"
+    },
+    {
+      "alignment_credit": "Reinier B. Bakels",
+      "audio": {
+        "bytes": 104426554,
+        "path": "data/train/1813.wav",
+        "sha256": "b0d5d8baad12dd9b634481f42aa2052fb9c4aba4483febc730223cc5e822c683"
+      },
+      "ensemble": "Clarinet Quintet",
+      "id": "1813",
+      "labels": {
+        "bytes": 295304,
+        "git_blob": "b66bacb644c24ccdaa344d8ae03c011e31234110",
+        "path": "data/train/1813.csv"
+      },
+      "movement": "4. Allegretto con variazioni",
+      "performer_credit": "William McColl",
+      "seconds": 591,
+      "work": "Mozart K581"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 44163130,
+        "path": "data/train/1817.wav",
+        "sha256": "7a9452c4966108c8bf601cadb1e4ea03389b392276a0f28c3101560a5074df9f"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "1817",
+      "labels": {
+        "bytes": 90538,
+        "git_blob": "3ff1190846a3648c657dd8f3fff9007ccd4c3917",
+        "path": "data/train/1817.csv"
+      },
+      "movement": "2. Menuetto",
+      "performer_credit": "Soni Ventorum Wind Quintet",
+      "seconds": 250,
+      "work": "Mozart K375"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 71875642,
+        "path": "data/train/1818.wav",
+        "sha256": "5cd428f6b1023ad1725f34e134e0460fff2359377bd44595c016695b737a8db3"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "1818",
+      "labels": {
+        "bytes": 98178,
+        "git_blob": "477dbb4e2e1f217e21c4abdf4077308033494f80",
+        "path": "data/train/1818.csv"
+      },
+      "movement": "3. Adagio",
+      "performer_credit": "Soni Ventorum Wind Quintet",
+      "seconds": 407,
+      "work": "Mozart K375"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 31306810,
+        "path": "data/test/1819.wav",
+        "sha256": "15f460aede5f09a96126ae2948033a88594a5c33abd18fa999b76c932974e0d8"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "1819",
+      "labels": {
+        "bytes": 58892,
+        "git_blob": "5c5155d94e7c37fc2998e30a9e83cf8213fc1197",
+        "path": "data/test/1819.csv"
+      },
+      "movement": "4. Menuetto",
+      "performer_credit": "Soni Ventorum Wind Quintet",
+      "seconds": 177,
+      "work": "Mozart K375"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 91487290,
+        "path": "data/train/2127.wav",
+        "sha256": "85443fad0f41bd638a389dbd313e8d20241a2680b7db666252a71714da632b09"
+      },
+      "ensemble": "Wind and Strings Octet",
+      "id": "2127",
+      "labels": {
+        "bytes": 226447,
+        "git_blob": "54a41783d91e91201a8746fa13475954c7de86c3",
+        "path": "data/train/2127.csv"
+      },
+      "movement": "2. Scherzo. Allegro non troppo",
+      "performer_credit": "European Archive",
+      "seconds": 518,
+      "work": "Brahms OP11"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 48430138,
+        "path": "data/train/2131.wav",
+        "sha256": "c787e2d55990bbd951e7c0eed407a2b6dcdc0ce99c88a4e2c70803126a0333ce"
+      },
+      "ensemble": "Wind and Strings Octet",
+      "id": "2131",
+      "labels": {
+        "bytes": 275634,
+        "git_blob": "533eab40102cb08acf736de1a017d0c95d1ec789",
+        "path": "data/train/2131.csv"
+      },
+      "movement": "6. Rondo. Allegro",
+      "performer_credit": "European Archive",
+      "seconds": 274,
+      "work": "Brahms OP11"
+    },
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 88519738,
+        "path": "data/train/2147.wav",
+        "sha256": "bd26d91b56b96bbb98c58df3750178121d028ee91e9f55cab3ada85eae5f2a85"
+      },
+      "ensemble": "String Sextet",
+      "id": "2147",
+      "labels": {
+        "bytes": 397047,
+        "git_blob": "9edf760c340438e6c26d8431883a0cd02177c787",
+        "path": "data/train/2147.csv"
+      },
+      "movement": "4. Poco allegro",
+      "performer_credit": "European Archive",
+      "seconds": 501,
+      "work": "Brahms OP36"
+    },
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 157741114,
+        "path": "data/train/2154.wav",
+        "sha256": "625b9074dbef48d4689cb8fbc77fdc23b3ce617b583b76ed3e8e2f5a6f9e0fd5"
+      },
+      "ensemble": "String Sextet",
+      "id": "2154",
+      "labels": {
+        "bytes": 407302,
+        "git_blob": "1ad527dc8e82945fa8d0a9c4528d232be2021426",
+        "path": "data/train/2154.csv"
+      },
+      "movement": "1. Allegro ma non troppo",
+      "performer_credit": "Carl Banner",
+      "seconds": 894,
+      "work": "Brahms OP18"
+    },
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 106919482,
+        "path": "data/train/2155.wav",
+        "sha256": "246fd774f4137b296a96e46be7a6eedb75aef26f07c02666458852356bf66a20"
+      },
+      "ensemble": "String Sextet",
+      "id": "2155",
+      "labels": {
+        "bytes": 317410,
+        "git_blob": "4d0037a37f26e564e2d1725a8b3b2710ee37c4d9",
+        "path": "data/train/2155.csv"
+      },
+      "movement": "2. Andante, ma moderato",
+      "performer_credit": "Carl Banner",
+      "seconds": 606,
+      "work": "Brahms OP18"
+    },
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 33873466,
+        "path": "data/train/2156.wav",
+        "sha256": "b3db9438775d8075e78af8402ebb6c1b11ca044cb3c14974cd86f9e1cbaa8133"
+      },
+      "ensemble": "String Sextet",
+      "id": "2156",
+      "labels": {
+        "bytes": 156887,
+        "git_blob": "21175e0544f6e43d7021b0678c63603d2e9caf4a",
+        "path": "data/train/2156.csv"
+      },
+      "movement": "3. Scherzo. Allegro molto",
+      "performer_credit": "Carl Banner",
+      "seconds": 192,
+      "work": "Brahms OP18"
+    },
+    {
+      "alignment_credit": "harfesoft.de",
+      "audio": {
+        "bytes": 116605498,
+        "path": "data/train/2157.wav",
+        "sha256": "9abc63ee9538cffd180d291c11c3cd7c7bdffb231ea0ede29d58b9fe07c867e9"
+      },
+      "ensemble": "String Sextet",
+      "id": "2157",
+      "labels": {
+        "bytes": 333795,
+        "git_blob": "b97600ad6c65258b7cfef8410f9fbdcd91d4fc23",
+        "path": "data/train/2157.csv"
+      },
+      "movement": "4. Rondo: Poco Allegretto e grazioso",
+      "performer_credit": "Carl Banner",
+      "seconds": 661,
+      "work": "Brahms OP18"
+    },
+    {
+      "alignment_credit": "Edgard Bourgevin",
+      "audio": {
+        "bytes": 40214074,
+        "path": "data/train/2415.wav",
+        "sha256": "615573c5b3774440cb0e2cf0566dd73a1e2438db00ec278467fbeb53f816d960"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "2415",
+      "labels": {
+        "bytes": 66584,
+        "git_blob": "241fb8a070c567923383007fcddb8cf2e698ec82",
+        "path": "data/train/2415.csv"
+      },
+      "movement": "2. Adagio",
+      "performer_credit": "Skidmore Wind Ensemble",
+      "seconds": 227,
+      "work": "Beethoven OP71"
+    },
+    {
+      "alignment_credit": "Edgard Bourgevin",
+      "audio": {
+        "bytes": 24542266,
+        "path": "data/test/2416.wav",
+        "sha256": "24b416eabea3416cd9e2dfc95aa023a998fae64ef7930c55130e169f0f363d6b"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "2416",
+      "labels": {
+        "bytes": 57813,
+        "git_blob": "4f63a181aa6e48fb3bc4454cc88a56ca495939c7",
+        "path": "data/test/2416.csv"
+      },
+      "movement": "3. Menuetto. Quasi Allegretto - Trio",
+      "performer_credit": "Skidmore Wind Ensemble",
+      "seconds": 139,
+      "work": "Beethoven OP71"
+    },
+    {
+      "alignment_credit": "Edgard Bourgevin",
+      "audio": {
+        "bytes": 40154170,
+        "path": "data/train/2417.wav",
+        "sha256": "034e44521892b30da6ce82aed8b3b1f5c9a188215c166880f889312685810af9"
+      },
+      "ensemble": "Pairs Clarinet-Horn-Bassoon",
+      "id": "2417",
+      "labels": {
+        "bytes": 164111,
+        "git_blob": "a5522f1185c301290efab86a74c521e032cc9a9e",
+        "path": "data/train/2417.csv"
+      },
+      "movement": "4. Rondo. Allegro",
+      "performer_credit": "Skidmore Wind Ensemble",
+      "seconds": 227,
+      "work": "Beethoven OP71"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 81220666,
+        "path": "data/train/2504.wav",
+        "sha256": "7b7a6f7d0b4794fdc83733630d58c4aad8bb496b7a53876738ae0465db213926"
+      },
+      "ensemble": "Wind Octet",
+      "id": "2504",
+      "labels": {
+        "bytes": 225057,
+        "git_blob": "06704a856eb89438d7d92408b22a881ef950a60e",
+        "path": "data/train/2504.csv"
+      },
+      "movement": "1. Allegro",
+      "performer_credit": "Soni Ventorum",
+      "seconds": 460,
+      "work": "Beethoven OP103"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 86321722,
+        "path": "data/train/2505.wav",
+        "sha256": "742a4ce1733dd7ea44ec235df26a73fb3574497a9a9a2e24b5dd79724e6c166a"
+      },
+      "ensemble": "Wind Octet",
+      "id": "2505",
+      "labels": {
+        "bytes": 101313,
+        "git_blob": "ec5b9b15e7f5cc2b3a0d28a11334080de963b415",
+        "path": "data/train/2505.csv"
+      },
+      "movement": "2. Andante",
+      "performer_credit": "Soni Ventorum",
+      "seconds": 489,
+      "work": "Beethoven OP103"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 33154618,
+        "path": "data/train/2506.wav",
+        "sha256": "fdd4209aab72aa2b0caaa62527db0ecfbd3c6549f7954da171224410f4aeb6e1"
+      },
+      "ensemble": "Wind Octet",
+      "id": "2506",
+      "labels": {
+        "bytes": 113082,
+        "git_blob": "7a9338ac90483d227f429972f43cc4dc321da054",
+        "path": "data/train/2506.csv"
+      },
+      "movement": "3. Menuetto",
+      "performer_credit": "Soni Ventorum",
+      "seconds": 187,
+      "work": "Beethoven OP103"
+    },
+    {
+      "alignment_credit": "Oliver Seely",
+      "audio": {
+        "bytes": 38421562,
+        "path": "data/train/2507.wav",
+        "sha256": "0fd4e42ec3f36e9dfcabf97c8839de690f8eade5e1260908de43feec320d987d"
+      },
+      "ensemble": "Wind Octet",
+      "id": "2507",
+      "labels": {
+        "bytes": 142748,
+        "git_blob": "c186af733a419e162bcad10cb3eab450c01c886c",
+        "path": "data/train/2507.csv"
+      },
+      "movement": "4. Presto",
+      "performer_credit": "Soni Ventorum",
+      "seconds": 217,
+      "work": "Beethoven OP103"
+    }
+  ],
+  "sha256": "1308d938bafb594e3b0471f2bdda3630da352f881857f265f92114cf398de7ca"
+}
