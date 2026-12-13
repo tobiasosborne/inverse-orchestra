@@ -1,0 +1,12 @@
+{
+  "published-grade": {
+    "freeze": "75cd9f17d1a8c33c95984850b1db92d104ea496638825d189b65bb65d9bf1b1c",
+    "grades": "66cfd2c2514e65e138279e2a17cf4f532761eae320d791d061f0b07ea74dc1ba",
+    "seal": "434b48a6d7701664e64831b0f9e715b665dc2c3e738880aaf40286f957cbee1c"
+  },
+  "scherzo-print": {
+    "freeze": "c32c923cdb3831585c0a8c2474f1bcf2601028051f02519d3a77db468c1bf41d",
+    "grades": "9fbc733355c4c242519feedfbfcbbff78b28218a8715f974ae516c8156ce1bf6",
+    "seal": "0d95340d7e226d049a4e3dd4028726386b7e9cd3793e366b2cf9347620d651f6"
+  }
+}

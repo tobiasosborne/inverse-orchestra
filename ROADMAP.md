@@ -22,6 +22,15 @@ an original score using compact settings fitted to two real concerts.
 The shared controls explain much of the gain. Distinguishing a player's
 choices from the acoustics of the recording remains open.
 
+The [Amsterdam draft](docs/research/festival.md) completes a second
+concert. The [conditional Andante revision](docs/research/andante-reading.md)
+reached 191 exact matches in the reviewed sample, with a large gain
+from one bass line. The [new Scherzo sample](docs/research/scherzo-print.md)
+gave the shorter-unit revision 14 exact hits out of 176, all strings.
+The original readings of both movements scored zero against the print.
+The next high-value tests are cumulative timing and internal voices,
+particularly in winds and brass.
+
 ## What we can already do
 
 | Strand | Completed evidence | Remaining limitation |

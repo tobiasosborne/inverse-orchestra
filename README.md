@@ -10,7 +10,22 @@ The system proposes notes, assigns them to players and infers written rhythm. It
 
 ## [The road to Mahler II](ROADMAP.md)
 
-**Our first target is a playable edition of Movement II, Andante moderato.** The [first integrated study edition](docs/research/symphony.md) covers all five movements, with 288 conductor pages, 113 individual parts and 84 minutes of synthesized playback. Movement II still fails the strict score check on the verified sample. The reader chose 3/4 where the source uses 3/8.
+**The first playable-movement target is the Andante moderato.**
+Two complete study drafts are available on the research workstation.
+The [DuPage volume](docs/research/symphony.md) has 288 conductor pages
+and 113 player parts. The [Amsterdam volume](docs/research/festival.md)
+has 300 conductor pages, 110 parts and 71 minutes of synthesized
+playback. Its finale uses a separately preserved recovery after an
+interrupted first attempt.
+
+The original Andante readings chose 3/4 where the source uses 3/8.
+On a [previously examined 36-measure sample](docs/research/andante-reading.md),
+the revised Amsterdam score reached 55.93% exact written F1 using
+a shorter unit and a count correction from another recording. Most
+of the improvement came from one repeated bass figure. On the
+[Scherzo sample](docs/research/scherzo-print.md), the first reading
+had no exact matches and the conditional revision recovered 14 of
+176 events. These editions still require substantial correction.
 
 [Milestones and success criteria](ROADMAP.md#milestones) · [Next experiments](docs/roadmap.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 

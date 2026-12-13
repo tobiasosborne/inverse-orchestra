@@ -4,6 +4,8 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [The Amsterdam book](festival.md) | What reaches a second full Mahler study? | 300 conductor pages, 110 parts and 71 minutes of readback. The issue's MIDI proxy gave 2.48% pooled elapsed pitch-onset F1. |
+| [Scherzo print sample](scherzo-print.md) | Do the Andante notation changes recur in a separate print sample? | Zero exact matches for the original. Given the shorter unit, a different length treatment raised matches from 3 to 14 out of 176. |
 | [Four lines in the finale](choir-read.md) | How much of the choir can a listener follow in context? | The four-line estimate reached 64.70% aligned pitch-set F1. Requiring the right voice too lowered F1 to 39.70%. |
 | [Offline listening library](study-library.md) | How can musicians find the relevant performances and parts? | One local page links the score books, movement readbacks, original works and comparison tools. |
 | [Can players teach the listener?](selfplay.md) | Does training on new synthetic performances help recover another composition? | Mean instrument and onset F1 rose from 46.81% to 48.36% across two rooms. Correct attack counts fell in both. |
