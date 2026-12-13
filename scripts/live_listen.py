@@ -47,7 +47,7 @@ def pitch_attacks(notes, level):
             float(b),
             int(p),
             key,
-            int(values[min(len(values) - 1, round(a * 50))]),
+            int(values[max(0, min(len(values) - 1, round(a * 50)))]),
             1.0,
             1.0,
             i,

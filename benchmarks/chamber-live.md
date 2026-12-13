@@ -24,7 +24,7 @@ The earlier MusicNet accompanied-violin, solo-violin and solo-piano panels selec
 
 ## Score rule
 
-The primary endpoint is **ungrouped elapsed pitch-span F1**. Match one-to-one on concert MIDI pitch, absolute quarter-note onset from score tick zero, and written duration after joining sound-continuing ties. Read the exported MusicXML. Preserve repeated attacks and same-pitch doublings as separate rows. Remove unpitched and unmeasured grace XML events from pitched scoring and report them. A raw MusicNet row is a separate attack.
+The primary endpoint is **ungrouped elapsed pitch-span F1**. Match one-to-one on concert MIDI pitch, absolute quarter-note onset from score tick zero, and the source MIDI gate length, joining sound-continuing ties in the prediction. Read the exported MusicXML. Preserve repeated attacks and same-pitch doublings as separate rows. Remove unpitched and unmeasured grace XML events from pitched scoring and report them. A raw MusicNet row is a separate attack.
 
 The MusicNet `start_beat` field is an absolute quarter coordinate. The historically named `end_beat` field gives a MIDI length in the published schema used by earlier project grades. Canonicalize a nonnegative decimal coordinate only if it lies within 0.005 quarter of a point on the fixed 24-tick-per-quarter output grid. A duration must canonicalize to a positive length. Compare the resulting rational values exactly. Every CSV attack remains in the symbolic denominator, including unrepresentable or missing coordinates and durations. Report exact elapsed onset and the separate nominal `note_value` span diagnostic. Compare the source MIDI independently with both the length and endpoint interpretations of `end_beat`. Any disagreement changes the confidence in the source, with the original grading rule and first prediction preserved. [Earlier schema audit](../docs/research/metre.md#external-clock-transfer-on-musicnet)
 
@@ -33,3 +33,38 @@ The section-aware pitch and span scores in withheld and supplied modes are secon
 A CSV supplies no printed bars. The separate MIDI supports a **nominal MIDI bar** diagnostic only if it has consistent initial meter and complete independent pitch, section and quarter-onset reconciliation against the CSV. Later MIDI meter events can corroborate an internal phase. MIDI markers alone cannot certify original numbering, pickup, printed repeats or conventional durations. A **native absolute bar** score additionally needs independently reviewed printable notation in performance order, an explicit part map, and complete pitch, section and elapsed-onset reconciliation. Report every unavailable or unresolved movement. This reference decision uses only score sources and labels, after prediction seal. It may never select clock predictions, alter the primary grading rule or mix conditional coverage into the primary score.
 
 Report all nine recordings, pooled counts, per-work means and work-balanced means. Average movements within each work, then weight works equally. Report the ranked-minus-original change and a paired 95% work bootstrap with 20,000 draws and seed 6251. The three-work interval is descriptive, with limited support for generalization. Keep failure reasons and the coverage denominator for every optional metric.
+
+## Pre-acquisition clarifications
+
+The primary remains **source-MIDI gate agreement**, including elapsed
+onset. Software often shortens or lengthens a MIDI gate for playback.
+Alongside the primary always report exact elapsed pitch-onset F1 and F1
+against the named note value, including gate to named-duration medians and
+support per movement. Flag a median outside 0.85–1.15 or no known names.
+A flag precludes interpreting that movement’s gate score as written
+duration accuracy. It never changes selection or grading. Even an unflagged
+gate need not be an engraved duration. A matching source MIDI checks the
+CSV encoding and cannot establish the performer's intended releases.
+
+Keep duplicate same-pitch, same-coordinate references, including those
+on different instruments, and report their surplus above one per pitch
+and coordinate. The single anonymous staff and repaired proposals can
+lose these doublings. Report proposed, written and unplaced counts by
+arm. Malformed CSV attacks remain in the symbolic denominator as misses.
+A movement with no valid acoustic timestamps contributes no movement
+score for the corresponding acoustic or clock metric. Compute work
+means over **movement F1s** with reference support, then average the
+supported works equally. Clock fractions are accuracies. Pooled counts
+retain all predictions.
+
+The pitch-only reader calls the vendor's tuning estimator and resampler
+from its grouping package. This is signal processing. No grouping network
+weights are present in that process. The two secondary modes each use the
+grouping features. The anonymous mode also infers the set of players.
+Read their difference as a comparison of complete strategies.
+
+A read-only check verifies the installed environment, exact lists of code
+and model inputs and each recording before inference starts. After an
+interruption, preserve any completed reading. Finish incomplete arms as
+failures without rerunning the listener. Keep this recovery visible in the
+prediction seal.

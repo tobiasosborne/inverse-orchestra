@@ -55,3 +55,13 @@ python -m scripts.live_acquire references "$RUN" --digest "$PREDICTION_DIGEST"
 python -m scripts.live_grade "$RUN" "$RUN/grading/results.json" --digest "$PREDICTION_DIGEST"
 python -m pytest -q tests/test_live_acquire.py tests/test_live_grader.py
 ```
+
+The historical run uses CUDA. Replace `--device cuda` with `--device cpu`
+at freeze time for a separate CPU trial. The installed models, package
+versions, hardware and floating point paths can affect predictions.
+The runner also archives the verified catalogue statistics during the
+freeze. On a failed preflight the first prediction has not begun. After
+a hard interruption, `python -m scripts.live_round seal-partial --out "$RUN" --digest "$FREEZE_DIGEST"`
+only records missing arms as failures and seals what the worker produced.
+It refuses a live, unstarted or previously sealed run. No retry or model
+selection takes place.

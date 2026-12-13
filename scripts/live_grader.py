@@ -2,11 +2,12 @@
 
 import csv
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 
@@ -14,7 +15,7 @@ from orchestra.parts import PARTS
 from symphony.score import PPQ, Attack, Chair, Score
 
 from .beethoven_grade import WrittenScore, read_musicxml, tally
-from .chamber_metrics import _time_matches, summarize_panel
+from .chamber_metrics import _time_matches, _work_summary, summarize_panel
 
 SAMPLE_RATE = 44100
 DECIMAL_TOLERANCE = Fraction(1, 200)
@@ -81,10 +82,8 @@ def _decimal(s):
 
 
 def _number(s):
-    try:
-        return int(s)
-    except ValueError:
-        return None
+    value = _decimal(s)
+    return int(value) if value is not None and value.denominator == 1 else None
 
 
 def grid_coordinate(value):
@@ -111,17 +110,25 @@ def read_reference(path, *, frames=None, sample_rate=SAMPLE_RATE):
     if sample_rate != SAMPLE_RATE or (frames is not None and frames <= 0):
         raise ValueError("MusicNet sample coordinates require the original 44.1 kHz file")
     notes = []
+    malformed = 0
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
-        rows = csv.DictReader(source)
-        fields = rows.fieldnames or []
-        if not REQUIRED_COLUMNS <= set(fields) or len(set(fields)) != len(fields):
+        rows = csv.reader(source)
+        fields = [v.strip() for v in next(rows, [])]
+        if not REQUIRED_COLUMNS <= set(fields):
             raise ValueError("Unrecognized MusicNet alignment CSV fields")
-        for i, row in enumerate(rows, 2):
-            if None in row or any(v is None for v in row.values()):
-                raise ValueError(f"Incomplete MusicNet annotation at row {i}")
+        repeated = {k for k in REQUIRED_COLUMNS if fields.count(k) > 1}
+        for values in rows:
+            if not values:
+                continue
+            row = dict(zip(fields, values + [""] * max(0, len(fields) - len(values)), strict=False))
+            for k in repeated:
+                row[k] = ""
             pitch = _number(row["note"])
-            if pitch is None or not 0 <= pitch <= 127:
-                raise ValueError(f"Invalid MIDI pitch in MusicNet annotation at row {i}")
+            if repeated or len(values) != len(fields) or pitch is None or not 0 <= pitch <= 127:
+                # The impossible pitch keeps the row in every symbolic count.
+                # Preserve unambiguous timestamps for the acoustic denominator.
+                malformed += 1
+                pitch = -1
             program = _number(row["instrument"])
             notes.append(
                 Annotation(
@@ -146,8 +153,26 @@ def read_reference(path, *, frames=None, sample_rate=SAMPLE_RATE):
         and (frames is None or n.start_sample < frames)
     )
     onset_pairs = Counter((n.section, n.pitch, n.quarter) for n in notes if n.quarter is not None)
+    pitch_cells = Counter(
+        (n.pitch, grid_coordinate(n.quarter))
+        for n in notes
+        if n.pitch >= 0 and grid_coordinate(n.quarter) is not None
+    )
+    ratios = [
+        float(n.duration / n.named_duration)
+        for n in notes
+        if n.pitch >= 0 and n.duration is not None and n.duration > 0 and n.named_duration
+    ]
+    typical = median(ratios) if ratios else None
     diagnostics = {
         "reference_attacks": len(notes),
+        "malformed_symbolic_rows": malformed,
+        "ambiguous_columns": sorted(repeated),
+        "gate_over_named_median": typical,
+        "gate_over_named_support": len(ratios),
+        "gate_ratio_suspect": typical is None or not 0.85 <= typical <= 1.15,
+        "same_pitch_grid_surplus": sum(n - 1 for n in pitch_cells.values()),
+        "same_pitch_grid_collisions": sum(n > 1 for n in pitch_cells.values()),
         "covered_acoustic_attacks": len(attacks),
         "sample_onsets_outside_recording_or_missing": len(notes) - len(attacks),
         "unknown_or_nonpositive_audio_releases": sum(
@@ -263,12 +288,42 @@ def grade_clock(clock, reference):
     return result
 
 
+def _live_panel(records, rows, control=None):
+    """Omit unsupported movements in every work mean, preserving pooled counts."""
+    result = summarize_panel(records, rows, control=control)
+    for metric in result["pooled"]:
+        supported = defaultdict(list)
+        for row in rows:
+            key = row["id"]
+            if records[key][metric]["reference"]:
+                supported[row["work"]].append(key)
+        if sum(map(len, supported.values())) == len(rows):
+            continue
+        values = {}
+        pairs = {}
+        for work, results in result["per_work"].items():
+            ids = supported.get(work, ())
+            if not ids:
+                results.pop(metric, None)
+                continue
+            scores = [records[k][metric]["f1"] for k in ids]
+            value = float(np.mean(scores))
+            results[metric] = {"f1": value, "recordings": len(ids)}
+            values[work] = (value, len(ids))
+            if control is not None:
+                diff = [s - control[k][metric]["f1"] for s, k in zip(scores, ids, strict=True)]
+                pairs[work] = (float(np.mean(diff)), len(ids))
+        params = (result["bootstrap_draws"], result["bootstrap_seed"])
+        result["work_balanced"][metric] = _work_summary(values, *params)
+        if control is not None:
+            result["paired_work_differences"][metric] = _work_summary(pairs, *params)
+    return result
+
+
 def summarize(readings, rows):
-    """Use equal work weights and paired 20,000-draw work bootstrap per roster mode."""
+    """Use equal work weights and a paired 20,000-draw work bootstrap per roster mode."""
     return {
-        mode: summarize_panel(arms["ranked"], rows, control=arms["original"])
-        | {
-            "original": summarize_panel(arms["original"], rows),
-        }
+        mode: _live_panel(arms["ranked"], rows, control=arms["original"])
+        | {"arm": "ranked", "original": _live_panel(arms["original"], rows) | {"arm": "original"}}
         for mode, arms in readings.items()
     }

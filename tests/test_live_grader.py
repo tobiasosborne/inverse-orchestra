@@ -158,3 +158,42 @@ def test_optional_unavailable_bar_scope_is_reported_as_no_coverage():
     ]
     assert result["works"] == 0
     assert result["mean_f1"] is None
+
+
+def test_midi_gate_agreement_is_not_a_written_duration_label(tmp_path):
+    ref = _reference(tmp_path, "0,22050,74,60.0,0,0.5,Quarter\n0,22050,69,60,0,0.5,Quarter\n")
+    score = grade_musicxml(_xml(tmp_path, ticks=0, length=24), ref, section=False)
+    assert score["elapsed_pitch_onset"]["correct"] == 1
+    assert score["elapsed_pitch_span"]["correct"] == 0
+    assert score["elapsed_pitch_named_span"]["correct"] == 1
+    assert ref.diagnostics["gate_over_named_median"] == 0.5
+    assert ref.diagnostics["gate_ratio_suspect"]
+    assert ref.diagnostics["same_pitch_grid_surplus"] == 1
+
+
+def test_bad_row_cannot_drop_other_notes_or_reduce_the_denominator(tmp_path):
+    ref = _reference(
+        tmp_path,
+        "0,4410,74,60,0,1,Quarter\n0,4410,74,60,0,1\n0,4410,74,NaN,0,1,Quarter\n0,4410,74,60,0,1,Quarter,x\n",
+    )
+    score = grade_musicxml(_xml(tmp_path, ticks=0, length=24), ref, section=False)
+    assert score["elapsed_pitch_span"]["correct"] == 1
+    assert score["elapsed_pitch_span"]["reference"] == 4
+    assert ref.diagnostics["malformed_symbolic_rows"] == 3
+    assert ref.diagnostics["covered_acoustic_attacks"] == 4
+
+
+def test_no_acoustic_timestamps_means_no_acoustic_grade(tmp_path):
+    def entry(frames):
+        ref = _reference(tmp_path, "44100,50000,74,60,2,0.5,Eighth\n", frames=frames)
+        attack = Attack(1, 1.1, 60, Chair(0), 64, 1.0, 1.0)
+        return grade_attacks([attack], ref, section=False) | grade_clock(None, ref)
+
+    rows = [{"id": "a", "work": "A"}, {"id": "b", "work": "A"}, {"id": "c", "work": "B"}]
+    recordings = {"a": entry(48000), "b": entry(1000), "c": entry(1000)}
+    report = summarize({"m": {"original": recordings, "ranked": recordings}}, rows)["m"]
+    assert report["work_balanced"]["pitch100"]["works"] == 1
+    assert report["work_balanced"]["pitch100"]["mean_f1"] == 1.0
+    assert report["work_balanced"]["clock_within_half_quarter"]["recordings"] == 1
+    assert report["paired_work_differences"]["pitch100"]["recordings"] == 1
+    assert "pitch100" not in report["per_work"]["B"]

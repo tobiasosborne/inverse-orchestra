@@ -182,3 +182,30 @@ def test_changed_frozen_model_blocks_audio_before_network(tmp_path, generated):
     with pytest.raises(ValueError, match="File digest does not match"):
         acquire.acquire_audio(tmp_path, run.directory, run.freeze_digest)
     assert requests == []
+
+
+def test_interrupted_run_can_only_be_closed_with_failures(tmp_path, generated):
+    from scripts.live_round import process
+
+    _, requests, _ = generated
+    run = acquire.freeze(tmp_path, "runs/live", ["model.npz"], {"device": "cpu"})
+    acquire.acquire_audio(tmp_path, run.directory, run.freeze_digest)
+    with pytest.raises(ValueError, match="started"):
+        process(tmp_path, run.directory, run.freeze_digest, partial=True)
+    (run.directory / "started.json").write_text(json.dumps({"freeze": run.freeze_digest}))
+    with pytest.raises(FileExistsError, match="first"):
+        process(tmp_path, run.directory, run.freeze_digest)
+    seal = process(tmp_path, run.directory, run.freeze_digest, partial=True)
+    records = acquire.prediction_records(tmp_path, run.directory, seal)
+    assert (
+        sum(
+            "failure" in arm
+            for item in records.values()
+            for reading in item.values()
+            for arm in reading.values()
+        )
+        == 54
+    )
+    with pytest.raises(FileExistsError):
+        process(tmp_path, run.directory, run.freeze_digest, partial=True)
+    assert len(requests) == 9

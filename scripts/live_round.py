@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import os
 import subprocess
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -12,6 +14,7 @@ from symphony.chamber import BANK, DIGEST, MODEL
 
 from .anonymous_audio import execute
 from .live_acquire import ARMS, MODES, acquire_audio, freeze, inventory, prediction_records
+from .live_catalogue import verify_catalogue
 from .live_listen import SEED, WEIGHTS, WEIGHTS_SHA, dump, fail_remaining
 from .movement_runtime import runtime
 
@@ -90,6 +93,7 @@ def plan():
                 Path(f"scripts/{k}.py")
                 for k in (
                     "live_grade",
+                    "live_catalogue",
                     "live_grader",
                     "live_midi",
                     "beethoven_grade",
@@ -106,10 +110,25 @@ def plan():
     )
 
 
+def mounts():
+    return {m: list(map(str, sources(m))) for m in MODES}
+
+
+def checked_mounts(spec):
+    choices = spec["settings"]["sources"]
+    if choices != mounts() or any(
+        name not in spec["inputs"] for paths in choices.values() for name in paths
+    ):
+        raise ValueError("Worker source list differs from the frozen inputs")
+    return choices
+
+
 def settings(device):
     return {
         "git": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "clock_weight": WEIGHTS_SHA,
+        "catalogue": verify_catalogue(),
+        "sources": mounts(),
         "reader_weight": DIGEST,
         "device": device,
         "seed": SEED,
@@ -144,7 +163,7 @@ def reserve(out, device):
     return freeze(Path.cwd(), out, plan(), settings(device)).freeze_digest
 
 
-def read_one(root, audio, mode, roster, folder, cache, device):
+def read_one(root, audio, mode, roster, folder, cache, device, files=None):
     key = file_sha256(audio)
     if folder.exists() or (mode == "supplied") != (roster is not None):
         raise ValueError("Unknown input regime or repeated reading")
@@ -160,7 +179,15 @@ def read_one(root, audio, mode, roster, folder, cache, device):
                 write[name] = cache / name
             elif mode == "supplied":
                 read[name] = cache / name
-        execute(root, sources(mode), read=read, write=write, module=PACKAGE, args=[mode, device])
+        execute(
+            root,
+            files if files is not None else sources(mode),
+            read=read,
+            write=write,
+            module=PACKAGE,
+            args=[mode, device],
+            cuda=device == "cuda",
+        )
     if file_sha256(audio) != key:
         raise ValueError("Input changed during listening")
     if any(not (folder / f"{f}.json").is_file() for f in ("attacks", *ARMS)):
@@ -175,54 +202,110 @@ def examine(result):
     return totals
 
 
-def process(root, run, freeze_digest):
-    root = root.resolve(strict=True)
-    folder = _root_path(root, run)
-    if any((folder / f).exists() for f in ("started.json", "seal.json", "predictions", "grading")):
-        raise FileExistsError("Preserve the first readings and their inputs")
-    spec = _freeze(root, folder, freeze_digest)
+@contextmanager
+def _exclusive(folder):
+    import fcntl
+
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(fd)
+
+
+def preflight(root, folder, digest, *, partial=False):
+    """Check all inputs and the installed environment before claiming a first attempt."""
+    if any((folder / f).exists() for f in ("seal.json", "grading")):
+        raise FileExistsError("Keep the original signed trial")
+    spec = _freeze(root, folder, digest)
     cfg = spec["settings"]
     if tuple(cfg["arms"]) != ARMS or tuple(cfg["roster_modes"]) != MODES:
         raise ValueError("Panel order differs from frozen declaration")
     panel = inventory(root)
     keys = sorted(r["audio"]["sha256"] for r in panel["recordings"])
-    predictions = folder / "predictions"
-    device = cfg["device"]
-    dump(folder / "started.json", {"freeze": freeze_digest, "modes": list(MODES)})
-    try:
-        if runtime(root, device) != cfg["runtime"]:
+    started = folder / "started.json"
+    if partial:
+        if not started.is_file() or json.loads(started.read_bytes())["freeze"] != digest:
+            raise ValueError("Only a previously started trial can be closed")
+    else:
+        if started.exists() or (folder / "predictions").exists():
+            raise FileExistsError("Preserve the first readings and their inputs")
+        checked_mounts(spec)
+        if runtime(root, cfg["device"]) != cfg["runtime"]:
             raise ValueError("Installed runtime changed")
+    for mode in MODES:
+        choices = json.loads((folder / "inputs" / (mode + ".json")).read_bytes())
+        expected = panel["unordered_roster"] if mode == "supplied" else None
+        if choices != {key: expected for key in keys}:
+            raise ValueError("Unexpected information in an input panel")
+    for key in keys:
+        if file_sha256(folder / "inputs/audio" / (key + ".wav")) != key:
+            raise ValueError("Recording checksum changed")
+    return keys, cfg
+
+
+def _finish_missing(folder, keys, reason):
+    for key in keys:
         for mode in MODES:
-            choices = json.loads((folder / "inputs" / (mode + ".json")).read_bytes())
-            expected = panel["unordered_roster"] if mode == "supplied" else None
-            if choices != {key: expected for key in keys}:
-                raise ValueError("Unexpected information in an input panel")
-            for key in keys:
-                audio = folder / "inputs/audio" / (key + ".wav")
-                if file_sha256(audio) != key:
-                    raise ValueError("Recording checksum changed")
-                out = predictions / key / mode
-                start = time.monotonic()
-                read_one(
-                    root, audio, mode, choices[key], out, predictions / key / "associated", device
-                )
-                print("Completed", mode, key[:9], round(time.monotonic() - start, 1), flush=True)
-        if runtime(root, device) != cfg["runtime"]:
-            raise ValueError("Environment changed during inference")
-    except BaseException as exc:
-        for key in keys:
-            for mode in MODES:
-                out = predictions / key / mode
-                out.mkdir(exist_ok=True, parents=True)
-                fail_remaining(out, "Interrupted: " + type(exc).__name__)
-        raise
-    finally:
-        if predictions.is_dir():
-            seal = FrozenRun(root, folder, freeze_digest).seal()
-            print("Forecast seal", seal, flush=True)
-    result = prediction_records(root, folder, seal)
-    print("Failures", examine(result))
-    return seal
+            out = folder / "predictions" / key / mode
+            out.mkdir(exist_ok=True, parents=True)
+            fail_remaining(out, reason)
+
+
+def process(root, run, freeze_digest, *, partial=False):
+    root = root.resolve(strict=True)
+    folder = _root_path(root, run)
+    with _exclusive(folder):
+        keys, cfg = preflight(root, folder, freeze_digest, partial=partial)
+        predictions = folder / "predictions"
+        device = cfg["device"]
+        if partial:
+            _finish_missing(folder, keys, "Interrupted before a complete forecast")
+        else:
+            dump(folder / "started.json", {"freeze": freeze_digest, "modes": list(MODES)})
+            panel = inventory(root)
+            try:
+                for mode in MODES:
+                    for key in keys:
+                        audio = folder / "inputs/audio" / (key + ".wav")
+                        out = predictions / key / mode
+                        start = time.monotonic()
+                        roster = panel["unordered_roster"] if mode == "supplied" else None
+                        if file_sha256(audio) != key:
+                            raise ValueError("Recording changed after preflight")
+                        try:
+                            read_one(
+                                root,
+                                audio,
+                                mode,
+                                roster,
+                                out,
+                                predictions / key / "associated",
+                                device,
+                                files=cfg["sources"][mode],
+                            )
+                        except subprocess.CalledProcessError as exc:
+                            fail_remaining(out, f"Worker exited with code {exc.returncode}")
+                        print(
+                            "Completed",
+                            mode,
+                            key[:9],
+                            round(time.monotonic() - start, 1),
+                            flush=True,
+                        )
+                if runtime(root, device) != cfg["runtime"]:
+                    raise ValueError("Environment changed during inference")
+            except BaseException as exc:
+                _finish_missing(folder, keys, "Interrupted: " + type(exc).__name__)
+                raise
+        if not (predictions / "execution.json").exists():
+            dump(predictions / "execution.json", {"partial": partial, "freeze": freeze_digest})
+        seal = FrozenRun(root, folder, freeze_digest).seal()
+        print("Forecast seal", seal, flush=True)
+        result = prediction_records(root, folder, seal)
+        print("Failures", examine(result))
+        return seal
 
 
 def smoke(wav, out, device):
@@ -244,7 +327,9 @@ def smoke(wav, out, device):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("smoke", "freeze", "acquire", "read", "verify"))
+    parser.add_argument(
+        "step", choices=("smoke", "freeze", "acquire", "read", "seal-partial", "verify")
+    )
     parser.add_argument("--out", type=Path, default=RUN)
     parser.add_argument("--digest", help="Independent SHA-256 from the preceding publish step")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
@@ -260,8 +345,8 @@ def main():
         parser.error("Supply --digest")
     elif p.step == "acquire":
         acquire_audio(Path.cwd(), p.out, p.digest)
-    elif p.step == "read":
-        process(Path.cwd(), p.out, p.digest)
+    elif p.step in ("read", "seal-partial"):
+        process(Path.cwd(), p.out, p.digest, partial=p.step == "seal-partial")
     else:
         print("Failures", examine(prediction_records(Path.cwd(), p.out, p.digest)))
 

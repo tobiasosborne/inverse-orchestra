@@ -17,7 +17,7 @@ def _destination(name):
     return Path("/work") / key
 
 
-def invocation(root, sources, *, read, write, module, args=()):
+def invocation(root, sources, *, read, write, module, args=(), cuda=False):
     """Build argv with one mount per source, model and data path."""
     root = Path(root).resolve(strict=True)
     env = {
@@ -76,7 +76,7 @@ def invocation(root, sources, *, read, write, module, args=()):
         "--dir",
         "/work",
     ]
-    for node in [Path("/dev/dxg"), *sorted(Path("/dev").glob("nvidia*"))]:
+    for node in [Path("/dev/dxg"), *sorted(Path("/dev").glob("nvidia*"))] if cuda else ():
         if node.is_char_device():
             command.extend(("--dev-bind", str(node), str(node)))
     for key, value in env.items():

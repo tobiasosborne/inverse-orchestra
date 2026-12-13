@@ -96,3 +96,17 @@ def test_failure_retains_the_first_arm_and_its_ledger(tmp_path):
     reader.fail_remaining(tmp_path, "retry")
     assert json.loads((tmp_path / "original.json").read_text())["failure"] == "first"
     assert json.loads((tmp_path / "ranked.json").read_text())["failure"] == "hardware"
+
+
+def test_dynamic_source_expansion_rejected_even_without_an_import(monkeypatch):
+    from scripts import live_round
+
+    files = live_round.mounts()
+    spec = {
+        "settings": {"sources": files},
+        "inputs": {p for paths in files.values() for p in paths},
+    }
+    assert live_round.checked_mounts(spec) == files
+    monkeypatch.setattr(live_round, "sources", lambda m: [*files[m], "runs/admin.py"])
+    with pytest.raises(ValueError, match="source list"):
+        live_round.checked_mounts(spec)

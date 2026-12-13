@@ -100,6 +100,14 @@ def _clock_grade(folder, attempt, reference, attacks, midi, native, mode):
         | grade_native_bars(score, native, section=scope)
         | grade_nominal_bars(score, reference, midi, section=scope)
     )
+    proposed = len(attacks)
+    written = len(score.notes) if score is not None else 0
+    result["placement"] = {
+        "proposed": proposed,
+        "written": written,
+        "unwritten": proposed - written,
+        "included_fraction": written / proposed if proposed else None,
+    }
     if failure:
         result["failure"] = failure
     if clock_error:
@@ -146,6 +154,8 @@ def grade_run(repo, run, seal, output, *, midi_members=None, midi_tracks=None, n
         "inference_arms": list(ARMS),
         "primary_mode": "ungrouped",
         "primary_metric": "elapsed_pitch_span",
+        "duration_convention": "source MIDI gate. See per-movement gate ratios, nominal durations and onset-only scores.",
+        "clock_metric": "fraction of valid anchors within tolerance, zero on failure",
         "references": references,
         "per_recording": grades,
         "summary": summarize(grades, panel["recordings"]),
