@@ -58,6 +58,26 @@ The [demo](scripts/demo.py) generates a 440 Hz tone. Two candidate scores disagr
 
 For a real recording, follow the [installation and transcription guide](docs/getting-started.md). The string and wind pipelines can also take an unordered list of players.
 
+## Find a hidden note in an orchestra
+
+With the same CPU setup, try `make miniature`. It plays an original
+32-bar work for 18 staves, then hides the pitch of the first oboe
+attack. The [search](scripts/miniature.py) tries all 34 pitches in
+the configured range against the stereo mixture, using sample error
+and three short-time Fourier resolutions. It writes the score, full
+WAV, four listening excerpts and loss table under `outputs/miniature/`.
+For engraved PDFs, install the LilyPond wheel listed in `requirements.txt`
+and run `python -m scripts.miniature --pdf --out outputs/miniature-print`.
+
+This controlled example supplies the other 773 notes, the part, attack
+time and duration. All players are synthesized from the built-in
+procedural models. At matched settings, signed, spectral and combined
+loss all retrieved the hidden pitch. With a different player seed and
+room, spectral loss alone chose an octave higher in our first trial.
+One note cannot establish which loss generalizes. The [learned
+performances](docs/research/visiting.md) and [full transcription
+experiment](docs/research/selfplay.md) use additional local assets.
+
 ## What works today
 
 **Listen to a new composition.** In [A Lantern in the Reeds](docs/research/visiting.md),
