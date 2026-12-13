@@ -108,3 +108,20 @@ reproduced the four portable settings files exactly.
 | DuPage studio-only fit | `e6aba172e2e9309819ddab21941053ebec21e773fd3dd7f64fd3eb5c87ae05b5` |
 | Development waveform seal | `d97d14f6b044c20e52ded19657692043670e22ecb4d21a2083c9e7a7c71ae391` |
 | Development grade | `e33ae7dcaf8933a27406ddbdb34d578e56727d54021e3b0e0b15053f51f4b824` |
+
+## Forecast release
+
+Before measuring any reserved interval, commit
+`d7c3da6791f77334b96904a38ba03e60ffa2e269` fixed the fit, code and
+decisions. The [forecast process](../../scripts/visiting_predict.py)
+then synthesized all 15 conditions for each of the 25 reserved blocks.
+The audit checked every stereo array for its 288,000-sample length,
+finite and non-silent output and its little-endian float32 SHA-256.
+All 375 waveforms passed. Retain the complete first forecasts and
+grade every condition.
+
+| Local record | SHA-256 |
+| --- | --- |
+| `outputs/visiting/first/freeze.json` | `c7d7dcf424f5c9b02e44f4eda1bdf773cab30ec01899096dcc708d0e383a15c1` |
+| `outputs/visiting/first/waves.json` | `8c80de5c744598e7a1f5ce83da1851f6c6b1b676d7e9edea826f3d75276d4f96` |
+| `outputs/visiting/first/seal.json` | `1dff34c39db72cda9f67a47d74537f180bb597c1d91f1219929ab14172d01cb8` |
