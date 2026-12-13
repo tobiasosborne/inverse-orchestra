@@ -4,6 +4,9 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Singing over an orchestra](singing.md) | Does a dominant singer detector follow a real soloist? | 89.32% pitch F1 on held-out alto mixtures, with low recall in a separate *Urlicht* diagnostic. |
+| [Meter ranking](metre-rank.md) | Do phrase boundaries, rests and note lengths identify the written unit? | On 17 exposed works with a roster, exact nominal span F1 increased from 5.31% to 34.48% during development. |
+| [Orchestral colours](colours.md) | Can measured timpani, harp, piccolo and percussion replace synthetic defaults? | Held-out timpani spectra improved. Harp and piccolo results varied with register. |
 | [Chamber transfer](chamber-transfer.md) | How well did the frozen reader work on unfamiliar pieces? | The audio-only grade was 85.54% for section-aware attacks and 4.55% on exact nominal written spans. |
 | [Full study edition](symphony.md) | Can every movement be read, printed and played back? | Five drafts reached publication. Better attack identification on Beethoven did not reliably improve the written score. |
 | [Mahler II baseline](mahler.md) | How far can a general decoder get? | A plausible full score still lost most written events on a separate Beethoven test. |
