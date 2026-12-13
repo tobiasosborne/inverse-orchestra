@@ -8,7 +8,7 @@ The same research should give us a second capability. Learn the sound of the mus
 
 ## Current result
 
-The [first full study edition](docs/research/symphony.md) cleared the export tests for all five movements. Its [Movement II audit](docs/research/andante-audit.md) shows why the playable-movement milestone remains open. On the exposed Beethoven panel, section-aware onset F1 improved by 4.53 percentage points pooled while exact written F1 slipped by 0.22 points against the same notation reader. The [chamber trial](benchmarks/chamber-transfer.md) separates player assignment from the clock choice on new music.
+The [first full study edition](docs/research/symphony.md) cleared the export tests for all five movements. Its [Movement II audit](docs/research/andante-audit.md) shows why the playable-movement milestone remains open. On the exposed Beethoven panel, section-aware onset F1 improved by 4.53 percentage points pooled while exact written F1 slipped by 0.22 points against the same notation reader. The [chamber trial](docs/research/chamber-transfer.md) separated player assignment from the clock choice on new music. The blind audio-only output reached 85.54% section-aware onset F1 and 4.55% exact nominal written span F1. Line continuity helped. Fitting each chair failed the [promotion criterion](benchmarks/chamber-decision.md). Prioritize the meter, opening position and duration bottlenecks while testing complete orchestral movements.
 
 ## What we can already do
 

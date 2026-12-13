@@ -34,6 +34,9 @@ For a real recording, follow the [installation and transcription guide](docs/get
 
 ## What works today
 
+- **[First chamber transfer](docs/research/chamber-transfer.md).** Across 24 unfamiliar recordings of 17 works, [one audio-only command](docs/research/chamber.md) found the correct instrument list on 17 recordings. It reached 85.54% section-aware attack F1 and 4.55% exact written F1 against nominal MIDI bars. Wrong meter and time scale invalidated many notes. The roster-assisted unison reader reached 91.90% and 5.31%, respectively.
+- **[Score study desk](docs/research/study-desk.md).** Follow the 288 printed Mahler pages with synthesized playback, loop a measure and open individual player parts. [Studio calibration](docs/research/acoustics.md) can apply a measured profile to another score. Different room settings can give equally good comparisons.
+
 - **Chamber music.** The current specialist decoders produce printable scores, parts, MusicXML, MIDI and decision records. The [wind experiments](docs/research/wind.md) and [string experiments](docs/research/strings.md) document where the methods needed revision.
 - **New quartet works.** The [clock and voice study](docs/research/quartet-clock.md) increased exact written-note F1 from 5.02% to 24.05% on 82 clips from eight previously unused works. No complete score was correct.
 - **Violin and piano.** On [eight held-out excerpts in three acoustic conditions](docs/research/duet.md), the combined detector reached 91.52% player-aware onset F1 and recovered both players in 177 of 348 unison comparisons. Meter errors left only 2.80% exact written-note F1.

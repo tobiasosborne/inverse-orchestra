@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Chamber transfer](chamber-transfer.md) | How well did the frozen reader work on unfamiliar pieces? | The audio-only grade was 85.54% for section-aware attacks and 4.55% on exact nominal written spans. |
 | [Full study edition](symphony.md) | Can every movement be read, printed and played back? | Five drafts reached publication. Better attack identification on Beethoven did not reliably improve the written score. |
 | [Mahler II baseline](mahler.md) | How far can a general decoder get? | A plausible full score still lost most written events on a separate Beethoven test. |
 | [Synthetic training](simulation.md) | Can mixed virtual instruments improve identification? | Real attacks helped a simple classifier. Gains in the complete system were small. |
@@ -46,5 +47,8 @@ These are historical observations from local runs. Measurements describe the cod
 | [Paired instrument training](portfolio.md) | What does a synthesized tone add? | Combining predictions helped slightly on development, with an inconclusive interval. |
 | [Hearing unisons](beating.md) | Can one pitch reveal two players? | Phase and partial structure helped in ranking. Chorus and hidden octaves remain confounders. |
 | [Chamber beat tracking](chamber-meter.md) | Can a first cue or held note move the bar grid? | Nominal bar and onset agreement improved markedly on the ten development examples. |
+| [Movement evidence](orchestral-evidence.md) | Does moving a processing boundary change selected events? | The identity of each selected Movement II attack survived two tested block sizes. |
+| [Studio calibration](acoustics.md) | Can a fitted hall and player controls transfer to another piece? | Synthetic rooms were recoverable with matched phase. Other halls fit the real concert about as well. |
+| [Study desk](study-desk.md) | How can we inspect and hear the drafts? | Follow the printed pages and loop measures locally. |
 
 The historical numbers are a starting point for the [next experiments](../roadmap.md). Use new material for claims about generalization.
