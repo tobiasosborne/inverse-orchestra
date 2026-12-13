@@ -61,3 +61,30 @@ The [wind report](research/wind.md) describes the two ensembles per transfer pie
 ## Reporting a result
 
 Include the manifest, Git commit, device, model digests, split, settings, aggregate counts and failures. Describe reference-assisted decisions. Keep audio, checkpoints, raw predictions, reference notes and local research bundles out of Git. Share source links and reproduction commands instead.
+
+## Verifying a result after the software changes
+
+Keep the published SHA-256 separately from the local output. Use the
+original run path relative to the repository. For example, check the
+[Amsterdam Scherzo receipt](../benchmarks/festival-receipts.json) with
+the complete acquisition and output directories available.
+
+```bash
+python -m scripts.verify_study outputs/festival/first/3 \
+  f7890c358b3fd06b57cb7ee1af7eb8a2860343ea640e38afbe3a16297af82d77 --archived
+```
+
+By default the command checks every recorded byte against the current
+tree. With `--archived`, an earlier Python source module can be read
+from the exact commit in the freeze. For older protocols that recorded
+file hashes but omitted the commit, supply the independently recorded
+forty-character commit with `--revision`. It cannot override a revision
+in the receipt. Each module must still match its original digest.
+The verifier never executes historical code. All external assets,
+acoustic observations, input recordings and issued files still need
+their original bytes.
+
+This checks the recorded artifacts. Reproducing a complete inference
+also requires the original runtime, permitted source data, settings and
+release-specific code. Use the original commit for that experiment.
+A failed attempt remains a failure after another study succeeds.

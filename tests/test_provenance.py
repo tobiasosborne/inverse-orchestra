@@ -218,3 +218,50 @@ def test_archived_reader_requires_original_bytes_for_assets_and_published_code(t
     file.write_text("changed")
     with pytest.raises(ValueError, match="Changed first"):
         verify_history(tmp_path, tmp_path / "run", digest)
+
+
+def test_hash_only_study_can_use_the_exact_git_source_but_no_other_commit(tmp_path):
+    import subprocess
+
+    from experiments.provenance.history import verify_history
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True).strip()
+
+    git("init", "-q")
+    module = make_file(tmp_path, "symphony/score.py", b"old")
+    inputs = make_file(tmp_path, "input.wav", b"sound")
+    git("add", "symphony/score.py", "input.wav")
+
+    def save():
+        git(
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qam",
+            "fixture",
+        )
+        return git("rev-parse", "HEAD")
+
+    source = save()
+    studies = {}
+    for name, settings in (("hashes", {}), ("named", {"revision": source})):
+        record = begin_run(
+            tmp_path, name, inputs=[module, inputs], outputs=[f"{name}/answer"], settings=settings
+        )
+        (tmp_path / name / "answer").write_text("ok")
+        studies[name] = record.seal()
+    module.write_text("changed")
+    second = save()
+    for name, pin in studies.items():
+        assert len(verify_history(tmp_path, tmp_path / name, pin, revision=source)) == 1
+        with pytest.raises(ValueError):
+            verify_history(tmp_path, tmp_path / name, pin, revision=second)
+    with pytest.raises(ValueError):
+        verify_history(tmp_path, tmp_path / "hashes", studies["hashes"])
+    assert verify_history(tmp_path, tmp_path / "named", studies["named"])
+    inputs.write_bytes(b"new")
+    with pytest.raises(ValueError, match="Original input"):
+        verify_history(tmp_path, tmp_path / "hashes", studies["hashes"], revision=source)

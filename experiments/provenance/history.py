@@ -8,8 +8,15 @@ from pathlib import Path
 from . import _outputs, _read_record, _root_path, file_sha256
 
 
-def verify_history(root: Path, directory: Path, seal_digest: str) -> dict[str, str]:
+def verify_history(
+    root: Path, directory: Path, seal_digest: str, *, revision: str | None = None
+) -> dict[str, str]:
     """Accept an exact source blob from the sealed Git commit for an old run.
+
+    For earlier protocols which recorded hashes but omitted the commit,
+    the caller may supply an independently published full commit identifier.
+    This only locates candidate source bytes. Each file must still have the
+    individual digest from the original frozen input list.
 
     Never substitute an alternative audio file, weight, external artifact or
     prediction. No code from the recorded revision is imported or executed.
@@ -21,9 +28,13 @@ def verify_history(root: Path, directory: Path, seal_digest: str) -> dict[str, s
     spec = _read_record(_root_path(root, directory / "freeze.json"), seal["freeze"])
     if seal["run"] != path or spec["run"] != path:
         raise ValueError("Mismatched run directory")
-    revision = spec.get("settings", {}).get("git", "")
-    if not re.fullmatch(r"[a-f0-9]{40}", revision):
-        raise ValueError("Expected the full recorded commit hash")
+    cfg = spec.get("settings", {})
+    named = cfg.get("git") or cfg.get("revision")
+    if named and revision and named != revision:
+        raise ValueError("A supplied revision cannot replace the recorded commit")
+    revision = named or revision
+    if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
+        raise ValueError("Expected a complete recorded commit hash")
     for item, digest in spec["inputs"].items():
         file = _root_path(root, item)
         if file.is_file() and file_sha256(file) == digest:
