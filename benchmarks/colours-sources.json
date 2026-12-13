@@ -1,0 +1,3465 @@
+{
+  "revisions": {
+    "VCSL": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+    "VSCO-2-CE": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+  },
+  "mapping_revision": "dfcf4a4918771eee884b96ad4493de82ef84daf6",
+  "columns": [
+    "source",
+    "path",
+    "sha256",
+    "instrument",
+    "pitch",
+    "velocity",
+    "split"
+  ],
+  "rows": [
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_f1.wav",
+      "c58aae0c0eec982c4cb45034d63b00567266fdbb9351354f916703ac4bc51b4e",
+      "Harp",
+      45,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_mf1.wav",
+      "1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6",
+      "Harp",
+      45,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_f1.wav",
+      "dd5cc854f4e7a01b9903cc49645e54905b06ed844a5164c0693224b60a862833",
+      "Harp",
+      69,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav",
+      "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+      "Harp",
+      69,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_f1.wav",
+      "60fd5298274faabdbcda48f3ccf05de5a5abaaa037e337d88f1b583ea421e929",
+      "Harp",
+      93,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_mf1.wav",
+      "4605355d22fae6f58190bf0d033d2ebdd745d63e2e43204d6f41ad27e4f09af0",
+      "Harp",
+      93,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_f1.wav",
+      "3ffa4eefa4113c132c376afbc38d1d6765cd516f15ee61b3e4980005f0436124",
+      "Harp",
+      35,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_mf1.wav",
+      "284034807efbb429cb63f6fb744834b18e6281a4914e6460de0a5818b5d0d0e6",
+      "Harp",
+      35,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_f1.wav",
+      "f4e218e04bd27b3e56edb8bb34d41cb5b9960b21acaafb2a8553bea2b402ef66",
+      "Harp",
+      59,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_mf1.wav",
+      "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4",
+      "Harp",
+      59,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_f1.wav",
+      "f9433c5820187b1b9ad2ad347cbc4a5db4fa0fa8f36be010b650ee9e3edc6dd1",
+      "Harp",
+      83,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_mf1.wav",
+      "f2757b674c6b7301bed52e17a1ae3e3d34d628b3f7edc5773ebb25798d2541f7",
+      "Harp",
+      83,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B6_f1.wav",
+      "0130701b9f7344b18938def457ccc1f91e2e11b00a65ffe141ed199642ac4331",
+      "Harp",
+      95,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_B6_mf1.wav",
+      "720e56b99f84d4ef1b9bc8cd3c217170320f523edb68488af3da76d2217e16f7",
+      "Harp",
+      95,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C3_f2.wav",
+      "706e586007e07771a97ef97888c23c99aed163503b38878ac5b8ffa437bed5a0",
+      "Harp",
+      48,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C3_mf3.wav",
+      "18e6222e8fc11a8106e8d7a875d208835eb5b45598f010b21c786b1482e09869",
+      "Harp",
+      48,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_f1.wav",
+      "52a002ae0359257f02b972a62f05e86a4bdbeed272820f934c356408e100cda8",
+      "Harp",
+      72,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav",
+      "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517",
+      "Harp",
+      72,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D2_f1.wav",
+      "2c9a8cf6b68ddd24ae012624bd5b02436ccfa76443204f2b3d580f8e05bdeb62",
+      "Harp",
+      38,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D2_mf1.wav",
+      "b9cbdc08e43fc0b28ac70246df991cb390f5cbd7f31519b3cc7f70d283b70566",
+      "Harp",
+      38,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_f1.wav",
+      "e81cba502669ecb390b02b803302f8492c29a1714893a16a342551b00bab6456",
+      "Harp",
+      62,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav",
+      "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+      "Harp",
+      62,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_f1.wav",
+      "40828e75a36574f0ac1ddb57da3fc18355a5ee5f88c2b1fa397412034985055d",
+      "Harp",
+      86,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_mf1.wav",
+      "b040b61fb279efa1a9b9c60dcbd8626a37f57ffb30f3b50747a2123ee4db5bd2",
+      "Harp",
+      86,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D7_f1.wav",
+      "682b95338233c09889f50e6b71429780dabe0314fb11638cbdd04a735323dfd1",
+      "Harp",
+      98,
+      104,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_D7_p1.wav",
+      "18daf8340c9279fbd2ec12799b868408641ad1e6b4f96fed959f78dc572c71e3",
+      "Harp",
+      98,
+      62,
+      "pitch"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E1_f1.wav",
+      "af372f9d4b218455884cb37201a6a14664f9cc7cf3016bfc28f36146915a370a",
+      "Harp",
+      28,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_f1.wav",
+      "8a803bd6b96a121e83b4ad7e2e0ed40d9b93540f530e89d1a454957121b95f72",
+      "Harp",
+      52,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav",
+      "aafa9d41ec0f77da8f2891055af8b3f9557e0ba1f1df93d53ae6e1fda07afae5",
+      "Harp",
+      52,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_f1.wav",
+      "354bd7ee7d468171593adb6c48a735c4666ec8b2b8c88f611247ac3aa5ce9060",
+      "Harp",
+      76,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_mf1.wav",
+      "95dd9ddb0bd15bee7687906e00f25aafcaa43020cc9501f0e8b6cabf0e9a53ec",
+      "Harp",
+      76,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_f1.wav",
+      "e41629bbb8d3fce5068234e9fa488348fc639dbf952e458321262dddba2d855c",
+      "Harp",
+      41,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_mf1.wav",
+      "d5c0fb42c176af334fd6f6d1b97858556619c51e177efb5b0c6c23bc19ce6dad",
+      "Harp",
+      41,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_f1.wav",
+      "990a38119a68a4b84166080be13027cfbbb4eb17333f8914c9e1a89884521155",
+      "Harp",
+      65,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_mf1.wav",
+      "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577",
+      "Harp",
+      65,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_f1.wav",
+      "66d37fe819ca6088966a88c018b50febf76f68edd76f137d40ec89ef5057251b",
+      "Harp",
+      89,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_mf1.wav",
+      "7cf4c012542df737be39900af262fdd980681956e734f43af106718184f34213",
+      "Harp",
+      89,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F7_f1.wav",
+      "638b40d6c6c674257daa89b0b1e5108973ccbf13d7cc282e21266d3fb71500c5",
+      "Harp",
+      101,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_F7_p1.wav",
+      "99b247290c6b9ee1234de0e5b8a40b6dfbc89b5bcfde84f20903e0dbb515fbed",
+      "Harp",
+      101,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G1_f1.wav",
+      "47a5ea6c3ec629e9f7f40410b36e6dad15213aa660f5f53b436d484cd2e9319d",
+      "Harp",
+      31,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G1_mp1.wav",
+      "f9fa1a6ea784320125fef31495ff223ceea675641d0728c2a33b431c06a78bfb",
+      "Harp",
+      31,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_f1.wav",
+      "90f1db1b266b37d2fa991cddb4c077b45f3fddf1be628a16be2fd833e5d32ebd",
+      "Harp",
+      55,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_mf1.wav",
+      "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772",
+      "Harp",
+      55,
+      62,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_f1.wav",
+      "32ad10059918ed0f60d40c1c35c28031d19e4356edceacf1dcf539279ac822c1",
+      "Harp",
+      79,
+      104,
+      "train"
+    ],
+    [
+      "concert",
+      "Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_mf1.wav",
+      "f2004dfc617997fbabc6f849add2af06f4f859361c44a8fca0f993dc7f999540",
+      "Harp",
+      79,
+      62,
+      "train"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v2_RR1.wav",
+      "0d5ccbfc71b85e5724106f711be54e24315298f79a104bef4d494f1737edc287",
+      "Harp",
+      46,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v3_RR1.wav",
+      "58ec00782be27a6eb18304a498249878ba239ac3c1d6b9165c51eb837d73213e",
+      "Harp",
+      46,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v2_RR1.wav",
+      "cd8f81c7991dd71dae19d701f9dc69bd52e33f497114ce95b61dbfbb63a8db29",
+      "Harp",
+      58,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v3_RR1.wav",
+      "9ec236a75152489d80d341083f3a23ddc5b6e2e433f7c1711282346d99bd9a80",
+      "Harp",
+      58,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v2_RR1.wav",
+      "2f10237e6926a8b4726046020abe14c80969d705fb0db66e83c6d0ac22d978f8",
+      "Harp",
+      70,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v3_RR1.wav",
+      "8d3a89b6361bc2d21d54fad291cf1babfe1df4ff6ddf9b9233cc6b9a42e26741",
+      "Harp",
+      70,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v2_RR1.wav",
+      "1a1e41eed114648f4950ff2638475aedc85dea31ea0c924f4d392658dee78ee4",
+      "Harp",
+      82,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v3_RR1.wav",
+      "7be7994c38110106950c535879ac77cfc261db92a7ae2c7a595d2bdb87589a68",
+      "Harp",
+      82,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v2_RR1.wav",
+      "c0a493380a5c12bff2e114882d90bd0844e14b9255ba2a4d1420475b75299fa8",
+      "Harp",
+      36,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v3_RR1.wav",
+      "7237e03c627b9fd25ce8554c89391ca10ac81ed86dc01430ab89f8df0964319b",
+      "Harp",
+      36,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v2_RR1.wav",
+      "086c0b5fcc3e41bee173e53620d38f21a7dee4f59dfd75d8c8bbdf409ecbc5ee",
+      "Harp",
+      48,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v3_RR1.wav",
+      "c09832e4c32664e05e69b62c8b5baf378a8959708cd8f81c6ba0ee4e52414e89",
+      "Harp",
+      48,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v2_RR1.wav",
+      "bfc5a2cae93793ac46bfe50c1b71d1e64e29eba34e71164c47c29e67488abd96",
+      "Harp",
+      60,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v3_RR1.wav",
+      "f5263188078d1e297d6c8500e9238b61dbe0b9ac848da901880c408c38b1d37b",
+      "Harp",
+      60,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav",
+      "79774644727f61bd535e4b49f7eae0c31b0cac4d2714d33d8f6cd84e5db081d3",
+      "Harp",
+      72,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v3_RR1.wav",
+      "acfaa686ee6ca4c85f2bb537f753ab4ed4d9244972d51ac8bdfb678d05375e66",
+      "Harp",
+      72,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v2_RR1.wav",
+      "75ce02fddc09d6c8c258a5c1ff79a901c5c60e434eaadc98b9dc67a741105c55",
+      "Harp",
+      84,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v3_RR1.wav",
+      "2fe2392574397fda7f834b98c8fbe6a4271ceb75d525d74c3583788bd4f0a0e4",
+      "Harp",
+      84,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v2_RR1.wav",
+      "2ec64ce4e72ae5bdd9af11b4bb4dc01b93a451c5fc9d4236af747560a3bde5ec",
+      "Harp",
+      38,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v3_RR1.wav",
+      "53fd5d396f62f08bd1a1fa3dce34f2ea0da0a5c461a3d5ff3b4f9dcc2e2025e3",
+      "Harp",
+      38,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v2_RR1.wav",
+      "e1c5d39e0b41430df0d277249be01f2a5d4ffc58ac70508a7a14097b8a39808d",
+      "Harp",
+      50,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v3_RR1.wav",
+      "9446554126ab4c499669c108ed5a7b183ed341b95c8595f1426ea7dccdaffbfa",
+      "Harp",
+      50,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v2_RR1.wav",
+      "362b3e4c876a6723501f7176ebce88e6eadcfad7471bd1cf2fdd0039bc789416",
+      "Harp",
+      62,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v3_RR1.wav",
+      "e13712a407795367a9a2840b706ce804deb47875e3db5490440026c491f758cd",
+      "Harp",
+      62,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v2_RR1.wav",
+      "9ee0b906221272c8a51389742048158306da5f69573e57962eb62ee3c1a6ae5a",
+      "Harp",
+      74,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v3_RR1.wav",
+      "ab8eb5df96cdf61c92b473911b9be4a991f9b1e87f17d8beba8f33ade04c30cb",
+      "Harp",
+      74,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v2_RR1.wav",
+      "42ecde4166669c643fb6939572e18ec3898af139c9966de3833bbd5e839454f1",
+      "Harp",
+      86,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v3_RR1.wav",
+      "be52d046557971e4ac5db3b93b36f842d3d50255eb82bb77f34a18bcc8db805f",
+      "Harp",
+      86,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v2_RR1.wav",
+      "6f31f10f306049ce09246d51217577161518a4d850e2a738032969c6b5ccb4e3",
+      "Harp",
+      40,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v3_RR1.wav",
+      "12f75b69b1e3ffb5bc3bf66f135a7c8017d57a2d745467551e2f5ca3d3803c14",
+      "Harp",
+      40,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v2_RR1.wav",
+      "b5ec62efd11ef2d3c1dab1bc54f24ad57dc0c61e0113a7d5cff639c6a90728b5",
+      "Harp",
+      52,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v3_RR1.wav",
+      "c924c04712d32447e8af11ef2485987594d91c106c3edf36bf381b97d5060667",
+      "Harp",
+      52,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v2_RR1.wav",
+      "ed514f90376b971b75d7ff605e6b97a1767599d312ef60bf18e91f2d6c9b43c3",
+      "Harp",
+      64,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v3_RR1.wav",
+      "63994faec3fc7c041943babed92ac36c43dbbed56946a356eafb39b2389dcf15",
+      "Harp",
+      64,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v2_RR1.wav",
+      "42cddd3ab551907e72893de8493b9a5aab1617dc43c3210bfed9335a5b1992e5",
+      "Harp",
+      76,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v3_RR1.wav",
+      "ecd0adbb8f5f98563bcc11dbf841d7815a069804116a6f9b9874962f92c792eb",
+      "Harp",
+      76,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v2_RR1.wav",
+      "1d9c5aa6b2f15c14b2582591c3d7384f9352686a1fed44ab70ba655a31b702ce",
+      "Harp",
+      88,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v3_RR1.wav",
+      "dabf113a1c2b1ea9faa9c24db256ab24ac3a803437b7c16cdb8c02007d99bf0d",
+      "Harp",
+      88,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v2_RR1.wav",
+      "4d1274e275ea90a367e446da44c73eee7df517430c03121f318d4a3e309d18d1",
+      "Harp",
+      42,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v3_RR1.wav",
+      "697a37fdfca90a00f4ea77e5048d5fb984b16fb61b0f3e179c050aff0c2d46a9",
+      "Harp",
+      42,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v2_RR1.wav",
+      "c872acf29a7863663a8bcdb6e4511fdfb53117e2793a5effcae2f5a264c33615",
+      "Harp",
+      54,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v3_RR1.wav",
+      "3176bdfe956457b5502686ef785f98ad5182186382697b6214b34e624cf0c883",
+      "Harp",
+      54,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v2_RR1.wav",
+      "4a6ed3a36a0dcefb0ddd1b8b9543a7034d0bb9b6cc01fdebcda0f010cdd4733e",
+      "Harp",
+      66,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v3_RR1.wav",
+      "a8c00777b28e3bb7d5841d6585a8cdf56c3003bba2304c9df8ddbb3a796492c6",
+      "Harp",
+      66,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v2_RR1.wav",
+      "fe09d1ff1d6da6a77904e84b2edc9e17c80bdbb46e3648ed19eb63b745adf14d",
+      "Harp",
+      78,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v3_RR1.wav",
+      "0bd3f62e130a9a51c97a4ca89dde54e63f3975c648fea39023794d8b912266ef",
+      "Harp",
+      78,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v2_RR1.wav",
+      "d66634ede6b512a90457f2b0b15585772af3768c22a776f55f3862f540c8e948",
+      "Harp",
+      90,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v3_RR1.wav",
+      "431efd5406e57f52319d41c24c03f7027ff1f1b5db7e6d525c06236060dc9422",
+      "Harp",
+      90,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v2_RR1.wav",
+      "a4695f91324e87e41929503f76f1d70aedaf2fd200dba7a66ad3b0bb7c74ea42",
+      "Harp",
+      44,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v3_RR1.wav",
+      "b2de23394daa06c1204e5a01030f264ffdba820c84d26c910d4911199fb9d638",
+      "Harp",
+      44,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v2_RR1.wav",
+      "46efdad2a05dcfa4226ad8d8b5438979f6778d20d14647e732faf369eb6d17e3",
+      "Harp",
+      56,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v3_RR1.wav",
+      "73e291d511bfe7825cb9fcb63449315a3de5655c00aa9531ca07136036bcef21",
+      "Harp",
+      56,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v2_RR1.wav",
+      "48b5d5e32c5504ed0c47d0645c01e6722773d0af6360bcdfd94f3d9250d690ef",
+      "Harp",
+      68,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v3_RR1.wav",
+      "115fd745e91b8116336b67f61a3af696514d0d0ed060c0b11c677a96c0e34f86",
+      "Harp",
+      68,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v2_RR1.wav",
+      "bd48c4e67fc45ca92f3a29b7ac8727f8e2f53bf079dac553c6fce0768e19ce11",
+      "Harp",
+      80,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v3_RR1.wav",
+      "9d3224127d429ca446b7e6478bd76a55d4c6d24aa5de90022d20842bea577694",
+      "Harp",
+      80,
+      104,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v2_RR1.wav",
+      "b5ef446bef963ccf197162fcf40a940dfb84619005845061d6eefc91c0c5833e",
+      "Harp",
+      92,
+      62,
+      "external"
+    ],
+    [
+      "folk",
+      "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v3_RR1.wav",
+      "0433bfd6ec96e85743cfcf404d1239c2fe6582d969051270d92f612e9cfab1a8",
+      "Harp",
+      92,
+      104,
+      "external"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_ff2.wav",
+      "6f27c36fe2a829b667fd3372e1488437671534c0c719af9ae90128e5f99629d3",
+      "Clash cymbals",
+      49,
+      116,
+      "train"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_ff3.wav",
+      "d469c985426b1cc5d282be7cc8a17cb9367072a21ee900a6344e08b2de281960",
+      "Clash cymbals",
+      49,
+      116,
+      "take"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf1.wav",
+      "3b4a6ed42627eedca39f6480e9825dedeaab538197fc734f85be13ba655aa6aa",
+      "Clash cymbals",
+      49,
+      84,
+      "train"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf2.wav",
+      "88534fac7b69522738fa6ae39f305c424a26418c274a18ca5a08a1302e4c60a2",
+      "Clash cymbals",
+      49,
+      84,
+      "take"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mp1.wav",
+      "36d5beaaaa28cd4865a71647f89743ba4e7f5f76a3a3bc011548ead7303050fc",
+      "Clash cymbals",
+      49,
+      60,
+      "train"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mp2.wav",
+      "57be9c1a0aa199a3ac9ba041e7a8dad5d815da6180ce64bdfea52d5f5f599b57",
+      "Clash cymbals",
+      49,
+      60,
+      "take"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_pp1.wav",
+      "4b4f1f76ba77877a67bb5969fde058dfd57cc455f92979d96b8e051419be1a3a",
+      "Clash cymbals",
+      49,
+      36,
+      "train"
+    ],
+    [
+      "cymbal",
+      "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_pp2.wav",
+      "5a37ad2be0115b8f52989941026831ee0825273899e03419e3447536d7388ca3",
+      "Clash cymbals",
+      49,
+      36,
+      "take"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr1_Sum.wav",
+      "56827fe9b55f282a0db851e242bc24660d339a0e358b182966aea047240c1136",
+      "Bass drum",
+      36,
+      36,
+      "train"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr2_Sum.wav",
+      "f1f8979de26f8efe278fe778da7bdce2a39fbfb9f2cbf345e38ce8c66f171b59",
+      "Bass drum",
+      36,
+      36,
+      "take"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v3_rr1_Sum.wav",
+      "a2d8829e8b2b59e8afb12fa396b01758827059339c2a84ad066d17b36c82d1ff",
+      "Bass drum",
+      36,
+      60,
+      "train"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v3_rr2_Sum.wav",
+      "036c6c5fcfbcca845d92dbcdcef075ee6e0ae01636374a2f7dd1a696a7ba33f8",
+      "Bass drum",
+      36,
+      60,
+      "take"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+      "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c",
+      "Bass drum",
+      36,
+      84,
+      "train"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr2_Sum.wav",
+      "a83943f8125ae39469ef5dab1d0be2fe3145c6842c0621b27be5d86aa44b325d",
+      "Bass drum",
+      36,
+      84,
+      "take"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v7_rr1_Sum.wav",
+      "7024054e68261d2cca0ee58fdf9d6f23b54370792d04aa2c1ccf41acc090bd2b",
+      "Bass drum",
+      36,
+      116,
+      "train"
+    ],
+    [
+      "bass",
+      "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v7_rr2_Sum.wav",
+      "fa4374b9ffdc3b9a3c85331ce96c447cf13e46d956cce9cfd9ba02801f71276f",
+      "Bass drum",
+      36,
+      116,
+      "take"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr1_Mid.wav",
+      "3d71765aa0d1e13260abeb003720aef0841432df601883177bf70e97d9af6c99",
+      "Snare",
+      38,
+      36,
+      "train"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr2_Mid.wav",
+      "770a0b6bfe95583c11014d5f9af9c94c425a15bd05234c86213aec356a2ffe29",
+      "Snare",
+      38,
+      36,
+      "take"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr1_Mid.wav",
+      "6ec8445cb207df8f1178d8c3894f47969fd53fb2b81c404317e466de4598dc3e",
+      "Snare",
+      38,
+      60,
+      "train"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr2_Mid.wav",
+      "6d563828174cf9f29d221b14e1d3309ad4db8a4ac2cf10ff0ae4f0564e0d2590",
+      "Snare",
+      38,
+      60,
+      "take"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v6_rr1_Mid.wav",
+      "ca0ee01347176a65f9d7e361203a61e736fa14acb2a743df355a4bded1ee40bd",
+      "Snare",
+      38,
+      76,
+      "train"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v6_rr2_Mid.wav",
+      "95105301c2eff6649f1983c7b2cb4bed78b310b500c7d5a0f708ac0c9c45edfc",
+      "Snare",
+      38,
+      76,
+      "take"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v7_rr1_Mid.wav",
+      "e63d9ebb2d1f85456d7554448b52330031051bc45db36f5fe08ef5f5149421e6",
+      "Snare",
+      38,
+      92,
+      "train"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v7_rr2_Mid.wav",
+      "c0ee12638c1255152d9e914c61bdbe6ff145e396d21302a91e33495d50335383",
+      "Snare",
+      38,
+      92,
+      "take"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v9_rr1_Mid.wav",
+      "ea0adea05227c09002fb7305613cb2877003dc3ba3467d3b2d60c20f5664d59a",
+      "Snare",
+      38,
+      116,
+      "train"
+    ],
+    [
+      "snare",
+      "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v9_rr2_Mid.wav",
+      "2a522774cab32b7c8ad6ea8d40ce5a4a36720c9735a653b4ee9c1c0c5294e61d",
+      "Snare",
+      38,
+      116,
+      "take"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v2_rr1_Sum.wav",
+      "cb04c9f4ab7f59442076f3cebe78696e38165abace51b0a99829ec03cc95a5f3",
+      "Timpani",
+      42,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v2_rr2_Sum.wav",
+      "ad3887d4186d2d3c7fce01b0b195db1061cdde50555ea3a6260332445238bccd",
+      "Timpani",
+      42,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+      "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+      "Timpani",
+      42,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v3_rr4_Sum.wav",
+      "168ec4041ddacc8e3b7053acd52bc2ecd5dc4700538dd981a2adc14646f7f818",
+      "Timpani",
+      42,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v4_rr1_Sum.wav",
+      "b51d81444425e1ba0c09d94dbdc384a8cd4b4681c42959cc8676ccaf6d6ea793",
+      "Timpani",
+      42,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v4_rr2_Sum.wav",
+      "0c965885fc0d1545d89fd70e93e35b53b6e64cc5c07fe174c092c7fe36ddb5a4",
+      "Timpani",
+      42,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v2_rr1_Sum.wav",
+      "09b65502794713d4956e0775a3c490a9ae843ab5ff5184d9f5496d4ad2937927",
+      "Timpani",
+      46,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v2_rr2_Sum.wav",
+      "8f3c4426e03af874f66b1b201b35b20f5764df0af5739b5e1fb748503b3ee84e",
+      "Timpani",
+      46,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v3_rr1_Sum.wav",
+      "69e5d604effd3f29c86117d22ad2335f73e43f5d47868dc57d8fa593975ee241",
+      "Timpani",
+      46,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v3_rr2_Sum.wav",
+      "828019517a0475cb9b42d1e40e2cb0a62159f3a9de1d67a5c238f3687e41761e",
+      "Timpani",
+      46,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v4_rr1_Sum.wav",
+      "b737b4bde0c2f54f57866ea7cdce79bc2e67162e37906a6820614fbc57324940",
+      "Timpani",
+      46,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v4_rr2_Sum.wav",
+      "d2a6e02a97f484147ab52e779477398e9a91a408fe455df7ff203996dd3adc81",
+      "Timpani",
+      46,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v2_rr1_Sum.wav",
+      "1bb344850cf9d3e3aea46743adeb6a7a2ab5dd7c5e34d3ac068c761cfcdb67e2",
+      "Timpani",
+      49,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v2_rr2_Sum.wav",
+      "c345c49ffaea9130ccdd4f161f0031f33a352a24a077b778bbcafd8d575a9a19",
+      "Timpani",
+      49,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v3_rr1_Sum.wav",
+      "46cd2ba3798f9e3a6be515b13dbc37d2ef65c82afb0d0e9e34121e4524bfcd3a",
+      "Timpani",
+      49,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v3_rr2_Sum.wav",
+      "8eb961265ed1e07249dd2fc164f20b82f3e544c3e19ab3c9efef43a51e1c9575",
+      "Timpani",
+      49,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v4_rr1_Sum.wav",
+      "59a58eb828dc109e3cc7b7744a0f84e47182cadf2cf548a0c0b94ae5581cdc60",
+      "Timpani",
+      49,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani3_Hit_v4_rr2_Sum.wav",
+      "cd85951fa4e74ce9128bc10c58365538b041d71dd28de21ac21048ab7a8f37dd",
+      "Timpani",
+      49,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v2_rr1_Sum.wav",
+      "b056686de44c87fd32dd7ea62351e35e1fd694d4dd922f104c9f338b2d587d5e",
+      "Timpani",
+      52,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v2_rr2_Sum.wav",
+      "33e18aab1d619a483f376b7d7dcea9ebfeee9da72966ca4ac851cbc686b83ace",
+      "Timpani",
+      52,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v3_rr1_Sum.wav",
+      "05170757d30297aa680bfbc082c6e438deb1d1d72c5e757610d0b1bbd525968f",
+      "Timpani",
+      52,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v3_rr2_Sum.wav",
+      "ff4a34bdf6c98489dbe496c92671020bac7b3e92331f310fc8542085fb75d014",
+      "Timpani",
+      52,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v4_rr1_Sum.wav",
+      "71161169062458913095b6d87d0eacb1bc344622e28832fef9458c7f142c8860",
+      "Timpani",
+      52,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani4_Hit_v4_rr2_Sum.wav",
+      "fa78ee249f1011bf5a66522bfa8387eb0cc952a637701fc924ed98e0a9b51600",
+      "Timpani",
+      52,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v2_rr1_Sum.wav",
+      "e87703aecdb6a2633dcf3527a44815b4a1e071d890f251e42ad15d776aa9a979",
+      "Timpani",
+      54,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v2_rr2_Sum.wav",
+      "53860981d8239103e8b55386a7181c8e93f36f39705e4e87a988c64ce0beecf3",
+      "Timpani",
+      54,
+      44,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v3_rr1_Sum.wav",
+      "da8212316bb05e3c06c730d6a67ae4b3c8ed90ca5ec8c52410cb9d0cde1bddb4",
+      "Timpani",
+      54,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v3_rr2_Sum.wav",
+      "e1195b473349412495d9c398840dc19b3fb1bf7530b4b85ab78a6d448caa9c40",
+      "Timpani",
+      54,
+      80,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v4_rr1_Sum.wav",
+      "520bcf3b2f5d974076d0eb0eb3ba5201de0be5098860e9d752c6deaa295ae3ba",
+      "Timpani",
+      54,
+      116,
+      "external"
+    ],
+    [
+      "timp1",
+      "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani5_Hit_v4_rr2_Sum.wav",
+      "1f34a78ec7d5ce9f1a5ded7ccffd04da806507f43503b6ba9f380d315623a6ce",
+      "Timpani",
+      54,
+      116,
+      "external"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani1_Roll_v3_rr1_Sum.wav",
+      "834f3fcf28a546d854cf3e331cde3d14da68788d130ca306a2ef6f975230566a",
+      "Timpani",
+      42,
+      62,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani1_Roll_v5_rr1_Sum.wav",
+      "9a4b61ae283d607cc77f07d99908f5f1835c4512fdfaa2a69b8b878f51a0ae60",
+      "Timpani",
+      42,
+      104,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani2_Roll_v3_rr1_Sum.wav",
+      "3f78dc5077ed03ea6bc1c125e27be8882b8260ba37ec379da06b80334c7661e7",
+      "Timpani",
+      46,
+      62,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani2_Roll_v5_rr1_Sum.wav",
+      "f05404c85a8512f2a1503b849ed54b5c1a0e7ea7fab93f68dc2817819a137f44",
+      "Timpani",
+      46,
+      104,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani3_Roll_v3_rr1_Sum.wav",
+      "5d41045533f0163be7ca264cf9c18b3a4e898ecba334c49c0786f14d04665d3a",
+      "Timpani",
+      49,
+      62,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani3_Roll_v5_rr1_Sum.wav",
+      "423a57aaab07fe6e406a7e066ba78ab7c5196b3c62067e58a5718a780d22264c",
+      "Timpani",
+      49,
+      104,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani4_Roll_v3_rr1_Sum.wav",
+      "c9ce7599c5f5612a66d01a3830a3ec92311cca4985ca6764c4b2b70b6a89e535",
+      "Timpani",
+      52,
+      62,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani4_Roll_v5_rr1_Sum.wav",
+      "1e3c6c8231c668e103fd801845c10d5fc7af2a3757110595724b37cd4a9832bd",
+      "Timpani",
+      52,
+      104,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani5_Roll_v2_rr1_Sum.wav",
+      "1712ea4bbda842b79fefdeb290f01510d026dd9cf83ca162d9548dbea96e09c3",
+      "Timpani",
+      54,
+      62,
+      "roll"
+    ],
+    [
+      "roll",
+      "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani5_Roll_v4_rr1_Sum.wav",
+      "794123bbe4625ab4abc4fb31de27dcfc4276de7cc4fc2df5e50271e27e5c5d0e",
+      "Timpani",
+      54,
+      104,
+      "roll"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v2_rr1_main.wav",
+      "a2f32247845bbd0fdd3f1bfae0d91833cf0007126890e01337cf4376c09c8b84",
+      "Timpani",
+      null,
+      44,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v2_rr2_main.wav",
+      "c2675ec559bc5791d7e0dea06ec6f400449a146d49bf0a52b3e1049ed22c78cc",
+      "Timpani",
+      null,
+      44,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v3_rr1_main.wav",
+      "220ff2dc8b852650c20af00e39c48d2ebf2bc13156b7cf7989877783588ca72e",
+      "Timpani",
+      null,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v3_rr2_main.wav",
+      "eb240835af6a86244dde217ed1fa28b756cd1c490d0163d0a712d5b2a52011c4",
+      "Timpani",
+      null,
+      80,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v5_rr1_main.wav",
+      "15bb72b2e9e9e5efbda55bacc0f10a2a1c9c25a903840b608d3f571d67968237",
+      "Timpani",
+      null,
+      116,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v5_rr2_main.wav",
+      "d70ec1d29916eb152795b4144d1be461d5424268795d7e3c0ca134f4f8c94bf1",
+      "Timpani",
+      null,
+      116,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v2_rr1_main.wav",
+      "d10a84b1f54f6d35ed3839a69d0cdf4e1b78c4070f399a831b8f6bea0b3970b1",
+      "Timpani",
+      38,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v2_rr2_main.wav",
+      "a796f0b3cd80755b4cb5aba3b68698270167259867f26791370d4626ee50473e",
+      "Timpani",
+      38,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v3_rr1_main.wav",
+      "2ed1f6aea3a120c0fcb9c8849c6e823cc472b81069797fd06a5b098e90edd66d",
+      "Timpani",
+      38,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v3_rr2_main.wav",
+      "27ec737491df5bfe8d3fa4edcc0661dd8c30979c1711c6c4c397f78724326e08",
+      "Timpani",
+      38,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v5_rr1_main.wav",
+      "551746dc51bbc5fbb5bfce07c71382cae579dec2ba1828ead2b656636f282100",
+      "Timpani",
+      38,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v5_rr2_main.wav",
+      "ff3e7da64b695c8c2b847c722b784672b75932cbc2746df285e9c641d3d0f807",
+      "Timpani",
+      38,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v2_rr1_main.wav",
+      "a2b673a0b103d50f47e3d94d5a212d2a0ec9b6e6bc718e769172fdd32726a4f0",
+      "Timpani",
+      40,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v2_rr2_main.wav",
+      "60ea8aa8bb47d9b3f5d2882b0c86613718fbf1a2e2c0465036853e7ba0cc1420",
+      "Timpani",
+      40,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v3_rr1_main.wav",
+      "175b2dad2a18b678bb7dc228a4d4c65c822c0bf5d33bafdb86849e44f81b03c8",
+      "Timpani",
+      40,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v3_rr2_main.wav",
+      "1a8385c84aa56458d6989d7ea33638187e39d0615867be2b29863f5ca14f7dd4",
+      "Timpani",
+      40,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v5_rr1_main.wav",
+      "12d0c6d39553316f37c594b8d6358394da353184362434d78f094ddb82000c26",
+      "Timpani",
+      40,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v5_rr2_main.wav",
+      "aaa1adb630af335fcbb2b1bd989a254b12ed569448e40a6e537ba944af9dda90",
+      "Timpani",
+      40,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v2_rr1_main.wav",
+      "95d6fdb4ec11024614cab6ddabe09989a5b38b1c84f9ea7081c688cc7732bbc2",
+      "Timpani",
+      42,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v2_rr2_main.wav",
+      "c605acab025beef3627be23270b173ccf12027ead07ae6fc5280b70bf456b69f",
+      "Timpani",
+      42,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v3_rr1_main.wav",
+      "464a40de8d9cd44c1ac0d5053ad41094b4dc7887508339d6066662543c7ec60e",
+      "Timpani",
+      42,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v3_rr2_main.wav",
+      "dabde40365fc1e6d88de06e4438b79064f52af14f6b1fa0d13ebd2ae8587af6e",
+      "Timpani",
+      42,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v5_rr1_main.wav",
+      "aad10865f162f661ab9418c42d3676779fe0a903a1cd53e076fd5266d5f15d49",
+      "Timpani",
+      42,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v5_rr2_main.wav",
+      "a9c7a24c23c153079484cdcfce8128c580fe271ce6381a8def9e52aaf90b3a90",
+      "Timpani",
+      42,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v2_rr1_main.wav",
+      "8f6d96e88f9dbe0bd787e9dd1a7f5b525f975df9c1b44e2bd7b2be2ddffa1fbd",
+      "Timpani",
+      43,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v2_rr2_main.wav",
+      "9b37390b1d6b08853c09132c95d61e1e6968fbaa0365d41aad80861807346b68",
+      "Timpani",
+      43,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v3_rr1_main.wav",
+      "5a820109eb765cce0180e3eaa0c3db57ecd6590fd8be9ff2479757ce53503ad0",
+      "Timpani",
+      43,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v3_rr2_main.wav",
+      "dc0fee17fe4ce218d4b3c16077603139764df6a66fd61c06734b3179d67480e3",
+      "Timpani",
+      43,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v5_rr1_main.wav",
+      "9ed4595284f332bbb989e48093104cf56c33fa2de1aef41f6e2f026754dd10ae",
+      "Timpani",
+      43,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v5_rr2_main.wav",
+      "640e3aab147cf1332cedd4d4f63af8d860f3ca1d6db60117b0e87e459907e9b1",
+      "Timpani",
+      43,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v2_rr1_main.wav",
+      "7cacc238222df55aebcde87ddc473dd6e70e579ea557f7f5613aaa74f0b77ad6",
+      "Timpani",
+      45,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v2_rr2_main.wav",
+      "ee4c89ca33fde9e9e6e318619586a2f0047879332201d94bb6af3e15cb64466a",
+      "Timpani",
+      45,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v3_rr1_main.wav",
+      "c452e4d2149d4d790abfab317ad612b1c53c4c6bb1f717afe22d50a7253aaa78",
+      "Timpani",
+      45,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v3_rr2_main.wav",
+      "ba38f039090b442bf24138ba3a7c913acaeafd100a80b480586024301f1574ea",
+      "Timpani",
+      45,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v5_rr1_main.wav",
+      "35a7d61fc6ad3367ca7bf33b88adba1164b906b7b4a8a07e29e3f6f02489847f",
+      "Timpani",
+      45,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v5_rr2_main.wav",
+      "28176afa027546eedccc2902b57d3c09803839ddfd4b93683c14cb37ecee1624",
+      "Timpani",
+      45,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v2_rr1_main.wav",
+      "c09ba2bd6fe3177050e1f7af4fd227bf1202ccc3165f3e2094f2396a25db2bdd",
+      "Timpani",
+      46,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v2_rr2_main.wav",
+      "11b216ec5a93b7eb5308c797b056578b6a1f7a18c62ebc0df8ce412321395df9",
+      "Timpani",
+      46,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v3_rr1_main.wav",
+      "56c646796af6bde209bc484443d2489cc1add490711db95f77bcc2a891a7f8ca",
+      "Timpani",
+      46,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v3_rr2_main.wav",
+      "328597d424acddd564fdcb3bdd61ec799b793f4d86db846ede454b066d71bd44",
+      "Timpani",
+      46,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v5_rr1_main.wav",
+      "9619d502be476840f170bf75c3643eceb2ef88aa4329622c014059b3de6cbad6",
+      "Timpani",
+      46,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v5_rr2_main.wav",
+      "97a0d5db8d246946f60abcf28f59605f9237af6b7203d39ab381df35ec8a2d25",
+      "Timpani",
+      46,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v2_rr1_main.wav",
+      "f4d628a7bfa1f023b62f069897c3e319fc37827936410c5552c9b4990f02f2ab",
+      "Timpani",
+      48,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v2_rr2_main.wav",
+      "548ad209d986dbd1c259bf7fff007f768dde9c2ed8cbcacf6a10bf7f57e2305a",
+      "Timpani",
+      48,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v3_rr1_main.wav",
+      "ad3ff0944c78a3f77561d950677fc38fd75a4025351c825002521891749013be",
+      "Timpani",
+      48,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v3_rr2_main.wav",
+      "0e2e2685f5eb291b5a741d94a13f22a3189dfef3e35580b1086c04b53013ab52",
+      "Timpani",
+      48,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v5_rr1_main.wav",
+      "c784eff70231c7bd445e715a6acb6276896326458128777a06839e6c676f3b9c",
+      "Timpani",
+      48,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v5_rr2_main.wav",
+      "dedc39091c0fc530b0a5e15b0a99dad7c93c21acc05c1eb79afbb54d97b0cfd6",
+      "Timpani",
+      48,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v2_rr1_main.wav",
+      "4a87035dfdb017460438a955c4a7c9898e3c096268afa55593e5cdf4ea6d52c4",
+      "Timpani",
+      50,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v2_rr2_main.wav",
+      "9d36538d1326759cfd081f1f713c19a4d6ace3f5986316a3d1e6b9ce0931d92e",
+      "Timpani",
+      50,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v3_rr1_main.wav",
+      "966d6e7f4137f4bb564f1931d89f99f37a0b41d5c46ba90e88c976565383e038",
+      "Timpani",
+      50,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v3_rr2_main.wav",
+      "c6a71a5a1b4b7b6c1f19eb3066b4ee8963a49b5756052daf72cf0daf26133080",
+      "Timpani",
+      50,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v5_rr1_main.wav",
+      "78a6cc80b9348b87f3a843126d077534ded126de477354188efd8537dd829393",
+      "Timpani",
+      50,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v5_rr2_main.wav",
+      "4111ed9584a046fd0dd02ae6f9755cd89cb1b48ef3dbf102d48d21a6dc5756dd",
+      "Timpani",
+      50,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v2_rr1_main.wav",
+      "f38df5794f4dda277d44829b31345ecd4d3a2e8bf9faa3b0a5bdb07c72c9adda",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v2_rr2_main.wav",
+      "aec4833852d83993463d1107c42ea9d71a6fb75aa78201c2b0687c7985bbaa92",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v3_rr1_main.wav",
+      "a9c34bd50e950b9bd20eb56f7c5d9fe3fa9349996c07d4dca0f7793b61506070",
+      "Timpani",
+      53,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v3_rr2_main.wav",
+      "e986e8576309d67f60b7e8096eb8a3cd472948d4805293a9c716b8c454763004",
+      "Timpani",
+      53,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v5_rr1_main.wav",
+      "b0e93a017cc505fb134e7fbea9ac1df8f80b93b8a087d816a9f50a284b27ad0c",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v5_rr2_main.wav",
+      "b5b0b12b2795231a3160eef1994bd89c4dd6d2ba5bda3f10ebc21bd3421d4a03",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v2_rr1_main.wav",
+      "1c01a61bf0ce8e8d7e2130d2652ef6123f6960d903d28a0b5858cf2f13366caa",
+      "Timpani",
+      55,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v2_rr2_main.wav",
+      "389c2f7709fd3b5f2c20df7bb09e5b14d5a76de98ccdfce5e183122f95d0e121",
+      "Timpani",
+      55,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v3_rr1_main.wav",
+      "ef1eb752f315ed7d02de34656e363e38976f94c7dfeb10438f377e617b5ec4d0",
+      "Timpani",
+      55,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v3_rr2_main.wav",
+      "b0adef0a8efd11ffb55f3b2f9019991905b31d3e3226350ae540e8c1322a55e2",
+      "Timpani",
+      55,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v5_rr1_main.wav",
+      "299874c83173b2ac4e92bacc403ec2f53d4c7a59392bea081ce750d876bc3d86",
+      "Timpani",
+      55,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v5_rr2_main.wav",
+      "81f7af73f84916ee97ab780695038c546d2c01a545ea44d6f286100aca605932",
+      "Timpani",
+      55,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v2_rr1_main.wav",
+      "474a77fb9eb73404fcebe3680df07768ce77c2d6af191091857f7215cca8535a",
+      "Timpani",
+      57,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v2_rr2_main.wav",
+      "f649a5423524df7da1667dcbf011ccc6ab45beb5cae5180826ebd9c344eeb801",
+      "Timpani",
+      57,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v3_rr1_main.wav",
+      "ec55f8c89efbecc7339cb19b69a988a720e0c9575bd74f86034a4f4c3775a4a2",
+      "Timpani",
+      57,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v3_rr2_main.wav",
+      "51241f8b54dabccdca58b22565d640ceb0e203986294655c7fa7bce097bd4be4",
+      "Timpani",
+      57,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v5_rr1_main.wav",
+      "ddc2ec0940f8b0e5da4a0c24b40789d36dea98d8372c46102f107e816e8c6285",
+      "Timpani",
+      57,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v5_rr2_main.wav",
+      "7ed395d3249bcb17027ce306f12852611c2ab930cfbb49a203fd79aa13b90e4e",
+      "Timpani",
+      57,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v2_rr1_main.wav",
+      "e3b9267ec823c52a981f271801f19d9870146158ce6a02067a64922fffa4f5b6",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v2_rr2_main.wav",
+      "7c582f9988df0bf187b98b94d2c9f4c44f9990e67b1f7f6337800cd9ef5a5687",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v3_rr1_main.wav",
+      "3c4fc5536d2405f1656d79a4e79b78fa2fe453064bfee7c919ae7f3685c18dae",
+      "Timpani",
+      53,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v3_rr2_main.wav",
+      "ffb005e553d9543dba486bda2cc6e00a772a3d8fe1b023964c445dc17353671d",
+      "Timpani",
+      53,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v5_rr1_main.wav",
+      "1adb861a09927191ad5fc50c21c8308d61c47fa8ed30c495735f0e5270ce3c53",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v5_rr2_main.wav",
+      "68c0544b09f5a3f7a6d7bffdb983fc0d5b842bfc02f9fa7a402286302f2a4f7c",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v2_rr1_main.wav",
+      "56d78de8ff08c6d4be356756fbb91ee2e4fdb8a123a8f8cf5efabfb36ae143ec",
+      "Timpani",
+      52,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v2_rr2_main.wav",
+      "82a63ca65a1b55553d5b783eb9ff40dfdf2c09ea2883fba26c44de8176b58df8",
+      "Timpani",
+      52,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v3_rr1_main.wav",
+      "42d83b1251095137cbc13de4b32dd7da7bafdaf74b0ca5a3c77ecb68961eb772",
+      "Timpani",
+      52,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v3_rr2_main.wav",
+      "4a8c73e2f7876053bfe6adf4ef8adfca1d2f3d7a7be846d644363fac604fd3ea",
+      "Timpani",
+      52,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v5_rr1_main.wav",
+      "ff7b7d4e77342cc5c8671ea8f1a9a793a3153036178665b005845dbe4b5478ec",
+      "Timpani",
+      52,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v5_rr2_main.wav",
+      "e7be9ebc2f414e7c3b80673781d576d8dd8943affb4b7bc03441359884fcaf77",
+      "Timpani",
+      52,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v2_rr1_main.wav",
+      "a3e7a1cd1698da1a0da398a8b78b23427210fb209db252ba8f889f96445c6333",
+      "Timpani",
+      51,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v2_rr2_main.wav",
+      "b1a8f156fe2a96af7d51991d3d1767f59d4f7f65b66f3eaed63eef236e4a9766",
+      "Timpani",
+      51,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v3_rr1_main.wav",
+      "46dcba9abfdd7690cbd699dce3fcad6353e049167b4b9e8b1a8a30a6a0570e61",
+      "Timpani",
+      51,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v3_rr2_main.wav",
+      "97a8659a0e4b4b8b3b0d1bc4ec95f0132bfdb099b18243eb0b90f3d0a98d15aa",
+      "Timpani",
+      51,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v5_rr1_main.wav",
+      "81a82ec989782427e3c751ff071cb9726032f6c8c3ffed2165946d62f8305cf1",
+      "Timpani",
+      51,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v5_rr2_main.wav",
+      "db6bb40569ab832e0608d263803bab386ff9dd7f6f2f5f66319129a30401f1dc",
+      "Timpani",
+      51,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v2_rr1_main.wav",
+      "a1b1fb03fa9d693121fde1eb8658e27e418b9f0f2115e79d7a04ed9790ce0f6e",
+      "Timpani",
+      50,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v2_rr2_main.wav",
+      "356260ec69110bbbc578328390376c4619a3be25b306e986e0b16f504acdc386",
+      "Timpani",
+      50,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v3_rr1_main.wav",
+      "fac306494e11f529accf59e05d49e170aae0b4f4167d56ebe83cfb3acee8d0fc",
+      "Timpani",
+      50,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v3_rr2_main.wav",
+      "bd1a0921c8e7bd4cc7ec0e60ff65a69466a04c27813796d10526cae0187d1733",
+      "Timpani",
+      50,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v5_rr1_main.wav",
+      "2ec1058e218a70b18d39b029b4671f253845b236fd179144f17b1daab906123b",
+      "Timpani",
+      50,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v5_rr2_main.wav",
+      "21fe27452b39bdbc4b5af0d380f92936354e74465d13f285a15a32f9e4141f04",
+      "Timpani",
+      50,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v2_rr1_main.wav",
+      "fd900e17533557fe65324561fc39b113f254d5fa9c255c1b56375b4f10269ee4",
+      "Timpani",
+      49,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v2_rr2_main.wav",
+      "7a7f0327a395f348f45414126fd64204aa2b0aa646dfd8a2f8e9c998acdb7cde",
+      "Timpani",
+      49,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v3_rr1_main.wav",
+      "3f24499bfda0a5e615cb1a402208c47cb1e442b30d1ec0fc89503d6fdc256a4e",
+      "Timpani",
+      49,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v3_rr2_main.wav",
+      "55351b0b4998b94f0185cd5333658df4862075454d7c7dd2d1f16143cbcedf3b",
+      "Timpani",
+      49,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v5_rr1_main.wav",
+      "8f5357bb7ca2862f0eb1a97b81243d7dce403ff027b0dce25aebe60237ef5217",
+      "Timpani",
+      49,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v5_rr2_main.wav",
+      "5f6c00647a7b158893b838fb3186d291d818456158d3432c3858ecea272f4a09",
+      "Timpani",
+      49,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v2_rr1_main.wav",
+      "d485417e1cd7ba1459a299eba29f65e8503ea6c8c698bd7c6736ee4c3259575f",
+      "Timpani",
+      48,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v2_rr2_main.wav",
+      "7d9384851fe511a064803aa8f470dd898c988a0f8e9a7c1b536e7da94921076f",
+      "Timpani",
+      48,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v3_rr1_main.wav",
+      "984fde73725bcbd08e9656a893c90f92546f21da055e3ae7687765e81fac697f",
+      "Timpani",
+      48,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v3_rr2_main.wav",
+      "1e020cf20e5f3f005e1fabcfd241279c82fe2a09f64e9667063b92f74d905a24",
+      "Timpani",
+      48,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v5_rr1_main.wav",
+      "18588622b607a3042f43e9efdb546c7b5d0bacb6f501cc58238f4a30e68fbc3d",
+      "Timpani",
+      48,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v5_rr2_main.wav",
+      "624acbf48886b97b9ebef9fd3effa7813192fa65690e87532856ffccefebec83",
+      "Timpani",
+      48,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v2_rr1_main.wav",
+      "109ffadd4b66488389dff0ddaf286413a6ff4bd9fe37ec377eb971a0c7bb98f9",
+      "Timpani",
+      47,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v2_rr2_main.wav",
+      "f62d4a454281d2f650361962b131bd40053933ce1e8d97647d601a32e560dec0",
+      "Timpani",
+      47,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v3_rr1_main.wav",
+      "051b5f94963fdf2e7083f8a85c8e764f0fe05a79f7e1cb23b12c844e2666e6c0",
+      "Timpani",
+      47,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v3_rr2_main.wav",
+      "5411dfcdfa045eb64441b017d03f8525c022934c60e577a8e4b4f19a451f91b1",
+      "Timpani",
+      47,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v5_rr1_main.wav",
+      "cca8f2bd71ceccd819888600d743e68c7f26b7833568833fa1b6757e68eda63e",
+      "Timpani",
+      47,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v5_rr2_main.wav",
+      "31fdaa057538e61337ea04093f9d7c7b25afaece9a8ed9aee42206c15d906ad2",
+      "Timpani",
+      47,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v2_rr1_main.wav",
+      "bb17352570efa19e05f3a7326d9a9f6349955784bdba59d6d188cdf63bc2dd30",
+      "Timpani",
+      46,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v2_rr2_main.wav",
+      "4d771d35f56056c56d065f506601298887fed29de2b0137003ccc3fd5fa49de0",
+      "Timpani",
+      46,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v3_rr1_main.wav",
+      "d84ab2930f81ab233498007e6ac3ae8a99c60717d4cca0c233db7c89127698f7",
+      "Timpani",
+      46,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v3_rr2_main.wav",
+      "e06b6eb4a1441b4a9aa7541aa3cae4c8081da72bb86728c22ac355225d6e1c62",
+      "Timpani",
+      46,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v5_rr1_main.wav",
+      "421f9d7d34028d2a109a8f2c8ce5700d614c688d0000e9cdfd3f1ea95f6d6646",
+      "Timpani",
+      46,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v5_rr2_main.wav",
+      "17451f0f7ed7c10a5ba258fe60bde9057c69caa721b48dc52b4f2d9b6ebd66a5",
+      "Timpani",
+      46,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v2_rr1_main.wav",
+      "16f49aa41f757fe1bf9378948fca2d0fa54fd615693619f77a758e3a31a1fd30",
+      "Timpani",
+      45,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v2_rr2_main.wav",
+      "a8dcd6ee7456059ebb9d96424e6780f22947ca399ba2d78db92a6370c17eb9a8",
+      "Timpani",
+      45,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v3_rr1_main.wav",
+      "4d8499c3b9b293105fb718b56a3c73070002e57455e85487bfe49d5b508abf92",
+      "Timpani",
+      45,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v3_rr2_main.wav",
+      "629bde7a4b2606cc3bf9abb23970a9b82d0c0e4b3421d37e6b636d4c9ef6f652",
+      "Timpani",
+      45,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v5_rr1_main.wav",
+      "ec70b8ff0082091f51d73bc7817e0c9c6577631c0395838728bfecb4fb408b33",
+      "Timpani",
+      45,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v5_rr2_main.wav",
+      "b559a048d23cf2ec70d0ec98930b793cb1faca3aca6f688178cc3e9d724da69c",
+      "Timpani",
+      45,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v2_rr1_main.wav",
+      "cc55d1035ddf2f47676d7c3a3cc0acd8b6e7d09d00ce2f27f15b19b603c412fe",
+      "Timpani",
+      44,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v2_rr2_main.wav",
+      "041a66a319033a73b305e48abfe0bd106af2e9db0061217bd616581fff45905c",
+      "Timpani",
+      44,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v3_rr1_main.wav",
+      "5d191222f51be1d8747c1b49001f9f416d14a57690207a79a1e27abe69773b2b",
+      "Timpani",
+      44,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v3_rr2_main.wav",
+      "0c4712b85bd34ec87e51ab0e871b662abeb3c127e49c37b33cedd25dcb20d04d",
+      "Timpani",
+      44,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v5_rr1_main.wav",
+      "12fdd681032668dd030932094750f2f02c30f76f3f39ad6b91a96b1b108cf3db",
+      "Timpani",
+      44,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v5_rr2_main.wav",
+      "7a34d1c581ea732fd287a3b116051195e0ef6cfca60752c99e5d13372da6ab64",
+      "Timpani",
+      44,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v2_rr1_main.wav",
+      "c935ee7d647c1bf9309a2babc7cc67385f3d36ab9715bf026a0f3c7c7b269f3f",
+      "Timpani",
+      44,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v2_rr2_main.wav",
+      "d662ca854086257a14467de64bddaa6687cbaafd6b255ed38386b99c8feebc56",
+      "Timpani",
+      44,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v3_rr1_main.wav",
+      "fda037d24bf2b1edf517a86fe9979ae7529a33ac7a45ceb02dc9f92cd845a222",
+      "Timpani",
+      44,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v3_rr2_main.wav",
+      "0b54f3da1c9f1eb6bb810fb54852834879c1dfe7ade8915df85af24b1d549566",
+      "Timpani",
+      44,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v5_rr1_main.wav",
+      "82ddc2f085da2f79ef6137e17703a3d5b8dde696e6590177a4d4f3610eee6eba",
+      "Timpani",
+      44,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v5_rr2_main.wav",
+      "6c42aec2f6f9d63048d2598870117969ee0a9a0540f03c36cebafcf3d1fdc4cc",
+      "Timpani",
+      44,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v2_rr1_main.wav",
+      "0a5d272eef46caecfb496b803a7cd574edf0b5a9e91b9c5006581c21e54591f3",
+      "Timpani",
+      43,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v2_rr2_main.wav",
+      "a9727cf02bd574363033f29c328268dc186e47fc8d83171b57a488a65a35ec00",
+      "Timpani",
+      43,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v3_rr1_main.wav",
+      "1b817aeb871c685fb8f3cf6354aada3ae4bdfd61361512cdb841f1baa6eb8174",
+      "Timpani",
+      43,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v3_rr2_main.wav",
+      "c1a282517da392563276483d9416b1c01c0d05edb8b81cb3bd00bc58e4c4444b",
+      "Timpani",
+      43,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v5_rr1_main.wav",
+      "99ac5ec8f6c5b2d0ca444bbfc6a92e8b8f654d466fe96e03fd3102c82013c2a9",
+      "Timpani",
+      43,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v5_rr2_main.wav",
+      "ba928662d4839954af48ca2fd543e813db97d9fb47b06d4252e368ba3a1a05a8",
+      "Timpani",
+      43,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v2_rr1_main.wav",
+      "772ea88ec1ab42cc5c63fc9844c7da014376e0dd274bf6b97ff117cb20b80a85",
+      "Timpani",
+      42,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v2_rr2_main.wav",
+      "0ac1608e52059273c1e7f56fecf0d55af55a51e77b05a835c5530a4a31af0493",
+      "Timpani",
+      42,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v3_rr1_main.wav",
+      "27f4a5c46abb03d234815501099037cbaae6d4daf502dc72d145bdddf239fa15",
+      "Timpani",
+      42,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v3_rr2_main.wav",
+      "575ca200359e2b39c85549e2d80b5e693e6e9079e59f6e3f19b521431c1d730a",
+      "Timpani",
+      42,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v5_rr1_main.wav",
+      "1e04b22e6d1dc6d9985d14fc5cff72a696556842489f2acd14ffd6457ae0b207",
+      "Timpani",
+      42,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v5_rr2_main.wav",
+      "438ba211d018fc7f09bde826bf5d72bc4494d4eae77fe80a216a7b19c1434431",
+      "Timpani",
+      42,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v2_rr1_main.wav",
+      "77fef8c7f6832e30583bf661cf3dea8f492cccbb7e103708bd56f825e777ad76",
+      "Timpani",
+      41,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v2_rr2_main.wav",
+      "4810abec3d507e41ff4af8e7e94d28af534e0f8a6216ce38588b250ded86eed5",
+      "Timpani",
+      41,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v3_rr1_main.wav",
+      "533f2f25cc5e87a5930f59f50b419c666872a12b567ffc4fc80e6816af71512c",
+      "Timpani",
+      41,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v3_rr2_main.wav",
+      "4ae4b62a2f87e31faa0dc1a231d1a519be295f5afb91ce7220a62880afa75601",
+      "Timpani",
+      41,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v5_rr1_main.wav",
+      "61d2635e496798ebe737dbd79825c5cecdc848c8f05bb43a13701f5ab98c1cf6",
+      "Timpani",
+      41,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v5_rr2_main.wav",
+      "77295c414f747e4b2b89e90ff2885b626d4f18f3a37ca6f27522e1b496b10b40",
+      "Timpani",
+      41,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v2_rr1_main.wav",
+      "4a25b0a7893ce4dbbc3c4c2d54ffd001e4585099d1372a52674cd94a4c938e5c",
+      "Timpani",
+      40,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v2_rr2_main.wav",
+      "2999b7b5a6b9d37dc9ff7b4c47a43d28411a8980d4e2bd6e03858d04487cbbb6",
+      "Timpani",
+      40,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v3_rr1_main.wav",
+      "f5abb70e7509bb4192e4a5064c938fa8df49bc52b5838038af8a1bfc9f6486e0",
+      "Timpani",
+      40,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v3_rr2_main.wav",
+      "0ddc8bb317b7403e3f2469bb78fccf6f1bfbb1462b999e6fc2c005dfa4c7de77",
+      "Timpani",
+      40,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v5_rr1_main.wav",
+      "f27dff5c2b66b584901bb6429dee153adbf7567bfe23bb122c92ccd5871d7f24",
+      "Timpani",
+      40,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v5_rr2_main.wav",
+      "1c63d7d1f0e99a4051ff8cef7772091e6ca8abde92896becc0b97deb12044fec",
+      "Timpani",
+      40,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v2_rr1_main.wav",
+      "a880103d407839ed6b54a9271d10e5da2ede1677047676f30495a1d41c8f4c4d",
+      "Timpani",
+      null,
+      44,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v2_rr2_main.wav",
+      "68b80d0d29ae8de9b398d5b16d5e31f1047c5aa814f5f1f12adf770c5094048f",
+      "Timpani",
+      null,
+      44,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v3_rr1_main.wav",
+      "3cd81d7369d7b7f6d901dd19f975f91bd95f7b9913995f41deea7b48c12ffb42",
+      "Timpani",
+      null,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v3_rr2_main.wav",
+      "53b68931d60e1b869cb89df96884829090dd8018e53de668f312c40e44f41d83",
+      "Timpani",
+      null,
+      80,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v5_rr1_main.wav",
+      "8a4be80aab2dbf247d1754967a97fc5e315f298f6f0e25de78047e470992f7f2",
+      "Timpani",
+      null,
+      116,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v5_rr2_main.wav",
+      "4cf1bae6e441a886f9c00b1b3221142504515fc80832329f0877f2056fdae84e",
+      "Timpani",
+      null,
+      116,
+      "excluded"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v2_rr1_main.wav",
+      "ef5deb32290eaeb64438812339b49d9209dbd31b9d0e2eb0ea610f3413ce09fd",
+      "Timpani",
+      38,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v2_rr2_main.wav",
+      "373076881244c525c41c878fa9f3148c2311fa44f1559aad755eb1335a8d9cb1",
+      "Timpani",
+      38,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v3_rr1_main.wav",
+      "31e0a9a8d203f18760839cec8560c44904ad2083e78f44b1cb0608b5a88ef94f",
+      "Timpani",
+      38,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v3_rr2_main.wav",
+      "1d1a0e0b3770d5fb178d8e9a86a063aa4c7ce29f3f6f3d30c91eb25e03631383",
+      "Timpani",
+      38,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v5_rr1_main.wav",
+      "104f787a7c275914b9c8ca0cd700c81a26da5887c6d29cc77729d401a5898130",
+      "Timpani",
+      38,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v5_rr2_main.wav",
+      "d2e294b5e7f1f874c23afb81fc73403b4b5817401c74317a9fa0d3b7391de7a9",
+      "Timpani",
+      38,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr1_main.wav",
+      "6b54d3e86fbc51921a871319da847ee7e91d8bbc4d45c7a92e65721472b0fb62",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr2_main.wav",
+      "3ca7614af5d051e46c8884dfce4d7e203b738a8b02bcbc38bd91f99fbf143b77",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr3_main.wav",
+      "a68de0975b45ff44521f05adc8bf836bd162372bd02dda3e19d853c5d86ef431",
+      "Timpani",
+      53,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v3_rr1_main.wav",
+      "955a8e206ed0152921747227adc595220060b1d26c5f4caf83c95c461efade3a",
+      "Timpani",
+      53,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v5_rr1_main.wav",
+      "a4433b1648be7c0ab578077507c3dba7fe0044ee2984d4ac7745361140a795b9",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v5_rr2_main.wav",
+      "70ca6f37a2274d473c5703a4e3e082c25b1d2d26d0e1cfe2697c27aa2b7b72aa",
+      "Timpani",
+      53,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v2_rr1_main.wav",
+      "9a9d388434be2dbf63b3a00c98d965465bbe66b169add4e2d52fed41a9dc728c",
+      "Timpani",
+      55,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v2_rr2_main.wav",
+      "c0f66861ad82ec05ca6b4271026376bd18a38aa2abaf73b4946b398825a6d2ab",
+      "Timpani",
+      55,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v3_rr1_main.wav",
+      "a516e2f404f0d046ce502533fccebf4a0d21f9635812bbbada0b315f5cec0d62",
+      "Timpani",
+      55,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v3_rr2_main.wav",
+      "6bff6e9ae60eec57f0f69b931e38f6b3734ace44d4748371354763ec8e2c2183",
+      "Timpani",
+      55,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v5_rr1_main.wav",
+      "8f23ade883893d0900868a276154236093e373acb98d97e15d46f9bce3e2ae19",
+      "Timpani",
+      55,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v5_rr2_main.wav",
+      "d01e4d27a29928c42558b44169a642613029f1cd8ee978308dada6d2de7b7779",
+      "Timpani",
+      55,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v2_rr1_main.wav",
+      "f4ef5fb0d7a69fdb94467e9778351623a7c8b61c5571e0589e79349ff0042db6",
+      "Timpani",
+      56,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v2_rr2_main.wav",
+      "f86b4471b3b8366349c269874c02f6aa9e29e9b0da2daa378f06f932e6224024",
+      "Timpani",
+      56,
+      44,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v3_rr1_main.wav",
+      "89c375189561e8c80dd48e75e4de902970e0f902ec46c941d9436c6e9205e19e",
+      "Timpani",
+      56,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v3_rr2_main.wav",
+      "75d40021ded1ef178fc5381a38cf7c8efab5e23062ad99fc5d9416ac84135b92",
+      "Timpani",
+      56,
+      80,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v5_rr1_main.wav",
+      "b71c3135144f5569a2ef576ee653fda588afd1f9e0b2edec477a15f869b3230b",
+      "Timpani",
+      56,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v5_rr2_main.wav",
+      "64898659b70c9c151726a2309639afe65d5fa112216ed499068e64d0410dba9c",
+      "Timpani",
+      56,
+      116,
+      "pitch"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v2_rr1_main.wav",
+      "b2c76bcabf42ff009ef7031113a55ad5859885ef1f07d498347af4e1e94639d8",
+      "Timpani",
+      57,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v2_rr2_main.wav",
+      "ea9cb29a7bf33d48e02b1338435db27380fe28811588f50f78ccd02c5630fdf9",
+      "Timpani",
+      57,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v3_rr1_main.wav",
+      "0926f38872ee9dd4f0168b3cd68f4a9f29be073bf961a5d951056a18d53d99d2",
+      "Timpani",
+      57,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v3_rr2_main.wav",
+      "e33d8ef82cbfb24c5f0dae5dbc929efc76794fd12348e913e20702565abe1b24",
+      "Timpani",
+      57,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v5_rr1_main.wav",
+      "dfa368d740384a8ce6f93ace62cc0168d1d605256d8c6d612b57b411a844bfd7",
+      "Timpani",
+      57,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v5_rr2_main.wav",
+      "fdc83c7a48cbef0283adadd5281a566a661fee308367b4a50a5e355e80ba6985",
+      "Timpani",
+      57,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v2_rr1_main.wav",
+      "08802f1ac43c48fd9708e68bb5ce648b02d99c373d9d10e4c8af01625c2b8761",
+      "Timpani",
+      54,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v2_rr2_main.wav",
+      "1a036d6a88d26a93ec02fa9cc4ac35ebbaff07ee55abe163af587b57be9b501b",
+      "Timpani",
+      54,
+      44,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v3_rr1_main.wav",
+      "c69b76b3c55449e74b8ffced6c5038a9d76107b0c00bb3cc9dadd515160e2beb",
+      "Timpani",
+      54,
+      80,
+      "pilot"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v3_rr2_main.wav",
+      "48e1ad1f0cac20ce71cdbcc8d18faebbc0ccd3c71dd525e4485a51ffa6898256",
+      "Timpani",
+      54,
+      80,
+      "dynamic"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v5_rr1_main.wav",
+      "151b4a8a523c50f096eb5549cc45b4716e769a49d975876f58e975b800b11225",
+      "Timpani",
+      54,
+      116,
+      "train"
+    ],
+    [
+      "timp2",
+      "Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v5_rr2_main.wav",
+      "14051a5815428de4a432219c75e31f49bd0e2fd632e17fec0f587e3e76c4ae9d",
+      "Timpani",
+      54,
+      116,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Stac/piccolo_A#4_staccato1.wav",
+      "6ecb70160befbc7f388f8567372734398ead56c7f7f1b56f512c7e69774e7ede",
+      "Piccolo",
+      82,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Stac/piccolo_A#5_staccato1.wav",
+      "5fb29db9708695e664c9f802c650810710295322f8d991b432f0ed9add5638ca",
+      "Piccolo",
+      94,
+      80,
+      "pitch"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Stac/piccolo_A#6_staccato1.wav",
+      "56e8f0def0c86eb1e7bc354a38808f673889b01ecd2ff5d0897b476a2138807f",
+      "Piccolo",
+      106,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav",
+      "25da0dacfa9cf968e73ad05cb9068f2c3fde8932103aafa8c397c9272d0354b1",
+      "Piccolo",
+      91,
+      80,
+      "pitch"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav",
+      "4c6b7bfe1a90e5e5dda0a894d2ba10443aa18cac3528ef00f49b17ee63acf205",
+      "Piccolo",
+      103,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+      "d3069f1cf627d1cf9715ea5564e26e0988d321a6e7c5d4ffe8ff5345ff78c09f",
+      "Piccolo",
+      84,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+      "72a4ef9adf0788a3accbf38bd5f1f850220c67c92146f998f2c2b91e30627f43",
+      "Piccolo",
+      96,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+      "6bdc2e38e2b5982fa5a9a05dc7d8ad5d6a7e0617a1fe4f23df571400757a5a95",
+      "Piccolo",
+      79,
+      80,
+      "train"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+      "1d12025a1985e51c4223b21b03baa9dc3c4f6a344f0358bcdcfdecce41158cd5",
+      "Piccolo",
+      91,
+      80,
+      "pitch"
+    ],
+    [
+      "piccolo",
+      "Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+      "a17900c99093951d62a1179f4cafbc14b19b8a8e9ff4375ff0b83e8f0cbebbf6",
+      "Piccolo",
+      103,
+      80,
+      "train"
+    ]
+  ]
+}
