@@ -1,0 +1,40 @@
+{
+  "cache": "new empty",
+  "catalogue": "f76b6049a790849a86f6102d9206b2274fed48a7a53a2277b1c8b8ebe51231c2",
+  "declared": 149,
+  "device": "cuda",
+  "environment": {
+    "accelerator": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "driver": "581.57",
+    "environment_sha256": "06efc71924e722236a9682c8e5dfc08bee3eefdf9ec1c530edffaf58fcedf5c6",
+    "files": 23158,
+    "python_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "files_in_worker": 140,
+  "freeze": "5a25ef38cedf629b81327513ac591b73949ffd6110e66c893302487a752e750a",
+  "git": "01a119899c4693805e259ebd9ea3e92327b22378",
+  "information": "single complete anonymous waveform",
+  "primary": "integrated",
+  "protocol": "c88b192db1fc38ebe9c9d9c31c27bd3ca9468a8172f9d428ca0d1402ab74700e",
+  "readings": [
+    "alternative",
+    "cautious",
+    "cautious-shorter",
+    "earlier",
+    "integrated",
+    "legacy",
+    "local",
+    "longer",
+    "rank",
+    "rank-shorter",
+    "regroup",
+    "repair",
+    "retimed",
+    "shorter",
+    "untreated"
+  ],
+  "reproducibility": "deterministic cuDNN where supported",
+  "seed": 401,
+  "workers": 4
+}
