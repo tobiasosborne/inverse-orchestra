@@ -1,0 +1,48 @@
+{
+  "arms": [
+    "original",
+    "ranked"
+  ],
+  "catalogue": {
+    "catalogue_seconds": 2577,
+    "movements": 9,
+    "score_archive_bytes": 2601302,
+    "waveform_object_bytes": 455459850,
+    "works": 3
+  },
+  "clock_weight": "09587da4fe5b4aed8e760c99b3f0fd73708282e7c1a14e90aea80db6368473a3",
+  "cudnn": "deterministic best effort",
+  "detector_batch": 6,
+  "device": "cuda",
+  "failure": "zero, never select another reading",
+  "files": 129,
+  "freeze": "e68197fa62c3f98fcfb15a9b245d30da7f752c32476f69a45b3573f0429a7608",
+  "git": "19afd43dfd780bad6cb3fb116223e04b69a1ec3c",
+  "isolation": "one audio, one roster mode, no network",
+  "mount_counts": {
+    "supplied": 113,
+    "ungrouped": 106,
+    "withheld": 113
+  },
+  "primary": "ungrouped/elapsed_pitch_span",
+  "protocol": "chamber-live/1",
+  "protocol_sha256": "6378b9bf010439fc1c48d1d4ace4d54eef381fb4fd16a28c27ed5716eabf0b26",
+  "quantization": "phrase",
+  "ranker": "highest ranked clock with original as seed",
+  "reader_weight": "8893c9d1c163bdb14e02421f613f659e26188919cdaa2c7ec790ce1e43ac2151",
+  "roster_modes": [
+    "ungrouped",
+    "withheld",
+    "supplied"
+  ],
+  "runtime": {
+    "accelerator": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "driver": "581.57",
+    "environment_sha256": "06efc71924e722236a9682c8e5dfc08bee3eefdf9ec1c530edffaf58fcedf5c6",
+    "files": 23158,
+    "python_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "seed": 401,
+  "timing": "ungrouped full waveform, instrument arms retain original listener windows"
+}
