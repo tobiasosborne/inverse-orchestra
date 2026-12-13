@@ -1,0 +1,15 @@
+{
+  "stage": "development",
+  "primary": "both",
+  "trial_file_sha256": "4074242d251d83337bf2e158814f8ed51d026f9704bc11384e8218400ea99f33",
+  "dupage": {
+    "seal": "ce7322d8c21105ea1e9d617d0b4a770f590933c69edd44b7978b35a48331f37c",
+    "editions": 15,
+    "code": "d40264d6ad1785cf7c93b05ce537e2b0b16e2d952ab29391906414d317ae56c9"
+  },
+  "amsterdam": {
+    "seal": "39fb7aa6e026e14be04d59d94395a846cc48a23e599c3795b5ed7b79f1277e80",
+    "editions": 15,
+    "code": "d40264d6ad1785cf7c93b05ce537e2b0b16e2d952ab29391906414d317ae56c9"
+  }
+}
