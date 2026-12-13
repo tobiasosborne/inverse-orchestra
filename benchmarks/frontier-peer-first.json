@@ -1,0 +1,10 @@
+{
+  "stage": "matched retrospective comparison",
+  "commit": "85755b1cc32a8b0dbe4720f1ab857991976e7ca0",
+  "baseline": "YourMT3+ YPTF.MoE+Multi (noPS)",
+  "upstream": "5e66c1ea173a8186e0d20432b841d3180cc015b5",
+  "checkpoint": "ae38e415c79efd5592dcb9b658cdb99ddb11d4c4e1eaa364cab04a052473fc25",
+  "forecast": "efdcbddaba5d724a8ceaac55d6f1bf0ae174630a5ab5526af99ed56d17eae2b6",
+  "recordings": {"phenicx": 4, "bsed": 32, "urmp": 24},
+  "failed": 0
+}

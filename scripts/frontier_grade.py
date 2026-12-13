@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.provenance import _write_record, begin_run, file_sha256, verify_run
+from experiments.provenance.history import verify_history
 from orchestra.corpus import ANNOTATIONS, reference
 from orchestra.grade import counts, summarize
 from orchestra.parts import PARTS, PERC
@@ -243,7 +244,7 @@ def run(folder, seal, out, *, arm="dettato"):
         raise ValueError("Unrecognized sample")
     records = {r["files"][0]["sha256"]: r for r in check_panel(RESULT, CHAMBER_SEAL, False)}
     other = verify_run(Path.cwd(), EVIDENCE, PIN)
-    old = verify_run(Path.cwd(), CHAMBER, CHAMBER_GRADE)
+    old = verify_history(Path.cwd(), CHAMBER, CHAMBER_GRADE)
     previous = verify_run(Path.cwd(), PREVIOUS, RECEIPT)
     items = [
         Path(__file__),
