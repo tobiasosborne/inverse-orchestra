@@ -72,3 +72,18 @@ def test_transported_phase_ignores_whole_beats_and_abstains_outside_path():
     assert np.all(estimate(score, peer=peer).lags == p.lags)
     empty = Score(score.bars, score.clock, (), ())
     assert revise(empty)[0] == empty
+
+
+def test_every_phase_control_preserves_source_notes_and_auditable_time():
+    from scripts.andante_phase import READINGS, correction
+    from scripts.subdivision_predict import fixed as verify_inventory
+
+    source, _ = delayed(0.047)
+    seconds = np.linspace(0, 20, 60)
+    match = Match(seconds, seconds, np.ones_like(seconds), 0, True)
+    for _, action in READINGS.values():
+        reading, _ = correction(source, action, (source, match))
+        verify_inventory(source, reading)
+        reading.validate_evidence(0.135)
+    with pytest.raises(ValueError):
+        correction(source, "partner")
