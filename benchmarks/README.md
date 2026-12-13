@@ -7,4 +7,22 @@ Keep evaluation material separate from inference. The [QuartSet manifest](quarts
 
 A benchmark can be reproducible without putting copyrighted scores, recordings or third-party model files into the source distribution. Review the upstream terms for each resource independently.
 
-See the [real-recording adaptation protocol](adaptation.md) for the next panel and the predeclared decision rule.
+## Protocols by question
+
+For the order of experiments, start with the [roadmap](../ROADMAP.md).
+The [reports](../docs/research/README.md) distinguish development results
+from comparisons with predictions fixed before the reference was opened.
+
+| Question | Selection, split and decisions |
+| --- | --- |
+| Can the full reader recover Mahler II? | [Orchestral drafts](symphony-first.md), [conductor](conductor.md) and [long recordings](longform.md) |
+| What happens on a new full movement? | [Classical transfer](classical.md) and [isolated reader](classical-reader.md) |
+| Does player information help? | [Chamber mixtures](chamber-transfer.md), [decision rules](chamber-decision.md) and [player adaptation](adaptation.md) |
+| Does the written score transfer? | [Quartets](quartet_clock.md), [new performances](counterpoint.md), [duet notation](duet-notation.md), [note lengths](values.md) and [beat units](denomination.md) |
+| Can we identify a singer? | [Singing mixtures](singing.md), [operating points](singing-decision.md) and [Schubert with piano](lied.md) |
+| What do we learn from isolated instruments? | [Instrument library](library.md), [oboe](oboe.md), [timpani and other colours](colours.md), [piccolo check](colours-piccolo.md) and [bow transitions](transitions.md) |
+| Does synthesis help find pitches in real recordings? | [Acoustic layers](layers.md), [resonance](resonance.md), [independent repertoire](resonance-transfer.md), [piano transfer](hammer-transfer.md) and [tuning](piano-tuning.md) |
+
+Use the [evaluation rules](../docs/evaluation.md) for a new study. Store
+fitted weights and all answer data locally. The repository can hold
+protocols, catalogue entries, aggregate results and integrity digests.

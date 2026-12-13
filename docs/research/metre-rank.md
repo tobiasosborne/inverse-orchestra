@@ -1,6 +1,6 @@
 # Choosing a written clock
 
-**Development result.** On 34 URMP recordings grouped into 26 works, changing the clock raised exact nominal section-span F1 from **22.94% to 42.14%**. Eleven works improved, twelve tied and three regressed. Five still scored zero. Keep the alternatives visible and test on new compositions before promoting this reader.
+**Development on 26 previously graded works.** The inputs include a roster-assisted attack ledger and the original chamber pulse as a candidate. With both, nominal section-span F1 on 34 URMP recordings rose from **22.94% to 42.14%**. Omitting the pulse seed gave **32.43%** on the same roster-assisted attacks. Eleven works improved, twelve tied and three regressed for the seeded reader. Five still scored zero. The fixed scoring rules tied the fitted model on the 17 works of Dev B. These are measurements of development progress, conditional on the original acoustic system.
 
 The [original transfer](chamber-transfer.md) was already graded. All 34 recordings are now development material. The first ten had influenced the earlier chamber rules. Here the design, numerical priors and choice of revisions drew on diagnostics across **both** panels. Work exclusions isolate the fitted coefficients and calibration from the omitted composition. They cannot undo those design decisions.
 
@@ -8,13 +8,17 @@ The [original transfer](chamber-transfer.md) was already graded. All 34 recordin
 
 The [independent grader](../../scripts/chamber_metrics.py) rereads exported concert-pitch MusicXML. A nominal section span requires the exact pitch, section, absolute bar, time signature, rational position and raw MIDI duration. Bar zero starts at MIDI tick zero. The [reference audit](chamber-reference.md) explains the uncertainty of that convention. A pickup may need rests at the beginning of a complete nominal bar. These numbers measure agreement with that encoding, without allowing a shift, stretch, rounded release, alternative selection or corrected bar origin after prediction.
 
-| Panel | Recordings | Works | Onset F1 before → after | Span F1 before → after | Paired span gain in points, 95% interval |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Earlier | 10 | 9 | 86.43 → 86.67 | 56.23 → 56.62 | +0.39 [−0.08, 1.05] |
-| Later | 24 | 17 | 11.18 → 49.51 | 5.31 → 34.48 | +29.17 [14.73, 44.85] |
-| All | 34 | 26 | 37.23 → 62.37 | 22.94 → 42.14 | +19.21 [8.71, 30.94] |
+An elapsed match ignores the bar label, counting quarter-note positions from the very beginning. Exact duration still matters for elapsed spans. This separates genuine changes in placement from metre conventions such as 2/2 versus 4/4.
 
-All F1 values in the tables are percentages. Average recordings within work, then average the works equally. Intervals use 20,000 paired work bootstrap draws. They describe the observed variation across works and omit uncertainty from trying multiple designs. The later panel's acoustic section F1 at 100 ms stayed at 91.90%. Pooled over those recordings, correct nominal spans rose from 979 to 6,628 against 18,102 references. The number of placed predictions changed from 17,716 to 17,714.
+| Development panel | Takes | Works | Elapsed onset | Elapsed span | Nominal onset | Nominal span | Nominal span change, points and 95% resampling interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dev A | 10 | 9 | 83.05 → 83.29 | 53.96 → 54.35 | 86.43 → 86.67 | 56.23 → 56.62 | +0.39 [−0.08, 1.05] |
+| Dev B | 24 | 17 | 26.03 → 55.86 | 12.89 → 35.87 | 11.18 → 49.51 | 5.31 → 34.48 | +29.17 [14.73, 44.85] |
+| All | 34 | 26 | 45.77 → 65.36 | 27.10 → 42.27 | 37.23 → 62.37 | 22.94 → 42.14 | +19.21 [8.71, 30.94] |
+
+On Dev B, removing the seed gave 30.09% nominal span and 32.72% elapsed span. On Dev A this control gave 36.84% and 37.41%. The nominal span gain of 40.63 points for *Pirates* comes entirely from relabelling a three-quarter bar. The elapsed span did not change. The *Fugue* gain is 76.83 points nominal and 19.32 elapsed.
+
+All F1 values in the tables are percentages. Average recordings within work, then average the works equally. Intervals use 20,000 paired work bootstrap draws. They describe the observed variation across works and omit uncertainty from trying multiple designs. Dev B's acoustic section F1 at 100 ms stayed at 91.90%. Pooled over those recordings, correct nominal spans rose from 979 to 6,628 against 18,102 references. The number of placed predictions changed from 17,716 to 17,714.
 
 ### What stayed fixed
 
@@ -27,7 +31,7 @@ We kept [placement and phrase durations](../../symphony/chamber.py) unchanged. A
 1. **Track pulses in seconds.** The [pulse reader](../../experiments/metre_rank/pulse.py) combines autocorrelation of detected beats, downbeats and note attacks. Keep up to three distinct period peaks and follow them with dynamic programming on 20 ms frames. Penalize both departures from the estimated tempo and sudden interval changes. Exclude a repeated count-in or short isolated opening noise from clock estimation only. The existing chamber clock can supply another pulse path.
 2. **Compare conventions.** The [candidate generator](../../experiments/metre_rank/hypotheses.py) tries quarter counts per pulse from ¼ to 4, including ⅔ and 1½. It considers 2/4, 3/4, 4/4, 2/2, 3/2, 4/2, 3/8, 6/8, 9/8, 12/8 and 6/4 within tempo limits. Each reading gets a complete first measure, testing leading rests in half-quarter increments. One signature applies throughout the passage. The score clock may start before the recording if the initial silence is missing.
 3. **Score musical evidence.** Compare pulse and bar accents, secondary accents halfway through a bar, subdivision regularity, duration-weighted onsets, bass and harmonic changes, phrase entries, held notes crossing proposed barlines, closure and [repeated pitch contours](../../experiments/metre_rank/phrases.py). The cut-time term favors a well-supported half-note pulse when the quarters themselves are at a trackable speed. The compound term compares binary and triplet subdivisions of the proposed quarter. These conventions are preferences. An equivalent rescaling of every written value can leave the performance unchanged.
-4. **Fit 15 weights.** On training works only, link performance attacks to score onsets using unique partners shared by all longest ordered pitch matches on a reference line. A candidate earns a blend of the fraction within ⅛ quarter and a Gaussian timing score of width 0.115 quarter. Multiply by 0.35 plus 0.25 for matching nominal measure length and 0.40 for matching the opening signature. Fit a conditional log-linear ranking to a softmax of 30 times this target. Each work has weight one. A quadratic penalty of 10 times the squared distance from the initial weight vector of twos keeps the small fit near the hand-designed rule. No fitting or reference alignment takes place during inference.
+4. **Fit 15 weights.** On training works only, link performance attacks to score onsets using unique partners shared by all longest ordered pitch matches on a reference line. These links come from annotated performances and exact MIDI, a cleaner training signal than the predicted attacks available at inference. A candidate earns a blend of the fraction within ⅛ quarter and a Gaussian timing score of width 0.115 quarter. Multiply by 0.35 plus 0.25 for matching nominal measure length and 0.40 for matching the opening signature. Fit a conditional log-linear ranking to a softmax of 30 times this target. Each work has weight one. A quadratic penalty of 10 times the squared distance from the initial weight vector of twos keeps the small fit near the hand-designed rule. No fitting or reference alignment takes place during inference.
 5. **Keep five alternatives.** Collapse tempo variants with identical opening rest and signature whose mean quarter periods lie within 10% of the shortest period in the group. Return the highest score first even for a small margin. Each result includes the contributions to its score, an explicit clock and a list of any pause corrections.
 6. **Check pauses and timing.** When a gap covers at least three quarters of a bar and includes over 200 ms of silence, matching contours in adjacent phrases can vote for an omitted or superfluous count. [Require sufficient phase support](../../experiments/metre_rank/pauses.py) and change only the count across that gap. Then use the [existing onset refiner](../../experiments/chamber_meter/timing.py) to move nearby pulse times by at most 45 ms. Neither operation changes an acoustic event or uses a reference.
 
@@ -37,13 +41,13 @@ The training run builds one model per omitted work and a separate model using al
 
 Each intervention changes one part of the decision on the same panel. Feature ablations zero the named contributions at prediction time, keeping the other fitted weights fixed. Some cues share measurements, so these changes do not add up to independent causal effects.
 
-| Automatic choice | All 26 | Earlier 9 | Later 17 |
+| Automatic choice | All 26 | Dev A, 9 | Dev B, 17 |
 | --- | ---: | ---: | ---: |
 | Original chamber clock | 22.94 | 56.23 | 5.31 |
 | New first choice | **42.14** | **56.62** | **34.48** |
 | Fixed rule weights | 39.56 | 49.17 | 34.48 |
 | Remove the original seed and its agreement term | 32.43 | 36.84 | 30.09 |
-| Remove secondary accent, tempo and signature preferences | 27.74 | 49.40 | 16.28 |
+| Remove secondary accent, tempo, simple, cut-time, compound and short-meter preferences | 27.74 | 49.40 | 16.28 |
 | Remove subdivision, duration and sustained-line terms | 29.71 | 42.01 | 23.20 |
 | Remove entry, closure, contour, accent, held-line and pause terms | 27.31 | 40.99 | 20.07 |
 | Force zero leading rest | 29.22 | 43.45 | 21.68 |
@@ -94,11 +98,55 @@ Each intervention changes one part of the decision on the same panel. Feature ab
 
 </details>
 
+An average can conceal two very different performances. For *Spring*, recording 08 has zero exact nominal spans while 12 reached 87.42%. Recording 14 lost 10.42 nominal onset points despite a tied span grade. The largest elapsed span losses were 1.62 points on 20 and 33. Only the decision on 07 benefited from pause correction at rank one. The fitted weights changed two first choices, 01 and 05. These individual cases motivate testing the mechanisms on new works.
+
+<details>
+<summary>All 34 recordings, before and after the clock change</summary>
+
+| ID | Work | Elapsed onset | Elapsed span | Nominal onset | Nominal span |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 01 | Jupiter | 95.53 → 95.53 | 56.36 → 56.36 | 95.53 → 95.53 | 56.36 → 56.36 |
+| 02 | Sonata | 9.74 → 95.85 | 1.50 → 90.57 | 0.00 → 95.85 | 0.00 → 90.57 |
+| 03 | Dance | 90.16 → 90.16 | 63.35 → 63.35 | 90.16 → 90.16 | 63.35 → 63.35 |
+| 04 | Allegro | 7.56 → 70.20 | 3.65 → 45.84 | 0.00 → 70.20 | 0.00 → 45.84 |
+| 05 | Entertainer | 88.49 → 88.49 | 65.03 → 65.03 | 88.49 → 88.49 | 65.03 → 65.03 |
+| 07 | GString | 2.85 → 89.23 | 1.07 → 49.51 | 2.85 → 89.23 | 1.07 → 49.51 |
+| 08 | Spring | 8.06 → 7.56 | 0.00 → 0.00 | 8.06 → 7.56 | 0.00 → 0.00 |
+| 09 | Jesus | 10.34 → 52.66 | 4.02 → 25.76 | 10.34 → 52.66 | 4.02 → 25.76 |
+| 11 | Maria | 3.22 → 3.22 | 0.21 → 0.21 | 0.00 → 0.00 | 0.00 → 0.00 |
+| 12 | Spring | 8.85 → 90.11 | 2.31 → 87.42 | 8.85 → 90.11 | 2.31 → 87.42 |
+| 13 | Hark | 86.85 → 88.26 | 77.46 → 80.28 | 86.85 → 88.26 | 77.46 → 80.28 |
+| 14 | Waltz | 63.71 → 53.29 | 29.19 → 29.19 | 63.71 → 53.29 | 29.19 → 29.19 |
+| 15 | Surprise | 2.86 → 92.14 | 0.36 → 42.86 | 0.00 → 92.14 | 0.00 → 42.86 |
+| 17 | Nocturne | 64.00 → 64.00 | 42.96 → 42.96 | 94.52 → 94.52 | 63.11 → 63.11 |
+| 18 | Nocturne | 60.06 → 60.06 | 40.54 → 40.54 | 90.39 → 90.39 | 61.26 → 61.26 |
+| 19 | Pavane | 86.14 → 85.84 | 50.45 → 50.45 | 85.54 → 85.84 | 50.45 → 50.45 |
+| 20 | Pavane | 84.14 → 82.38 | 50.81 → 49.19 | 83.85 → 82.38 | 50.81 → 49.19 |
+| 21 | Rejouissance | 6.38 → 95.33 | 1.56 → 88.96 | 6.38 → 95.33 | 1.56 → 88.96 |
+| 24 | Pirates | 56.84 → 57.54 | 40.63 → 40.63 | 0.00 → 57.54 | 0.00 → 40.63 |
+| 26 | King | 78.03 → 78.03 | 56.69 → 56.69 | 78.03 → 78.03 | 56.69 → 56.69 |
+| 28 | Fugue | 93.11 → 93.11 | 80.09 → 80.09 | 0.00 → 93.11 | 0.00 → 80.09 |
+| 29 | Fugue | 2.33 → 91.17 | 0.89 → 72.40 | 0.00 → 91.17 | 0.00 → 72.40 |
+| 31 | Slavonic | 78.22 → 76.25 | 38.39 → 39.42 | 78.22 → 76.25 | 38.39 → 39.42 |
+| 32 | Fugue | 85.25 → 91.80 | 81.93 → 87.36 | 0.00 → 91.80 | 0.00 → 87.36 |
+| 33 | Elise | 88.08 → 84.85 | 18.99 → 17.37 | 0.00 → 0.00 | 0.00 → 0.00 |
+| 34 | Fugue | 79.18 → 79.84 | 67.15 → 67.48 | 0.00 → 79.84 | 0.00 → 67.48 |
+| 35 | Rondeau | 6.18 → 6.18 | 1.69 → 1.69 | 0.00 → 0.00 | 0.00 → 0.00 |
+| 36 | Rondeau | 6.09 → 6.18 | 1.78 → 1.78 | 0.00 → 0.00 | 0.00 → 0.00 |
+| 37 | Rondeau | 5.49 → 5.49 | 1.33 → 1.23 | 0.00 → 0.00 | 0.00 → 0.00 |
+| 38 | Jerusalem | 90.04 → 90.04 | 74.90 → 74.90 | 90.04 → 90.04 | 74.90 → 74.90 |
+| 40 | Miserere | 16.30 → 16.30 | 6.90 → 6.90 | 5.02 → 5.02 | 2.51 → 2.51 |
+| 42 | Arioso | 78.10 → 80.79 | 11.73 → 11.37 | 78.10 → 80.79 | 11.73 → 11.37 |
+| 43 | Chorale | 8.41 → 8.41 | 0.00 → 0.00 | 8.41 → 8.41 | 0.00 → 0.00 |
+| 44 | K515 | 1.72 → 2.75 | 0.09 → 0.04 | 0.21 → 0.00 | 0.09 → 0.00 |
+
+</details>
+
 ## How much to trust a rank
 
 The timing diagnostic asks whether the opening signature is correct and at least half the linked performance attacks lie within ⅛ quarter of their exact score position. Timing success occurred in 71.15% of work-balanced first choices. At least one of the first three succeeded in 82.69%. The first five had the same coverage. For the later works alone these rates were 55.88%, 73.53% and 73.53%. These are diagnostic set coverages. All primary written grades above use the first export.
 
-The pilot assigned over 75% confidence to four recordings. All four failed the timing diagnostic. The revised `confidence` reports the historical success frequency at that **rank**, using inner work omissions. It does not predict whether a particular new passage is correct. The all-work model's rank-one rate is 71.15%, with a descriptive Wilson interval of 51.95–84.91% treating each composition as one effective observation. The mean probability from the omission models on the later panel was 71.76% against 55.88% observed. The score margin is a separate preference with no probability interpretation.
+The pilot assigned over 75% confidence to four recordings. All four failed the timing diagnostic. The revised `confidence` reports the historical success frequency at that **rank**, using inner work omissions. Treat it as historical rank success. Never use it to release or reject an individual score. The timing target can even succeed on an export with very few correct durations. The all-work model's rank-one rate is 71.15%, with a descriptive Wilson interval of 51.95–84.91% treating each composition as one effective observation. The mean probability from the omission models on Dev B was 71.76% against 55.88% observed. The score margin is a separate preference with no probability interpretation.
 
 [Stability test](../../scripts/metre_rank_stability.py) on all recordings. Hold the logits and seed fixed. Six times per recording, remove 4.5% of attacks in expectation, jitter starts with Gaussian standard deviation sampled between 10 and 22 ms and jitter releases by 34 ms standard deviation. The new first reading kept the same signature and stayed within ⅛ quarter of the original map on at least half of the original attacks in 191 of 204 trials. Of 26 recordings stable across all six trials, eight failed the reference timing diagnostic. Consistency cannot settle an ambiguous printed convention.
 
