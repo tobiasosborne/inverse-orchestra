@@ -130,3 +130,91 @@ The resulting pooled F1 of 56.17% differs from the equal-excerpt result.
 The few spurious vocal assignments count in the total. No voice
 appears in the reference. Trombone remains unmeasured in practice
 with just eight reference events.
+
+## Does that help a Mahler score?
+
+In the [conditional follow-up](../../benchmarks/corroboration-andante.md)
+the paired listener edged ahead in both 36-measure samples. But in
+Amsterdam a **deliberately displaced** partner scored higher still.
+Both samples cover the same 342 printed attacks, concentrated in 148
+staff-and-measure cells. Both performances and the choice of a shorter
+written unit were already known to us.
+
+Each control and comparison received the frozen [large-dispute time
+map](performances.md) at half the original written values. The DuPage
+map remained unchanged. In Amsterdam the repair had removed twelve
+excess bars. The native-unit comparison uses each first clock without
+any of these changes. We [verified](../../scripts/corroboration_movement.py)
+that each single control reproduced its archived score exactly. The new
+time comparison between performances admitted 87.71% of 13,176 path
+points. Its two routes differed by 20 ms at the median and by up to
+1.56 seconds locally.
+
+The [grade](../../scripts/andante_reading_grade.py) compares literal
+bar, signature, pitch, part, offset, spelling and duration after
+joining ties. The onset column counts matches before checking
+signature, length and spelling. The next column shows exact hits /
+predicted attacks inside the reviewed cells. F1 is in percent.
+
+| Hearing | DuPage onsets | Exact / in scope | F1 | Amsterdam onsets | Exact / in scope | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single on original clock | 44 | 0 / 218 | 0 | 95 | 0 / 310 | 0 |
+| Paired on original clock | 53 | 0 / 246 | 0 | 95 | 0 / 302 | 0 |
+| Single | 107 | 57 / 218 | 20.36 | 170 | 93 / 341 | 27.23 |
+| **Paired** | **119** | **64 / 246** | **21.77** | **171** | **97 / 336** | **28.61** |
+| Local adjustment | 112 | 52 / 235 | 18.02 | 170 | 91 / 352 | 26.22 |
+| Displaced 5 s | 94 | 45 / 197 | 16.70 | 164 | 96 / 316 | 29.18 |
+| Global gate alone | 121 | 55 / 288 | 17.46 | 165 | 95 / 327 | 28.40 |
+| Keep surviving desk assignments | 119 | 70 / 246 | 23.81 | 171 | 99 / 336 | 29.20 |
+| Single with quartet length prior | 107 | 59 / 218 | 21.07 | 170 | 110 / 341 | 32.21 |
+| Paired with quartet length prior | 119 | 68 / 246 | 23.13 | 171 | 108 / 336 | 31.86 |
+
+In Amsterdam the wrong-time control loses a true exact hit relative
+to the pair but writes twenty fewer in-scope attacks. That lifts F1.
+It also loses seven correct onsets. These outcomes do not show that
+accurate pairing is responsible for a printed-score gain there. In
+DuPage, the paired case improves cello matches from 12 to 27 but
+Violin I falls from 23 to 15. Preserving known desks recovers seven
+of those eight Violin I matches. On the full MIDI proxy unique pitch
+onset F1 rises from 50.48% to 52.48% for DuPage and 60.05% to 60.61%
+for Amsterdam. This reference has only proxy status.
+
+The [quartet prior](gatescore.md) was chosen for inspection after its
+earlier results. Using the original pulse counts with shorter written
+values, Amsterdam scored 22.09% single and 23.60% paired. For DuPage
+that comparison coincides with the unchanged large-dispute clock.
+The two automatic printed units still miss every exact match. The
+additional audio cannot settle that notational convention.
+
+## Verification
+
+The BSED files, local section estimators, [alignment controls](bridge.md)
+and [paired time runs](performances.md) must already be present. The
+fit and prediction scripts pin their upstream artifacts. Keep the
+original configured input paths when testing one stage. A new complete
+chain with different local paths requires recording its new receipt
+digests and paths separately.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+python -m pytest -q tests/test_corroboration.py
+python -m scripts.corroboration_oof --out runs/corroboration/oof
+python -m scripts.corroboration_fit --out runs/corroboration/fit
+python -m scripts.corroboration_predict --out outputs/corroboration/first
+python -m scripts.corroboration_grade outputs/corroboration/first "$BEETHOVEN_SEAL" --out outputs/corroboration/grade
+python -m scripts.corroboration_movement --out outputs/corroboration/andante
+python -m scripts.andante_reading_grade outputs/corroboration/andante/left "$LEFT_SEAL" --out outputs/corroboration/andante/left-grade
+python -m scripts.andante_reading_grade outputs/corroboration/andante/right "$RIGHT_SEAL" --out outputs/corroboration/andante/right-grade
+```
+
+Use the independently retained digests printed at each stage. The
+[training pins](../../benchmarks/corroboration.md), [Beethoven
+forecasts](../../benchmarks/corroboration-first.json) and [24
+movement editions](../../benchmarks/corroboration-movement-first.json)
+record the first chain. Original grade seals follow.
+
+| Run | SHA-256 |
+| --- | --- |
+| Beethoven | `5776e04852809a1316afd29c9eb454e75a980301f1d1c3ab90f2a5ad334ace49` |
+| DuPage | `9e36be662e8d1ec3dcb57813dd6d884984fd3e60d1ece6711423b2c422d3f0d4` |
+| Amsterdam | `022b6a00942c55794d9054baf93740024c5edde606c9dd5ab99b3fd6a1fb3db0` |
