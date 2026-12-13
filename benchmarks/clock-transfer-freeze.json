@@ -1,0 +1,30 @@
+{
+  "controls": "same fixed ungrouped acoustic ledger",
+  "declared": 130,
+  "deterministic": "cuDNN best effort",
+  "device": "cuda",
+  "freeze": "3cc242e629873d0f664ac00e84742b5b166488894a011dad87ae23a1cc850729",
+  "git": "c8c4cfbb58ca1d423da2b95b1e42da5e0cdafbb6",
+  "methods": [
+    "original",
+    "entrance",
+    "scale_only",
+    "origin_only",
+    "ranked"
+  ],
+  "metric": "elapsed_pitch_onset",
+  "mounted_files": 111,
+  "primary": "entrance",
+  "program": "clock-transfer/1",
+  "protocol": "b20634984bccabd90265dffe967dd05e1ea7ec7a20178d1c944abe702a488b3a",
+  "runtime": {
+    "accelerator": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "driver": "581.57",
+    "environment_sha256": "06efc71924e722236a9682c8e5dfc08bee3eefdf9ec1c530edffaf58fcedf5c6",
+    "files": 23158,
+    "python_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "seed": 401,
+  "source": "86e32dbcd1db6edbf2e62c6e12b327831fe6bf82a71ce511d624e9d5ad29a7d4"
+}
