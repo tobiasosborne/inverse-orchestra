@@ -10,6 +10,7 @@ These are historical observations from local runs. Measurements describe the cod
 | [Echo desk](echo-desk.md) | How can a musician check a disagreement in a reprise? | Listen to either performance at the same bar position and inspect the corresponding printed parts. |
 | [Repeated phrases](reprise.md) | Can an unfolded score reveal its own repeats? | Two development hypotheses in Haydn span eight and 41 bars. Only about one fifth of the notes agree in desk, exact start and duration. |
 | [Haydn transfer](classical.md) | Can the orchestra read a new complete movement? | The first reader recovered just 2 of 457 attacks with all written details in sampled part-and-measure cells. The performance contains repeated material. |
+| [Operatic solo line](aria.md) | Can a model trained on baritones find an alto? | Combining pitch and instrumental evidence improved a DuPage vocal pitch proxy to 67.52% in IV. A single line loses much of the choir in V. |
 | [Winterreise](lied.md) | Can the reader follow an accompanied soloist on new songs? | 82.56% pitch F1 against 62.04% with smoothing, on seven held-out songs from the same two performers of each part. |
 | [Singing over an orchestra](singing.md) | Does a dominant singer detector follow a real soloist? | 89.32% pitch F1 on held-out alto mixtures, with low recall in a separate *Urlicht* diagnostic. |
 | [Meter ranking](metre-rank.md) | Do phrase boundaries, rests and note lengths identify the written unit? | On 17 exposed works with a roster, exact nominal span F1 increased from 5.31% to 34.48% during development. |
