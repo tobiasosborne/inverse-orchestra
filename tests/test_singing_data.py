@@ -38,3 +38,11 @@ def test_mix_keeps_fixed_positions_without_clipping_source(monkeypatch):
     assert x.std() > 0.6
     dry = data.hall(x[:SAMPLES], np.random.default_rng(42))
     assert np.isfinite(dry).all() and len(dry) == SAMPLES
+
+
+def test_silent_controls_share_audio_but_keep_their_trial_identity():
+    signal = np.zeros(200, np.float32)
+    a, d = data.identity(signal, {})
+    b, e = data.identity(signal, {a})
+    c, f = data.identity(signal, {a, b})
+    assert len({a, b, c}) == 3 and d == e == f == a

@@ -201,6 +201,17 @@ def examples(which):
             yield y, {"voice": None, "start": start, "bed": path.name, "gain": None}
 
 
+def identity(signal, existing):
+    """Keep distinct scheduled trials even when a resting voice adds exact silence."""
+    digest = hashlib.sha256(signal.tobytes()).hexdigest()
+    key = digest
+    occurrence = 0
+    while key in existing:
+        occurrence += 1
+        key = hashlib.sha256(f"{digest}:{occurrence}".encode()).hexdigest()
+    return key, digest
+
+
 def build(which, dest):
     if which not in ("train", "dev", "test"):
         raise ValueError("Unknown corpus")
@@ -233,10 +244,8 @@ def build(which, dest):
         x = (signal / max(1.0e-7, abs(signal).max()) * 0.78).astype(np.float32)
         if not np.isfinite(x).all():
             raise ValueError("Nonfinite waveform")
-        h = hashlib.sha256(x.tobytes()).hexdigest()
-        if h in info:
-            raise ValueError("Two mixtures have identical samples")
-        info[h] = metadata
+        h, digest = identity(x, info)
+        info[h] = metadata | {"signal_sha256": digest}
         values = {"audio": x}
         if which != "test":
             values["label"] = target(metadata)
