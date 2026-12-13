@@ -124,3 +124,37 @@ It uses the original primary ledger, with dynamics added at publication.
 A separate [playback](colours.md#full-movement-playback) uses the measured
 attack times and the new timpani model. All notes in both recordings
 come from that same transcription.
+
+### Comparing against the performed order
+
+We [re-read the sealed MusicXML](../../scripts/classical_path_check.py)
+on the elapsed quarter axis implied by that guide. This is a separate
+development diagnostic. It includes both occurrences of sampled repeats,
+omits any bar whose source coverage is incomplete and counts every
+predicted part in the remaining intervals. The comparison has 503
+reference and 588 predicted attacks. It checks positions from quarter
+zero, with no offset. Only 42 match pitch and onset, 30 also match
+section, 22 also match part, and seven also match spelling and duration.
+The respective F1 values are 7.70%, 5.50%, 4.03% and 1.28%. The different
+scope and axis prevent a direct comparison to the primary grade.
+
+For diagnosis only, we then searched up to 24 quarters either way in
+half-quarter steps **using the reference pitches**. In the two occurrences
+of bars 48–50 the closest pattern lies half a quarter earlier in the
+prediction. In bars 96–98 it lies 3½ quarters earlier. From the sample
+starting at 144 through the last sample, all six complete intervals have
+the strongest pitch agreement 14½ quarters later. The opening theme allows
+several plausible matches. These local alignments can reuse predictions
+and cannot serve as new grades.
+
+The first time map starts at 0.82 s. Two inferred attacks near 0.63 s
+fell outside it. In one fast passage the inferred duration of a bar drops
+from about 0.86 to 0.58 s and then recovers. These are testable causes for
+the observed drift. They do not prove which timing convention the players
+used.
+
+Run `python -m scripts.classical_path_check --out outputs/movement/haydn-print-checked`
+with the sealed performance and local print bundle. The first exploratory
+report and the version that binds the loop variable explicitly are
+byte-identical. The latter run has seal
+`22b2691a0ffbd9c4180c29dfd762434f54eeeab3228e6288cd95d044e2131093`.
