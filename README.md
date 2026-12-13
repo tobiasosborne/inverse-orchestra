@@ -52,14 +52,34 @@ For a real recording, follow the [installation and transcription guide](docs/get
 
 ## What works today
 
-- **[First chamber transfer](docs/research/chamber-transfer.md).** Across 24 unfamiliar recordings of 17 works, [one audio-only command](docs/research/chamber.md) found the correct instrument list on 17 recordings. It reached 85.54% section-aware attack F1 and 4.55% exact written F1 against nominal MIDI bars. Wrong meter and time scale invalidated many notes. The roster-assisted unison reader reached 91.90% and 5.31%, respectively.
-- **[Score study desk](docs/research/study-desk.md).** Follow the 288 printed Mahler pages with synthesized playback, loop a measure and open individual player parts. [Studio calibration](docs/research/acoustics.md) can apply a measured profile to another score. Different room settings can give equally good comparisons.
+**Listen to a new composition.** In [A Lantern in the Reeds](docs/research/visiting.md),
+a wordless alto and chamber orchestra play a 72-second nocturne.
+Two sets of 22 controls fitted to the openings of different performances
+of *Urlicht* let you exchange the simulated ensemble and recording chain.
+The three stereo performances and six stems reproduced byte for byte
+without the original concert audio. Swapping the player controls sometimes
+improved the fit. There is still little evidence that these parameters
+identify the real musicians.
 
-- **Chamber music.** The current specialist decoders produce printable scores, parts, MusicXML, MIDI and decision records. The [wind experiments](docs/research/wind.md) and [string experiments](docs/research/strings.md) document where the methods needed revision.
-- **New quartet works.** The [clock and voice study](docs/research/quartet-clock.md) increased exact written-note F1 from 5.02% to 24.05% on 82 clips from eight previously unused works. No complete score was correct.
-- **Violin and piano.** On [eight held-out excerpts in three acoustic conditions](docs/research/duet.md), the combined detector reached 91.52% player-aware onset F1 and recovered both players in 177 of 348 unison comparisons. Meter errors left only 2.80% exact written-note F1.
-- **Earlier pilot.** On the first Mozart excerpt the frozen model recovered all 99 attacks by pitch, player, elapsed musical position and duration. Incorrect meter left only 20 correct written events. On the other two excerpts it scored zero exact written events. All three passed the structural test *after* development against those examples.
-- **Orchestral music.** An early system rendered all five Mahler movements. Its separate [Beethoven benchmark](docs/research/mahler.md) reached 11.3% written-note F1. The Mahler score is an experimental draft. A [stricter score audit](docs/research/beethoven-written.md) also checks absolute bars and individual desks.
+**Check what reached the score.** The following experiments ask
+different questions. F1 percentages across rows have different targets
+and denominators.
+
+| Test | Observation |
+| --- | --- |
+| [24 unfamiliar chamber mixtures](docs/research/chamber-transfer.md) | The audio-only reader recovered the exact roster in 17. Section and onset F1 was 85.54%. Exact written span F1 on nominal MIDI bars was 4.55%. |
+| [Eight new live ensemble works](docs/research/clock-transfer.md) | On 21 movements the new time-origin rule regressed from 8.19% to 7.17% elapsed pitch-onset F1. Some source files begin with silent counts absent from the recordings. |
+| [The same Beethoven music in four performances](docs/research/corroboration.md) | On eight previously examined excerpts, section-aware attack F1 was 55.02% with one recording, 56.14% with two and 57.08% with four. This secondary task supplies the groupings. |
+| [A sung solo](docs/research/urlicht.md) | In the Amsterdam recording 114 of 129 expected pitches appeared in order among 138 proposals. The original printed part had zero exact hits. Order ignores time. |
+| [Four singing parts](docs/research/choir-read.md) | On the exposed DuPage finale, aligned pitch-set F1 reached 64.70%. Adding vocal part identity reduced it to 39.70%. The time reference here is an aligned MIDI realization. |
+| [Predicting a missing piece of waveform](docs/research/phase-fit.md) | Signed waveform error helped rank pitches over short gaps. It did not consistently improve the edited score. |
+
+Use the [listening library](docs/research/study-library.md) to navigate
+completed local outputs. The [score desk](docs/research/study-desk.md)
+follows an engraved part with synthesized playback. The [paired desk](docs/research/duo-desk.md)
+switches between two real *Andante* performances, and the [vocal desk](docs/research/voice-desk.md)
+lets you isolate the synthetic singer. The public checkout contains
+the builders, and all recordings and generated scores stay local.
 
 ## Where the work lives
 

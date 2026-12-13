@@ -16,6 +16,9 @@ from comparisons with predictions fixed before the reference was opened.
 | Question | Selection, split and decisions |
 | --- | --- |
 | Can the full reader recover Mahler II? | [Orchestral drafts](symphony-first.md), [Andante recording transfer](andante-transfer.md), [conductor](conductor.md) and [long recordings](longform.md) |
+| Do independent performances resolve a disagreement? | [Beethoven](corroboration.md), [fixed Andante clocks](corroboration-andante.md), [subdivisions](subdivision.md), [pulse phase](andante-phase.md) and [pitch names](andante-spelling.md) |
+| What travels to a different score? | [Portable concert settings](visiting.md), [synthetic teaching](selfplay.md), [decisions](selfplay-decision.md) and [first listening receipts](selfplay-first.md) |
+| How do the remaining Amsterdam recordings transfer? | [Three movements](festival.md), [vocal controls](festival-voices.md) and [the separate Scherzo print sample](scherzo-print.md) |
 | Is the new clock useful outside the development material? | [Nine wind-quintet movements](chamber-live.md) and [eight further works](clock-transfer.md) |
 | What happens on a new full movement? | [Classical transfer](classical.md) and [isolated reader](classical-reader.md) |
 | Does player information help? | [Chamber mixtures](chamber-transfer.md), [decision rules](chamber-decision.md) and [player adaptation](adaptation.md) |

@@ -2,6 +2,25 @@
 
 **[The road to Mahler II](../ROADMAP.md)** sets the project priorities, milestones and success criteria. This companion keeps the experiment designs, controls and decisions behind them. Use the [evaluation protocol](evaluation.md) to separate development from blind tests.
 
+## Current decisions
+
+- Keep the single-recording reader as the benchmark. [Additional performances](research/corroboration.md)
+  can supply section evidence, but can also agree on a mistake or erase
+  a deliberately different passage. Report both the base and assisted runs.
+- Preserve the [first chamber transfer](research/chamber-transfer.md)
+  and its negative per-player calibration result. The subsequent
+  [live comparison](research/chamber-live.md) and [eight-work transfer](research/clock-transfer.md)
+  favor a new experiment on count and origin over further parameter
+  searches on the same recordings.
+- Keep auditory plausibility and notation as separate outcomes. The
+  [wordless voice](research/urlicht.md) followed much of a melody whose
+  printed timing failed. The [choral control](research/choir-read.md)
+  needs both pitch-set and assigned-part scores.
+- Evaluate revisions on the same ledger as the baseline. Include silent
+  cells, alternate desks, missing notes and all failed attempts in the
+  accounting. [Where an edit breaks](research/subdivision.md) is often
+  more informative than the final F1 alone.
+
 ## 1. Establish an instrument library
 
 Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse an instrument family across players while giving every player a persistent identity.
@@ -9,6 +28,12 @@ Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse a
 - Define a common interface for pitch, onset, release, velocity, articulation and performance controls. Include sample rate, tuning reference, parameter units, model version and provenance.
 - Establish an additive baseline from [harmonic profiles](../inverse/instruments.py). Measure exposure and uncertainty when another player shares a partial. Save shared parameters and recording-specific adjustments separately.
 - Test transposition, unison, silence, crossed voices and repeated attacks using original synthetic signals. A saved state should replay deterministically within a reported tolerance.
+
+The [fitted library](research/library.md), [timpani and other
+colours](research/colours.md) and [singers](research/cantabile.md)
+can now be combined. The [teaching trial](../benchmarks/selfplay.md)
+holds out an entire new composition. Real players in unseen halls
+remain the test for transfer.
 
 **Progress.** The [eight-player control](player-library.md) renders a fixed phrase with interchangeable players and verifies exact replay. The remaining work is to estimate uncertain partials in real mixtures and share the player state with the transcription decoders.
 
@@ -35,6 +60,12 @@ Fit a common room decay with source-dependent early reflections. Add microphone 
 
 **Deliverable.** Recover known settings from a synthetic session and predict a held-out passage from a real session. Report parameter ambiguities. A close waveform fit alone does not establish that the microphone placement or individual instruments were recovered.
 
+The [two concert profiles](research/visiting.md) reduced spectral
+error on reserved passages and a different movement. Swapping the
+player controls while retaining the studio settings performed slightly
+better than the matched combination. Prioritize a recording matrix in
+which the same players change rooms and different players share a room.
+
 **Progress.** The [solo room study](research/layers.md) measured decay with a known probe and tested a music-only estimator on pauses. It kept the detector as the fallback when the fitted player disagreed. Next, estimate uncertainty in shared decay and section-specific early reflections on real ensembles. Check complete note edits against neighboring attacks before accepting them.
 
 ## 4. Close the score loop
@@ -44,6 +75,12 @@ Compare competing written hypotheses with the same renderer. Allow pitch, player
 Test whether a musical editor can rank plausible pulse, phrase and bowing choices using the audio evidence. Preserve attack identities and keep proposed editorial changes reversible. Compare every version with the same [evaluation protocol](evaluation.md).
 
 **Deliverable.** An uncertain passage can be auditioned with a different player, score reading or mix, with a record of what changed and why.
+
+The [residual editor](research/revision.md) and [phase tests](research/phase-fit.md)
+compared detector choices with re-rendered alternatives. The strongest
+positive evidence came from short held waveform blocks. Select edits
+by an independent score outcome with calibrated rejection and report
+the actual overlap between competing edit lists.
 
 ## 5. Scale to orchestral forces
 

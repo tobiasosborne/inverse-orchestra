@@ -8,27 +8,63 @@ The same research should give us a second capability. Learn the sound of the mus
 
 ## Current result
 
-The [first full study edition](docs/research/symphony.md) cleared the export tests for all five movements. Its [Movement II audit](docs/research/andante-audit.md) shows why the playable-movement milestone remains open. On the exposed Beethoven panel, section-aware onset F1 improved by 4.53 percentage points pooled while exact written F1 slipped by 0.22 points against the same notation reader. The [chamber trial](docs/research/chamber-transfer.md) separated player assignment from the clock choice on new music. The blind audio-only output reached 85.54% section-aware onset F1 and 4.55% exact nominal written span F1. Line continuity helped. Fitting each chair failed the [promotion criterion](benchmarks/chamber-decision.md). Prioritize the meter, opening position and duration bottlenecks while testing complete orchestral movements.
+We can engrave and replay every movement. A musician would still
+need substantial corrections to rehearse one. In the [first complete
+edition](docs/research/symphony.md) the second movement was read as
+3/4. The print uses 3/8. This single difference rules out every
+strict match even where the pitches and barlines agree. The [audit](docs/research/andante-audit.md)
+covers only 342 attacks in 36 measures. It heavily weights a repeated
+double-bass figure.
+
+The [new-composition experiment](docs/research/visiting.md) reached a
+different milestone. A wordless singer and instrumental models can play
+an original score using compact settings fitted to two real concerts.
+The shared controls explain much of the gain. Distinguishing a player's
+choices from the acoustics of the recording remains open.
 
 ## What we can already do
 
-We have [rendered all five movements](docs/research/mahler.md). The draft exposes the distance to a playable edition. On a separate Beethoven test the orchestral system scored 11.3% written-note F1 under the historical scoring rule. We still lack a complete, verified note-level answer key for Mahler II.
-
-Two findings set the priorities.
-
-- **Measure the recording.** On [20 previously unused solo piano works](docs/research/hammer.md#confirmation-on-fresh-works), calibrating the frequencies of a small detector raised attack F1 from 64.97% to 74.30%. Ten Beethoven recordings improved and eight of ten Bach recordings regressed. We need to learn when to trust an adjustment.
-- **Keep several readings of musical time alive.** A better pulse reader raised exact written-note F1 from 2.80% to 39.92% on [previously examined duets](docs/research/metre.md). Transfer to another collection was inconclusive. An incorrect pickup can displace an entire movement even when most attacks are right.
+| Strand | Completed evidence | Remaining limitation |
+| --- | --- | --- |
+| Instruments | [Twelve orchestral instruments and four plucked variants](docs/research/library.md), [additional colours](docs/research/colours.md), [vowel and choir models](docs/research/cantabile.md) | Sparse pitch coverage, missing articulations and limited independent player tests |
+| Performed notes | [85.54% audio-only section and attack F1](docs/research/chamber-transfer.md) on new chamber mixtures | Only 4.55% exact written span F1 on nominal MIDI bars in the same comparison |
+| Musical time | [Twelve-bar disagreement](docs/research/performances.md) found across two conductors, [repeated phrases](docs/research/reprise.md) identified in a long Haydn recording | [Two attempts at live transfer](docs/research/clock-transfer.md) failed to justify a new clock |
+| Synthesis in the search | [Literal sample prediction](docs/research/phase-fit.md) helped on short pitch decisions | Natural score changes rarely improved on the detector at equal edit budgets |
+| Voice | [Solo](docs/research/urlicht.md) and [choral](docs/research/choir-read.md) pitch tracking in concerts | Voice identity, unisons, sung text and written meter remain uncertain |
+| Presentation | [Reproducible local transcription](docs/workbench.md), verified parts, [listening library](docs/research/study-library.md) | No rehearsal or independent human edition review yet |
 
 ## Start these experiments in parallel
 
-| Work | Next experiment | Evidence to bring back |
-| --- | --- | --- |
-| Instrument laboratory | Extend violin and oboe models through the bowed strings, flute, clarinet, bassoon and brass. Generate exercises across registers, dynamics, articulations and transitions. | Held-out players and pitches, matched real-only training, blind auditions and reproducible performances of new scores. |
-| Recording calibration | Estimate tuning, string stretch, decay and spectral response from exposed passages. Fit the shared room separately. | Predict a disjoint passage. Compare the shared model, the correct fit and a deliberately mismatched fit on identical note candidates. |
-| Musical time | Track competing pulse rates, bar lengths and pickup positions across phrases. Allow fermatas, tempo resets and meter changes. | Exact written events, bar drift and duration errors on fresh works. Check whether a local error corrupts later bars. |
-| Mahler evaluation | Use the opening low strings of I and the voice in IV as development cases. Prepare an independently checked grading sample for II spanning sparse and dense passages. | Frozen excerpt selection, reference coverage, an error map by staff and a reproducible baseline. Keep the final recording and grading material out of development. |
+1. **Resolve time before length.** On new complete recordings, measure
+   the beat count and the phase of each passage. Publish literal elapsed
+   coordinates and an origin-centered comparison declared in advance.
+   Diagnose repeats, pickups and internal count changes separately.
+   Track [simultaneous subdivisions](docs/research/subdivision.md) and
+   [voice-local values](docs/research/gatescore.md) only after locating
+   the pulse.
+2. **Listen for missing parts.** Keep a fixed proposal inventory to test
+   [votes from another performance](docs/research/corroboration.md).
+   Then measure the ceiling of that inventory and test a genuinely
+   independent source of quiet attacks. Count correct additions and
+   losses separately. Hold out works and players together whenever the
+   sources allow it.
+3. **Teach by playing.** Estimate register, transitions, articulation and
+   room settings separately. Render unrelated teaching scores. Check
+   [a different original score](benchmarks/selfplay.md) under matched
+   and mismatched rooms. Require an improvement in live music before
+   changing the production listener.
+4. **Test what reaches the stand.** Separate pitch, desk, bar, signature,
+   duration and [spelling](docs/research/orthography.md) errors. Expand
+   print coverage beyond repeated strings. Use the [predeclared Scherzo
+   sample](benchmarks/scherzo-print.md) and mark every unresolved cell.
+   Keep the final orchestral evaluation recording out of development.
 
-**First integration test.** On the same fresh chamber recordings, run the baseline, calibration alone, the new rhythm reader alone and both together. Save all four predictions before grading. This tells us which changes reach the page and whether they help each other. Keep acoustic releases and written lengths [separate](docs/research/duet-cross.md).
+**Next integration decision.** Freeze all candidate timing and naming
+choices together. Compare them on one new work with one fixed hearing
+and independently prepared notation, including a reading without edits.
+Keep the tests of multiple recordings and supplied performers separate.
+Do not promote a rule that improves the pitch proxy but loses printed
+notes, or a gain attributable to only one repeated figure.
 
 ## How the orchestra should work
 
