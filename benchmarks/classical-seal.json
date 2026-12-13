@@ -1,0 +1,42 @@
+{
+  "acquisition": "346d2908de3ea43586ad110784954e6a13341f2f7a449c89cb17f20471a99ff0",
+  "attempts": {
+    "alternative": "success",
+    "earlier": "success",
+    "integrated": "success",
+    "legacy": "success",
+    "local": "success",
+    "longer": "success",
+    "regroup": "success",
+    "retimed": "success",
+    "shorter": "success",
+    "untreated": "success"
+  },
+  "audio_sha256": "98eb565d0dff1b0babd0376997c05d1ed0cad8cae5807aa71d9429d4082dba1f",
+  "environment": {
+    "accelerator": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "driver": "581.57",
+    "environment_sha256": "06efc71924e722236a9682c8e5dfc08bee3eefdf9ec1c530edffaf58fcedf5c6",
+    "files": 23158,
+    "python_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "model_freeze": "39379fc01c8def395d2874af66ff6e2f9ab9343ce075a275e4cd22a468913fda",
+  "primary": "integrated",
+  "primary_ledger": "2475a12a9890e0697ac5acd381a1da14f3f6e9c1090dca87a9f857fbad25f8af",
+  "revision": "84848b32f29dddfd1beeba70674d75ed182b7555",
+  "seal": "e4b5cb7d73e0384133b72cd6862e57655e1aeabf4a9e61f65f5ee242fe60d3e0",
+  "source": "7eb6c16b7c1f7f570baad4131df7e20ba229a08096ce7575c729139a6b2c15d4",
+  "variants": [
+    "alternative",
+    "earlier",
+    "integrated",
+    "legacy",
+    "local",
+    "longer",
+    "regroup",
+    "retimed",
+    "shorter",
+    "untreated"
+  ]
+}
