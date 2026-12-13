@@ -9,6 +9,7 @@ These are historical observations from local runs. Measurements describe the cod
 | [Paired listening desk](duo-desk.md) | Where do the Andante readings disagree? | Four linked audio tracks let a listener switch performances and compare both drafts at matched times. |
 | [Two performances](performances.md) | Can a second recording reveal a local miscount? | The two clocks diverged by twelve bars. Restricting edits to large differences raised a conditional Amsterdam sample grade from 22.09% to 27.23%. |
 | [The 1951 Andante](andante-transfer.md) | Does the first orchestral clock transfer to a second recording? | The automatic unit was wrong. A predeclared shorter alternative reached 22.09% strict F1 in the reviewed cells. |
+| [Eight new ensemble works](clock-transfer.md) | Was the first-count gain general? | On 21 complete recordings the new method regressed from 8.19% to 7.17% on exact pitch-onset F1. |
 | [The first count](entrance.md) | Does an independent estimate of scale and origin help? | On the exposed wind quintets, exact elapsed pitch-onset F1 rose from 24.23% to 57.74%. Printed bar agreement did not follow. |
 | [Live wind quintets](chamber-live.md) | Does the meter ranker transfer to nine new movements? | 84.71% acoustic pitch-onset F1. The new clock lowered exact elapsed onset F1 from 24.23% to 17.71%. |
 | [Low strings](foundation.md) | Can a separate listener recover missing bass notes? | Combined cello and bass F1 rose from 61.67% to 64.22%, with fewer correct hits. Keep the existing detector. |
