@@ -1,0 +1,27 @@
+{
+  "revision": "ff3c54a3069de5729367f1647938f1fb3164ba08",
+  "stage": "development",
+  "primary": "desk",
+  "forecasts": {
+    "dupage": {
+      "seal": "2091a1e40368fe93a55580b9d5ee5c21f34a189a1b8d3d680611dcff549f4f73",
+      "editions": 17,
+      "failures": 0
+    },
+    "amsterdam": {
+      "seal": "b1dc55825c78153dc863aaa346b8ab09533b95e74f1ee9b791f6ab349401e038",
+      "editions": 17,
+      "failures": 0
+    },
+    "chamber": {
+      "seal": "096bfe297cf27edf61c225cd4e77af172e1f3002104af2269dac9159205d269b",
+      "editions": 204,
+      "failures": 0
+    },
+    "live": {
+      "seal": "5b1db80f4e83ce9bc4dc4b8acdf1a1814ac487f5e4e2e3f8984c2c6ccad6ef44",
+      "editions": 54,
+      "failures": 0
+    }
+  }
+}

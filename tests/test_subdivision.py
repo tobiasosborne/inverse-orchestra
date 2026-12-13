@@ -110,3 +110,29 @@ def test_editions_keep_inventory_and_fail_closed_when_identity_changes(tmp_path)
         fixed(score, Score.load(tmp_path / name / "ledger.json"))
     with pytest.raises(ValueError):
         fixed(score, replace(score, notes=score.notes[1:]))
+
+
+def test_grade_counts_failures_as_zero_and_weights_each_work_equally():
+    from scripts.subdivision_grade import summarize
+    from scripts.subdivision_predict import MAIN
+
+    rows = []
+    for work in ("a", "a", "b"):
+        row = {"work": work, "results": {}}
+        for name in MAIN:
+            failure = work == "b" and name == "desk"
+            m = {
+                "onsets": 0 if failure else 1,
+                "correct": 0 if failure else 1,
+                "predicted": 0 if failure else 1,
+                "reference": 1,
+            }
+            row["results"][name] = {"metrics": {"named": m}}
+            if failure:
+                row["results"][name]["failure"] = "simulated"
+        rows.append(row)
+    result = summarize(rows, "named")
+    assert result["original"]["macro_span"] == 1
+    assert result["desk"]["macro_onset"] == 0.5
+    assert result["desk"]["macro_span"] == 0.5
+    assert result["desk"]["failures"] == 1 and result["desk"]["reference"] == 3
