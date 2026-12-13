@@ -129,4 +129,4 @@ def load(path, digest, device="cpu"):
         if not 0 < threshold < 1:
             raise ValueError("Invalid voice threshold")
     model.load_state_dict(values, strict=True)
-    return model.eval().to(device), threshold
+    return model.eval().to(device, memory_format=torch.channels_last), threshold

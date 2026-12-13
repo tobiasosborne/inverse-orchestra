@@ -64,6 +64,8 @@ def train(root, dest, seals, device, epochs, batch, seed):
     torch.set_num_threads(3)
     torch.manual_seed(seed)
     torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     inputs = [
         Path(__file__),
         "scripts/singing_data.py",
@@ -148,6 +150,9 @@ def train(root, dest, seals, device, epochs, batch, seed):
     replay, gate = load(target, signature, device)
     if gate != winner["threshold"]:
         raise ValueError("Deployment threshold changed")
+    for k, tensor in state.items():
+        if not torch.equal(tensor, replay.state_dict()[k].cpu()):
+            raise ValueError(f"Different fitted coefficients: {k}")
     with torch.no_grad():
         other = replay(val[:2].float())
         torch.testing.assert_close(other, model(val[:2].float()), rtol=0.0002, atol=0.0002)
