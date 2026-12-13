@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [A Lantern in the Reeds](visiting.md) | Can models fitted to an existing concert play an original piece? | Two portable sets of 22 controls played a new score without source audio. The shared studio adjustment explained much of the measured gain. |
 | [Independent orchestral votes](corroboration.md) | Can extra performances supply missing instrumental evidence? | On eight exposed Beethoven excerpts, one, two and four recordings gave 55.02%, 56.14% and 57.08% section-aware attack F1. |
 | [Written note lengths](gatescore.md) | Does a local release determine the written note? | On nine live movements the named-duration gain was small and uncertain. The strongest mean came from simulated quartet training. |
 | [Counting through a sung phrase](song-clock.md) | Can the singer disambiguate changing meter? | Both first readings still failed the exact printed-note test. On simulations the reader often found the downbeat without recovering its index. |
