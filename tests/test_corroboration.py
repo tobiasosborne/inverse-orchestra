@@ -180,3 +180,31 @@ def test_grade_counts_surplus_doubling_and_reports_net_matches_only():
     result = aggregate([row] * 8)
     assert result["paired"]["three - single"]["mean"] == pytest.approx(-1 / 3)
     assert result["measures"]["three"]["sections"]["Violin"]["correct"] == 8
+
+
+def test_movement_desk_reproduction_and_fixed_desk_control(tmp_path):
+    from experiments.conductor import Clock
+    from scripts.clock_reprint import write
+    from scripts.corroboration_movement import assign_native, perform, preserve
+    from symphony.placement import place
+    from symphony.score import Attack, Chair, Score
+
+    clock = Clock(np.array([0.0, 2.0]), np.array([0.0, 4.0]), np.array([0.0, 4.0]), ((4, 4),))
+    attacks = tuple(
+        Attack(t, t + 0.42, p, Chair(8), 70, 0.7, 0.6, i)
+        for i, (p, t) in enumerate(((70, 0.0), (62, 0.0), (73, 0.5), (64, 0.5)))
+    )
+    cast = assign_native(attacks, clock)
+    assert cast == place(attacks, clock, keep_desks=False, separate_releases=True)[0].attacks
+    assert {a.chair.desk for a in cast} == {1, 2}
+    assert preserve(cast, attacks) == cast
+    alternate = replace(attacks[0], source=88, chair=Chair(8, 3))
+    assert preserve(cast, [alternate]) == (alternate,)
+    expected, _ = write(cast, clock)
+    file = tmp_path / "original.json"
+    expected.save(file)
+    out = tmp_path / "panel" / "predictions" / "native"
+    out.parent.mkdir(parents=True)
+    assert perform((out, "native", cast, clock, "test", file))[2] == 4
+    assert Score.load(out / "ledger.json") == expected
+    assert (out / "concert.musicxml").stat().st_size > 100
