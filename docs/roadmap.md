@@ -4,6 +4,14 @@
 
 ## Current decisions
 
+- [Missing notes](research/section-headroom.md) have different causes.
+  Separate unheard pitch, missed doubling, wrong section, and repeated
+  strokes. The [line model](research/part-motion.md) barely changed
+  assignments at fixed pitch count. The [stroke model](research/renewal.md)
+  concentrated gains in one passage. Retain the single listener.
+- Two recordings can [flag a changing count](research/count-disputes.md).
+  Test against cuts and changed repeats before letting this edit a clock.
+
 - Keep the single-recording reader as the benchmark. [Additional performances](research/corroboration.md)
   can supply section evidence, but can also agree on a mistake or erase
   a deliberately different passage. Report both the base and assisted runs.

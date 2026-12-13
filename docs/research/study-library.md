@@ -19,6 +19,8 @@ when the four local performances of *The Tern* and their receipts
 are present. Switching between these takes keeps your current playback
 position. The library checks for the same source MIDI, expected
 profiles, equal durations and WAV hashes before offering the comparison.
+The [two neutral transcriptions](tern.md) appear beside the MIDI
+when `outputs/tern/study/desk/index.html` is available.
 
 | Entry | Material |
 | --- | --- |

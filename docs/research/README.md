@@ -4,6 +4,8 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [The Tern, back to a score](tern.md) | Does teaching on synthetic music help transcribe a new piece? | Section and pitch F1 within 100 ms rose from 52.26% to 60.09% on four renders of one score. Both readers recovered 18 bars each time, with the right meter in one render. |
+| [Repeated strokes](renewal.md) | Can a new bow stroke be heard within an apparent sustain? | The 105 additions gave 32 more hits, all on one Beethoven excerpt. Shifting the waveform features gave 37. |
 | [Missing pitches or missing players?](section-headroom.md) | How many misses can the candidate pool explain? | Of 5,344 missed section attacks, 1,588 had no nearby pitch. Additional attack proposals from other performances reduced F1 at every tested budget. |
 | [Play a MIDI file](play-midi.md) | Can the orchestra interpret a supplied score? | A concert-pitch MIDI bridge follows explicit tempo and gate events. The same 243-note miniature plays with four different sets of sounds. |
 | [Instrument motion](part-motion.md) | Does following an instrument through recurring material help? | The single-recording F1 fell from 55.02% to 54.60%. Changing only the section labels yielded no net additional hits. |

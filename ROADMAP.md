@@ -31,6 +31,12 @@ The original readings of both movements scored zero against the print.
 The next high-value tests are cumulative timing and internal voices,
 particularly in winds and brass.
 
+The [controlled return trip](docs/research/tern.md) exposed a different
+failure on a new composition. A listener taught on synthetic performances
+recovered far more of the harp while losing most cello and horn attacks.
+Test a specialist that can defer to another reader for the rest of the
+orchestra. Verify it on new compositions, including music without a harp.
+
 ## What we can already do
 
 | Strand | Completed evidence | Remaining limitation |

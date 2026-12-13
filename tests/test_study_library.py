@@ -324,8 +324,10 @@ def add_tern(releases):
 
 def test_synchronized_midi_takes_require_the_same_input(releases):
     midi = add_tern(releases)
+    write(releases, "outputs/tern/study/desk/index.html", HTML)
     page = Page(build_library(releases))
     assert len(page.tracks) == 23
+    assert "../tern/study/desk/index.html" in page.links
     assert "../play-midi/the-tern/neutral/the-tern.mid" in page.links
     midi.write_bytes(b"other")
     with pytest.raises(ValueError, match="Different MIDI"):

@@ -337,6 +337,7 @@ def collect(root: Path, destination: Path) -> Catalog:
         "license": "LICENSE",
     }
     for key, path in {
+        "tern_desk": "outputs/tern/study/desk/index.html",
         "compare_counts": "outputs/count-disputes/index.html",
         "andante_refined": "outputs/andante-desk/index.html",
         "andante_example": "outputs/andante-example/index.html",

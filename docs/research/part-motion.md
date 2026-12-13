@@ -4,6 +4,10 @@
 
 This is [development on BSED 13–20](../../benchmarks/part-motion.md). The design followed a diagnosis of the same examples. For instance, 75 of 384 trumpet attacks matched in the three-partner study. As many as 295 could have matched if an oracle were allowed to add a trumpet to pitches already emitted, keeping one slot for that section per proposal. That opportunity does not mean the sound contains 295 independently distinguishable trumpet attacks.
 
+Those trumpet figures describe the **assisted** inventory only. On
+one recording the original reader scored 53 of the same 384 trumpet
+events. The fixed-count arms below keep this single-recording inventory.
+
 ## Which notes should carry information?
 
 The [section audit](section-headroom.md) defines the assignment ceilings,

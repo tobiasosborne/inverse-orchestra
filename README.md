@@ -149,6 +149,11 @@ With the local banks and profiles you can try your own piece through
 either set of fitted controls. The original miniature *The Tern* also
 plays on a CPU with no downloaded instruments.
 
+We also [transcribed four performances of *The Tern*](docs/research/tern.md)
+from their sound alone. Synthetic teaching helped with the harp and
+hurt several other sections. Both readers recovered 18 measures
+but chose the right meter in only one of four renderings.
+
 ```bash
 python -m scripts.play_midi --example --backend procedural --out outputs/my-tern
 python -m scripts.play_midi my-piece.mid --profile amsterdam --out outputs/my-performance

@@ -133,6 +133,8 @@ def lantern_teaching_html(catalog: Catalog) -> str:
 def tern_html(catalog: Catalog) -> str:
     if "tern_midi" not in catalog.links:
         return ""
+    desk = catalog.links.get("tern_desk")
+    drafts = local_link(desk, "Follow the two transcriptions", button=True) if desk else ""
     rows = choice_rows([(catalog.tracks[f"tern-{key}"], label) for key, label in TAKES.items()])
     return f"""
     <article id="tern" class="choir-panel" aria-labelledby="tern-title">
@@ -140,7 +142,7 @@ def tern_html(catalog: Catalog) -> str:
         <p class="kind">Original composition · MIDI playback</p>
         <h3 id="tern-title">The Tern</h3>
         <p>Listen for the oboe passing its melody to the flute. Switch between four renderings of the same MIDI file at the current position. All performances are synthetic.</p>
-        {local_link(catalog.links["tern_midi"], "Original MIDI", button=True)}
+        <div class="actions">{local_link(catalog.links["tern_midi"], "Original MIDI", button=True)} {drafts}</div>
       </div>
       <ul class="choices">{rows}</ul>
     </article>
