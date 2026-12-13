@@ -32,6 +32,8 @@
     "primary": "integrated",
     "read": "ce8954a5b1336401d39aa13a0f73ae0f27aa4d6558d0aad150ff5245ef48ad4d",
     "recovery": "Separate attempt with identical acquisition and listener, before consulting the reference for either attempt",
+    "recovery_freeze": "0a498a566b98b12735d9694cec6ec5c4cf150b625f93d2d162c0244daa605420",
+    "recovery_seal": "365f7acacb658789efa9f3f02a28f6b0bf92b6620aaa25edb9b05614172c8456",
     "revision": "5c8e054055686e1b4f6dee5e03924bf28586319f",
     "source": "8b93b2fdc62f4db6f4e7d56267bc9b33e7af4de4b7f1f5e89110a6d6ea18f548"
   }
