@@ -177,6 +177,7 @@ def test_grade_cli_requires_first_prediction_seal_before_reference_access(tmp_pa
         json.dumps(
             {
                 "digests": hashes,
+                "chair_map": {"P": {"section": 8, "desk": 1}},
                 "audio": hashlib.sha256(audio.read_bytes()).hexdigest(),
                 "method": "primary",
             }
@@ -255,9 +256,9 @@ def test_grade_cli_requires_first_prediction_seal_before_reference_access(tmp_pa
     mapping.write_text(
         json.dumps(
             {
-                "reference_parts": {"P": "Solo"},
-                "prediction_parts": {"P": "Solo"},
-                "sections": {"Solo": "Solo"},
+                "reference_parts": {"P": "S08D01"},
+                "prediction_parts": {"P": "S08D01"},
+                "sections": {"S08D01": "Violin"},
             }
         )
     )
@@ -267,6 +268,7 @@ def test_grade_cli_requires_first_prediction_seal_before_reference_access(tmp_pa
             {
                 "format": "classical-reference-review/1",
                 "reference_sha256": file_hash(ref),
+                "mapping_sha256": file_hash(mapping),
                 "comparison_mode": "literal-written",
                 "checks": {
                     k: True

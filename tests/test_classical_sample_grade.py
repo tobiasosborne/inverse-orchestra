@@ -32,6 +32,7 @@ def fixture(parts):
 def sample():
     return {
         "format": "classical-score-sample/1",
+        "total_bars": 1,
         "source_parts": ["I", "II"],
         "coverage": [{"part": p, "bar": 1, "meter": [2, 4], "length": "2"} for p in ("I", "II")],
         "events": [
@@ -105,6 +106,7 @@ def test_sample_invalid_pitch_or_outside_scope_is_rejected():
 def test_merged_reference_staff_can_grade_all_predicted_desks_by_section(tmp_path):
     reference = {
         "format": "classical-score-sample/1",
+        "total_bars": 1,
         "source_parts": ["combined"],
         "coverage": [{"part": "combined", "bar": 1, "meter": [2, 4], "length": "2"}],
         "events": [
@@ -203,7 +205,14 @@ def test_partial_cli_checks_seal_sources_and_review_mode(tmp_path, monkeypatch):
         for name in ("concert.musicxml", "ledger.json", "score.mid", "notes.csv")
     }
     (variant / "attempt.json").write_text(
-        json.dumps({"audio": sha(audio), "method": "primary", "digests": digests})
+        json.dumps(
+            {
+                "audio": sha(audio),
+                "method": "primary",
+                "digests": digests,
+                "chair_map": {"a": {"section": 8, "desk": 1}, "b": {"section": 8, "desk": 2}},
+            }
+        )
     )
     sealed = seal(
         root,
@@ -219,13 +228,20 @@ def test_partial_cli_checks_seal_sources_and_review_mode(tmp_path, monkeypatch):
     directory = private / "reference"
     directory.mkdir()
     reference = directory / "sample.json"
-    reference.write_text(json.dumps(sample()))
+    ref = sample()
+    ref["source_parts"] = ["S08D01", "S08D02"]
+    for row in [*ref["coverage"], *ref["events"]]:
+        row["part"] = {"I": "S08D01", "II": "S08D02"}[row["part"]]
+    reference.write_text(json.dumps(ref))
     printed = directory / "print.pdf"
     printed.write_bytes(b"fixture print")
     mapping = directory / "mapping.json"
     mapping.write_text(
         json.dumps(
-            {"prediction_parts": {"a": "I", "b": "II"}, "sections": {"I": "Violin", "II": "Violin"}}
+            {
+                "prediction_parts": {"a": "S08D01", "b": "S08D02"},
+                "sections": {"S08D01": "Violin", "S08D02": "Violin"},
+            }
         )
     )
     checks = {
@@ -245,6 +261,7 @@ def test_partial_cli_checks_seal_sources_and_review_mode(tmp_path, monkeypatch):
             {
                 "format": "classical-sample-review/1",
                 "sample_sha256": sha(reference),
+                "mapping_sha256": sha(mapping),
                 "comparison_mode": "performance-unrolled",
                 "checks": checks,
                 "notes": "Synthetic review.",
@@ -287,3 +304,51 @@ def test_partial_cli_checks_seal_sources_and_review_mode(tmp_path, monkeypatch):
     result = json.loads((root / "outputs/classical/sample-result.json").read_text())
     assert result["section"]["total"]["f1"] == 1
     assert result["primary_protocol"] is False
+
+
+def test_protocol_requires_every_window_and_an_explanation_per_omission():
+    from scripts.classical_sample_grade import expected_bars
+
+    ref = sample()
+    ref["total_bars"] = 106
+    with pytest.raises(ValueError, match="coverage"):
+        verify_sample(ref)
+    windows = expected_bars(106)
+    assert len(windows) == 24 and {1, 2, 3, 104, 105, 106} <= windows
+    ref["omissions"] = [
+        {"part": name, "bar": bar, "reason": "illegible"}
+        for name in ref["source_parts"]
+        for bar in sorted(windows - {1})
+    ]
+    verify_sample(ref)
+    ref["omissions"][0]["reason"] = ""
+    with pytest.raises(ValueError, match="omission"):
+        verify_sample(ref)
+    assert expected_bars(4) == {1, 2, 3, 4}
+
+
+def test_identity_cannot_be_permuted_after_grading():
+    from scripts.classical_grade import verify_mapping
+    from symphony.score import Chair
+
+    roster = {"a": Chair(8, 1), "b": Chair(8, 2)}
+    mapping = {
+        "prediction_parts": {"a": "S08D01", "b": "S08D02"},
+        "sections": {"S08D01": "Violin", "S08D02": "Violin"},
+    }
+    review = {"mapping_sha256": "a" * 64}
+    verify_mapping(roster, mapping, review, "a" * 64)
+    with pytest.raises(ValueError, match="rename"):
+        verify_mapping(
+            roster,
+            {**mapping, "prediction_parts": {"a": "S08D02", "b": "S08D01"}},
+            review,
+            "a" * 64,
+        )
+    with pytest.raises(ValueError, match="section"):
+        verify_mapping(
+            roster,
+            {**mapping, "sections": {"S08D01": "Viola", "S08D02": "Violin"}},
+            review,
+            "a" * 64,
+        )

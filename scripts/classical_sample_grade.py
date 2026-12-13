@@ -14,9 +14,43 @@ from pathlib import Path
 
 from experiments.provenance import file_sha256
 from scripts.classical_gate import local, verify_seal
-from scripts.classical_grade import _metrics, inspect_xml
+from scripts.classical_grade import (
+    _metrics,
+    distinct_sources,
+    inspect_xml,
+    prediction_identity,
+    verify_mapping,
+)
 
 STEPS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def expected_bars(total):
+    """Physical bar ordinals in the predeclared eight three-measure windows."""
+    if type(total) is not int or total < 1:
+        raise ValueError("State the number of physical measures")
+    if total < 3:
+        return set(range(1, total + 1))
+    return {1 + i * (total - 3) // 7 + j for i in range(8) for j in range(3)}
+
+
+def verify_design(sample, parts, coverage):
+    expected = {(c, b) for c in parts for b in expected_bars(sample.get("total_bars"))}
+    missing = {}
+    for entry in sample.get("omissions", []):
+        key = entry["part"], entry["bar"]
+        reason = entry["reason"]
+        if (
+            type(key[1]) is not int
+            or key in coverage
+            or key in missing
+            or not isinstance(reason, str)
+            or not reason.strip()
+        ):
+            raise ValueError("Invalid omission record")
+        missing[key] = reason
+    if set(missing) | set(coverage) != expected:
+        raise ValueError("Window has incomplete source-part coverage or unexpected bars")
 
 
 def verify_sample(sample):
@@ -46,6 +80,7 @@ def verify_sample(sample):
         coverage[key] = meter, length
     if not coverage:
         raise ValueError("No verified cells")
+    verify_design(sample, parts, coverage)
     notes = []
     for e in sample.get("events", []):
         key = e["part"], e["bar"]
@@ -198,15 +233,7 @@ def main():
     a = p.parse_args()
     root = Path.cwd().resolve()
     sealed = verify_seal(root, a.seal, a.seal_sha256)
-    allowed = {
-        name: h
-        for variant in sealed["variants"].values()
-        if variant["status"] == "success"
-        for name, h in variant["files"].items()
-        if Path(name).name == "concert.musicxml"
-    }
-    if allowed.get(a.prediction) != a.prediction_sha256.lower():
-        raise ValueError("Prediction is not a successful sealed concert score")
+    variant, primary, roster = prediction_identity(root, sealed, a.prediction, a.prediction_sha256)
     private = root / "runs/classical/private/reference"
     for name in ("sample", "mapping", "review"):
         if not local(root, getattr(a, name)).is_relative_to(private):
@@ -225,17 +252,23 @@ def main():
     sources = review.get("source_digests")
     if not isinstance(sources, dict) or not sources:
         raise ValueError("Provide the reviewed printed source digest")
+    distinct_sources(a, sources)
     for name, digest in sources.items():
         path = local(root, name)
         if not path.is_relative_to(private) or file_sha256(path) != digest:
             raise ValueError("A reviewed source is missing, outside the private bundle, or changed")
     mapping = json.loads(local(root, a.mapping).read_text())
+    verify_mapping(roster, mapping, review, a.mapping_sha256)
     prediction = inspect_xml(local(root, a.prediction), mapping["prediction_parts"])
     prediction["meters_part_labels"] = set(mapping["prediction_parts"].values())
     sample = json.loads(local(root, a.sample).read_text())
     result = compare(sample, prediction, mapping["sections"])
     result.update(
-        primary_protocol=a.comparison_mode == "literal-written",
+        variant=variant,
+        primary_variant=primary,
+        primary_protocol=variant == primary and a.comparison_mode == "literal-written",
+        total_bars=sample["total_bars"],
+        omissions=sample.get("omissions", []),
         seal_sha256=a.seal_sha256,
         prediction_sha256=a.prediction_sha256,
         sample_sha256=a.sample_sha256,

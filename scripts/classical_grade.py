@@ -16,6 +16,7 @@ from pathlib import Path
 from experiments.provenance import file_sha256
 from scripts.classical_gate import local, verify_seal
 from scripts.mahler_reference_grade import read_musicxml, resolve_parts
+from symphony.score import Chair
 
 
 def _metrics(matched, prediction, reference):
@@ -239,6 +240,51 @@ def check_review(review, reference_sha):
         raise ValueError("Reference provenance and unresolved issues are required")
 
 
+def prediction_identity(root, sealed, path, digest):
+    """Derive the reading and numbered chair identities from the pre-grade submission."""
+    frozen = json.loads(local(root, sealed["freeze_path"]).read_text())
+    for name, folder in frozen["variants"].items():
+        entry = sealed["variants"][name]
+        if path != str(Path(folder) / "concert.musicxml") or entry["status"] != "success":
+            continue
+        if entry["files"].get(path) != digest.lower():
+            break
+        attempt = local(root, str(Path(folder) / "attempt.json"))
+        if file_sha256(attempt) != entry["files"][str(attempt.relative_to(root))]:
+            raise ValueError("Prediction metadata changed")
+        mapping = json.loads(attempt.read_text()).get("chair_map", {})
+        if not mapping:
+            raise ValueError("Missing sealed chair assignments")
+        roster = {key: Chair(**data) for key, data in mapping.items()}
+        if len(set(roster.values())) != len(roster):
+            raise ValueError("Prediction maps multiple parts onto one chair")
+        return name, frozen["settings"]["primary_variant"], roster
+    raise ValueError("Prediction is not a successful sealed concert score")
+
+
+def verify_mapping(roster, mapping, review, digest):
+    if review.get("mapping_sha256") != digest.lower():
+        raise ValueError("Review does not identify this mapping")
+    expected = {key: c.code for key, c in roster.items()}
+    if expected != mapping["prediction_parts"]:
+        raise ValueError("The grade cannot rename a numbered player")
+    if any(mapping["sections"].get(c.code) != c.part.name for c in roster.values()):
+        raise ValueError("The grade cannot change a predicted section")
+
+
+def distinct_sources(args, sources):
+    protected = {
+        args.mapping_sha256.lower(),
+        args.review_sha256.lower(),
+        args.prediction_sha256.lower(),
+    }
+    for name in ("sample_sha256", "reference_sha256"):
+        if hasattr(args, name):
+            protected.add(getattr(args, name).lower())
+    if protected.intersection(sources.values()):
+        raise ValueError("The independent source cannot be an input derived for grading")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("seal", "prediction", "reference", "mapping", "review"):
@@ -254,15 +300,7 @@ def main():
     root = Path.cwd().resolve()
     sealed = verify_seal(root, a.seal, a.seal_sha256)
     # Verify prediction membership before opening any reference or score mapping.
-    approved = {
-        name: h
-        for variant in sealed["variants"].values()
-        if variant["status"] == "success"
-        for name, h in variant["files"].items()
-        if Path(name).name == "concert.musicxml"
-    }
-    if approved.get(a.prediction) != a.prediction_sha256.lower():
-        raise ValueError("Prediction is not a successful sealed concert score")
+    variant, primary, roster = prediction_identity(root, sealed, a.prediction, a.prediction_sha256)
     private_reference = root / "runs/classical/private/reference"
     for name in ("reference", "mapping", "review"):
         if not local(root, getattr(a, name)).is_relative_to(private_reference):
@@ -284,16 +322,20 @@ def main():
     sources = review.get("source_digests")
     if not isinstance(sources, dict) or len(sources) < 2 or len(set(sources.values())) < 2:
         raise ValueError("Provide distinct digests for independent symbolic and printed sources")
+    distinct_sources(a, sources)
     for path, want in sources.items():
         source = local(root, path)
         if not source.is_relative_to(private_reference) or file_sha256(source) != want:
             raise ValueError("Reference source missing, outside private bundle, or changed")
     mapping = json.loads(local(root, a.mapping).read_text())
+    verify_mapping(roster, mapping, review, a.mapping_sha256)
     ref = inspect_xml(local(root, a.reference), mapping["reference_parts"])
     pred = inspect_xml(local(root, a.prediction), mapping["prediction_parts"])
     result = compare(ref, pred, mapping["sections"])
     result.update(
-        primary_protocol=a.comparison_mode == "literal-written",
+        variant=variant,
+        primary_variant=primary,
+        primary_protocol=variant == primary and a.comparison_mode == "literal-written",
         kind="exact written-note grade; no fitted alignment",
         seal_sha256=a.seal_sha256,
         prediction_sha256=a.prediction_sha256,

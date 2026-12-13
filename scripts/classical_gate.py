@@ -14,7 +14,7 @@ import subprocess
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-from experiments.provenance import file_sha256
+from experiments.provenance import _atomic_file, file_sha256
 
 FREEZE_FORMAT = "classical-model-freeze/1"
 SEAL_FORMAT = "classical-first-predictions/1"
@@ -36,7 +36,7 @@ def record_write(path, data):
     encoded = (
         json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
     ).encode()
-    with Path(path).open("xb") as f:
+    with _atomic_file(Path(path)) as f:
         f.write(encoded)
     return hashlib.sha256(encoded).hexdigest()
 
@@ -59,6 +59,10 @@ def package_versions():
         "torch",
         "torchaudio",
         "dettato",
+        "scikit-learn",
+        "joblib",
+        "mido",
+        "pypdf",
         "beat-this",
         "soundfile",
         "soxr",
@@ -71,30 +75,54 @@ def package_versions():
 
 
 def guard_settings(value):
-    """Reject common target-metadata fields; this cannot prove absence of leaks."""
-    forbidden = {
-        "title",
-        "composer",
-        "work",
-        "piece",
-        "performer",
-        "conductor",
-        "roster",
-        "catalogue",
-        "reference",
-        "recording",
-        "meter",
-        "key_signature",
-        "tempo",
-    }
-    if isinstance(value, dict):
-        for key, child in value.items():
-            if str(key).lower() in forbidden:
-                raise ValueError(f"Target metadata is not an allowed inference setting: {key}")
-            guard_settings(child)
-    elif isinstance(value, list):
-        for child in value:
-            guard_settings(child)
+    """Only explicit inference parameters may travel with the anonymous input."""
+    common = {"information_budget", "device", "workers", "primary_variant", "revision"}
+    additional = {"readings", "window_seconds", "tuning", "seed", "runtime", "randomness"}
+    if not isinstance(value, dict) or set(value) - common - additional:
+        raise ValueError("Unexpected target metadata in the model settings")
+    if set(value) & additional:
+        if (
+            set(value) != common | additional
+            or value["tuning"] != "neutral"
+            or value["window_seconds"] != 36
+        ):
+            raise ValueError("Unexpected movement settings")
+        if value["seed"] != 401 or value["randomness"] != "fixed-seeds-cuda-best-effort":
+            raise ValueError("Expected the frozen seed policy")
+        if not isinstance(value["readings"], dict):
+            raise ValueError("Expected declared readings")
+        choices = {
+            "hearing": {"joint", "retimed", "alternative"},
+            "pulse": {"integrated", "earlier", "local"},
+            "scale": {"original", "shorter", "longer", "regroup"},
+            "treatment": {"legacy", "raw", "phrase"},
+        }
+        for params in value["readings"].values():
+            if set(params) != set(choices) or any(v not in choices[k] for k, v in params.items()):
+                raise ValueError("Unexpected target metadata in a reading")
+        if set(value["runtime"]) != {
+            "environment_sha256",
+            "python_sha256",
+            "files",
+            "accelerator",
+            "driver",
+            "cuda",
+        }:
+            raise ValueError("Unexpected runtime metadata")
+
+
+def require_committed(root, paths):
+    code = [s for s in paths if Path(s).suffix in (".py", ".sh", ".cpp", ".h")]
+    if not code:
+        return
+    try:
+        subprocess.check_output(
+            ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *code],
+            stderr=subprocess.PIPE,
+        )
+        subprocess.check_output(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--", *code])
+    except subprocess.CalledProcessError as e:
+        raise ValueError("Commit every declared source before the freeze") from e
 
 
 def freeze(root, plan, output):
@@ -136,6 +164,10 @@ def freeze(root, plan, output):
         ).strip()
         if settings["revision"] != git_head:
             raise ValueError("Declared revision differs from the current Git commit")
+    if git_head is not None:
+        require_committed(root, paths)
+    if "readings" in settings and set(settings["readings"]) != set(variants):
+        raise ValueError("Undeclared comparison")
     manifest = {}
     for name in paths:
         path = local(root, name)
@@ -159,6 +191,8 @@ def freeze(root, plan, output):
         ):
             raise ValueError("Prediction directories must be disjoint")
         dirs[variant] = path
+    if any(local(root, output).is_relative_to(p) for p in dirs.values()):
+        raise ValueError("The model freeze must stay outside the prediction folders")
     frozen = {
         "format": FREEZE_FORMAT,
         "inputs": manifest,
@@ -268,6 +302,8 @@ def seal(
     forbidden = root / "runs/classical/private/reference"
     if forbidden.exists() and any(p.is_file() for p in forbidden.rglob("*")):
         raise ValueError("Reference files are present before the first prediction seal")
+    if any(local(root, output).is_relative_to(local(root, p)) for p in frozen["variants"].values()):
+        raise ValueError("Seal outside the prediction directories")
     variants = {
         name: _variant_files(root, folder, name, audio_digest.lower())
         for name, folder in frozen["variants"].items()
