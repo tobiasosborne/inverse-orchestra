@@ -117,3 +117,39 @@ The two GPU fits took 101 and 86 seconds wall time. Register and section compari
 | Held grade | `8cd50265d31051b06993517128d34fe7d9db08dbcf5f9a6eb27024d68caec914` |
 | Concert grade | `cc20acf6c3e60f1a2db423f1f47db434ab918bc79564de24b9308c809e39b13e` |
 | Audition | `9487eb66af728a7142390f0abe59e2af1505944b8e3f7ca1ff445ae8128c9c8c` |
+
+## Development follow-up on unisons and divided sections
+
+After seeing the first grade, we investigated whether a four-pitch limit explained the missed notes. The [coverage experiment](../../scripts/choir_read_coverage.py) uses the same two acoustic networks, register evidence and instrument votes. It first verifies that it can reproduce every original primary pitch cell on the concert and mixture sets. It then seals a new set of predictions before another grading pass. No reference enters the reader. Both sets are now exposed development material, and **the original four-line forecast remains the transfer candidate**.
+
+A moving estimate of whether any parts are active and whether several sound together changes the pitch threshold from 0.375 in quiet regions toward 0.144 during sustained chords. A second change permits up to eight distinct pitches. Where there are more than four, every section receives one or two consecutive pitches in descending register order. With fewer than four, the reader may assign a pitch to two adjacent sections. This uses a continuity cost between chord runs, a register prior and the original role estimates. It cannot represent every voicing, and apparent doublings are hypotheses about a mixed sound.
+
+| DuPage V development | Pitch F1 | Precision | Recall | Simultaneous F1 | False vocal frames | Role F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original four lines | 64.70 | 78.00 | 55.28 | 70.79 | 6.60 | 39.70 |
+| Original pitches with reassignment | 64.70 | 78.00 | 55.28 | 70.79 | 6.60 | 39.91 |
+| Original pitches allowing unisons | 64.70 | 78.00 | 55.28 | 70.79 | 6.60 | 41.22 |
+| Eight pitches at the original cutoff | 64.93 | 77.92 | 55.66 | 71.07 | 6.60 | — |
+| Eight pitches at 0.15 everywhere | 66.34 | 58.92 | 75.88 | 80.79 | 18.01 | — |
+| Adaptive cutoff, four pitches | 69.01 | 75.32 | 63.67 | 76.28 | 6.08 | — |
+| Four pitches, matched budget | 69.39 | 73.22 | 65.94 | 77.40 | 7.01 | — |
+| Adaptive with divided sections | 70.26 | 74.04 | 66.84 | 77.67 | 6.08 | 42.64 |
+| Adaptive with divisions and unisons | 70.26 | 74.04 | 66.84 | 77.67 | 6.08 | 43.23 |
+
+A dash indicates a pitch-only control. The matched control ranks the strongest four candidates per instant by support relative to the local threshold, then selects the same total number of 25 Hz pitch cells as the divided reading. The 5 Hz totals differ slightly, 7,445 versus 7,464. The adaptive threshold accounts for most of the gain. At the original cutoff the larger capacity adds just 46 pitch cells, 31 correct.
+
+The full follow-up found 5,526 of 8,267 expected pitches. Relative to the first reading it added 1,696 predictions with 964 hits and withdrew 91 with eight hits. The proportion of voiced frames with every pitch exactly right rose from 23.08% to 28.69%. The false vocal time fell from 103.0 to 94.8 seconds, yet the number of pitches proposed during reference silence **increased from 806 to 964**. A circular 30 s reference shift gave 8.11% pitch F1.
+
+At 5 Hz the reader split a section on 356 frames and assigned 209 pitch cells to two roles. With up to two pitches per section and optional unisons it recovered 3,755 of 9,701 expected role-pitch cells from 7,673 estimates. Soprano and bass F1 rose to 48.88% and 49.73%. Alto fell to 36.87% and tenor rose to 38.04%. A larger choir model still makes substantial mistakes in the inner parts.
+
+The cost of allowing more voices is visible on the four-singer controls. Equal-level pitch F1 fell from 79.99% to 74.94%, quiet from 73.41% to 69.57%, and crowd from 78.62% to 76.16%. Equal-level role F1 fell from 67.54% to 62.62%. On unrelated independent singers pitch F1 rose from 39.44% to 42.86%. Orchestra-only false vocal frames declined from 4.96% to 4.30%. A future reader needs evidence for when the extra lines are warranted.
+
+With the archived first study present, the following commands reproduce the development comparison. The first step also writes `outputs/choir-read/development/coverage.csv` in performance seconds. This is separate from the primary audition and four-line MIDI.
+
+```sh
+python -m scripts.choir_read_coverage
+coverage=$(sha256sum outputs/choir-read/development/seal.json | cut -d' ' -f1)
+python -m scripts.choir_read_coverage --grade "$coverage"
+```
+
+The development prediction took 42 seconds and its grade 39 seconds. The seals were `f4a1f64ee0071c8dccbb41d603b60129058b3fe806bac408049602eb0cfa5641` for predictions and `d3557e3324eb162ab43e8280c82909fb027a7794d001531c260040d5be1d9b60` for the grade.
