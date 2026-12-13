@@ -215,6 +215,7 @@ def test_optional_releases_are_added_atomically(releases, monkeypatch):
     assert "festival-1" not in Page(path).tracks
     write(releases, "outputs/andante-desk/index.html", HTML)
     write(releases, "outputs/selfplay/audition/listen.html", HTML)
+    write(releases, "outputs/count-disputes/index.html", HTML)
 
     expected = {combined, FESTIVAL_DESK}
     for key in range(1, 6):
@@ -229,6 +230,7 @@ def test_optional_releases_are_added_atomically(releases, monkeypatch):
     assert library.tracks["festival-5"]["duration"] == 9.25
     assert "../andante-desk/index.html" in library.links
     assert "../selfplay/audition/listen.html" in library.links
+    assert "../count-disputes/index.html" in library.links
     assert "../festival/desk/index.html" not in library.links
     assert "../festival/edition/mahler-ii.pdf" in library.links
     assert "../festival/edition/3/conductor.pdf" in library.links

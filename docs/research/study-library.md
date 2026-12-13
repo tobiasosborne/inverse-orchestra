@@ -10,6 +10,10 @@ Open `outputs/library-desk/index.html` in Chromium as a local file. Keep the rel
 
 ## What's in the library
 
+With both concert drafts present, [Follow both concerts](count-disputes.md)
+compares the two recording and playback clocks across all five movements.
+The link appears when `outputs/count-disputes/index.html` exists.
+
 | Entry | Material |
 | --- | --- |
 | **A Lantern in the Reeds** | Original nocturne for wordless alto and chamber orchestra. Hear neutral synthesis and two renderings that apply controls estimated from the Amsterdam and DuPage Mahler recordings. The teaching study compares the synthetic performance with notes and parts recovered from that audio. The conductor book, 18 written parts, and MusicXML are linked directly. |

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahler II · Following two performances</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="label">Inverse Orchestra &nbsp; / &nbsp; Symphony No. 2</p>
+      <h1>Two performances, two counts</h1></div>
+    <nav id="nav" aria-label="Select movement"></nav>
+  </header>
+  <section class="panel" aria-labelledby="movement">
+    <div class="top">
+      <h2 id="movement"></h2>
+      <div class="metrics" id="metrics"></div>
+    </div>
+    <p id="description"></p>
+    <figure>
+      <div id="plot">
+        <div id="axis" aria-hidden="true"></div>
+        <svg id="trend" aria-hidden="true" viewBox="0 0 1000 118" preserveAspectRatio="none"></svg>
+        <div id="needle"></div>
+        <input type="range" id="seek" min="0" step="1" value="0" aria-label="Position on the DuPage recording">
+      </div>
+      <figcaption>
+        <span>0:00</span><span class="legend"><i></i> Stable count <i></i> Other cues <i></i> No cue</span>
+        <span id="end"></span>
+      </figcaption>
+    </figure>
+    <div class="move">
+      <button id="back" aria-label="Previous six-second window">‹</button>
+      <output id="current" for="seek"></output>
+      <button id="next" aria-label="Next six-second window">›</button>
+      <p id="reading" aria-live="polite"></p>
+    </div>
+    <div id="jumps"></div>
+  </section>
+  <div class="top takes">
+    <h2>Listen at the cue</h2>
+    <div class="volume"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step=".01" value=".6"></div>
+  </div>
+  <p class="instructions">Each button plays up to ten seconds. The cue matches the two concerts by sound.
+    Each performance then follows its own tempo. Levels can differ.</p>
+  <div id="cards"></div>
+  <template id="take">
+    <article>
+      <div class="top"><div><p class="label"></p><h3></h3></div><a target="_blank" rel="noopener">Open score ↗</a></div>
+      <div class="bar"></div>
+      <div class="roll"><svg role="img" aria-label="Written pitches against time, with vertical barlines"
+          viewBox="0 0 600 130" preserveAspectRatio="none"></svg><div class="cursor" hidden></div></div>
+      <div class="actions">
+        <button data-source="recorded">Play concert</button><button data-source="readback">Play score</button>
+      </div>
+    </article>
+  </template>
+  <p id="status" role="status"></p>
+  <div id="families" class="legend"><span>Written notes</span>
+    <span><i class="f0"></i> Strings</span><span><i class="f1"></i> Winds</span>
+    <span><i class="f2"></i> Brass</span><span><i class="f3"></i> Voices</span>
+    <span><i class="f4"></i> Other</span>
+  </div>
+  <footer>
+    <details>
+      <summary>How to read this comparison</summary>
+      <p>Drag across the plot or use the arrow keys to visit six-second windows in the DuPage concert.
+        The vertical axis shows the difference in elapsed measures, DuPage minus Amsterdam.
+        Partial measures count as one. In each usable window we take the median difference across
+        matched instants. It may differ from the subtraction of the two bar labels shown at the cue.</p>
+      <p>Green segments require matching meters and a consistent whole-bar difference for at least two
+        windows. The buttons jump to either side of a change. Grey marks indicate uncertain counts or
+        incompatible meters. Striped gaps lack enough support for a cue. No interpolation fills them.</p>
+      <p>A change could reflect different conducting, different repeats, an error in the pairing or a
+        miscount in either draft. Constant differences can hide mistakes shared by both scores.
+        No reference score was used to match the recordings. This page makes no corrections.</p>
+      <p>The rolls use the written notes of the two complete study drafts, with high notes above low ones.
+        The vertical lines mark inferred barlines. Playback aligns at bar boundaries and can deviate within a measure.
+        Amsterdam V is a recovery after an interrupted first run. Its estimated vocal lines are wordless.</p>
+      <p>Comparison SHA-256 <code id="seal"></code></p>
+    </details>
+    <details>
+      <summary>Recordings and credits</summary>
+      <p>DuPage Symphony Orchestra with soloists and chorus, conducted by Barbara Schubert.
+        Recorded by Eric Pancer, 22 May 2004. <a href="https://archive.org/details/dupageso-2004-05-22">Internet Archive</a>.</p>
+      <p>Concertgebouw Orchestra, Amsterdam Toonkunstkoor, Kathleen Ferrier and Jo Vincent.
+        Otto Klemperer, Holland Festival 1951. Local WAV conversions from
+        <a href="https://liberliber.it/autori/autori-m/gustav-mahler/sinfonia-n-2-in-do-minore-auferstehungssinfonie/page/2/">Liber Liber</a>,
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>Automatic draft scores and synthetic performances by Inverse Orchestra. For local research.</p>
+    </details>
+  </footer>
+  <noscript>Enable JavaScript for the local audio controls.</noscript>
+</main>
+<script type="application/json" id="pair">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+:root {
+  --ink: #1d3129; --ink2: #52635b; --paper: #fffcf6; --rule: #cecfc5;
+  --canvas: #f3efe7; --green: #245c4a; --muted: #9caba3; --focus: #af4723;
+  --strings: #247266; --winds: #305d9d; --brass: #a36315; --voices: #9f476c; --other: #544a67;
+  font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--canvas);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, figure, p { margin: 0 }
+main { width: min(94%, 72rem); margin: clamp(1.2rem,4vw,3rem) auto }
+header, .top, figcaption, .move, .actions, .volume { display: flex; align-items: center; gap: .7rem }
+header, .top, figcaption { justify-content: space-between; flex-wrap: wrap }
+header { padding-bottom: 1.4rem; align-items: flex-end }
+.label, #families span:first-child { font-size: .73rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 650 }
+h1, h2, h3 { font: normal 2rem/1.13 Georgia, serif; letter-spacing: -.025em }
+h1 { font-size: clamp(2rem,4.7vw,3.55rem); margin-top: .24rem }
+h2 { font-size: clamp(1.53rem, 3.2vw, 2rem) }
+h3 { font-size: 1.85rem }
+a { color: var(--green); text-underline-offset: .21em }
+button, summary, input { cursor: pointer; touch-action: manipulation }
+input { accent-color: var(--green) }
+button {
+  background: transparent; font: 600 .89rem/1.1 system-ui,sans-serif; padding: .68rem 1rem;
+  color: var(--green); border-radius: .45rem; border: 1px solid #aeb8af; min-height: 2.58rem;
+}
+button:disabled { opacity: .46; cursor: default }
+button:not(:disabled):hover { background: #e2ebe2 }
+button[aria-pressed=true], button[aria-pressed=true]:hover { color: white; background: var(--green); border-color: var(--green) }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, #plot:focus-within { outline: 3px solid var(--focus); outline-offset: 3px }
+nav { display: flex; gap: .26rem }
+nav button { width: 3rem; padding-inline: .5rem; font: normal 1.2rem Georgia,serif }
+.panel, article { background: var(--paper); border: 1px solid var(--rule); border-radius: .8rem; padding: clamp(.85rem,2.4vw,1.58rem) }
+#description, .metrics, figcaption, .instructions, .volume, footer, #status, #families { color: var(--ink2); font-size: .87rem }
+#description, .instructions { margin-top: .4rem }
+figure { margin: .85rem 0 }
+#plot, .roll { position: relative; width: 100%; background: #f3f4ed }
+#plot { height: 7rem; cursor: crosshair }
+#plot.scaled { width: calc(100% - 2.45rem); margin-left: 2.45rem }
+#axis span { position: absolute; right: calc(100% + .35rem); font-size: .73rem; transform: translateY(-50%); color: var(--ink2) }
+svg { display: block; width: 100%; height: 100% }
+#needle, .cursor { pointer-events: none; position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--focus) }
+#needle:before {
+  content: ""; position: absolute; left: -.42rem; top: -.25rem; width: .72rem; height: .72rem;
+  border-radius: 50%; background: var(--focus)
+}
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: crosshair; touch-action: pan-y }
+figcaption { margin-top: .35rem; font-size: .78rem; flex-wrap: nowrap; gap: .3rem }
+.legend { display: flex; align-items: center; flex-wrap: wrap; gap: .29rem; justify-content: center }
+i { width: .72rem; height: .72rem; border-radius: .1rem; background: var(--green); margin-left: .55rem }
+i:nth-of-type(2) { background: var(--muted) }
+i:nth-of-type(3) { background: repeating-linear-gradient(45deg, #bbbdb3 0 2px, #f8f8f3 2px 4px) }
+.move button { min-width: 2.55rem; padding: 0; font: 1.8rem/1 Georgia,serif }
+#current { font-size: .93rem; font-weight: 600 }
+#reading { margin-left: .35rem; font-size: .93rem }
+#jumps { display: flex; flex-wrap: wrap; gap: .45rem; padding-top: .9rem; margin-top: .95rem; border-top: 1px solid var(--rule); align-items: center }
+#jumps:empty { display: none }
+#jumps span { font-size: .82rem; padding-right: .25rem }
+#jumps div { display: flex; align-items: center; gap: .24rem; border-radius: .44rem; border: 1px solid var(--rule) }
+#jumps button { border: 0; min-height: 2.05rem; padding: .45rem .53rem; font-size: .83rem }
+#jumps b { font-size: .79rem; font-weight: 500 }
+.takes { margin-top: 1.55rem }
+.volume input { width: 6rem }
+#cards { margin-top: .8rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem }
+article { min-width: 0 }
+article a { font-size: .91rem }
+.bar { font-weight: 540; margin-top: .55rem }
+.roll { height: 8.3rem; margin: .75rem 0; overflow: hidden }
+.actions button { flex: 1; padding-inline: .4rem }
+#status { text-align: center; margin: .5rem auto; min-height: 1.35rem }
+#families i { display: inline-block }
+.f0 { background: var(--strings); fill: var(--strings) }
+.f1 { background: var(--winds); fill: var(--winds) }
+.f2 { background: var(--brass); fill: var(--brass) }
+.f3 { background: var(--voices); fill: var(--voices) }
+.f4 { background: var(--other); fill: var(--other) }
+footer { margin-top: 1.6rem; border-top: 1px solid var(--rule) }
+details { padding: .85rem 0; border-bottom: 1px solid var(--rule) }
+summary { color: var(--ink); font-weight: 600 }
+details p { max-width: 78ch; padding-top: .6rem }
+code { overflow-wrap: anywhere }
+@media(max-width: 44rem) {
+  #cards { grid-template-columns: 1fr }
+  .move { gap: .42rem; flex-wrap: wrap }
+  #reading { flex-basis: 100%; margin: 0 }
+  .legend { font-size: .73rem }
+  .legend i { width: .58rem; height: .58rem; margin-left: .25rem }
+  figcaption .legend { gap: .16rem }
+  .roll { height: 6.4rem }
+  #jumps span { flex-basis: 100% }
+  nav { width: 100% }
+  nav button { flex: 1 }
+  .top { gap: .45rem }
+}
+@media(max-width: 25rem) {
+  figcaption { flex-wrap: wrap }
+  figcaption .legend { order: 3; flex-basis: 100% }
+}

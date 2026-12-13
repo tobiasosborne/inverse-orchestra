@@ -78,6 +78,8 @@ def festival_html(catalog: Catalog) -> str:
         return ""
     desk = catalog.links.get("festival_desk")
     open_desk = local_link(desk, "Amsterdam study desk", button=True) if desk else ""
+    compare = catalog.links.get("compare_counts")
+    compare_desk = local_link(compare, "Follow both concerts", button=True) if compare else ""
     return f"""
     <section class="section" id="festival" aria-labelledby="festival-title">
       <div class="section-head">
@@ -88,6 +90,7 @@ def festival_html(catalog: Catalog) -> str:
         </div>
         <div class="actions">
           {open_desk}
+          {compare_desk}
           {local_link(catalog.links["festival_book"], "Festival conductor book", button=True)}
         </div>
       </div>

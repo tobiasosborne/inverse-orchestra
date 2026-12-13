@@ -121,7 +121,9 @@ and denominators.
 
 Use the [listening library](docs/research/study-library.md) to navigate
 completed local outputs. The [score desk](docs/research/study-desk.md)
-follows an engraved part with synthesized playback. The [paired desk](docs/research/duo-desk.md)
+follows an engraved part with synthesized playback. [Follow both concerts](docs/research/count-disputes.md)
+compares paired passages from all five movements and shows where the
+two clocks disagree. The [paired desk](docs/research/duo-desk.md)
 switches between two real *Andante* performances, and the [vocal desk](docs/research/voice-desk.md)
 lets you isolate the synthetic singer. The public checkout contains
 the builders, and all recordings and generated scores stay local.

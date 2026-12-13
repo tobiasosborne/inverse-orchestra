@@ -136,3 +136,7 @@ with one-to-one matching. It did not change any prediction. Run
 `python -m scripts.scherzo_drift --out outputs/festival/lag-check`
 with the original local grading inputs. The diagnostic seal is
 `a46c49a511b2c8a3839d97ff9730507533ee12c8171094ddb98744df84747726`.
+
+A [follow-up study](count-disputes.md) locates relative count changes
+without MIDI by matching the two concert recordings. It brackets
+the transitions near 4:49 and 8:30 without identifying a correct score.
