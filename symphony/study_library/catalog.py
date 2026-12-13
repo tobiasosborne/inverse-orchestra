@@ -299,6 +299,7 @@ def collect(root: Path, destination: Path) -> Catalog:
     }
     for key, path in {
         "andante_refined": "outputs/andante-desk/index.html",
+        "andante_example": "outputs/andante-example/index.html",
         "lantern_teaching": "outputs/selfplay/audition/listen.html",
     }.items():
         if files.path(path).is_file():

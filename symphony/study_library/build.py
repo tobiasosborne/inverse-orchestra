@@ -101,6 +101,8 @@ def festival_html(catalog: Catalog) -> str:
 
 def refined_html(catalog: Catalog) -> str:
     url = catalog.links.get("andante_refined")
+    clip = catalog.links.get("andante_example")
+    illustration = local_link(clip, "Hear the bass triplets", button=True) if clip else ""
     if url is None:
         return ""
     return f"""
@@ -108,7 +110,7 @@ def refined_html(catalog: Catalog) -> str:
         <p class="kind"><span class="dot draft"></span> Transcription study</p>
         <h3>Andante · refined study</h3>
         <p>Compare the revised Amsterdam and DuPage editions with their earlier versions and follow each on its own score clock.</p>
-        <div class="actions">{local_link(url, "Open refined Andante desk", button=True)}</div>
+        <div class="actions">{local_link(url, "Open refined Andante desk", button=True)} {illustration}</div>
       </article>
     """
 

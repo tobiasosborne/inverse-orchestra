@@ -1,0 +1,85 @@
+<!doctype html>
+$marker
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$player_hash'; style-src 'sha256-$style_hash'; base-uri 'none'; form-action 'none'">
+  <title>Andante moderato · Amsterdam triplet study</title>
+  <style>$style</style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand">Inverse Orchestra</div>
+      <span>Private listening study</span>
+    </header>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Gustav Mahler · Symphony No. 2 · Amsterdam, 1951</p>
+        <h1>Andante moderato</h1>
+        <p class="intro">Hear what changes when the double-bass figure is written as triplets. Switch among the 1951 concert and the two complete ensemble readbacks at the same point in the phrase.</p>
+      </div>
+      <div class="excerpt"><strong>Bars $first–$last</strong><span>$start to $stop · $duration s</span></div>
+    </header>
+
+    <section class="player" aria-labelledby="player-title">
+      <div class="player-head">
+        <h2 id="player-title">Compare recordings</h2>
+        <label class="solo"><input type="checkbox" id="solo"> Synthetic double bass only</label>
+      </div>
+      <div class="versions" role="group" aria-label="Listening source">
+        <button type="button" class="version concert" data-version="concert" aria-pressed="true"><kbd>A</kbd><strong>Concert</strong><span>Amsterdam · original audio</span></button>
+        <button type="button" class="version original" data-version="original" aria-pressed="false"><kbd>B</kbd><strong>Before</strong><span>Base rhythm · ensemble</span></button>
+        <button type="button" class="version revised" data-version="both" aria-pressed="false"><kbd>C</kbd><strong>Revised</strong><span>Rhythm and spelling · ensemble</span></button>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" class="play"><span class="icon" aria-hidden="true"></span><span id="play-text">Play</span></button>
+        <div class="seek-controls">
+          <label for="seek" class="sr-only">Playback position</label>
+          <input type="range" id="seek" min="0" max="$duration" value="0" step="0.001">
+          <span class="clock" aria-label="Elapsed and total seconds"><span id="elapsed">0.00</span> / $duration s</span>
+        </div>
+        <button type="button" id="loop" class="loop" aria-pressed="false">Loop</button>
+        <label class="volume">Volume <input type="range" id="volume" min="0" max="1" value=".8" step=".01"></label>
+      </div>
+      <p class="status" id="status" role="status">Concert selected. Press Play to begin.</p>
+      <noscript><p>Enable JavaScript to audition the embedded recordings.</p></noscript>
+    </section>
+
+    <section class="evidence" aria-labelledby="evidence-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Written double bass · sounding pitch labels</p>
+          <h2 id="evidence-title">Where the notes land</h2>
+        </div>
+        <p>Each block marks a written onset and duration. Select a bar to seek, or click anywhere on a row.</p>
+      </div>
+      <div class="chart">
+        <div class="chart-row"><span class="chart-label">Bar</span><div id="bar-buttons" class="bar-buttons"></div></div>
+        <div class="chart-row original"><span class="chart-label">Before <strong>$old_pitch</strong></span><div id="row-original" class="lane" aria-hidden="true"></div></div>
+        <div class="chart-row revised"><span class="chart-label">Revised <strong>$new_pitch</strong></span><div id="row-both" class="lane" aria-hidden="true"></div></div>
+      </div>
+      <div class="insights">
+        <article class="original"><h3>Before</h3><p>$old_attacks attacks. $old_common last $old_ticks written ticks.</p></article>
+        <article class="revised"><h3>Revised</h3><p>$new_attacks attacks. $new_common last $new_ticks written ticks.</p></article>
+      </div>
+      <div class="ear">
+        <p>$pulse The revised durations and spacing change how evenly the repeated note sounds. $old_pitch and $new_pitch name the same sounding pitch here, so respelling by itself leaves playback unchanged.</p>
+        <p>The solo switch plays a fixed synthetic bass tone with the exact written onsets and durations. The ensemble buttons play the published full readbacks.</p>
+      </div>
+      <div class="scores"><a href="$old_pdf" target="_blank" rel="noopener">Before · conductor PDF</a><a href="$new_pdf" target="_blank" rel="noopener">Revised · conductor PDF</a></div>
+    </section>
+
+    <footer>
+      <h2>About this excerpt</h2>
+      <p>Selected after grading. Bars $first–$last had the biggest gain over $windows fully sampled six-bar windows, from $original to $revised strict written desk matches. $tie_text The example was chosen to illustrate the change.</p>
+      <p>Both score versions use the same alternative 3/8 clock, with a count correction from the DuPage recording. The three ensemble clips are matched by broadband RMS. The two synthetic bass clips are matched as a separate pair. Recorded attacks can fall ahead of or behind their inferred written positions.</p>
+      <p>Concertgebouw Orchestra, Otto Klemperer conducting, Holland Festival, Amsterdam, July 1951. The original is cropped and resampled from the Liber Liber FLAC. Local noncommercial use. <a href="https://liberliber.it/autori/autori-m/gustav-mahler/sinfonia-n-2-in-do-minore-auferstehungssinfonie/">Liber Liber catalogue</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+      <p>Keyboard away from controls · A/B/C switch sources · Space plays or pauses · ←/→ seek · S toggles solo.</p>
+    </footer>
+  </main>
+  <script id="example-data" type="application/json">$payload</script>
+  <script>$player</script>
+</body>
+</html>
