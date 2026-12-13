@@ -9,7 +9,7 @@ from pathlib import Path
 from string import Template
 from tempfile import NamedTemporaryFile
 
-from .catalog import Catalog, Movement, Track, collect
+from .catalog import TAKES, Catalog, Movement, Track, collect
 
 ASSETS = Path(__file__).with_name("assets")
 ROOT = Path(__file__).resolve().parents[2]
@@ -130,6 +130,23 @@ def lantern_teaching_html(catalog: Catalog) -> str:
     """
 
 
+def tern_html(catalog: Catalog) -> str:
+    if "tern_midi" not in catalog.links:
+        return ""
+    rows = choice_rows([(catalog.tracks[f"tern-{key}"], label) for key, label in TAKES.items()])
+    return f"""
+    <article id="tern" class="choir-panel" aria-labelledby="tern-title">
+      <div>
+        <p class="kind">Original composition · MIDI playback</p>
+        <h3 id="tern-title">The Tern</h3>
+        <p>Listen for the oboe passing its melody to the flute. Switch between four renderings of the same MIDI file at the current position. All performances are synthetic.</p>
+        {local_link(catalog.links["tern_midi"], "Original MIDI", button=True)}
+      </div>
+      <ul class="choices">{rows}</ul>
+    </article>
+    """
+
+
 def render(catalog: Catalog) -> str:
     assets = {
         name: (ASSETS / name).read_text(encoding="utf-8")
@@ -142,6 +159,7 @@ def render(catalog: Catalog) -> str:
     ).replace("<", "\\u003c")
     substitutions = {
         "marker": MARKER,
+        "tern": tern_html(catalog),
         "style": assets["style.css"],
         "player": assets["player.js"],
         "css_hash": base64.b64encode(sha256(assets["style.css"].encode()).digest()).decode(),

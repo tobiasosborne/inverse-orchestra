@@ -67,8 +67,10 @@ function syncControls() {
 
 function select(track) {
   selection += 1;
+  const keepPlace = track.key.startsWith("tern-") && selected.key.startsWith("tern-") && !audio.ended;
+  const position = pendingSeek === null ? audio.currentTime : pendingSeek;
   audio.pause();
-  pendingSeek = null;
+  pendingSeek = keepPlace ? position : null;
   selected = track;
   title.textContent = track.title;
   edition.textContent = track.edition;

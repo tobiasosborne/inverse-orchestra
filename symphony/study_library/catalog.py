@@ -132,6 +132,45 @@ FESTIVAL_DESK = f"{FESTIVAL_PATH}/desk/index.html"
 LANTERN_EDITION = "outputs/visiting/lantern-edition"
 MOVEMENT_KEYS = ("1", "2", "3", "4", "5")
 MOVEMENT_NUMBERS = ("I", "II", "III", "IV", "V")
+TERN = "outputs/play-midi/the-tern"
+TAKES = {
+    "neutral": "Learned instruments",
+    "amsterdam": "Amsterdam profile",
+    "dupage": "DuPage profile",
+    "procedural": "Without learned instruments",
+}
+
+
+def tern_release(files: ReleaseFiles, tracks: dict[str, Track]) -> dict[str, str]:
+    """Only offer synchronized switching for a complete set from the same MIDI."""
+    midi = f"{TERN}/neutral/the-tern.mid"
+    if not files.path(midi).is_file() or not all(
+        files.path(f"{TERN}/{key}/receipt.json").is_file() for key in TAKES
+    ):
+        return {}
+    with files.path(midi).open("rb") as f:
+        digest = file_digest(f, "sha256").hexdigest()
+    duration = None
+    for key, label in TAKES.items():
+        base = f"{TERN}/{key}"
+        record = json.loads(files.path(f"{base}/receipt.json").read_bytes())
+        wav = f"{base}/ensemble.wav"
+        procedural = key == "procedural"
+        if (
+            record["format"] != "inverse-orchestra/midi-playback-1"
+            or record["input_sha256"] != digest
+            or record["backend"] != ("procedural" if procedural else "library")
+            or record["profile"] != ("neutral" if procedural else key)
+            or record["overrides"]
+        ):
+            raise ValueError(f"Different MIDI or playback settings for {key}")
+        files.link(wav, digest=record["sha256"]["ensemble.wav"])
+        track = files.track(f"tern-{key}", "The Tern", label, wav)
+        if duration is not None and track.duration != duration:
+            raise ValueError("The Tern takes have different playback lengths")
+        duration = track.duration
+        tracks[track.key] = track
+    return {"tern_midi": files.link(midi)}
 
 
 def desk_movements(files: ReleaseFiles, desk: str) -> list[dict]:
@@ -306,4 +345,5 @@ def collect(root: Path, destination: Path) -> Catalog:
         if files.path(path).is_file():
             relative[key] = path
     links = {key: files.link(path) for key, path in relative.items()} | score_links | festival_links
+    links.update(tern_release(files, tracks))
     return Catalog(movements, festival, tracks, parts, links)

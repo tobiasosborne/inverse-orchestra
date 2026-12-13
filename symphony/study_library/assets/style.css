@@ -375,6 +375,7 @@ nav a:hover { text-decoration: underline; }
   gap: .65rem 2rem;
 }
 .choir-panel .choices li:first-child { border-top: 0; }
+#tern { margin-block: 0 .9rem; }
 .teaching-study {
   display: flex;
   justify-content: space-between;

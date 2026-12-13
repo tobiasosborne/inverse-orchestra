@@ -304,8 +304,37 @@ def test_invalid_audio_and_special_characters(releases):
         files.link("../another-root/read.wav")
 
 
+def add_tern(releases):
+    root = "outputs/play-midi/the-tern"
+    midi = write(releases, f"{root}/neutral/the-tern.mid", b"MThd")
+    for key in ("neutral", "amsterdam", "dupage", "procedural"):
+        wav_path = releases / root / key / "ensemble.wav"
+        wav(wav_path)
+        settings = {
+            "format": "inverse-orchestra/midi-playback-1",
+            "input_sha256": hashlib.sha256(midi.read_bytes()).hexdigest(),
+            "backend": "procedural" if key == "procedural" else "library",
+            "profile": "neutral" if key == "procedural" else key,
+            "overrides": [],
+            "sha256": {"ensemble.wav": hashlib.sha256(wav_path.read_bytes()).hexdigest()},
+        }
+        write(releases, f"{root}/{key}/receipt.json", json.dumps(settings))
+    return midi
+
+
+def test_synchronized_midi_takes_require_the_same_input(releases):
+    midi = add_tern(releases)
+    page = Page(build_library(releases))
+    assert len(page.tracks) == 23
+    assert "../play-midi/the-tern/neutral/the-tern.mid" in page.links
+    midi.write_bytes(b"other")
+    with pytest.raises(ValueError, match="Different MIDI"):
+        build_library(releases)
+
+
 def test_offline_browser_transport(releases):
     playwright = pytest.importorskip("playwright.sync_api")
+    add_tern(releases)
     path = build_library(releases)
     with playwright.sync_playwright() as browser_library:
         try:
@@ -376,6 +405,16 @@ def test_offline_browser_transport(releases):
             assert page.locator("#track-title").inner_text() == "Soprano"
             assert audio.evaluate("(a) => a.duration") == 13.125
             assert audio.evaluate("(a) => a.currentTime") < 1
+            page.locator('button[data-track="tern-amsterdam"]').click()
+            page.wait_for_function(
+                "() => audio.currentSrc.includes('tern/amsterdam') && audio.readyState >= 2"
+            )
+            audio.evaluate("(a) => { a.currentTime = 5; }")
+            page.locator('button[data-track="tern-dupage"]').click()
+            page.wait_for_function(
+                "() => audio.currentSrc.includes('tern/dupage') && audio.readyState >= 2"
+            )
+            assert 4.9 <= audio.evaluate("(a) => a.currentTime") < 7
             assert not errors
             assert requests and all(url.startswith("file:") for url in requests)
             page.close()

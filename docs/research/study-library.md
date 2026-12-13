@@ -14,6 +14,12 @@ With both concert drafts present, [Follow both concerts](count-disputes.md)
 compares the two recording and playback clocks across all five movements.
 The link appears when `outputs/count-disputes/index.html` exists.
 
+The [MIDI example](play-midi.md) appears under **New compositions**
+when the four local performances of *The Tern* and their receipts
+are present. Switching between these takes keeps your current playback
+position. The library checks for the same source MIDI, expected
+profiles, equal durations and WAV hashes before offering the comparison.
+
 | Entry | Material |
 | --- | --- |
 | **A Lantern in the Reeds** | Original nocturne for wordless alto and chamber orchestra. Hear neutral synthesis and two renderings that apply controls estimated from the Amsterdam and DuPage Mahler recordings. The teaching study compares the synthetic performance with notes and parts recovered from that audio. The conductor book, 18 written parts, and MusicXML are linked directly. |
