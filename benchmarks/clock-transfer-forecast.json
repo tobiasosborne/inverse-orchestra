@@ -1,0 +1,38 @@
+{
+  "first_attempts": 105,
+  "forecasts": "97dd2e9460bcf270ba19512b68fcc8fb84562426a9e8de7cba48a4988c70a768",
+  "freeze": "3cc242e629873d0f664ac00e84742b5b166488894a011dad87ae23a1cc850729",
+  "individual_recordings": 21,
+  "per_method": {
+    "entrance": {
+      "bars": 4924,
+      "failures": 0,
+      "proposed": 85745,
+      "written": 85652
+    },
+    "origin_only": {
+      "bars": 4924,
+      "failures": 0,
+      "proposed": 85745,
+      "written": 85662
+    },
+    "original": {
+      "bars": 4924,
+      "failures": 0,
+      "proposed": 85745,
+      "written": 85662
+    },
+    "ranked": {
+      "bars": 5230,
+      "failures": 0,
+      "proposed": 85745,
+      "written": 85663
+    },
+    "scale_only": {
+      "bars": 4924,
+      "failures": 0,
+      "proposed": 85745,
+      "written": 85652
+    }
+  }
+}
