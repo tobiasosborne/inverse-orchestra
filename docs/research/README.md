@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Withheld waveform samples](phase-fit.md) | Does phase matter when predicting a missing block of actual sound? | Separate partial phases helped identify stable pitches. Most changes to a strong score were still the same as the detector’s choices. |
 | [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
 | [Paired listening desk](duo-desk.md) | Where do the Andante readings disagree? | Four linked audio tracks let a listener switch performances and compare both drafts at matched times. |
 | [Two performances](performances.md) | Can a second recording reveal a local miscount? | The two clocks diverged by twelve bars. Restricting edits to large differences raised a conditional Amsterdam sample grade from 22.09% to 27.23%. |
@@ -16,7 +17,9 @@ These are historical observations from local runs. Measurements describe the cod
 | [Repeated phrases](reprise.md) | Can an unfolded score reveal its own repeats? | Two development hypotheses in Haydn span eight and 41 bars. Only about one fifth of the notes agree in desk, exact start and duration. |
 | [Haydn transfer](classical.md) | Can the orchestra read a new complete movement? | The first reader recovered just 2 of 457 attacks with all written details in sampled part-and-measure cells. The performance contains repeated material. |
 | [Still Water, First Light](cantabile.md) | Can a wordless singer and choir perform from controls alone? | A 292 kB instrument lowered harmonic-level error against a fixed vowel model on four of five held singers. |
+| [Printed solo staff](urlicht-print.md) | How reliable is the separate Urlicht reference? | The proxy catches an accidental error and shortens 55 of 129 written note lengths. |
 | [Operatic solo line](aria.md) | Can a model trained on baritones find an alto? | Combining pitch and instrumental evidence improved a DuPage vocal pitch proxy to 67.52% in IV. A single line loses much of the choir in V. |
+| [Voice transfer checks](lied-sensitivity.md) | How much does accompanying piano or performer overlap matter? | Opposite-performer fits reached 75.64% pitch F1 on exposed material. Excluding unisons left a substantial advantage over smoothing. |
 | [Winterreise](lied.md) | Can the reader follow an accompanied soloist on new songs? | 82.56% pitch F1 against 62.04% with smoothing, on seven held-out songs from the same two performers of each part. |
 | [Singing over an orchestra](singing.md) | Does a dominant singer detector follow a real soloist? | 89.32% pitch F1 on held-out alto mixtures, with low recall in a separate *Urlicht* diagnostic. |
 | [Meter ranking](metre-rank.md) | Do phrase boundaries, rests and note lengths identify the written unit? | On 17 exposed works with a roster, exact nominal span F1 increased from 5.31% to 34.48% during development. |
