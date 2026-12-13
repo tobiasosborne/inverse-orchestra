@@ -5,6 +5,7 @@ These are historical observations from local runs. Measurements describe the cod
 | Study | Question | Main observation |
 | --- | --- | --- |
 | [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
+| [Local timing repairs](time-repair.md) | Can a brief tempo error displace an entire movement? | A first repair hurt Haydn. Two later changes raised elapsed pitch-onset F1 from 7.70% to 47.14% on sampled passages, with any printed-repeat comparison kept separate. |
 | [Repeated phrases](reprise.md) | Can an unfolded score reveal its own repeats? | Two development hypotheses in Haydn span eight and 41 bars. Only about one fifth of the notes agree in desk, exact start and duration. |
 | [Haydn transfer](classical.md) | Can the orchestra read a new complete movement? | The first reader recovered just 2 of 457 attacks with all written details in sampled part-and-measure cells. The performance contains repeated material. |
 | [Winterreise](lied.md) | Can the reader follow an accompanied soloist on new songs? | 82.56% pitch F1 against 62.04% with smoothing, on seven held-out songs from the same two performers of each part. |
