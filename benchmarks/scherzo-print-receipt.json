@@ -1,0 +1,13 @@
+{
+  "SHA256SUMS": "29dbc87c4173fb1fb0774365cbb56421c6628ad8950f929f9df7acbf90f3c819",
+  "SHA256SUMS-release": "b803d92947205f66edbd0a251b7ee6a4e3669124891bfb6a91f66d3d8347eb4f",
+  "attacks": 176,
+  "bar-index.json": "f91278426d8eae63f6e0c3949b95c79e404413e51372584f1eeb0cd302bc563a",
+  "covered": 81,
+  "omitted": 3,
+  "primary": "integrated",
+  "reference.json": "785be69a3e14733cf66d278f47ab6922f9e582dc01e01052927394083fbbb801",
+  "selected": 84,
+  "selection.json": "08ca106820d26644f9ce88cb77a781e92835c0658a8b9c8aae375b5b48e858f9",
+  "stage": "manual print review by one nonhuman reader, prior index superseded before grading"
+}
