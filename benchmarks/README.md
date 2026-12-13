@@ -15,6 +15,7 @@ from comparisons with predictions fixed before the reference was opened.
 
 | Question | Selection, split and decisions |
 | --- | --- |
+| How do other transcription systems compare? | [Public scorer and Dettato](frontier.md), [YourMT3+](frontier-peer.md), [aggregate data](frontier-results.json) and [interpretation](../docs/research/frontier.md) |
 | Can the full reader recover Mahler II? | [Orchestral drafts](symphony-first.md), [Andante recording transfer](andante-transfer.md), [conductor](conductor.md) and [long recordings](longform.md) |
 | Do independent performances resolve a disagreement? | [Beethoven](corroboration.md), [fixed Andante clocks](corroboration-andante.md), [subdivisions](subdivision.md), [pulse phase](andante-phase.md) and [pitch names](andante-spelling.md) |
 | What travels to a different score? | [Portable concert settings](visiting.md), [synthetic teaching](selfplay.md), [decisions](selfplay-decision.md) and [first listening receipts](selfplay-first.md) |

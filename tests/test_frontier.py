@@ -73,3 +73,49 @@ def test_repeated_takes_do_not_outvote_other_works():
     assert m["difference"] == 0 and m["ours"]["mean"] == 0.5
     assert m["ours"]["recording_mean"] == 0.75 and m["wins"] == 1
     assert m["interval"] == [-1.0, 1.0]
+
+
+def test_sorted_audit_agrees_with_bipartite_grade_on_repeated_and_shared_notes():
+    from orchestra.grade import counts
+    from scripts.frontier_check import ordered
+
+    gen = np.random.default_rng(6251)
+
+    def events(n):
+        t = gen.integers(0, 51, n) / 100
+        return np.column_stack((t, t + 0.1, gen.integers(60, 64, n), gen.integers(1, 4, n)))
+
+    for _ in range(80):
+        ref, est = events(16), events(14)
+        for tol in (0.05, 0.1):
+            for section in (True, False):
+                assert ordered(ref, est, tol, section) == counts(ref, est, tol, section).tolist()
+
+
+def test_public_comparison_uses_the_same_works_and_counts():
+    import json
+    from pathlib import Path
+
+    result = json.loads(Path("benchmarks/frontier-results.json").read_bytes())
+    for panel, n, groups in (("bsed", 32, 8), ("urmp", 24, 17)):
+        study = result[panel]
+        assert study["recordings"] == n and len(study["groups"]) == groups
+        for metric in study["metrics"].values():
+            for system in ("ours", "dettato", "yourmt3"):
+                scored = metric[system]
+                assert len(scored["by_work"]) == groups
+                assert scored["mean"] == pytest.approx(np.mean(scored["by_work"]))
+                if system != "ours":
+                    compare = metric["paired_ours_minus"][system]
+                    assert compare["difference"] == pytest.approx(
+                        metric["ours"]["mean"] - scored["mean"]
+                    )
+                    assert compare["wins"] == sum(
+                        a > b
+                        for a, b in zip(metric["ours"]["by_work"], scored["by_work"], strict=True)
+                    )
+    for system in result["phenicx"]["public_protocol"].values():
+        assert len(system["cases"]) == 4
+        for metric, value in system["mean"].items():
+            assert np.mean([r[metric] for r in system["cases"].values()]) == pytest.approx(value)
+    assert result["independent_onset_checks"] == 896
