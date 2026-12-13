@@ -14,6 +14,24 @@ The system proposes notes, assigns them to players and infers written rhythm. It
 
 [Milestones and success criteria](ROADMAP.md#milestones) · [Next experiments](docs/roadmap.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 
+## Transcribe a recording
+
+With the [local models and tools](docs/workbench.md) installed, use
+one command to check the setup and another to create an edition.
+
+```bash
+python -m symphony doctor
+python -m symphony transcribe recording.wav --out outputs/my-study
+```
+
+Open `outputs/my-study/study/desk/index.html` to follow the conductor
+score, hear the readback and inspect the parts. Use `--profile chamber`
+for a small ensemble. A list of players is optional. The first ledger is
+saved and hashed before publication, so `python -m symphony publish
+outputs/my-study` can retry a failed publication without another
+transcription. The public source tree excludes third-party audio,
+trained models and generated editions.
+
 ## Try a one-note experiment
 
 On Ubuntu with Python 3.12, Git, Make and a C++17 compiler, run the following from the repository root. This CPU demo needs no recordings, sound banks or neural checkpoints.

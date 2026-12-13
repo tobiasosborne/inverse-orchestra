@@ -1,0 +1,74 @@
+# Local score workbench
+
+The workbench reads one local audio file, seals its first score, and publishes an editable and printable study. The full study includes a stereo synthesis of the written score and a browser desk that follows the conductor PDF.
+
+## Check the local setup
+
+Run from the checkout with the project's Python environment. The input file and output folder can be anywhere on the local filesystem.
+
+```bash
+python -m symphony doctor
+python -m symphony doctor --profile chamber
+```
+
+The default profile is `orchestra` and the default device is CPU. `doctor --device cuda` also checks the CUDA runtime. Use `doctor --export-only` to check the smaller workflow. The command reports missing dependencies and local model files and verifies the pinned acoustic checkpoint fingerprints.
+
+- Use Python 3.12, matching PyTorch and torchaudio builds for your device, and the repository's `experiments/research-requirements.txt`. The current [getting-started guide](getting-started.md) lists the system and Python dependencies.
+- Provide the acoustic checkpoints listed in [scripts/models.sha256](../scripts/models.sha256). The repository's explicit model setup command is `python -m scripts.fetch models`. The workbench keeps the detector on the verified local copies.
+- Orchestra uses the current integrated reader's pinned section and polyphony fits. `doctor` lists the missing paths under `runs/provenance/sections-bsed-01-10`, `runs/sections/fit`, and `runs/polyphony/fit`. These fits are local artifacts, with preparation described in the [section provenance guide](research/provenance.md) and [polyphony study](research/polyphony.md). Use fits compatible with the receipts pinned by this checkout.
+- Chamber uses `runs/chamber/fit/reader.npz` and the matching `runs/library/bank.npz`. Follow the [chamber fit recipe](research/chamber.md#build-the-local-models). For a separately retained chamber fit, supply `--model PATH --model-sha256 SHA256` to the doctor and transcription commands.
+- Full publication uses the LilyPond wheel, the local instrument bank, and Poppler's `pdftotext` and `pdftocairo`. Use the [library build](research/library.md) for the bank. Poppler utilities are packaged as `poppler-utils` on Debian and Ubuntu.
+
+Setup, asset acquisition and model training are explicit steps. The workbench consumes existing assets and reports any missing requirement.
+
+## Transcribe
+
+```bash
+python -m symphony transcribe "/path/to/recording.wav" --out outputs/my-study \
+  --title "Study from a recording" --composer "Optional credit"
+
+python -m symphony transcribe "/path/to/chamber.wav" --out outputs/my-chamber-study \
+  --profile chamber --player violin --player violin --player viola --player cello
+```
+
+Use a fresh output directory. PCM WAV and FLAC are suitable inputs. Omit `--player` for the audio-only chamber reader. Repeated player names represent different players. The orchestra profile uses the integrated audio-only reading. `--device cuda` selects CUDA and `--workers` sets the workbench's thread or worker count in stages that expose that setting. The acoustic listener has its own threading policy. Short files can still take several minutes on CPU.
+
+The reader sees a temporary byte-identical copy named `recording` with the original extension, placed under `runs/workbench`. The first receipt keeps the audio digest and technical dimensions. Display titles and credits go to the publisher after the ledger is sealed. A complete matching acoustic cache can be checked and reused in read-only mode. New intermediate caches belong to the temporary run.
+
+| Output | What to open |
+| --- | --- |
+| `prediction/ledger.json` | First written prediction and selected acoustic evidence |
+| `prediction/receipt.json` | SHA-256, reader settings, source and model fingerprints |
+| `prediction/analysis.json` | Reader decisions, alternatives, and placement diagnostics |
+| `study/edition/conductor.pdf` and `study/edition/parts/` | Printed conductor score and player parts |
+| `study/edition/concert.musicxml` and `written.musicxml` | Editable concert and written scores |
+| `study/edition/score.mid` and `playback.mid` | Written timing and selected acoustic timing |
+| `study/readback/mix.wav` | Stereo synthesis following the written score |
+| `study/desk/index.html` | Offline listening and measure navigation |
+
+Open the desk directly from disk. Keep its surrounding `study` folders together. All printed locations and listening cues describe the recovered draft.
+
+## Publish again from the sealed score
+
+```bash
+python -m symphony transcribe "/path/to/recording.wav" --out outputs/quick-study --export-only
+python -m symphony publish outputs/quick-study
+
+python -m symphony publish outputs/my-study --out outputs/my-study/reissue \
+  --title "New cover" --expect-ledger SHA256
+```
+
+`--export-only` creates `exports/edition` with MusicXML and MIDI. The full output goes to `study/`. The command prints the first ledger digest before engraving or rendering. If presentation fails, rerun `publish` after correcting the reported problem. An existing complete presentation stays available and a reissue uses a fresh directory. `--expect-ledger` verifies a digest retained separately. The sealed prediction directory supplies the same ledger in each case.
+
+If inference fails before it produces a score, the project contains `failure.json`. Use a new project for another reading.
+
+## Integration check
+
+The local check used the first 16 seconds of the original synthetic miniature `outputs/colours/aubade/measured.wav`. Both profiles read copies outside the repository. The test supplied no roster or score. Credits appeared only in the published files. The two profiles ran with CUDA and each reached 4.70 GiB of reserved CUDA allocator memory.
+
+| Profile | Sealed attacks | Measures | Parts | Printed score | Stereo readback |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Chamber | 89 | 17 | 5 | A4 | 18.82 s |
+| Integrated orchestra | 63 | 8 | 8 | A3 | 18.71 s |
+
+Both editions passed the independent export audits. The WAVs have two distinct channels at 24 kHz. Offline Chromium played both generated desks with local assets. The integrated run sealed its score before its test harness hit a subprocess startup error during readback. `python -m symphony publish` then completed the study from the same digest in 6.2 seconds. A separate CPU run on the full 35-second miniature was interrupted after the primary acoustic pass. These checks cover the workbench's handling of the draft and its artifacts.

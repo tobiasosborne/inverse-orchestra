@@ -4,6 +4,14 @@ Run commands from the repository root. Python 3.12 on Linux is the tested enviro
 
 ## Transcribe a recording
 
+The [local score workbench](workbench.md) publishes a complete orchestral
+or chamber draft with the appropriate fitted models. Use `python -m
+symphony doctor` to check the current installation. The setup below
+prepares the common acoustic checkpoints. Additional fitted readers,
+the timbre bank and Poppler are required for full workbench publication.
+The individual research entry points below remain available for
+reproducing earlier experiments.
+
 Use a fresh virtual environment. The following example uses CPU wheels. A matching CUDA build of PyTorch and torchaudio 2.9.1 can replace the CPU install on a suitable GPU.
 
 ```bash
