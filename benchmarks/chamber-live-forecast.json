@@ -1,0 +1,44 @@
+{
+  "evidence": {
+    "supplied/original": {
+      "bars": 1430,
+      "failures": 0,
+      "proposed": 23438,
+      "written": 23433
+    },
+    "supplied/ranked": {
+      "bars": 1549,
+      "failures": 0,
+      "proposed": 23438,
+      "written": 23437
+    },
+    "ungrouped/original": {
+      "bars": 1430,
+      "failures": 0,
+      "proposed": 23510,
+      "written": 23503
+    },
+    "ungrouped/ranked": {
+      "bars": 1449,
+      "failures": 0,
+      "proposed": 23510,
+      "written": 23507
+    },
+    "withheld/original": {
+      "bars": 1430,
+      "failures": 0,
+      "proposed": 23241,
+      "written": 23236
+    },
+    "withheld/ranked": {
+      "bars": 1549,
+      "failures": 0,
+      "proposed": 23241,
+      "written": 23240
+    }
+  },
+  "forecast": "faad28d856b72f42d7c5b27d32cf26969ae5025ecbe54284bcb4f27242633ad7",
+  "freeze": "e68197fa62c3f98fcfb15a9b245d30da7f752c32476f69a45b3573f0429a7608",
+  "partial": false,
+  "recordings": 9
+}
