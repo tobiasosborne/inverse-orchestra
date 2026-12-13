@@ -1,0 +1,42 @@
+{
+  "amsterdam-clock": {
+    "edition": "9d2dd3ed62af7f195fe206da13e75243fb6cdebe9807402aafb0edc284b7d424",
+    "grade": "849c969a2e90993abd0b670b3fc0ddc61afe7007a5a88f7e372e3e039bfd80d0"
+  },
+  "amsterdam-no_edits": {
+    "edition": "5ec50f563862116e7e92d866ba3439d75e41486fe6e5e8fcf5a6e337197ae088",
+    "grade": "7d7315f44fee1b248bf5c687a9b5918acb5e12ec904fcc067283db08c698a889"
+  },
+  "amsterdam-no_solo": {
+    "edition": "e43ea852b6c41079b03fe4e38eaaee181b3e64b220f89e6aa8a26cf250b64661",
+    "grade": "b0274b56a1f9a35cf687c8014ed2767a03f43e06938469f070ea5966ca7085ec"
+  },
+  "amsterdam-straight": {
+    "edition": "2112da04a2f6dbff2b56cd43269c76672c152be0609c4a69cdec78fa7bf460e9",
+    "grade": "ca7c908e6713c0e2e87e6fa6438283974f47748c38a4942e771c0faa448751e4"
+  },
+  "amsterdam-uniform": {
+    "edition": "f5ce62d4451af020f4e8f37b7d582fc8f37584bf2e94883e74de969b616c29a8",
+    "grade": "fb65ea48b90d5eac41a1026fffabd50158f985a6665e053d83d30aeed3ed859e"
+  },
+  "dupage-clock": {
+    "edition": "1bfa07c2a4ac80ad70ee0f86930a0f8e723160b48e37482f80b84699edde4648",
+    "grade": "77b09607e1cc1fa1a3f91ace1e22bb9a42c666e55c258b2ea6f1b757d174cde2"
+  },
+  "dupage-no_edits": {
+    "edition": "a840cbd462e72cc4d1105f6613403913fb5b3805d7a21c62e45fcf9b5dab232a",
+    "grade": "400f3049a112cb56d816266fd1ed8b562633967b1e795e72448c2f80e970e9ea"
+  },
+  "dupage-no_solo": {
+    "edition": "2ccdcb153ccbf48878d58ea61b7ea146465a119a8f7c1603ea7cd78362256182",
+    "grade": "de2841863cec808652d733320b2f1bc97f58558b58740a2906c5213434cd480b"
+  },
+  "dupage-straight": {
+    "edition": "646caf734e1d85e19a26283a996563f9c3b7769dddea9d56eb1db451664b2b1c",
+    "grade": "cc72064deb24bb55b31e4904fa1455c79ee99b30dae9c54f27740b2831def8f7"
+  },
+  "dupage-uniform": {
+    "edition": "9afb88b11bcb97f5bc2e3de7a7af645c068c125b1873dd07285c54f982870b20",
+    "grade": "832bf12ef44d9bf69434ddffd07e418da5c3e3ecc780d377bc85a282ee0c98dc"
+  }
+}

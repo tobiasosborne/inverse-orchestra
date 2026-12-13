@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Counting through a sung phrase](song-clock.md) | Can the singer disambiguate changing meter? | Both first readings still failed the exact printed-note test. On simulations the reader often found the downbeat without recovering its index. |
 | [The same singer’s part in two concerts](bridge.md) | Does aligned vocal evidence travel? | Ordered pitch matches rose from 69 to 93 in DuPage and slipped from 114 to 111 in Amsterdam. The test ignores bar positions. |
 | [Withheld waveform samples](phase-fit.md) | Does phase matter when predicting a missing block of actual sound? | Separate partial phases helped identify stable pitches. Most changes to a strong score were still the same as the detector’s choices. |
 | [Editing from the acoustic residual](revision.md) | Does synthesizing neighbours help decide a missing note? | Average precision rose from 49.55% to 62.79% on 117 development opportunities. At matched edit counts the detector alone tied the calibrated system. |
