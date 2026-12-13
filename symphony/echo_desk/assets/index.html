@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Echo desk · Inverse Orchestra</title>
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to comparison</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <strong>Echo desk</strong>
+      <span>Inverse Orchestra</span>
+    </div>
+  </header>
+  <main class="frame" id="work">
+    <header class="work-head">
+      <p class="composer" id="composer"></p>
+      <h1 id="work-title">Repeat study</h1>
+      <p class="subtitle" id="work-subtitle"></p>
+    </header>
+    <noscript><p>JavaScript enables local playback and alignment controls.</p></noscript>
+    <p id="empty" hidden>No repeat hypotheses were found in this draft.</p>
+    <div id="desk" hidden>
+      <section class="hypotheses" aria-labelledby="hypothesis-title">
+        <h2 id="hypothesis-title">Repeat hypotheses</h2>
+        <div id="phrases" class="phrase-list"></div>
+      </section>
+
+      <section class="transport" aria-label="Audition controls">
+        <div class="transport-controls">
+          <div class="side-controls">
+            <button type="button" class="play" id="play" aria-label="Play">
+              <span aria-hidden="true" id="play-icon">▶</span><span id="play-text">Play</span>
+            </button>
+            <div class="sides" role="group" aria-label="Occurrence">
+              <button type="button" class="side side-a" id="side-a" aria-pressed="true" title="Listen to A">A</button>
+              <button type="button" class="side side-b" id="side-b" aria-pressed="false" title="Listen to B">B</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label for="track">Audio</label>
+            <select id="track"></select>
+          </div>
+          <div class="setting-group">
+            <label for="scope">Range</label>
+            <select id="scope">
+              <option value="bar">Selected measure</option>
+              <option value="phrase">Whole hypothesis</option>
+            </select>
+          </div>
+          <button type="button" id="alternate" class="alternate" aria-pressed="false">Alternate A/B</button>
+        </div>
+        <div class="timeline">
+          <label class="sr-only" for="seek">Relative playback position</label>
+          <input type="range" min="0" max="1" step="0.001" value="0" id="seek">
+          <div class="timeline-labels">
+            <span class="time-a" id="time-a">A · 0:00</span>
+            <span id="timing-hint"></span>
+            <span class="time-b" id="time-b">B · 0:00</span>
+          </div>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+      <p id="notice" role="status" class="notice" hidden></p>
+
+      <section class="bar-nav" aria-label="Bar pair navigation">
+        <button id="bar-prev" type="button" aria-label="Previous bar pair" title="Previous pair · Left arrow">‹</button>
+        <div id="bar-rail" class="bar-rail" aria-label="Bar pairs"></div>
+        <button id="bar-next" type="button" aria-label="Next bar pair" title="Next pair · Right arrow">›</button>
+      </section>
+
+      <div class="review-grid">
+        <section class="comparison panel" aria-labelledby="comparison-heading">
+          <header class="panel-top">
+            <div>
+              <h2 id="comparison-heading"></h2>
+              <p id="comparison-status" class="subtle"></p>
+            </div>
+            <p class="parts-count" id="pair-stats"></p>
+          </header>
+          <div class="plot">
+            <div class="plot-side plot-a">
+              <h3 id="plot-label-a"></h3>
+              <canvas id="canvas-a" role="img"></canvas>
+            </div>
+            <div class="plot-side plot-b">
+              <h3 id="plot-label-b"></h3>
+              <canvas id="canvas-b" role="img"></canvas>
+            </div>
+            <p class="plot-caption">Attacks starting in each measure. Horizontal position shows written phase, vertical position shows concert pitch.</p>
+          </div>
+          <section aria-labelledby="event-heading" class="events">
+            <div class="event-top">
+              <h3 id="event-heading">Recovered attacks</h3>
+              <div class="filters">
+                <label class="sr-only" for="chair-filter">Filter by player part</label>
+                <select id="chair-filter"></select>
+                <button type="button" id="differences" aria-pressed="true">Disagreements</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Pitch</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Comparison</th></tr></thead>
+                <tbody id="events"></tbody>
+              </table>
+            </div>
+            <p id="table-caption" class="subtle"></p>
+          </section>
+        </section>
+        <aside class="guide" aria-label="Review information">
+          <section class="panel guide-panel" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading">Phrase evidence</h2>
+            <dl class="evidence" id="evidence"></dl>
+            <p>Links use equal concert pitch within 1/24 bar of written phase. Desk, onset and duration are checked after pairing.</p>
+            <div class="legend" aria-label="Plot colors">
+              <span><i class="swatch shared"></i>Agreement</span>
+              <span><i class="swatch changed"></i>Written difference</span>
+              <span><i class="swatch residual"></i>Unpaired attack</span>
+            </div>
+          </section>
+          <section class="panel guide-panel" aria-labelledby="print-heading">
+            <h2 id="print-heading">Printed score</h2>
+            <ul id="print-links" class="file-links"></ul>
+            <details id="page-previews">
+              <summary>Show pages</summary>
+              <div id="previews"></div>
+            </details>
+          </section>
+          <details class="panel guide-panel keyboard">
+            <summary>Keyboard shortcuts</summary>
+            <dl>
+              <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+              <div><dt><kbd>A</kbd> <kbd>B</kbd></dt><dd>Switch occurrence</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next bar pair</dd></div>
+              <div><dt><kbd>L</kbd></dt><dd>Toggle alternating playback</dd></div>
+            </dl>
+          </details>
+        </aside>
+      </div>
+    </div>
+    <footer class="credits" id="credits" aria-label="Recording attribution"></footer>
+  </main>
+  <script id="echo-data" type="application/json">%%DATA%%</script>
+</body>
+</html>

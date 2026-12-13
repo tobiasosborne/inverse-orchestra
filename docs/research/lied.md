@@ -5,8 +5,7 @@ of Schubert’s *Winterreise*.** The original reader reached 42.02% and
 a stronger control with pitch smoothing reached 62.04%. All seven
 compositions improved over both controls. Recovering note boundaries
 remains harder. The new reader scored 68.60% onset F1 at 120 ms and
-50.55% at 50 ms. It triggered on 8.51% of piano-only frames, compared
-with 5.42% for the original reader.
+50.55% at 50 ms. The mean piano-only false alarm rate per song was 8.51%, compared with 5.42% for the original reader. Across all songs combined, the adapted reader marked 1,883 of 21,578 piano-only frames as sung (8.73%).
 
 Both singers, both pianists and both recording conditions appeared in training.
 This tests new compositions within a single cycle. These data do not establish transfer to a different soloist, orchestra or choir. The
