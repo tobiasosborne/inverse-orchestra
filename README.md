@@ -20,12 +20,13 @@ interrupted first attempt.
 
 The original Andante readings chose 3/4 where the source uses 3/8.
 On a [previously examined 36-measure sample](docs/research/andante-reading.md),
-the revised Amsterdam score reached 55.93% exact written F1 using
-a shorter unit and a count correction from another recording. Most
-of the improvement came from one repeated bass figure. On the
-[Scherzo sample](docs/research/scherzo-print.md), the first reading
-had no exact matches and the conditional revision recovered 14 of
-176 events. These editions still require substantial correction.
+the revised Amsterdam score reached 55.93% exact written F1 after
+choosing the shorter unit, borrowing a count from a second performance
+and revising rhythm and key signatures. All 67 matches added by the
+key change came from one repeated bass figure. In the [Scherzo sample](docs/research/scherzo-print.md)
+the first score had zero exact hits. Given the shorter unit, changing
+lengths raised the count from 3 to 14 out of 176. Winds and brass
+had no exact hits. Neither book is ready for rehearsal.
 
 [Milestones and success criteria](ROADMAP.md#milestones) · [Next experiments](docs/roadmap.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Experiment reports](docs/research/README.md)
 
@@ -42,9 +43,10 @@ python -m symphony transcribe recording.wav --out outputs/my-study
 Open `outputs/my-study/study/desk/index.html` to follow the conductor
 score, hear the readback and inspect the parts. Use `--profile chamber`
 for a small ensemble. A list of players is optional. The first ledger is
-saved and hashed before publication, so `python -m symphony publish
-outputs/my-study` can retry a failed publication without another
-transcription. The public source tree excludes third-party audio,
+saved before publication. Keep the printed SHA-256 separately. Retry
+a failed publication with `python -m symphony publish outputs/my-study
+--expect-ledger HASH` to check against that original digest. Without it
+the command checks only consistency within the project. The public source tree excludes third-party audio,
 trained models and generated editions.
 
 Try [a different written interpretation](docs/workbench.md#compare-an-editorial-alternative)

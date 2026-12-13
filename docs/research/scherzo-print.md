@@ -1,6 +1,12 @@
-# Mahler II, Movement III: independent print sample
+# Mahler II, Movement III · A single-reader print sample
 
-This is a fixed, partial development reference for absolute printed-cell evaluation. The [selection rule](../../benchmarks/scherzo-print.md) was declared before reading its notes and before consulting any forecast. A single AI agent read the sources; there was no human or second independent transcriber. The agent did not open the sealed prediction, recordings, inferred events, MIDI, or a previous grade while preparing the sample. No prediction has been graded by this study.
+One AI reviewer prepared the partial answer key independently of the
+predictions. The [selection rule](../../benchmarks/scherzo-print.md)
+was fixed before reading the notes. That reviewer did not open the
+recordings, draft scores, MIDI, inferred events or earlier grades.
+There was no human or second independent transcriber. The grading
+results below come from a separate comparison after the answer key
+and forecasts were frozen.
 
 The corrected sample accounts for all 84 preselected part-and-bar cells: 81 covered and three explicitly omitted. Its 176 ordinary written attacks are below the aspirational range because the predeclared selection did not change. Forty-eight covered cells have no new attack; some of these contain a note tied from an earlier cell and are not claims of acoustic silence. Most of the movement and orchestra remain outside this sample. The local sample and its omissions, provenance, source images and review notes are not versioned.
 
@@ -84,3 +90,49 @@ python -m scripts.scherzo_grade \
   08ca106820d26644f9ce88cb77a781e92835c0658a8b9c8aae375b5b48e858f9 \
   --out outputs/festival/scherzo-print-check
 ```
+
+## Why three extra bars do so much damage
+
+The final count of 585 inferred bars versus 582 in our physical index
+conceals changes of direction. To diagnose them, we compared the frozen
+shorter-unit revision to the full MIDI realization. This comparison
+uses the answers to find translations. **It gives no new score credit.**
+We collapsed exact simultaneous copies of a pitch on both sides, kept
+the estimated events fixed in each consecutive 12-bar block, and tried
+offsets from −16 to +16 quarters in half-quarter steps. Within each
+offset window, equal pitches may match once within 1/12 quarter. The
+MIDI and the printed edition need not use the same initial rests,
+duration conventions or physical numbering.
+
+| Predicted bars | Start in the recording | Best shift added to estimated quarters | Median unshifted F1 | Median fitted F1 |
+| --- | ---: | ---: | ---: | ---: |
+| 1–12 | 0:03.7 | +8 | 0.0% | 64.5% |
+| 13–276 | 0:17.5 | +8½ | 11.2% | 80.6% |
+| 277–288 | 4:48.8 | +4 | 10.5% | 13.4% |
+| 289–312 | 5:02.7 | −2 | 8.5% | 34.4% |
+| 313–336 | 5:31.4 | −3½ | 7.1% | 44.7% |
+| 337–480 | 5:59.7 | −5 | 10.4% | 77.3% |
+| 481–585 | 8:29.6 | −2 | 6.6% | 61.7% |
+
+The displacement appears in the first block. The strongest early
+offset then persists over **22 blocks**. It breaks down around 4:49.
+The leading two offsets for bars 277–288 differ by just 0.14 percentage
+points, so an exact transition time is unsupported. By 6:00 the
+leading offset differs from the earlier plateau by 13½ quarters, or
+nine 3/8 bars. A second change appears around 8:30. Since neighbouring
+windows may use some of the same reference attacks, the fitted results
+cannot be pooled into one movement grade.
+
+A separate search over integer bar shifts in the print sample also
+gave incompatible offsets. The first pair contained no target attacks.
+The remaining five pairs favored +12, +4, −5, +5 and −3 bars for
+pitch-onset matches. The first value hits the search boundary. In
+bars 465–466 the best offset matched only five out of 71 source
+attacks. This is weak evidence for any translation in that window.
+
+The [diagnostic](../../scripts/scherzo_drift.py) used a preliminary
+lag histogram to motivate the search, then recomputed every block
+with one-to-one matching. It did not change any prediction. Run
+`python -m scripts.scherzo_drift --out outputs/festival/lag-check`
+with the original local grading inputs. The diagnostic seal is
+`a46c49a511b2c8a3839d97ff9730507533ee12c8171094ddb98744df84747726`.

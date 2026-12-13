@@ -8,7 +8,9 @@ score MIDI and performance MIDI.
 
 **The music is not ready for rehearsal.** Across the five issued scores
 we matched 2,043 of 106,731 MIDI attacks to 58,082 pitched predictions
-at their absolute quarter-note positions, allowing 1/12 quarter.
+by MIDI pitch and elapsed onset measured from zero, allowing
+1/12 quarter. This comparison ignores the staff, spelling, note length
+and absolute bar index.
 Pooled F1 was **2.48%**. When we instead aligned a different MIDI
 performance to the concert in seconds and asked which pitches sounded
 together, pooled F1 was **66.21%**. That comparison drops instrument
@@ -232,8 +234,8 @@ written durations, words, divisi, solo assignments or downbeats.
 The [experiment record](../../benchmarks/festival-receipts.json)
 lists source revisions and SHA-256 commitments. The grade entries
 are hashes of the corresponding grade directory's `seal.json`.
-Each seal contains the digest of the actual report. The initial
-combined-edition diagnostic seal was
+Each seal contains the digest of the actual report. The separate
+[post-publication diagnostic](../../benchmarks/festival-supplements.json) of the assembled book was sealed as
 `434b48a6d7701664e64831b0f9e715b665dc2c3e738880aaf40286f957cbee1c`.
 The book SHA-256 is
 `3f8404194b11a3a1d6febfeb3e162d3b53ab0964be3b9d0017f2d8294b2f3e26`.
@@ -256,12 +258,14 @@ python -m scripts.festival_grade outputs/festival/fresh/3 "$FORECAST" \
   runs/festival/fresh/3/performance.wav --out outputs/festival/new-grade/3
 ```
 
-For the registered first and recovery bundles, these post-processing
-commands use the published selections. Produce each part and readback
-before building the book and desk in fresh locations. The recorded
-second and fourth conductor scores also received the margin correction
-described above. The original book and individual decisions can be
-[checked from the published archive](../evaluation.md#verifying-a-result-after-the-software-changes).
+To build a new local copy from the original bundles, use a separate
+checkout with the registered prediction inputs. The following commands
+use the fixed output paths under `outputs/festival`. The selection,
+edition, readback and desk directories must be new, and generating the
+book again refuses to overwrite a volume. Keep the existing release
+in its original location for the [archived verification](../evaluation.md#verifying-a-result-after-the-software-changes).
+The original second and fourth conductor scores also received the
+margin correction described above.
 
 ```bash
 for i in 1 2 3 4 5; do
@@ -270,12 +274,14 @@ for i in 1 2 3 4 5; do
 done
 python -m scripts.festival_book book
 python -m scripts.festival_book desk
-python -m scripts.study_library
-python -m scripts.festival_checks --out outputs/festival/published-grade
 ```
 
-The last command checks the exact registered volume, so it requires
-the archived PDFs and their original [receipts](../../benchmarks/festival-edition.json).
+The separate command `python -m scripts.study_library` builds an index
+across releases. It requires the other [local studies](study-library.md)
+and only includes Amsterdam when its ten movement files and book exist.
+To check the exact registered volume with the original published PDFs
+and [receipts](../../benchmarks/festival-edition.json), run
+`python -m scripts.festival_checks --out outputs/festival/new-check`.
 Regenerated PDF metadata can change file hashes. The original orchestra
 runs reported 758.6, 418.5 and 1,071.5 seconds on one RTX 3090 for
 I, III and recovery V respectively, before auxiliary choir inference,
