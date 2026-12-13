@@ -52,3 +52,54 @@ After the preceding target was fixed, the separately sealed long-form primary an
 These are the same full-movement MIDI proxy and tolerance as above; the normalization is selected from the fixed factor list on this development material. The primary clock improves the pooled normalized onset proxy substantially, while the single control does not improve the pooled figure. Section-specific results differ, and the MIDI remains unverified outside the spot checks. The expanded sample's exact written F1 remains zero for both because its meter requirement is unmet. On the fixed-factor part-level diagnostic ignoring meter, the joint value changes from 19.1% to 20.0% and the single value from 19.3% to 19.7%. The joint comparison matches the same number of reference attacks in both runs; its F1 rises because fewer predicted attacks fall inside the covered cells. The sample is too narrow and concentrated for a movement-wide conclusion.
 
 The equal-index, half-scale boundary comparison remains geometrically aligned across the common grid, with extra predicted trailing bars. In the fitted local content search, the long-form joint clock moves several middle blocks from a positive shift to zero; later blocks favor a negative shift. Those block optima use the same MIDI and are not an independent measurement of true bar correspondence. No scoring-driven changes were made to the sealed clocks or their selection.
+
+## A new full-movement reading
+
+The DuPage performance remains development material. We froze ten
+interpretations before re-reading the exported MusicXML. The independent
+sample and the whole-movement MIDI proxy are unchanged. The automatic
+choice still chooses the wrong printed note values, with zero literal
+matches. The **3/8 alternative was selected for inspection after grading**.
+Both readings below have the same 303 physical bars and pulse times.
+The proxy has 300 bars. Halving written values also changes the
+quantization grid in seconds, so the two editions need not contain
+exactly the same attacks.
+
+| Reading | Signature | Written / proposed | Correct desk, pitch, bar and offset | Also meter, spelling and duration | Exact by section |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Integrated, automatic | 3/4 | 8,812 / 8,812 | 15.71% | 0% | 0% |
+| Shorter, post hoc | 3/8 | 8,798 / 8,812 | 38.21% | 20.36% | 21.07% |
+
+The desk scores include 218 predictions in cells with 342 source attacks.
+The 3/8 reading gives 107 matches before checking meter, spelling and
+length, then 57 after all checks. The bar and meter count is 104 of
+148 cells, including failures from missing parts. The exact matches
+include 23 of 31 in Violin I, 16 of 43 in Violin II, 5 of 46 in viola,
+12 of 71 in cello and just 1 of 108 in double bass. Neither the sampled
+flutes nor the trombones have an exact match. These are counts of
+recovered reference events in an uneven sample. The score is far from
+ready for players.
+
+The same editions reach 2.63% and 31.77% section onset F1 on the
+whole-movement MIDI proxy, and 5.73% and 50.62% unique pitch onset F1.
+These diagnostic values compare the submitted quarter coordinates, with
+no fitted time warp or change of scale. Frame scores include the longer
+of the two submitted and reference timelines, so predictions beyond the
+last reference tick remain false positives.
+
+With the ignored bundle, this command verifies the first prediction
+seal and the sample and proxy digests before comparison. The
+[grader](../../scripts/andante_reading_grade.py) retains every arm, checks
+the MusicXML mappings against the desks and reports out-of-scope parts,
+placement omissions and failure records. Repeated desks count in the
+section metrics. The ten initial exports from the pilot have identical
+concert XML digests to this sealed study.
+
+```bash
+python -m scripts.andante_reading_grade outputs/movement/andante \
+  f927e8b15cb743ce77f6daa4d70bdf2572af2511b49b15c5eea76d676c013605 \
+  --out outputs/movement/andante-verified
+```
+
+The grade seal is
+`ffe3bf38e0d8b74996b5a55a4546b9ec5b6dff620b9b8161ee474c7aeaa44369`.
