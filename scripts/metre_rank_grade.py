@@ -63,6 +63,9 @@ def one(job):
         "timing": timing,
         "source_meter": meter,
         "source_bars": len(reference.midi.measures),
+        "export_grid_unambiguous_spans": reference.midi.diagnostics[
+            "export_grid_unambiguous_spans"
+        ],
         "linked": len(truth),
         "section100": comparison,
         "confidence": [r["confidence"] for r in report["ranked"]],
@@ -108,6 +111,9 @@ def summarize(records, rows):
         stats = summarize_panel(scores(name), rows, control=scores("chamber"))
         out[name] = stats
         print(name, *[round(stats["work_balanced"][k]["mean_f1"], 4) for k in METRICS])
+    out["attacks"] = summarize_panel(
+        {r["id"]: {"section100": records[r["id"]]["section100"]} for r in rows}, rows
+    )
     out["confidence"] = calibration(records, rows)
     print(out["confidence"])
     return out
@@ -134,6 +140,9 @@ def grade(path, seal, out, workers):
         inputs=[
             *artifacts,
             Path(__file__),
+            "scripts/metre_rank_data.py",
+            "experiments/conductor/clock.py",
+            "symphony/score.py",
             "scripts/chamber_metrics.py",
             "scripts/chamber_reference.py",
             "scripts/chamber_meter_study.py",
@@ -163,7 +172,7 @@ def grade(path, seal, out, workers):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("seal")
-    p.add_argument("--predictions", type=Path, default=OUT / "first")
+    p.add_argument("--predictions", type=Path, default=OUT / "final")
     p.add_argument("--out", type=Path, default=OUT / "grade")
     p.add_argument("--workers", type=int, choices=range(1, 9), default=6)
     a = p.parse_args()

@@ -43,16 +43,26 @@ class Pool:
     proposals: list[Proposal]
     features: tuple[str, ...]
     x: np.ndarray
+    notes: np.ndarray
+    pairs: np.ndarray
 
     def distinct(self):
         """One representative per signature, leading rest and approximate rate."""
-        keys = {}
-        ids = []
-        for a in self.proposals:
+        by_signature = {}
+        ids = np.empty(len(self.proposals), int)
+        for i, a in enumerate(self.proposals):
             duration = (a.pulse.times[-1] - a.pulse.times[0]) / (len(a.pulse.times) - 1)
-            key = a.meter, a.first, round(np.log2(duration / a.rate) * 4)
-            ids.append(keys.setdefault(key, len(keys)))
-        return np.array(ids)
+            key = a.meter, a.first
+            by_signature.setdefault(key, []).append((duration / a.rate, i))
+        count = 0
+        for items in by_signature.values():
+            center = 0
+            for period, i in sorted(items):
+                if period > 1.10 * center:
+                    center = period
+                    count += 1
+                ids[i] = count
+        return ids
 
 
 def anchored(seed):
@@ -86,7 +96,13 @@ def peaks(notes, pulse, maps):
 
 
 def cadence(pulse, rate, zero, last, spq, detected, maps, lines):
-    """Build shared summaries for all note-value interpretations at this rate."""
+    """Evaluate every phase on each possible half-quarter lattice once.
+
+    A row contains arrival strength minus held notes, strength near each
+    end, its variation and the number of notes crossing the boundary.
+    Compare bar starts both to the midpoint and to all nominal beats.
+    """
+    # Onset, bass, harmonic change, entry after rest and downbeat.
     profile = maps[2] + 0.55 * maps[3] + 0.85 * maps[5] + 0.35 * maps[4] + 0.7 * maps[1]
     cache = {}
     base = np.arange(max(2, int(np.ceil(last * 2)) + 1))
@@ -148,7 +164,31 @@ def cadence(pulse, rate, zero, last, spq, detected, maps, lines):
     return get
 
 
-def candidates(notes, pulse, maps, strength, pairs, lines, seed):
+def consensus(signals, notes, seed):
+    """Trust a compatible seed rate when its first bar and subdivision grid are supported."""
+    if seed is None or seed.pickup:
+        return 0.0
+    dt = seed.times[0] - notes[0, 0]
+    peak = maximum_filter1d(signals[:2], 9, axis=1)
+
+    def mass(k, t):
+        i = np.rint(t * FPS).astype(int).clip(0, peak.shape[1] - 1)
+        return peak[k, i].mean() if len(i) else 0
+
+    subdivision = np.cos(4 * np.pi * seed.position(notes[:, 0])).mean()
+    return (
+        np.exp(-0.5 * (dt / 0.10) ** 2)
+        * mass(1, seed.downbeats)
+        * max(subdivision, mass(0, seed.beats))
+    )
+
+
+def candidates(notes, pulse, maps, strength, pairs, lines, seed, quality):
+    """Score common printed aliases without modifying any acoustic event.
+
+    The coefficients are development choices. The work-grouped fit learns
+    one multiplier per named term. Terms are relative scores within a clip.
+    """
     echoes = recurrence(pulse, pairs)
     detected = peaks(notes, pulse, maps)
     tau = np.median(np.diff(pulse.times))
@@ -167,6 +207,8 @@ def candidates(notes, pulse, maps, strength, pairs, lines, seed):
         last, stop = on[-1], coords[:, 1].max() - zero
         duration = np.diff(coords, axis=1).ravel()
         grid = cadence(pulse, rate, zero, last, spq, detected, maps, lines)
+        # Alignment to quarters, eighths, triplets and sixteenths. A half
+        # quarter opening shift changes the sign of only the odd harmonics.
         q = [np.cos(2 * np.pi * k * on).mean() for k in (1, 2, 3, 4)]
         for meter in METERS:
             n, d = meter
@@ -176,11 +218,11 @@ def candidates(notes, pulse, maps, strength, pairs, lines, seed):
             if not (0.55 <= period <= 6.8 and 0.15 <= beat * spq <= 1.9):
                 continue
             held = np.average(np.exp(2j * np.pi * on / beat), weights=duration.clip(0.08, 3) ** 0.7)
-            reference = 0.0
+            agreement = 0.0
             if seed is not None:
-                reference = 0.2 * (
-                    np.exp(-5 * abs(np.log(spq / old))) + np.exp(-5 * abs(np.log(period / old_bar)))
-                )
+                rate_match = np.exp(-5 * abs(np.log(spq / old)))
+                bar_match = np.exp(-5 * abs(np.log(period / old_bar)))
+                agreement = 0.2 * (rate_match + bar_match) + 1.5 * quality * rate_match * bar_match
             for i in range(round(2 * bar)):
                 lead = i / 2
                 count = max(1, int(np.ceil((max(stop - 0.3 / spq, last + 0.125) + lead) / bar)))
@@ -248,12 +290,14 @@ def candidates(notes, pulse, maps, strength, pairs, lines, seed):
                             + 0.5 * q2 * (beats == 2)
                         ),
                         "short": 0.55 * (n == 2 and d != 2) * max(0, 1 - abs(spq - 0.70) / 0.3),
-                        "seed": reference,
+                        "seed": agreement,
                     },
                 )
 
 
 def generate(d, events, seed=None):
+    if seed is not None and not isinstance(seed, Clock):
+        raise ValueError("Expected a conductor.Clock seed")
     raw = rows(events)
     pairs = motifs(raw)
     notes, signals = observations(d, raw)
@@ -263,6 +307,13 @@ def generate(d, events, seed=None):
     lines = contours(raw, maps.shape[1])
     strength = bank[0][1].strength
     bank.extend((active, p) for p in anchored(seed))
-    records = [row for a, p in bank for row in candidates(a, p, maps, strength, pairs, lines, seed)]
+    quality = consensus(signals, active, seed)
+    records = [
+        row
+        for a, p in bank
+        for row in candidates(a, p, maps, strength, pairs, lines, seed, quality)
+    ]
     cols = tuple(records[0][1])
-    return Pool([c for c, f in records], cols, np.array([list(f.values()) for c, f in records]))
+    return Pool(
+        [c for c, f in records], cols, np.array([list(f.values()) for c, f in records]), raw, pairs
+    )

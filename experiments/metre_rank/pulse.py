@@ -28,9 +28,15 @@ class Pulse:
 
 def observations(d, events):
     acoustic, notes, _ = prepare(d, events)
-    beat, bar = expit(np.asarray(acoustic["beat"], float))
-    if len(beat) < 10 or not np.isfinite(beat + bar).all():
+    logits = np.asarray(acoustic["beat"], float)
+    if (
+        logits.ndim != 2
+        or logits.shape[0] != 2
+        or logits.shape[1] < 10
+        or not np.isfinite(logits).all()
+    ):
         raise ValueError("Expected finite 50 Hz beat and downbeat logits")
+    beat, bar = expit(logits)
     idx = np.rint(notes[:, 0] * FPS).astype(int).clip(0, len(beat) - 1)
     attacks = np.sqrt(np.bincount(idx, minlength=len(beat)))
     signals = np.stack((beat, bar, attacks))

@@ -64,6 +64,7 @@ def inputs(sources):
         "experiments/conductor/acoustics.py",
         "experiments/conductor/clock.py",
         "experiments/chamber_meter/evidence.py",
+        "experiments/chamber_meter/timing.py",
         "experiments/chamber/listening.py",
         "symphony/score.py",
         *sorted(Path("experiments/metre_rank").glob("*.py")),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.metre_rank import VERSION
+from experiments.metre_rank import VERSION, adjust
 from experiments.metre_rank.fit import Example, crossfit
 from experiments.metre_rank.hypotheses import generate
 from experiments.provenance import begin_run
@@ -33,6 +33,10 @@ def labels(pool, reference):
         n, d = item.meter
         same_bar = n * meter[1] == d * meter[0]
         target.append((0.35 + 0.25 * same_bar + 0.4 * (item.meter == meter)) * quality)
+        if item.meter == meter:
+            clock = item.clock()
+            adjusted, _ = adjust(clock, pool)
+            fraction = np.mean(abs(adjusted.position(at) - true) < 0.125)
         correct.append(item.meter == meter and fraction >= 0.5)
     return np.array(target), np.array(correct)
 

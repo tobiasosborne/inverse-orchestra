@@ -5,9 +5,9 @@ from itertools import combinations
 
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import expit, softmax
+from scipy.special import softmax
 
-from . import Model, margins, reliability, winners
+from . import Model, winners
 
 
 @dataclass(frozen=True)
@@ -48,27 +48,25 @@ def fit(rows, penalty=20.0):
 
 
 def calibrate(rows, weights):
-    """Fit monotone rank and margin effects on inner out-of-work predictions."""
-    design, labels, scale = [], [], []
+    """Report observed success per rank and a descriptive Wilson interval.
+
+    Different performances of a work contribute one averaged observation.
+    Margins alone gave an overconfident prediction in the pilot.
+    """
+    by_work = {}
     for r in rows:
         scores = r.x @ weights[r.work]
         order = winners(scores, r.classes, 5)
-        for j, (i, gap) in enumerate(zip(order, margins(scores, order), strict=True)):
-            design.append(reliability(gap, j))
-            labels.append(r.success[i])
-            scale.append(1 / sum(row.work == r.work for row in rows))
-    x, y, w = map(np.asarray, (design, labels, scale))
-
-    def likelihood(b):
-        logits = x @ b
-        loss = w @ (np.logaddexp(0, logits) - y * logits)
-        return loss + 0.5 * (b @ b), (w * (expit(logits) - y)) @ x + b
-
-    bounds = [(None, None), (0, None), (0, None)]
-    solution = minimize(likelihood, np.zeros(3), method="L-BFGS-B", bounds=bounds, jac=True)
-    if not solution.success:
-        raise RuntimeError(solution.message)
-    return solution.x
+        by_work.setdefault(r.work, []).append(r.success[order])
+    values = np.stack([np.mean(examples, axis=0) for examples in by_work.values()])
+    # One effective observation per composition, even with multiple takes.
+    # Retain nonzero width if no calibration item succeeds at a lower rank.
+    n, p, z = len(values), values.mean(axis=0), 1.96
+    center = (n * p + 0.5 * z * z) / (n + z * z)
+    half = z * np.sqrt(n * p * (1 - p) + 0.25 * z * z) / (n + z * z)
+    return np.column_stack((p, np.minimum(p, center - half), np.maximum(p, center + half))).clip(
+        0, 1
+    )
 
 
 def crossfit(features, rows):
