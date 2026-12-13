@@ -16,7 +16,13 @@ from scripts.concert_read import Panel, roster, sources
 from symphony.score import Attack, Chair
 
 
-def test_catalogue_and_grade_sources_are_absent_in_the_worker():
+def test_catalogue_and_grade_sources_are_absent_in_the_worker(monkeypatch):
+    # The cache hashes the local acoustic weights on construction. Exercise
+    # the real source declaration with the same cache directory but no bank.
+    from scripts import movement_read
+
+    cache = SimpleNamespace(path=lambda view, key: movement_read.CACHE / (view.name + key))
+    monkeypatch.setattr(movement_read, "Views", lambda: cache)
     paths = sources()
     assert len(set(paths)) == len(paths)
     assert len(roster()) == 15
