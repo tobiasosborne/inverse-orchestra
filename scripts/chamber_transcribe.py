@@ -89,6 +89,8 @@ def publish_draft(
             subtitle="Automatic study draft",
             workers=workers,
             part_musicxml=True,
+            score_paper="a4",
+            condense=False,
             pdf=pdf,
             expression=plan,
         )

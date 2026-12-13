@@ -44,9 +44,10 @@ def score_hash(score):
     return digest.hexdigest()
 
 
-def _pdf_check(path, chair, transpositions):
+def _pdf_check(path, chair, transpositions, score_paper="a3"):
     solo = chair is not None
-    width, height = (210, 297) if solo else (297, 420)
+    require(score_paper in ("a4", "a3"), "Unexpected conductor paper size")
+    width, height = (210, 297) if solo or score_paper == "a4" else (297, 420)
     with path.open("rb") as handle:
         reader = PdfReader(handle, strict=True)
         require(reader.pages, f"Empty PDF {path.name}")
@@ -69,7 +70,16 @@ def _pdf_check(path, chair, transpositions):
 
 
 def _pdfs(
-    score, stage, presentation, transpositions, workers, timeout, keep_sources, condense, expression
+    score,
+    stage,
+    presentation,
+    transpositions,
+    workers,
+    timeout,
+    keep_sources,
+    condense,
+    expression,
+    score_paper,
 ):
     layout = Layout(score)
     sources = stage / "sources"
@@ -85,6 +95,7 @@ def _pdfs(
             layout,
             chair=chair,
             condense=condense,
+            score_paper=score_paper,
             transpositions=transpositions,
             expression=expression,
             **presentation,
@@ -107,6 +118,7 @@ def _pdfs(
                 condense=condense,
                 transpositions=transpositions,
                 prefer_turns=False,
+                score_paper=score_paper,
                 expression=expression,
                 **presentation,
             )
@@ -114,7 +126,7 @@ def _pdfs(
                 write_source(lily, alternate)
                 pdf, warnings = engrave_file(lily, timeout=timeout)
                 report["layout"] = "ordinary"
-        pages = _pdf_check(pdf, chair, transpositions)
+        pages = _pdf_check(pdf, chair, transpositions, score_paper)
         pdf.replace(stage / relative)
         return relative.as_posix(), {**report, "pages": pages, "warnings": warnings}
 
@@ -192,12 +204,15 @@ def publish(
     part_musicxml=False,
     pdf=True,
     expression=None,
+    score_paper="a3",
 ):
     """Write all artifacts and their audit to a new or empty destination directory.
 
     The returned manifest contains file hashes, audit counts, transposition choices,
     and PDF page counts. Rendering uses at most six simultaneous LilyPond processes.
     """
+    if score_paper not in ("a4", "a3"):
+        raise ValueError("Choose a3 or a4 conductor paper")
     if type(workers) is not int or not 1 <= workers <= 6:
         raise ValueError("Choose one to six concurrent LilyPond processes")
     if not isfinite(timeout) or timeout <= 0:
@@ -234,6 +249,7 @@ def publish(
                     keep_sources,
                     condense,
                     expression,
+                    score_paper,
                 )
             )
         files = {
@@ -244,6 +260,7 @@ def publish(
         manifest = {
             "format": FORMAT if expression is None else EXPRESSIVE_FORMAT,
             "presentation": presentation,
+            **({"score_paper": score_paper} if score_paper != "a3" else {}),
             "score_sha256": score_hash(score),
             "measures": len(score.bars),
             "written_attacks": len(score.notes),
@@ -381,7 +398,9 @@ def audit_publication(score, directory, *, expected_audit_sha256=None):
     if "conductor.pdf" in files:
         for chair in (None, *score.chairs):
             name = "conductor.pdf" if chair is None else f"parts/{chair.code}.pdf"
-            pages = _pdf_check(directory / name, chair, transpositions)
+            pages = _pdf_check(
+                directory / name, chair, transpositions, manifest.get("score_paper", "a3")
+            )
             stored = manifest["audits"][name]
             require(
                 type(stored.get("pages")) is int and stored["pages"] == pages,

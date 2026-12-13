@@ -285,9 +285,11 @@ def source(
     condense=True,
     prefer_turns=True,
     expression=None,
+    score_paper="a3",
 ):
     """Create one complete LilyPond file including notes, layout, and running heads."""
     solo = chair is not None
+    compact = not solo and score_paper == "a4"
     chairs = (chair,) if solo else layout.chairs
     annotations = expression_events(layout.score, expression)
     annotated = any(part_id(chair) in annotations for chair in chairs)
@@ -330,12 +332,15 @@ def source(
     page_breaker = "page-breaking = #ly:page-turn-breaking" if page_turns else ""
     turn_engraver = r"\consists Page_turn_engraver" if page_turns else ""
     rehearsal_font = -1 if solo else 0
-    size = 20 if solo else max(10.5, min(18, 19.5 * (18 / len(chairs)) ** 0.45))
+    if compact:
+        size = max(10.5, min(19, 19 * (3 / len(chairs)) ** 0.22))
+    else:
+        size = 20 if solo else max(10.5, min(18, 19.5 * (18 / len(chairs)) ** 0.45))
     return rf'''\version "2.25.12"
 \language "nederlands"
 
 {commands}#(set-global-staff-size {size:.2f})
-#(set-default-paper-size "{"a4" if solo else "a3"}")
+#(set-default-paper-size "{"a4" if solo else score_paper}")
 
 \paper {{
   {page_breaker}
@@ -350,7 +355,7 @@ def source(
   ragged-bottom = ##f
   ragged-last-bottom = ##t
   markup-system-spacing.basic-distance = #{9 if solo else 12}
-  system-system-spacing.basic-distance = #{18 if solo else 16}
+  system-system-spacing.basic-distance = #{18 if solo else 19 if compact else 16}
   system-system-spacing.minimum-distance = #{12 if solo else 11}
   system-system-spacing.padding = #{4 if solo else 3}
   oddHeaderMarkup = \markup \unless \on-first-page \fill-line {{
