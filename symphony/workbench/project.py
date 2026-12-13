@@ -1,6 +1,7 @@
 """Keep a first prediction intact while publishing reversible presentations."""
 
 import json
+import os
 import shutil
 import subprocess
 from contextlib import chdir
@@ -41,14 +42,44 @@ def _load(path):
     return json.loads(path.read_bytes())
 
 
-def _revision(root):
+def _source_state(root):
+    """Distinguish a known checkout from an edited tree without recording local names."""
     git = shutil.which("git")
+    unknown = {"revision": None, "source_dirty": None}
     if git is None:
-        return None
-    check = subprocess.run(
-        [git, "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False
+        return unknown
+
+    def output(*args):
+        return subprocess.run([git, *args], cwd=root, capture_output=True, check=False)
+
+    top = output("rev-parse", "--show-toplevel")
+    if top.returncode or Path(os.fsdecode(top.stdout.strip())).resolve() != Path(root).resolve():
+        return unknown
+    head = output("rev-parse", "HEAD")
+    if head.returncode:
+        return unknown
+    changed = output(
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal",
+        "--",
+        "symphony",
+        "experiments",
+        "orchestra",
+        "scripts",
+        "joint",
+        "strings",
+        "edition",
+        "inverse",
+        "requirements.txt",
+        "requirements-test.txt",
+        "pyproject.toml",
+        "Makefile",
     )
-    return check.stdout.strip() if not check.returncode else None
+    return {
+        "revision": head.stdout.decode("ascii").strip(),
+        "source_dirty": None if changed.returncode else bool(changed.stdout),
+    }
 
 
 def require_fresh(path):
@@ -81,7 +112,7 @@ def create_prediction(
     require_fresh(project)
     project.mkdir(parents=True)
     destination = project / "prediction"
-    revision = _revision(root)
+    version = _source_state(root)
     try:
         with TemporaryDirectory(prefix=".prediction-", dir=project) as name:
             stage = Path(name)
@@ -106,7 +137,7 @@ def create_prediction(
                 {
                     "format": FORMAT,
                     "profile": profile,
-                    "revision": revision,
+                    **version,
                     "inference": evidence,
                     "ledger_sha256": digest,
                     "analysis_sha256": file_sha256(stage / "analysis.json"),
@@ -220,7 +251,7 @@ def publish_study(
             if Score.load(ledger) != score:
                 raise ValueError("Alternative score did not round-trip")
             digest = file_sha256(ledger)
-            changes.update(source=prediction.digest, candidate=digest, revision=_revision(root))
+            changes.update(source=prediction.digest, candidate=digest, **_source_state(root))
             _write(stage / "changes.json", changes)
         with chdir(root):
             publish(

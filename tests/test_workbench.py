@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -414,3 +415,40 @@ def test_revise_fails_for_unknown_methods_or_unpinned_model(miniature, tmp_path)
     path.write_text("{}")
     with pytest.raises(ValueError, match="checkpoint"):
         revise(score, Revision(spelling="both"), root=tmp_path)
+
+
+def test_receipt_distinguishes_uncommitted_source_without_leaking_names(tmp_path):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True).strip()
+
+    git("init", "-q")
+    module = tmp_path / "symphony" / "fixture.py"
+    module.parent.mkdir()
+    module.write_text("test = True\n")
+    git("add", "symphony/fixture.py")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "fixture")
+    head = git("rev-parse", "HEAD")
+    assert project._source_state(tmp_path) == {"revision": head, "source_dirty": False}
+    assert project._source_state(module.parent) == {"revision": None, "source_dirty": None}
+    module.write_text("test = False\n")
+    assert project._source_state(tmp_path) == {"revision": head, "source_dirty": True}
+
+
+def test_external_digest_rejects_rewritten_local_receipt(miniature, tmp_path, monkeypatch):
+    source, score = miniature
+    _mock_reader(monkeypatch, score)
+    root = tmp_path / "sealed"
+    pred = project.create_prediction(source, root, profile="orchestra", device="cpu", workers=1)
+    receipt = root / "prediction" / "receipt.json"
+    changed = Score.load(pred.ledger)
+    changed = replace(
+        changed, attacks=(replace(changed.attacks[0], pitch=63), *changed.attacks[1:])
+    )
+    pred.ledger.unlink()
+    changed.save(pred.ledger)
+    values = json.loads(receipt.read_bytes())
+    values["ledger_sha256"] = score_hash(changed)
+    receipt.write_text(json.dumps(values))
+    assert project.first_prediction(root).digest == score_hash(changed)
+    with pytest.raises(ValueError, match="fingerprint"):
+        project.first_prediction(root, expected=pred.digest)

@@ -200,6 +200,11 @@ def main(argv=None):
             )
         project = args.project.resolve()
         prediction = first_prediction(project, expected=args.expect_ledger)
+        if args.expect_ledger is None:
+            print(
+                "Checked project-local hashes only. For independent verification, supply --expect-ledger.",
+                file=sys.stderr,
+            )
         destination = (
             args.out.absolute()
             if args.out

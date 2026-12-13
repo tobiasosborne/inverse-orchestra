@@ -85,6 +85,14 @@ python -m symphony publish outputs/my-study --out outputs/my-study/reissue \
 
 `--export-only` creates `exports/edition` with MusicXML and MIDI. The full output goes to `study/`. The command prints the first ledger digest before engraving or rendering. If presentation fails, rerun `publish` after correcting the reported problem. An existing complete presentation stays available and a reissue uses a fresh directory. `--expect-ledger` verifies a digest retained separately. The sealed prediction directory supplies the same ledger in each case.
 
+Store the displayed SHA-256 outside the project. Without
+`--expect-ledger` the publisher checks the local receipt against its
+files. A coordinated edit of the files and receipt can pass that
+check. The receipt also records Git HEAD and a `source_dirty` flag for
+the code directories and dependency files. A null value means Git
+could not establish that status. This workbench does not freeze the
+full runtime used by the controlled concert studies.
+
 If inference fails before it produces a score, the project contains `failure.json`. Use a new project for another reading.
 
 ## Compare an editorial alternative
