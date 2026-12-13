@@ -143,6 +143,17 @@ the builders, and all recordings and generated scores stay local.
 
 ## Build the orchestra
 
+**Give the orchestra a new score.** The [MIDI player](docs/research/play-midi.md)
+accepts concert-pitch files for the supported orchestral instruments.
+With the local banks and profiles you can try your own piece through
+either set of fitted controls. The original miniature *The Tern* also
+plays on a CPU with no downloaded instruments.
+
+```bash
+python -m scripts.play_midi --example --backend procedural --out outputs/my-tern
+python -m scripts.play_midi my-piece.mid --profile amsterdam --out outputs/my-performance
+```
+
 [The Turning Stair](docs/research/library.md) uses a bank of twelve orchestral instruments plus four plucked string variants learned from isolated notes. Play a new miniature with moving or still players, audition individual chairs, or replace a single violinist. The same models expose harmonic profiles to the transcriber.
 
 Run `make players` for the [eight-player experiment](docs/player-library.md). Estimate the brightness of one violin from a solo, then listen to the change in the ensemble. The notes and the other players stay fixed.
