@@ -132,3 +132,82 @@ The [three measurements](../../scripts/phase_fit_measure.py) took about 65, 11 a
 | Work-excluded models | `67056c367063554aea0f3cba5356e7ad0d1b6a03382e5ed4f037045f118531c5` |
 | Written predictions | `5a063539b2240615e4f28ce253ca9fc3cbc4e9b3866881902c5b3e43f6efdc44` |
 | Grade | `3f4ed8ca54485c69c703f043ec75f4dbcca05f64312738a55bc7091c72c24da7` |
+
+## Follow-up after the first grade
+
+The next comparisons were designed after seeing the results above. They use the same exposed recordings and leave the first predictions intact.
+
+### Octaves and repeated attacks
+
+Many false octave rivals passed the original energy test. Also, 120 of 174 potentially useful insertions across both halves had a previous same-pitch attack still sounding or ending within the preceding 150 ms. To test whether the signal supports a **new attack**, the [follow-up](../../scripts/phase_fit_onset.py) uses disjoint 112 ms supports before and after each proposed onset. Their nearest edges lie 4 ms from the proposed boundary. Each predicts a 24 ms block centered 60 ms from that boundary.
+
+- Silence just the odd harmonics of the fitted candidate without refitting. Compare this with the full prediction to measure the contribution beyond its even harmonics. This difference should be small for a hypothetical low note whose second harmonic explains the actual higher pitch.
+- Preserve the estimated post-onset background. Extrapolate the candidate's earlier frequency, drift and complex coefficients by 120 ms and compare it with a fresh post-onset model on the same held block. Exclude same-pitch voices from both nuisance fits. A worse continuation can reflect vibrato, release or foreground changes as well as a fresh attack.
+- Fit the same detector with 15 added features covering the post-onset pitch and its rivals, harmonic contributions, and before/after differences. Compare with controls that omit either group of added measurements, use a magnitude score, or shift the entire pair to another location in the same half. The primary comparison still includes all raw opportunities. A secondary fit trains and ranks only the supplementary peaks, keeping each recording's total edit count unchanged.
+
+On the first detector-free grid, an odd-harmonic gain of at least 0.01 admitted **47.94%** of absent octave rivals, down from 75.76% for the full signed gain. The rate fell on all nine works. Stable-pitch retention fell from 88.45% to 84.08%. AP slipped from 22.54% to 22.16% and octave forced-choice accuracy from 75.49% to 74.80%. Fewer false accepts at this cutoff did not imply better ranking.
+
+The table reports AP for individually useful insertions and the resulting work-mean F1 percentages. The same 40 early and 54 late changes were allowed per method, with separate editions for each half. All models continue to train on late events of the other works only.
+
+| Passage and evidence | Insertion AP | Pitch | Section | Written onset | Written span |
+|---|---:|---:|---:|---:|---:|
+| Early, detector | 64.25 | 94.817 | 91.915 | 86.323 | 56.081 |
+| Early, signed post-onset only | 67.56 | 94.951 | 91.964 | 86.318 | 56.046 |
+| Early, signed with harmonic and onset contrasts | 64.77 | 94.903 | 91.974 | 86.333 | 56.084 |
+| Early, phase-blind | 64.70 | 94.895 | 91.935 | 86.323 | 56.029 |
+| Early, shifted pair | 63.69 | 94.771 | 91.868 | 86.347 | 56.105 |
+| Late, detector | 53.24 | 94.004 | 91.795 | 86.439 | 56.237 |
+| Late, signed post-onset only | 54.07 | 93.892 | 91.724 | 86.401 | 56.263 |
+| Late, signed with harmonic and onset contrasts | 53.14 | 93.859 | 91.678 | 86.376 | 56.225 |
+| Late, phase-blind | 54.08 | 93.927 | 91.679 | 86.351 | 56.175 |
+| Late, shifted pair | 54.10 | 93.967 | 91.757 | 86.439 | 56.253 |
+
+The new signed rule shared 32/40 early and 43/54 late insertions with the matched detector. It gained three early pitch hits and lost two late hits relative to that detector, with the same number of written spans early and one fewer late. The supplementary-only fits had 180 early and 235 late opportunities. Signed and detector-only rankings tied on pitch F1 in both halves. Their APs were 68.40% versus 69.64% early and 42.62% versus 44.95% late. **We found no consistent gain from the new onset or harmonic evidence on actual score revisions.**
+
+### How far can phase predict?
+
+A 24 ms magnitude spectrum has limited frequency resolution. To check whether that choice favored signed error, we ran a [new detector-free test](../../scripts/phase_fit_horizon.py) on the first halves. Each 400 ms pair contains two separate slots. A seeded draw assigns one the original 24 ms gap with 4 ms guards, and the other a 96 ms gap with 4 ms guards. All estimates use two 40 ms flanks. There were 1,277 pairs. No held sample from any slot entered a fit in this comparison.
+
+For the wider gap, we kept the fitted parameters **identical** while scoring the central 24 ms, 48 ms and finally the full 96 ms. Only these three rows have identical target centers. The table shows pooled AP in percent over the same 69-pitch search.
+
+| Central target scored | Guard from scored samples to fit | Signed | Complex | Magnitude | Phase-blind |
+|---|---:|---:|---:|---:|---:|
+| Original 24 ms | 4 ms | 22.69 | 20.81 | 14.20 | 11.16 |
+| 24 ms of 96 ms | 40 ms | 14.79 | 12.09 | 10.32 | 9.55 |
+| 48 ms of 96 ms | 28 ms | 18.29 | 14.72 | 13.35 | 11.98 |
+| 96 ms of 96 ms | 4 ms | 19.80 | 18.11 | 19.62 | 17.11 |
+
+Signed error again beat the same-waveform magnitude score on every work in the short-gap replication, by +8.21 AP points on average (+5.56 to +10.91). With all 96 ms scored, the work-mean difference was −1.38 (−4.54 to +1.15). The work-mean difference from the independent magnitude fit was +0.63 (−2.65 to +3.48). Pooled AP and work means weight recordings differently.
+
+The forced comparison here requires the pitch to cover the full 184 ms support, even for the short test. On the wide slots, 2,175 stable pitches supplied 4,313 semitone and 3,582 octave comparisons. Over 96 ms, signed scoring won 82.68% of semitone and 66.00% of octave choices. Magnitude on the same estimates won 91.61% and 77.86%. **The advantage is specific to short-range pitch ranking.** As the judged interval widens, frequency resolution improves and local phase predictions become less reliable. The results leave both mechanisms in play.
+
+### Reproducing the follow-up
+
+With the first study's local artifacts and the same environment, each of these stages writes a fresh receipt. The onset grader verifies the original detector selections. The grid calculation also checks that the original forecasts can be reproduced before changing the partials.
+
+```sh
+python -m pytest -q tests/test_phase_fit*.py
+phase_onset() {
+    python -m scripts.phase_fit_onset "$@" \
+        --grid-seal "$(phase_receipt runs/phase-fit/grid)" \
+        --raw-seal "$(phase_receipt runs/phase-fit/raw)" \
+        --first-grade "$(phase_receipt outputs/phase-fit/grade)"
+}
+phase_onset measure
+phase_onset train --seal "$(phase_receipt runs/phase-fit/onset/features)"
+phase_onset write --seal "$(phase_receipt runs/phase-fit/onset/folds)"
+phase_onset grade --seal "$(phase_receipt outputs/phase-fit/onset)"
+python -m scripts.phase_fit_horizon
+python -m scripts.phase_fit_horizon --grade "$(phase_receipt outputs/phase-fit/horizon)"
+```
+
+| Follow-up | SHA-256 of seal.json |
+|---|---|
+| Before and after onset | `e626c2aea3ff801c98c5ee444ebc4f78d5dac7266d175716ecd59b8eb4c2a963` |
+| Omitted-work fits | `59254b5be4268f4554bd6bfb674a00e8a0e8239d56f6777b589d91362245f339` |
+| Written predictions | `6aad4e463c9db8d2998862d678feaaf425f305f72ec90dabe5fe1a8eabf9a69f` |
+| Onset grade | `0219511562267fdb94b8689e8062628b86fcfdf125eb46ed251ebd2c2efd9ce8` |
+| First-half nested windows | `cfe1f5ece7701b9c3b58bb1b575837f28d59540e30bcd879d323139b35ac2b5b` |
+| Nested-window grade | `b372f5cbe03c543ec5e68813823ca97723a12ec29518aa3aa8fd4ae0125fcad4` |
+
+Five CPU workers took about 94 seconds to measure onset evidence and 32 seconds to fit, write and grade 114 additional editions. The interval study took 133 seconds to predict and 3 seconds to grade. Rechecking all twelve receipts covered 1,207 outputs, 59 declared source dependencies and 266 MusicXML and MIDI pairs across both studies. The two local phase-fit trees together used about 194 MiB.
