@@ -49,3 +49,24 @@ def test_voice_portable_weights_and_target_loss(tmp_path):
     logits[0, 0, 0] = 9.0
     logits[0, 71, 2] = 9.0
     assert loss(logits, truth) < before
+
+
+def test_long_audio_owns_all_frames_once():
+    from types import SimpleNamespace
+
+    from experiments.singing import HOP
+    from experiments.singing.read import METHODS, Reader, runs
+
+    def fake(batch):
+        values = batch[:, ::HOP]
+        rows = np.stack((np.ones_like(values), values), axis=1)
+        return {name: rows for name in METHODS}
+
+    reader = SimpleNamespace(read=fake)
+    for length in (1, SAMPLES - 1, SAMPLES, SAMPLES + 1, 3 * SAMPLES + 135):
+        x = np.arange(length, dtype=np.float32)
+        result = Reader.track(reader, x, batch=2)
+        assert np.array_equal(result["ensemble"][1], x[::HOP])
+    track = np.array([[0.2, 0.9, 0.95, 0.1, 0.95], [65, 68, 69, 67, 71]])
+    parts = runs(track, 0.7)
+    assert len(parts) == 2 and parts[0]["median_pitch"] == 68.5 and parts[1]["end"] == 0.2
