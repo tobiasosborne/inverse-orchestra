@@ -4,6 +4,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [Haydn transfer](classical.md) | Can the orchestra read a new complete movement? | The first reader recovered just 2 of 457 attacks with all written details in sampled part-and-measure cells. The performance contains repeated material. |
 | [Singing over an orchestra](singing.md) | Does a dominant singer detector follow a real soloist? | 89.32% pitch F1 on held-out alto mixtures, with low recall in a separate *Urlicht* diagnostic. |
 | [Meter ranking](metre-rank.md) | Do phrase boundaries, rests and note lengths identify the written unit? | On 17 exposed works with a roster, exact nominal span F1 increased from 5.31% to 34.48% during development. |
 | [Orchestral colours](colours.md) | Can measured timpani, harp, piccolo and percussion replace synthetic defaults? | Held-out timpani spectra improved. Harp and piccolo results varied with register. |
