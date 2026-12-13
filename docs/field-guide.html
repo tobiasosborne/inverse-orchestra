@@ -1,0 +1,1559 @@
+<!doctype html>
+<!-- Inverse Orchestra field guide. Build the local listening edition with scripts.field_guide. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An illustrated field guide to Inverse Orchestra. Hear a phrase, track its players, reconstruct it, and grade the score. Includes a searchable guide to the research.">
+<title>Inverse Orchestra · From sound to score</title>
+<style>
+:root{
+ --paper:#f8f6ef;--sheet:#fffefa;--ink:#1c302c;--soft:#465d56;--line:#cbd2c6;--teal:#086756;--mint:#e1eee6;
+ --brick:#a73c25;--rose:#f7e5d9;--gold:#e4b85a;--navy:#172e29;--blue:#285998;--sand:#f3ecdb;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;
+ --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+ --head:4.1rem;
+ font-family:var(--sans);color:var(--ink);background:var(--paper);scroll-padding-top:calc(var(--head) + 1.4rem)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ol,ul,figure,dl,dd,blockquote{margin:0}
+body{line-height:1.55;-webkit-font-smoothing:antialiased;font-size:1rem}
+button,input,select{font:inherit;color:inherit;max-width:100%;accent-color:var(--teal)}
+button,select,summary,input[type=range],label:has(input[type=checkbox]){cursor:pointer;touch-action:manipulation}
+button,.button,select{border:1px solid #aebfb4;background:var(--sheet);border-radius:.48rem;padding:.61rem .88rem;font-weight:600;line-height:1.26;font-size:.92rem;min-height:2.72rem}
+button:hover,.button:hover,select:hover{background:var(--mint);color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+.primary,button[aria-pressed=true],button.selected{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover,button[aria-pressed=true]:hover{background:#064c40;color:#fff}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b15324;outline-offset:3px}
+a.term{color:inherit;text-decoration:underline dotted #688a7c;text-underline-offset:.22em;cursor:help}
+button,input,select,.num{font-variant-numeric:tabular-nums}
+input[type=range]{margin:.35rem 0;width:100%;min-height:1.5rem}
+input[type=search]{background:var(--sheet);border:1px solid #9fb3ab;border-radius:.42rem;padding:.7rem;width:100%}
+[hidden]{display:none!important}
+img,svg,canvas{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;letter-spacing:-.031em;line-height:1.08}
+h1{font-size:clamp(3.4rem,6.6vw,6.6rem)}
+h2{font-size:clamp(2.15rem,4.4vw,3.8rem);margin:.55rem 0 1.2rem}
+h3{font-size:clamp(1.58rem,2.4vw,2.1rem);margin:2rem 0 .75rem;letter-spacing:-.02em}
+h4{line-height:1.4;font-size:1rem}
+p{margin:.8rem 0;max-width:72ch}
+b,strong{font-weight:650}
+em{font-family:var(--serif);font-size:1.04em}
+sup{line-height:0}
+code,pre,.equation{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;white-space:pre-wrap}
+code{background:#e8ede5;padding:.08em .26em;border-radius:.24em}
+pre{padding:1.05rem 1.2rem;background:var(--navy);color:#eaf3ed;border-radius:.6rem;line-height:1.7}
+small,.aside,figcaption,.note,.source,footer{font-size:.88rem;line-height:1.55;color:var(--soft)}
+.label,.tag{font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.45}
+.label{color:var(--teal)}
+.lead{font:normal clamp(1.27rem,2.1vw,1.56rem)/1.44 var(--serif);letter-spacing:-.01em;max-width:55ch;margin:1.2rem 0 1.6rem}
+.row{display:flex;align-items:center;gap:.62rem;flex-wrap:wrap}
+.between{justify-content:space-between}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.sectionmark{font:italic 1.05em var(--serif);color:var(--brick)}
+.skip{position:absolute;top:-8rem;left:1rem;background:white;padding:1rem;z-index:20}
+.skip:focus{top:1rem}
+.shell{max-width:79rem;margin:0 auto;width:91%}
+.mast{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .shell{height:var(--head);display:flex;align-items:center;gap:.8rem}
+.brand{font:600 1.16rem var(--serif);letter-spacing:-.025em;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink)}
+.brand svg{height:1.5rem;width:2.1rem}
+.mast .edition{border-left:1px solid var(--line);padding-left:1rem;font-size:.85rem;color:var(--soft)}
+.mast .actions{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.mast button,.mast .button{min-height:2.4rem;font-size:.84rem;padding:.47rem .74rem;text-decoration:none}
+.stop{background:var(--rose);border-color:#d8a99d;color:#782b19}
+.trackline{position:absolute;bottom:-1px;left:0;height:3px;background:var(--brick);width:0}
+.mobile{display:none}
+.hero{padding:clamp(2rem,4.9vw,4.9rem) 0 clamp(2.6rem,5vw,5.1rem);display:grid;grid-template-columns:0.93fr 1.07fr;align-items:center;gap:4.3%}
+.hero h1{margin-top:1rem;max-width:13ch;line-height:.98}
+.hero h1 i{font-weight:400;color:var(--teal)}
+.hero .lead{max-width:34ch;margin-bottom:1.35rem}
+.hero .aside{max-width:51ch}
+.introlink{display:inline-flex;align-items:center;gap:.5rem;margin-top:.85rem;font-weight:640}
+.stage{background:var(--navy);color:#f7f6ec;border-radius:.9rem;overflow:hidden;padding:clamp(1rem,2.2vw,2rem);position:relative}
+.stage .label{color:#f3d9a1}
+.stage .aside,.stage figcaption{color:#c3d5cc}
+.stage figcaption{margin-top:1.15rem}
+.stagehead{display:flex;align-items:center;justify-content:space-between;gap:.72rem;flex-wrap:wrap}
+.stage button{border-color:#6b8279;background:transparent;color:inherit}
+.stage button:hover,.stage button[aria-pressed=true]{color:var(--navy);background:#d9ebe1;border-color:#d9ebe1}
+.stage .play{color:var(--navy);background:#f0ca7a;border-color:#f0ca7a}
+#duet{width:100%;margin:.62rem 0}
+#duet text{font:500 14px var(--sans)}
+#duet .part-name{font:italic 18px var(--serif)}
+@media(max-width:565px){#duet text{font-size:21px}#duet .part-name{font-size:21px}}
+#duet [data-line]{transition:opacity .15s}
+#duet .muted{opacity:.19}
+#duet .now{fill:#fff;filter:drop-shadow(0 0 3px #ffe699)}
+.introfoot{display:flex;font-size:.87rem;gap:1.1rem;flex-wrap:wrap;color:var(--soft);border-block:1px solid var(--line);padding:.9rem 0}
+.introfoot span:first-child{margin-right:auto;font-weight:650;color:var(--ink)}
+.layout{display:grid;grid-template-columns:13.9rem minmax(0,52rem);gap:clamp(2rem,6vw,7.3rem);justify-content:start}
+.rail{position:sticky;top:calc(var(--head) + 1.5rem);height:fit-content;max-height:calc(100vh - var(--head) - 2.8rem);overflow:auto;padding-right:.15rem;scrollbar-width:thin;margin-top:3rem}
+.rail .label{margin-bottom:1rem}
+.rail a{padding:.49rem .48rem;display:flex;gap:.7rem;align-items:baseline;color:var(--soft);text-decoration:none;font-size:.86rem;border-left:2px solid transparent}
+.rail a b{font:500 .78rem var(--mono);color:#687d73}
+.rail a:hover{color:var(--teal);background:var(--mint)}
+.rail a[aria-current]{background:var(--mint);border-left-color:var(--teal);color:#184638;font-weight:680}
+.rail a[aria-current] b{color:var(--teal)}
+.rail .aside{font-size:.78rem;margin:1.3rem .5rem}
+.reading{min-width:0;font-size:1.06rem}
+.chapter{border-bottom:1px solid var(--line);padding:clamp(2.5rem,5.3vw,4.5rem) 0}
+.chapter:last-child{border-bottom:none}
+.chapter>p,.chapter>ul,.chapter>ol{line-height:1.7}
+.chapter>p:not(.lead,.note,.aside,.equation){max-width:72ch}
+ul,ol{padding-left:1.38rem;margin-block:1rem}
+li{padding-left:.2rem;margin:.5rem 0}
+li::marker{font-weight:650;color:var(--teal)}
+aside.callout{background:var(--mint);border-left:3px solid var(--teal);padding:.92rem 1.17rem;margin:1.65rem 0}
+aside.caution{background:var(--sand);border-color:var(--brick)}
+.callout p{margin:0}
+.kicker{display:flex;align-items:center;gap:.75em}
+.kicker:after{content:"";height:1px;width:2.45rem;background:currentColor;opacity:.65}
+details{margin-top:.95rem;background:transparent;border-block-start:1px solid var(--line);padding:.2rem 0}
+summary{font-size:1rem;font-weight:620;padding:.75rem 1rem .75rem 0;line-height:1.44}
+summary::marker{color:var(--teal)}
+details[open] summary{color:var(--teal)}
+details>p:first-of-type{margin-top:.25rem}
+.lab,figure.paper,.listen{border:1px solid var(--line);background:var(--sheet);border-radius:.83rem;padding:clamp(1rem,2.3vw,1.65rem);margin:1.6rem 0}
+.lab h3,figure h3,.listen h3{margin:.2rem 0 .64rem;font-size:1.62rem}
+.lab p,.listen p{font-size:.96rem;line-height:1.57}
+.lab .note,.listen .note{font-size:.87rem}
+.lab > :last-child,.listen > :last-child,.lab>p:last-child{margin-bottom:0}
+.lab>header{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+.lab>header .label{margin-bottom:.55rem}
+.lab canvas{width:100%;height:9rem}
+.controls{margin:1.1rem 0}
+.controls label{display:flex;gap:.5rem;flex-direction:column;font-size:.98rem}
+.controls label span{display:flex;justify-content:space-between;gap:.3rem;align-items:baseline}
+output,.technical{font-variant-numeric:tabular-nums}
+output{font-weight:650;color:var(--teal)}
+.axis{font-size:.79rem;letter-spacing:.01em;color:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.equation{margin:.88rem 0;display:block;padding:.76rem 1rem;background:#edf1ea;line-height:1.6;border-radius:.38rem}
+.steps{padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:2rem 10rem 1fr;gap:.55rem;border-bottom:1px solid var(--line);align-items:baseline;padding:.86rem 0;margin:0}
+.steps li span{font:500 .82rem var(--mono);color:var(--brick)}
+.steps li div{font-size:.96rem;line-height:1.55}
+.steps li b{font-family:var(--serif);font-size:1.22rem;font-weight:500;line-height:1.22}
+table{width:100%;border-collapse:collapse;font-size:.91rem;text-align:left;font-variant-numeric:tabular-nums;line-height:1.47;margin:.7rem 0}
+th,td{padding:.62rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.83rem;font-weight:650;color:var(--soft)}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+.numeric th:not(:first-child),.numeric td:not(:first-child){text-align:right}
+tr.highlight{background:var(--mint);font-weight:600}
+caption{text-align:left;color:var(--soft);margin:.6rem 0;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;border-block:1px solid var(--line);margin:1.45rem 0;padding:1.05rem 0}
+.stats div{font-size:.87rem;color:var(--soft)}
+.stats b{font:normal clamp(1.6rem,3vw,2.35rem)/1.2 var(--serif);color:var(--ink);display:block;font-variant-numeric:tabular-nums;margin-bottom:.3rem}
+.ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:.85rem;position:relative;gap:.1rem;margin:.7rem auto}
+.ticks span{border-top:2px solid var(--line);height:3rem;background:#f1f3eb;text-align:center;padding-top:.45rem}
+.ticks .hit{color:var(--sheet);background:var(--teal);border-color:var(--teal);font-weight:bold}
+.ticks.rough .hit{background:var(--brick);border-color:var(--brick)}
+.ticks .hit::before{content:"●";display:block;font-size:.72rem}
+.ticks span:not(.hit){color:var(--soft);padding-top:1.2rem}
+.pulses{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;margin:1rem 0}
+.pulses span{padding:.6rem .3rem;text-align:center;border:1px solid var(--line);border-radius:.35rem;font-size:1.1rem}
+.pulses .strong{border-color:var(--teal);background:var(--mint);font-weight:700}
+.pulses .current{outline:2px solid var(--brick);outline-offset:1px}
+.tokens{display:flex;gap:.34rem;flex-wrap:wrap;min-height:2.3rem;align-items:center}
+.tokens span{display:grid;place-items:center;line-height:1;width:2.08rem;height:2.08rem;border-radius:50%;font-weight:700;background:var(--mint);color:var(--teal)}
+.tokens .miss{border:1px dashed #8b6b32;color:#79541d;background:var(--paper)}
+.tokens .extra{color:var(--brick);background:var(--rose);border-radius:.3rem}
+.tokens .sep{width:.35rem;background:none}
+.badge{font-size:.73rem;padding:.2rem .52rem;display:inline-block;background:var(--mint);color:var(--teal);border-radius:1rem;font-weight:650;letter-spacing:.02em}
+.outcome{font-size:1.02rem;line-height:1.6;border-left:2px solid var(--teal);padding-left:1rem;margin-top:1rem}
+.win{color:var(--teal)}
+.loss{color:var(--brick)}
+.listen .modes{gap:.4rem;margin:1rem 0}
+.listen .modes button{font-size:.86rem;min-height:2.59rem}
+.listen .transport{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;margin:.6rem 0}
+.listen canvas{display:block;width:100%;height:3.5rem;cursor:pointer}
+.listen .time{font:normal .78rem var(--mono);color:var(--soft)}
+.listen .timebar{width:100%;margin:0}
+.listen label{font-size:.88rem}
+.sheet-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin:1.1rem 0}
+.sheet-view button{background:white;border:1px solid var(--line);padding:.45rem .45rem .75rem;text-align:left;overflow:hidden;font-weight:500}
+.sheet-view img{width:100%;height:auto;margin-bottom:.6rem}
+.sheet-view button span{display:block;margin-left:.45rem;color:var(--soft)}
+.sheet-view.one{grid-template-columns:minmax(0,16.3rem) 1fr;align-items:center}
+.sheet-view.one img{max-height:21rem;object-fit:contain}
+.sheet-view.one p{font-size:.97rem}
+dialog{background:var(--sheet);border:1px solid var(--line);padding:1.25rem 1.5rem;max-width:min(91vw,36rem);max-height:86vh;border-radius:.8rem;color:inherit;box-shadow:0 12px 40px #102e2520}
+dialog::backdrop{background:#0d2220b3}
+dialog h3{margin:0 0 1rem}
+#facsimile{max-width:97vw;width:68rem;padding:0;max-height:94vh}
+#facsimile header{background:var(--sheet);position:sticky;top:0;z-index:1;padding:.6rem .9rem}
+#facsimile img{width:100%;max-width:none}
+#facsimile .zoomed{width:1900px}
+#drawer .row{margin-bottom:.65rem}
+#drawer h3{margin:0}
+#drawer p{line-height:1.63}
+.research-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.15rem 0}
+.research-tools input{flex:1 1 17rem}
+.research-tools select{flex:1 1 9rem}
+#reports{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.7rem}
+#reports li{border-top:1px solid var(--line);padding:.95rem 0 .9rem;margin:0;break-inside:avoid}
+#reports p{font-size:.94rem;line-height:1.5;margin:.38rem 0}
+#reports .label{font-size:.7rem}
+#reports a{font-size:.8rem}
+#terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}
+#terms div{border-top:1px solid var(--line);padding:.77rem 0;break-inside:avoid}
+dt{font-weight:675;font-size:.95rem}
+dd{color:var(--soft);font-size:.92rem;margin:.26rem 0 .34rem}
+footer{padding:2rem 0 3.5rem;border-top:1px solid var(--line)}
+@media(max-width:1060px){
+ .layout{grid-template-columns:11.35rem minmax(0,1fr);gap:2.2rem}
+ .rail a{padding:.4rem .23rem;font-size:.82rem}
+ .rail .aside{margin:.8rem .35rem}
+}
+@media(max-width:860px){
+ .rail,.edition{display:none}.mobile{display:inline-block}
+ .layout{display:block;max-width:47rem}
+ .hero{grid-template-columns:1fr;gap:2rem;max-width:47rem}
+ .hero h1{font-size:clamp(3.3rem,10vw,5.3rem);max-width:15ch}
+ .hero .lead,.hero .aside{max-width:50ch}
+ .stage{padding:1.5rem}
+ .mast .shell{gap:.45rem}
+ .mobile{max-width:11rem}
+ #print{display:none}
+ .introfoot{font-size:.83rem}
+ .introfoot span:first-child{width:100%}
+}
+@media(max-width:565px){
+ :root{--head:3.48rem}
+ .mast .shell{width:94%}
+ .mast .brand{font-size:1rem;gap:.22rem}
+ .mast .brand svg{width:1.65rem}
+ .mast .actions{gap:.3rem}
+ .mast button,.mast .button,.mobile{font-size:.8rem;min-height:2.58rem;padding:.42rem .5rem}
+ .mobile{width:6.25rem}
+ body:has(.stop:not([hidden])) .mast .brand span{display:none}
+ .stage{padding:1rem}
+ .reading{font-size:1rem}
+ .steps li{grid-template-columns:1.6rem 1fr;gap:.32rem}
+ .steps li div{grid-column:2}
+ .spread{grid-template-columns:1fr;gap:.5rem}
+ .stats{gap:.46rem}
+ .stats b{font-size:1.62rem}
+ .stats div{font-size:.79rem}
+ .hero h1{font-size:clamp(3rem,12.4vw,4.2rem)}
+ #terms,#reports,.sheet-view.one{grid-template-columns:1fr}
+ .sheet-view{gap:.5rem}.sheet-view button{font-size:.8rem}
+ .sheet-view.one img{max-height:16rem}
+ .listen .transport{gap:.47rem;grid-template-columns:auto 1fr}
+ .listen .time{grid-column:1/-1}
+ .lab,.listen,figure.paper{padding:.95rem}
+ button,select,.button{font-size:.87rem;min-height:2.75rem;padding:.63rem .7rem}
+ .row{gap:.45rem}
+ table{font-size:.82rem}
+ th{font-size:.75rem}
+ td,th{padding:.56rem .25rem;overflow-wrap:anywhere}
+ .label{font-size:.69rem}
+ .introfoot{gap:.4rem 1.3rem}
+}
+@media(max-width:375px){.brand span{display:none}.shell{width:92%}.hero .stage .row{gap:.36rem}.stage button{padding:.55rem}.mobile{width:6.4rem}
+ .stage .stagehead .aside{display:none}.stage #instruments{width:100%}.stage #instruments button{flex:1}
+ .stage #phrase{width:100%}.mast .actions{gap:.22rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ :root{--paper:white;--sheet:white;--ink:black}body{font-size:10pt}html{font-size:11pt}
+ .shell{width:100%;max-width:none}.mast,.rail,button,input,select,.skip,.introlink,.listen,.controls,.research-tools,dialog{display:none!important}
+ .layout{display:block}.hero{padding:0 0 1rem;gap:1rem;grid-template-columns:1fr 1fr}
+ .stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .chapter{padding:1.6rem 0}.lead{font-size:1.16rem}
+ h2,h3,h4,summary{break-after:avoid}
+ .lab,figure,table,.callout,.stats,.steps li{break-inside:avoid}
+ .lab{padding:.7rem}#terms,#reports{display:block;columns:2}
+ a{color:inherit;text-decoration:none}
+ .sheet-view button{display:block!important}
+ details{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the guide</a>
+<header class="mast">
+ <div class="shell">
+  <a class="brand" href="#start" aria-label="Inverse Orchestra, start of the guide">
+   <svg viewBox="0 0 36 26" aria-hidden="true"><path d="M1 13H6M9 8v10m4-15v20m4-17v14m4-19v24m4-18v12m4-10v8M32 13h3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+   <span>Inverse Orchestra</span></a>
+  <span class="edition">A listening guide</span>
+  <div class="actions">
+   <button id="stop" class="stop" type="button" hidden>Stop sound</button>
+   <select class="mobile" id="jump" aria-label="Jump to chapter"><option value="">Contents</option></select>
+   <a class="button" href="#glossary">Glossary</a><button type="button" id="print">Print</button>
+  </div>
+ </div>
+ <div class="trackline" id="progress"></div>
+</header>
+<main id="start">
+<div class="shell hero">
+ <div>
+  <div class="label kicker">A field guide to music transcription</div>
+  <h1>From sound<br>to <i>score.</i></h1>
+  <p class="lead">If you can hear an orchestra, can you work out what is on every player’s music stand?</p>
+  <p class="aside">Start with two instruments. Follow the same ideas all the way to Mahler’s Second Symphony. You’ll need a little music, linear algebra and probability. The guide explains the rest.</p>
+  <div class="row"><a class="introlink" href="#question">Start reading ↓</a><a class="introlink" href="#mahler">Jump to Mahler ↓</a></div>
+ </div>
+ <figure class="stage" aria-labelledby="duet-title">
+  <div class="stagehead"><span class="label" id="duet-title">One bar · two players</span><span class="aside">Concert pitch</span></div>
+  <svg id="duet" role="img" aria-label="An oboe plays E G A G. A clarinet plays C D E G. Both arrive on the final G together." viewBox="0 0 480 243"></svg>
+  <div class="row"><button id="phrase" class="play" type="button">▶ Play</button>
+   <div class="row" aria-label="Which players to hear" id="instruments">
+    <button data-part="both" aria-pressed="true">Both</button><button data-part="oboe" aria-pressed="false">Oboe</button><button data-part="clarinet" aria-pressed="false">Clarinet</button>
+   </div>
+  </div>
+  <figcaption>Listen to the last G. The two players reach it together. Would you write one note or two? The sounds here are simple teaching tones.</figcaption>
+ </figure>
+</div>
+<div class="shell introfoot"><span>13 December 2026 &nbsp;·&nbsp; Research edition</span><span id="reading-time">Guided reading</span><span id="sample-count">Offline examples</span><span id="report-count">Research index</span></div>
+<div class="shell layout">
+ <nav class="rail" aria-label="Chapters"><div class="label">In this guide</div><div id="contents"></div>
+  <p class="aside">Select an underlined term for a short definition. The main guide works offline. Research links open online.</p>
+ </nav>
+ <div class="reading">
+ <noscript><p>Enable JavaScript for the listening examples, calculators and searchable index. The main text is readable without it.</p></noscript>
+<section id="question" class="chapter" data-nav="The problem">
+ <div class="kicker label">01 / The problem</div>
+ <h2>Eight notes. Seven pitch and time pairs.</h2>
+ <p class="lead">There are eight entries on the two staves above. Count only distinct combinations of pitch and starting time, and there are seven. The last G is doing two jobs.</p>
+ <p>A musician calls that last pair a <a class="term" href="#t-unison">unison</a>. A single louder player might have produced a similar sound. If the aim is to hum along, one G may be enough. If you have to print parts for both musicians, leaving out either G is a mistake.</p>
+ <p>The staves show the pitches as they sound. In 4/4 each bar contains four quarter-note beats. Follow the little noteheads from left to right. Higher positions mean higher pitches. The same sound can require different written notes when we print a transposing player’s part.</p>
+ <p><b>Transcription</b> means working out the musical instructions from a recording. <b>Synthesis</b> goes in the other direction, making sound from instructions. Inverse Orchestra builds both. It uses synthesis to ask whether a proposed performance could explain what the microphones recorded.</p>
+ <ol class="steps">
+  <li><span>01</span><b>Listen</b><div>Find possible notes, their beginnings and endings, and signs of a pulse.</div></li>
+  <li><span>02</span><b>Assign</b><div>Decide which players could be responsible. Allow several players to share a pitch.</div></li>
+  <li><span>03</span><b>Write</b><div>Infer measures, note lengths, rests, voices, ties and pitch names. Retain the link to the original sound.</div></li>
+  <li><span>04</span><b>Play</b><div>Ask a virtual orchestra to perform the score. Some experiments use the difference from the recording to propose edits.</div></li>
+  <li><span>05</span><b>Check</b><div>Open the exported files again. Compare to independent answers where available and count mistakes.</div></li>
+ </ol>
+ <p>The destination is a conductor’s score and individual parts for all five movements of Gustav Mahler’s Second Symphony, inferred from one concert recording on one computer. The project already prints and plays two complete versions. The musical accuracy falls well short of what a rehearsal would require.</p>
+ <aside class="callout"><p><b>The five-minute tour.</b> Try the <a href="#f-title">F1 calculator</a>, hear the <a href="#bass-title">bass triplets</a> and visit <a href="#evidence">the benchmark comparison</a>. Read in order for the science. Open the expandable notes for more mathematics.</p></aside>
+</section>
+<section id="sound" class="chapter" data-nav="What reaches the microphone">
+ <div class="kicker label">02 / Listening</div>
+ <h2>A recording is a vector.</h2>
+ <p>Imagine writing down the pressure at a microphone thousands of times a second. Each measurement is a <a href="#t-sample" class="term">sample</a>. Stack the samples into a column and you have a waveform, <i>x</i>. Stereo gives you two columns, left and right. A WAV file can store them directly.</p>
+ <p>At a sample rate of 16,000 per second, one second of mono audio is a vector of length 16,000. The components say how the pressure changes. No component is labeled “oboe.”</p>
+ <p>One useful change of coordinates is the <a href="#t-fourier" class="term">Fourier transform</a>. In a short interval, project the waveform onto sine and cosine waves of different frequencies. Their coefficients tell us how much of each oscillation is present and where it is in its cycle.</p>
+ <figure class="lab" aria-labelledby="tone-title">
+  <header><span class="label">Try it · Change the sound</span><span class="badge">Illustration</span></header>
+  <h3 id="tone-title">Is the extra high note a player?</h3>
+  <p>Start with A at 220 cycles per second, or <b>220 hertz (Hz)</b>. Its second harmonic is at 440 Hz, the same frequency as an A one octave higher.</p>
+  <div class="axis"><span>Air pressure · first 18 milliseconds</span><span>Time →</span></div>
+  <canvas id="wave" role="img" aria-label="Waveform of the two combined sine waves"></canvas>
+  <div class="axis"><span>Strength of each frequency</span><span>Frequency →</span></div>
+  <canvas id="spectrum" role="img" aria-label="Frequency plot of the 220 and 440 hertz components"></canvas>
+  <div class="controls spread">
+   <label><span>Lower player’s harmonic <output id="harm-v" for="harm"></output></span><input id="harm" type="range" min="0" max="80" value="60"></label>
+   <label><span>Upper player’s note <output id="upper-v" for="upper"></output></span><input id="upper" type="range" min="0" max="80" value="0"></label>
+  </div>
+  <div class="row"><button id="tone-play" class="primary">▶ Hear mixture</button><button id="redistribute">Make the same sound another way</button></div>
+  <p class="outcome" id="tone-text" aria-live="polite"></p>
+  <figcaption>Both 440 Hz components start together and stay in phase in this demonstration. Their amplitudes add. Real players rarely stay perfectly synchronized, which gives us clues.</figcaption>
+ </figure>
+ <p>A <b>fundamental</b> is the frequency that usually determines the heard pitch. Many instruments also produce <b>harmonics</b> at approximately two, three or four times that frequency. An individual frequency component is a <b>partial</b>. Bells, drums and stiff strings can have partials that depart from exact multiples.</p>
+ <p>The changing balance of these frequencies, the initial puff or scrape, and how the note fades all contribute to <a href="#t-timbre" class="term">timbre</a>. That is why an oboe and clarinet can play the same pitch and still sound different.</p>
+ <details>
+  <summary>Why a spectrogram needs several time windows</summary>
+  <p>One transform of an entire symphony would say very little about when a trumpet came in. Take overlapping slices instead and plot frequency vertically, time horizontally and strength by color. That picture is a <b>spectrogram</b>.</p>
+  <p>In a window lasting 0.1 seconds, a 220 Hz tone makes 22 cycles. At 225 Hz it makes 22½. Those waves are hard to distinguish over so short a slice. Longer windows help separate nearby frequencies, while shorter ones locate sudden changes. Different parts of the project use different windows for that reason.</p>
+  <p>For a vector of samples, the Fourier coefficient is a pair of projections. If the cosine and sine coefficients are <i>u</i> and <i>v</i>, the magnitude is √(u² + v²). Their angle is the <a href="#t-phase" class="term">phase</a>. An FFT is a fast algorithm for computing many such pairs at once.</p>
+ </details>
+</section>
+<section id="players" class="chapter" data-nav="Which player?">
+ <div class="kicker label">03 / Recognition</div>
+ <h2>The instrument is a hypothesis.</h2>
+ <p class="lead">An oboe may be clear on the first three beats and almost disappear into the clarinet on the fourth. The notes we heard earlier make the last one easier to explain.</p>
+ <p>A <a class="term" href="#t-model">model</a> is a function with adjustable numbers. <b>Training</b> selects those numbers from examples. <b>Inference</b> applies the resulting function to new input. A <b>classifier</b> gives scores to possible labels such as “oboe,” “clarinet,” or “both.”</p>
+ <p>The project uses an existing neural listener called <a href="https://github.com/kobimusic/dettato">Dettato</a> and a pulse tracker called <a href="https://github.com/CPJKU/beat_this">Beat This!</a> A neural network combines many fitted linear maps with nonlinear steps. Here it estimates where notes might begin, which pitches remain active and how much support different instruments have. The rest of the system can reconsider even weak candidates.</p>
+ <ol class="steps">
+  <li><span>A</span><b>Several listens</b><div>Use the mixture, separate stereo channels when informative, and two changes of playback speed. Map times and pitches back to the original. These are related views of the same evidence.</div></li>
+  <li><span>B</span><b>Group proposals</b><div>Cluster nearby detections at one pitch. Repeated notes a few hundredths of a second apart can be mistaken for copies of one attack.</div></li>
+  <li><span>C</span><b>Score the parts</b><div>Use pitch range, timbre, other notes in the chord and nearby movement. Some models average many small decision trees. A tree asks a series of yes-or-no questions about the evidence.</div></li>
+  <li><span>D</span><b>Follow lines</b><div>In a quartet, look for a sequence each player could actually perform. In the orchestra, allow several sections to claim the same event, then allocate staves and voices.</div></li>
+ </ol>
+ <p>The <b>roster</b> is a list of the expected instruments. A roster-assisted run can know there are two violins without knowing their notes. In an audio-only run, the reader has to infer which instruments are active. A violin <b>section</b> may contain many players. A <b>desk</b> here identifies a written part within a section, such as Violin II. The audio seldom identifies the individual musicians at each physical stand.</p>
+ <figure class="lab" aria-labelledby="belief-title">
+  <header><span class="label">Try it · Probability</span><span class="badge">Two-candidate toy model</span></header>
+  <h3 id="belief-title">A reed at the end of a phrase</h3>
+  <p>Suppose exactly one player is sounding. The preceding phrase suggests clarinet. The sound itself suggests oboe. Try changing the strength of either clue.</p>
+  <div class="controls spread">
+   <label><span>Prior chance of oboe <output id="prior-v" for="prior"></output></span><input id="prior" type="range" min="5" max="95" step="5" value="25"></label>
+   <label><span>Likelihood ratio for oboe <output id="lr-v" for="lr"></output></span><input id="lr" type="range" min="-3" max="3" step=".25" value="2"></label>
+  </div>
+  <div class="row between"><b id="p-oboe" class="win"></b><b id="p-clarinet"></b></div>
+  <div style="background:#b4c9e6;height:1.25rem;border-radius:.3rem;overflow:hidden;margin:.6rem 0" role="img" aria-label="Posterior probabilities for oboe and clarinet" id="belief-bar"><div id="posterior" style="height:100%;background:var(--teal)"></div></div>
+  <p class="equation" id="belief-eq" aria-live="polite"></p>
+  <figcaption>The prior is the probability before this sound. A likelihood ratio of 4 means this observation is four times as likely under the oboe hypothesis. Below 1 the sound favors clarinet. The posterior is the probability after combining the two clues.</figcaption>
+ </figure>
+ <p>This little calculation uses Bayes’ rule. Real instruments can play together, and a model score of 0.8 need not mean eight correct decisions in ten. <a class="term" href="#t-calibration">Calibration</a> is the check that those frequencies agree. The project tests thresholds, alternative labels and what happens when two players cross in pitch.</p>
+ <details><summary>How can you search so many possible lines?</summary>
+  <p>Take a short sequence of chords. Each chord has several plausible assignments. An assignment has a cost for fitting the current sound and another for connecting to the preceding assignment. <b>Dynamic programming</b> remembers the cheapest route to each possible state, assuming the state captures everything relevant about the past. The Viterbi algorithm is one way of doing this for a sequence.</p>
+  <p>When the list of possibilities becomes too large, <b>beam search</b> keeps a limited number of promising partial answers. This saves time but can discard the correct answer. The wind, quartet, chamber and full orchestral readers use different assumptions, so a four-line chorale result does not transfer automatically to a symphony.</p>
+ </details>
+</section>
+<section id="time" class="chapter" data-nav="Seconds into bars">
+ <div class="kicker label">04 / Notation</div>
+ <h2>A note lives on two clocks.</h2>
+ <p class="lead">The player might start a few milliseconds late and lift the bow early. The printed note still belongs on the beat.</p>
+ <p>The program therefore keeps an <a class="term" href="#t-ir">intermediate representation</a>, or IR. Imagine two linked tables. One holds evidence about a performance. The other says how a musician should read it. Both refer to the same event.</p>
+ <figure class="paper">
+  <span class="label">One illustrative note · two records</span>
+  <table><thead><tr><th>Performance record</th><th>Written record</th></tr></thead><tbody>
+  <tr><td>Event 07, oboe, sounding G4</td><td>Points to event 07</td></tr>
+  <tr><td>Starts at 2.53 seconds</td><td>Bar 1, beat 4</td></tr>
+  <tr><td>Fades by 2.80 seconds</td><td>Quarter note, one beat long</td></tr>
+  <tr><td>Duration of sound 0.27 s</td><td>Starts at tick 72, stops at tick 96</td></tr>
+  </tbody></table>
+  <figcaption>Suppose the clock runs at 72 quarter notes a minute. Beat 4 starts at 2.50 s. The player enters 30 milliseconds late. There are 24 ticks per quarter note on the symphonic writing grid.</figcaption>
+ </figure>
+ <p>The <b>onset</b> is when a sound begins. Its <b>offset</b> is when it ends. An observed offset may include a room echo or a piano’s pedal. Staccato playing shortens a sound on purpose. The reader considers neighboring onsets, plausible note values and the pattern in other parts when deciding what to write.</p>
+ <p>A <b>beat</b> is a recurring pulse. <b>Meter</b> describes how pulses group into bars, or measures. The first beat of a bar is the downbeat. <b>Tempo</b> is the rate of that pulse, which may change during a phrase. <b>Quantization</b> means choosing exact musical positions for imprecise performance times.</p>
+ <figure class="lab" aria-labelledby="meter-title">
+  <div class="label">Try it · Musical time</div>
+  <h3 id="meter-title">Six clicks, three readings</h3>
+  <p>Keep all six clicks exactly 300 milliseconds apart. Listen for changes in accent and watch the bar labels.</p>
+  <div class="row" id="meter-choices"><button data-meter="three" aria-pressed="true">3/4</button><button data-meter="half" aria-pressed="false">3/8</button><button data-meter="six" aria-pressed="false">6/8</button></div>
+  <div class="pulses" id="pulses" aria-label="Six evenly spaced clicks"></div>
+  <div class="row"><button id="pulse-play" class="primary">▶ Hear twice</button><label><input id="accents" type="checkbox" checked> Play accents</label></div>
+  <p id="meter-tip" class="outcome" aria-live="polite"></p>
+  <figcaption>For the first two readings, even the accents are identical. We halved the printed note values and also halved the tempo measured in quarters per minute. No microphone can tell those two encodings apart.</figcaption>
+ </figure>
+ <p>On a 24-tick grid, an eighth note lasts 12 ticks. Three equally spaced attacks within it can begin at ticks 0, 4 and 8. That is a <b>triplet</b>. If a player gets ahead of the estimated beat, the same sounds can be assigned to an uneven grid. The Mahler study below lets you listen to this particular error.</p>
+ <details><summary>The mathematical clock, spelling and the printed page</summary>
+  <p>Let <i>q</i> count quarter notes from the start. The clock <i>t = g(q)</i> gives the time in seconds. It must move forward. The program stores pairs of beat positions and seconds, interpolating between them. The slope is seconds per quarter. Its reciprocal times 60 gives quarter notes per minute. An inverse lookup gives the approximate musical position of each attack.</p>
+  <p>A <b>pickup</b> is an incomplete opening bar. Mistaking it for a full one can displace an entire movement. A <b>tie</b> joins written notes into one continuing sound, often across a barline. A <b>voice</b> is one rhythmically independent line on a staff. In a string section, <b>divisi</b> means splitting the players between different notes.</p>
+  <p>The pitches D♯ and E♭ can sound identical in the tuning used here. Their letter names convey different harmonic meanings. Choosing between them is called <b>spelling</b>. An inferred <b>key signature</b> supplies a default pattern of sharps or flats. The score stores an explicit spelling when needed and carries it through ties.</p>
+  <p>The conductor can read <b>concert pitch</b>, the notes as they sound. For a B♭ clarinet a sounding B♭ is written as C. Producing the correct player’s part requires this <b>transposition</b> after the sounding pitch is known.</p>
+ </details>
+</section>
+<section id="orchestra" class="chapter" data-nav="Build the orchestra">
+ <div class="kicker label">05 / Synthesis</div>
+ <h2>Teach an instrument to play a note it has never heard.</h2>
+ <p class="lead">Memorizing a recording gives a perfect replay. A more interesting test is to ask the same player for a different note, in a different phrase, in a different room.</p>
+ <p>Imagine recording an oboist playing scales at several loudness levels. For each note, measure the strength of the first few harmonics. Collect those numbers as a vector. Does the shape of the vector vary smoothly with pitch? Which frequencies get amplified by the instrument’s body?</p>
+ <p>Some resonances stay near a particular frequency as the player changes notes. A harmonic moving through that frequency grows stronger, then weaker. A model can learn the resonance from one pitch and use it to predict a different one. To test that idea, the oboe experiment removed every C in every octave, then took turns removing the other eleven pitch classes.</p>
+ <div class="stats" aria-label="Average harmonic error on held-out oboe pitch classes, lower is better">
+  <div><b>11.00 dB</b>One fixed profile</div><div><b>5.28 dB</b>Table of training notes</div><div><b>4.66 dB</b>Learned resonances</div>
+ </div>
+ <p class="note">Here <b>dB</b> means decibels, a logarithmic measure of level ratios. These are errors in the relative strengths of harmonics, so lower is better. The fitted model had 826 adjustable numbers. The test did not measure what people could hear.</p>
+ <div class="listen" data-demo="oboe" hidden></div>
+ <h3>The space between two notes</h3>
+ <p>On a violin, starting a note in silence is different from reaching it under a moving bow. A change of direction can lower the level briefly. A slur can carry a little of the old note into the new one. The <b>transition</b> describes what happens across that boundary.</p>
+ <div class="listen" data-demo="bow" hidden></div>
+ <p>In a comparison of 803 violin transitions, the error in the shape of the loudness change fell from 4.707 to 2.930 dB. The surprise was that using <em>the same average transition everywhere</em> got nearly as far, to 2.935 dB. The experiment supports modeling the join. It leaves the extra value of detailed context uncertain.</p>
+ <h3>From one note to a room</h3>
+ <ol class="steps">
+  <li><span>01</span><b>Instrument</b><div>Sets the partials, sound of the initial attack, steady part and decay. The core library models twelve orchestral instruments and four plucked-string variants. Other banks cover selected percussion, harp, piccolo and voices.</div></li>
+  <li><span>02</span><b>Player</b><div>Adds slight differences in tuning, timing, brightness, vibrato and how one note meets the next. Vibrato is a gentle periodic movement of pitch.</div></li>
+  <li><span>03</span><b>Ensemble</b><div>Gives several players a shared phrase, with individual deviations. When a section divides, the model can distribute the notes among its players.</div></li>
+  <li><span>04</span><b>Conductor</b><div>Supplies a common tempo curve and coordinated emphasis. The current controls model patterns in playing. They do not model a conductor’s thoughts or a player’s psychology.</div></li>
+  <li><span>05</span><b>Hall</b><div>Positions the players, simulates early reflections and lets many later reflections merge into a fading tail called reverberation.</div></li>
+  <li><span>06</span><b>Recording</b><div>Combines left and right channels. Depending on the experiment, it adjusts level, frequency balance, stereo width, loudness compression and sends to the room effects.</div></li>
+ </ol>
+ <p>These are separate layers so that a bright microphone need not become a permanent property of the oboe. Some experiments use only a subset. When a learned instrument is unavailable a <b>fallback</b> may generate a simpler sound by formula. A playback report records which one was used.</p>
+ <details><summary>Room acoustics as matrix multiplication</summary>
+  <p>Clap once in a hall. In a simple linear model the sound of that clap approximates a list of delayed echoes, called an <b>impulse response</b> <i>h</i>. Each incoming sample sends a scaled copy of <i>h</i> into the future. Adding those copies is <b>convolution</b>.</p>
+  <div class="equation">y[t] = h[0]x[t] + h[1]x[t−1] + h[2]x[t−2] + …</div>
+  <p>This is matrix multiplication with shifted copies of the same row. The problem of applying a known room response is straightforward. Inferring an unknown one from a whole orchestra is much harder. A long note in a dry room can resemble a short note in a reverberant room, and each chair has a different path to each microphone.</p>
+  <p><b>RT60</b> describes how long a room takes to lose 60 dB after the source stops. The virtual hall allows different rates of decay in different frequency bands. Nonlinear effects, such as a compressor that turns down loud passages, need their own model.</p>
+ </details>
+ <h3>Can this orchestra play a new piece?</h3>
+ <p>We fitted two sets of 22 controls to the openings of two performances of Mahler’s <em>Urlicht</em>. The model then played an original nocturne, <em>A Lantern in the Reeds</em>, with 774 attacks across 18 parts. Playback required the new score, instrument banks and settings. It could run with the Mahler recordings entirely absent.</p>
+ <div class="listen" data-demo="lantern" hidden></div>
+ <p>On later passages, exchanging the player settings between the two recordings sometimes improved the fit. That is a warning. A reusable sound profile can capture a difference between two recording chains without identifying the real musicians. The new compositions are entirely synthesized.</p>
+</section>
+<section id="search" class="chapter" data-nav="Use sound to test a score">
+ <div class="kicker label">06 / Analysis by synthesis</div>
+ <h2>Play it back. Measure what’s left.</h2>
+ <p>For a guessed score <i>S</i> and performance settings <i>θ</i>, call the output of the virtual orchestra <i>R(S, θ)</i>. The remaining difference between it and the recording is the <b>residual</b>. Its squared length is one possible <a href="#t-loss" class="term">loss</a>, a number we want to make smaller.</p>
+ <div class="equation">r = x − R(S, θ)      waveform loss = rᵀr / (xᵀx)</div>
+ <p>Adjust a note’s pitch, move its start, try a different instrument, or change a player’s loudness. Render the affected passage again, keeping everything else as fixed as possible. A <b>hill-climbing</b> search keeps changes that improve its objective. It can get stuck if a good solution requires two changes that look bad separately.</p>
+ <figure class="lab" aria-labelledby="phase-title">
+  <div class="label">Try it · Signed samples and frequency strength</div>
+  <h3 id="phase-title">How wrong is the same tone?</h3>
+  <p>Two tones have the same frequency and amplitude. Move the second one along its cycle. The first is green and the reconstruction is rust.</p>
+  <canvas id="phase-chart" role="img" aria-label="Two sine waves with adjustable phase difference"></canvas>
+  <div class="controls"><label><span>Phase difference <output for="phase" id="phase-v"></output></span><input type="range" min="0" max="180" step="5" value="90" id="phase"></label></div>
+  <div class="stats">
+   <div><b id="sample-error"></b>Relative squared waveform error</div>
+   <div><b>0.00</b>Magnitude-only error</div>
+   <div><b id="timing-error"></b>Delay at 440 Hz</div>
+  </div>
+  <div class="row"><button id="phase-play" class="primary">▶ Hear them in turn</button><button id="phase-align">Line them up</button></div>
+  <p class="note">The graph covers whole cycles of an ideal periodic tone. The listening examples have short fades. At 180°, one waveform is the negative of the other. The difference is twice the original, so the squared loss is four.</p>
+ </figure>
+ <p>A frequency comparison that keeps only magnitudes discards phase. A distance between two complete complex Fourier transforms retains phase and, with the right scaling, equals the time-domain distance. Combining the waveform with <em>magnitudes at several window sizes</em> adds a genuinely different preference. A slightly mistimed orchestral sound can be close in one view and far apart in the other.</p>
+ <details><summary>A small optimization you can solve on paper</summary>
+  <p>Suppose <i>y</i> is the rendered sound of a candidate and <i>r</i> is what is left of the mixture after subtracting the other proposed players. Fit one nonnegative volume <i>a</i> by minimizing ‖<i>r − ay</i>‖². If <i>y</i> is nonzero, the answer is the projection</p>
+  <div class="equation">a = max(0, yᵀr / yᵀy).</div>
+  <p>Now several notes can be columns of a matrix <i>Y</i>. Near-identical columns make attribution unstable. A whole family of volume vectors can give almost the same <i>Ya</i>. This is the problem the two players on G illustrated at the start.</p>
+  <p>Some research paths add penalties for unlikely scores, too many edits or implausible player changes. These penalties encode assumptions. A low combined cost is evidence under those assumptions, and cannot certify the notes on the composer’s page.</p>
+ </details>
+ <h3>What has the feedback loop earned?</h3>
+ <p>A native C++ search can propose changes to pitches, parts, timing and omissions. On 32 Beethoven examples an early pass reduced the local sound loss in every recording but added only three matches under its written test. In another experiment the model had to predict 24 milliseconds of hidden audio from what it heard on either side. Phase helped rank pitches. It rarely changed which notes a strong detector chose to edit.</p>
+ <aside class="callout caution"><p><b>Zero loss would still leave questions.</b> A machine could store the original waveform, mistake one loud player for two, or fit a microphone click. All three can improve the sound without improving the score. The main transcription command therefore keeps waveform-based score editing experimental.</p></aside>
+</section>
+<section id="grade" class="chapter" data-nav="How to read F1">
+ <div class="kicker label">07 / Measurement</div>
+ <h2>What counts as a correct note?</h2>
+ <p class="lead">Start by deciding what a match requires. Then count matches. The rule you chose is every bit as important as the percentage.</p>
+ <p>A <a class="term" href="#t-metric">metric</a> is a scoring rule. <a class="term" href="#t-f1">F1</a> is a way of balancing two questions. How much of the answer did we recover? How much of what we wrote is trustworthy?</p>
+ <p>Think of a reference score as an answer key. Pair predicted notes with reference notes, allowing each note on either side to be used once. A <b>hit</b> is a correct pair. An unpaired prediction is an <b>extra</b>, also called a false positive. An unpaired reference note is a <b>miss</b>, or false negative.</p>
+ <figure class="lab" aria-labelledby="f-title">
+  <header><span class="label">Try it · One-to-one matching</span><button id="f-reset" type="button">Reset example</button></header>
+  <h3 id="f-title">Grade the eight notes from the opening</h3>
+  <div id="tokens" class="tokens" role="img" aria-label="Hits, missed notes and extra predictions"></div>
+  <p class="note" id="counts" aria-live="polite"></p>
+  <div class="spread controls">
+   <label><span>Correct pairs <output for="hits" id="hits-v"></output></span><input id="hits" type="range" min="0" max="8" value="6"></label>
+   <label><span>Extra predictions <output for="extras" id="extras-v"></output></span><input id="extras" type="range" min="0" max="12" value="1"></label>
+  </div>
+  <div class="stats"><div><b id="precision"></b>Precision</div><div><b id="recall"></b>Recall</div><div><b id="f1"></b>F1</div></div>
+  <div class="equation" id="f-equation"></div>
+  <div class="row"><button data-grade="4,0">Only the safest notes</button><button data-grade="8,8">Write every guess</button><button data-grade="7,0">Miss the unison</button></div>
+  <p id="f-caption" class="note"></p>
+ </figure>
+ <ul>
+  <li><b>Precision</b> asks, “Of the notes I wrote, what fraction were correct?” Divide hits by hits plus extras.</li>
+  <li><b>Recall</b> asks, “Of the notes in the reference, what fraction did I find?” Divide hits by hits plus misses.</li>
+  <li><b>F1</b> is the harmonic mean of precision and recall. If these are <i>P</i> and <i>R</i>, the formula is 2<i>PR</i> / (<i>P</i> + <i>R</i>). Equivalently, divide twice the hits by the total number of predicted and reference notes. Missing a note and adding one both hurt. With no hits and a nonempty answer key, the calculator uses zero.</li>
+ </ul>
+ <p>Ordinary “accuracy” would need a count of the notes correctly left out. A system that predicts silence could look impressive just because most pitches are silent most of the time. F1 avoids rewarding all that silence.</p>
+ <h3>Five questions with different answer keys</h3>
+ <table>
+  <thead><tr><th>Test</th><th>What must agree?</th><th>What can it miss?</th></tr></thead>
+  <tbody>
+   <tr><td>Pitch frames</td><td>Which pitches sound at each instant sampled.</td><td>Players doubling one pitch or a fresh attack within a sustain. Long notes get many votes.</td></tr>
+   <tr><td>Pitch onset</td><td>Same pitch and a start close enough in seconds.</td><td>A flute note given to the violin.</td></tr>
+   <tr><td>Section onset</td><td>Also the instrument section.</td><td>Wrong player, bar, length or spelling.</td></tr>
+   <tr><td>Written onset</td><td>For the strict test, the right part, bar, meter, pitch and fractional position.</td><td>When to stop, and sometimes how to spell it.</td></tr>
+   <tr><td>Exact written event</td><td>On the Mahler print sample, also note length and spelling, after joining ties.</td><td>Page layout, expression and any unsampled passage.</td></tr>
+  </tbody>
+ </table>
+ <p>A time tolerance is a permitted error. A note 75 milliseconds late passes a 100 ms rule and fails a 50 ms one. An <b>offset test</b> often also requires the ending to be within 50 ms or 20% of the reference duration, whichever is larger. A 50 ms <em>onset</em> test alone says nothing about the ending.</p>
+ <details><summary>How to average percentages without losing the point</summary>
+  <p>Suppose a system gets all ten notes of a short song right and none of 90 in a long one, predicting ten and 90 respectively. Compute one F1 over all notes and the result is 10%. Give the two songs equal weight and the mean of their F1 scores is 50%. The first is a <b>pooled</b> score. The second is a <b>per-song mean</b>.</p>
+  <p>In a <b>work-balanced</b> comparison we average different takes of a composition first, then average the works. One piece recorded ten times gets no more weight than another recorded once. A change from 50% to 55% is five percentage points.</p>
+  <p>For a <b>paired bootstrap</b>, keep the two methods’ results together for each work. Draw a new list of works at random, with replacement, and recompute the mean difference. Repeat many times. The middle 95% of the differences gives an interval describing sensitivity to which works were included. It cannot remove bias caused by choosing the algorithm on those same works.</p>
+ </details>
+ <h3>Protect the experiment</h3>
+ <p>Train on one set of pieces. Use a second set for development decisions. A <b>held-out</b> work has been kept out of the specified fitting process. Once we inspect its answers and redesign the method, further results on it become development evidence. A pretrained component can have its own exposure history.</p>
+ <p>The stronger trials save the inputs, settings, code versions, first predictions and failures before revealing reference notes. A <b>hash</b> is a short fingerprint of a file. The project keeps a separately recorded fingerprint of the whole set, called a <b>seal</b>. This catches changed files, provided the original fingerprint is kept separately. It cannot prove the method was well designed.</p>
+ <p>A <b>control</b> asks what else might explain a result. For instance, move the comparison audio five seconds away. An <b>ablation</b> removes one component and reruns the rest. An <b>oracle</b> calculation uses the answer key to show how well a perfect choice could do within a limited set of candidates. Oracles diagnose the ceiling and earn no transcription credit.</p>
+</section>
+<section id="mahler" class="chapter" data-nav="Inside Mahler II">
+ <div class="kicker label">08 / Case study</div>
+ <h2>One bass figure, three mistakes.</h2>
+ <p class="lead">In the second movement of Mahler’s Second Symphony the basses repeat a single pitch. The machine hears them. It can still put the notes in the wrong bar, divide the beat unevenly and choose the wrong name for the pitch.</p>
+ <p>We used two recordings. In 1951 Otto Klemperer conducted the Concertgebouw Orchestra in Amsterdam. In 2004 Barbara Schubert conducted the DuPage Symphony Orchestra. Each concert supplied a separate first draft. The revisions below are an experiment, informed by examining earlier grades.</p>
+ <h3>The first mistake spans twelve bars</h3>
+ <p>The automatic Amsterdam draft contained 312 bars in 3/4. The print uses 3/8. We tested the shorter written unit because the earlier DuPage comparison had revealed that convention. Halving all written lengths and the quarter-note rate made the meter plausible but left the bar count unchanged.</p>
+ <p>Next we matched passages in the two recordings by the way their frequencies changed. This is called <a href="#t-warp" class="term">time warping</a>. It accounts for the two conductors’ different speeds. For one passage the Amsterdam <em>draft</em> counted three measures while the other counted two. Transporting only that part of DuPage’s pulse removed twelve bars. The pitches and player assignments remained Amsterdam’s.</p>
+ <p>We did not borrow DuPage’s written notes. In fact, transporting its entire clock hurt accuracy. A second performance can show that two clocks disagree. It cannot prove which one is right, particularly when one concert omits a repeat.</p>
+ <h3>The second mistake fits in a single beat</h3>
+ <figure class="lab" aria-labelledby="bass-title">
+  <div class="label">Try it · Double bass, bars 54–59</div>
+  <h3 id="bass-title">Three attacks in twelve ticks</h3>
+  <p>Both readings put 54 bass attacks on the same sounding pitch in these six bars. Listen to the different spacing of the first three attacks.</p>
+  <div class="row between"><b>Earlier rhythm</b><span class="aside">0, 6, 9</span></div>
+  <div id="uneven" class="ticks rough" aria-label="Earlier attacks at ticks zero, six and nine"></div>
+  <div class="row between"><b>Revised rhythm</b><span class="aside">0, 4, 8</span></div>
+  <div id="even" class="ticks" aria-label="Revised attacks at ticks zero, four and eight"></div>
+  <div class="row"><button id="old-bass">▶ Earlier rhythm</button><button id="new-bass">▶ Even triplets</button></div>
+  <p class="note">These buttons repeat one idealized pulse slowly. A separate local timing pass tested small delays of up to a fifth of a pulse and several subdivisions. It rejected a proposed move if it put an onset more than 135 ms from the detected attack.</p>
+ </figure>
+ <div class="listen" data-demo="andante" hidden></div>
+ <p class="note">This passage is deliberately favorable. After grading we chose the six-bar window with the largest improvement among twelve eligible windows. It went from zero to 43 exact matches in the sampled parts. It is an illustration, not an estimate of the movement.</p>
+ <h3>The third mistake makes no sound</h3>
+ <p>The earlier score spelled the bass pitch E♭2. The revision writes D♯2. A keyboard plays the same key for each. The model learned how likely key signatures and note names are from other written music. In this passage a change in the inferred key did all the work of fixing the spelling. The separate letter-by-letter step added no further matches here.</p>
+ <div class="sheet-view one" data-sheets="mahler" hidden></div>
+ <table class="numeric">
+  <caption>Amsterdam Andante · 342 printed attacks in a previously examined sample of 36 measures. Exact written matches require pitch, part, bar, offset, meter, duration and spelling together.</caption>
+  <thead><tr><th>Version</th><th>Predicted in sample</th><th>Exact hits</th><th>F1</th></tr></thead>
+  <tbody>
+   <tr><td>First automatic, 3/4</td><td>310</td><td>0</td><td>0.00%</td></tr>
+   <tr><td>Shorter unit, 3/8</td><td>310</td><td>72</td><td>22.09%</td></tr>
+   <tr><td>Also repair the count</td><td>341</td><td>93</td><td>27.23%</td></tr>
+   <tr><td>Also revise rhythm and lengths</td><td>341</td><td>124</td><td>36.31%</td></tr>
+   <tr class="highlight"><td>Also revise key and spelling</td><td>341</td><td>191</td><td>55.93%</td></tr>
+  </tbody>
+ </table>
+ <p>The last calculation is 2 × 191 ÷ (341 + 342). All 67 extra spelling matches came from one recurring bass figure. We found no exact flute or trombone hits in the sample. Applying the same revision to DuPage yielded 28.21%, with no net gain from spelling. A preselected revision is reported here, even though a secondary variant matched 198 notes.</p>
+ <aside class="callout caution"><p><b>What this number does not cover.</b> Only 341 of the 9,499 written notes in that Amsterdam revision entered this comparison. The other desks and bars lack matching reviewed material. Both the choice of unit and the revision rules benefited from earlier results. Nobody entered the correct pitches from the printed score into the transcriber.</p></aside>
+ <h3>Across all five movements</h3>
+ <p>The books retain the earlier automatic Andante readings. All five movements have conductor pages, individual parts and synthetic playback. The Amsterdam finale comes from a separately recorded recovery using the same inputs and methods following an interruption. DuPage IV also required a second attempt after a confidence value exceeded the accepted range. Both sets of original failures remain recorded.</p>
+ <table class="numeric">
+  <thead><tr><th>Complete draft</th><th>Conductor pages</th><th>Parts across movements</th><th>Written attacks</th></tr></thead>
+  <tbody><tr><td>DuPage</td><td>288</td><td>113</td><td>55,930</td></tr><tr><td>Amsterdam</td><td>300</td><td>110</td><td>58,084</td></tr></tbody>
+ </table>
+ <p>For a broader check, we used a separate MIDI performance as a <b>proxy</b>, a stand-in when a full reviewed print is unavailable. It is another interpretation and may contain errors of its own. Two scores for the same Amsterdam book tell different stories.</p>
+ <div class="spread">
+  <div><h3 class="win">66.21%</h3><b>Aligned pitch-presence F1</b>
+   <p>Fit a time correspondence between the concert and the MIDI performance, then ask five times per second which pitches sound. This ignores player, doubling, spelling and bar number. Long notes get many chances to match.</p></div>
+  <div><h3 class="loss">2.48%</h3><b>Elapsed pitch-onset F1</b>
+   <p>Count quarter notes from the beginning with no fitted time correction. Match pitch and starting position within 1/12 of a quarter. Only 2,043 matches survived among 58,082 pitched predictions and 106,731 reference events.</p></div>
+ </div>
+ <p>The second test still ignores the part, spelling and note length. A single error in where the count starts can erase credit for an otherwise convincing passage. The first test can sound reassuring even when the score would derail a rehearsal.</p>
+ <details><summary>What happened in the other movements?</summary>
+  <ul>
+   <li><b>I · Allegro maestoso.</b> The two drafts counted 744 and 928 bars. The paired listening tool flags eight changes in their relative count. It makes no automatic edits.</li>
+   <li><b>III · Scherzo.</b> The Amsterdam first draft had 585 bars against a print index of 582, yet the error changed sign within the movement. A separate sample of 176 printed attacks gave zero exact matches initially and 14 after a shorter unit and length revision, all strings.</li>
+   <li><b>IV · Urlicht.</b> A solo-voice experiment proposed 138 pitches. A longest common subsequence matched 114 of 129 expected pitches in order, allowing omissions and extras. That measure ignores time. The first written solo had zero exact hits.</li>
+   <li><b>V · Finale.</b> In the recovered Amsterdam choir test, pitch-set F1 against the aligned proxy was 54.10%. Requiring the correct soprano, alto, tenor or bass role brought it to 34.50%. The voices sing vowels. The software does not recover the words.</li>
+  </ul>
+  <p>The sparse printed references were prepared and checked separately from inference. The Scherzo sample had one AI reader and no independent human certification. A correctly exported file and a reliable musical edition remain distinct achievements.</p>
+ </details>
+</section>
+<section id="teaching" class="chapter" data-nav="Can the orchestra teach?">
+ <div class="kicker label">09 / Synthetic teaching</div>
+ <h2>Send a new piece through the whole loop.</h2>
+ <p class="lead">A virtual orchestra has one useful advantage over a live one. We know exactly which commands we gave it. That lets us test where the listener loses information.</p>
+ <p>The project uses synthetic ensembles as both teachers and tests. It changes the instrumentation, note order, loudness, transposition, rooms, player settings and background sound across experiments. In one study it trained a second classifier, the <b>student</b>, on arrangements of four original works. The student works on the same candidate notes as the existing reader.</p>
+ <p>On <em>A Lantern in the Reeds</em>, its mean instrument-and-onset F1 within 100 ms moved from 46.81% to 48.36%. It improved in one simulated room and regressed in another. The next question was whether the result would survive a new composition and a complete written-score test.</p>
+ <h3>The Tern</h3>
+ <p>We wrote an 18-bar miniature in 6/8 after the listener had been trained. The oboe hands its line to the flute. Harp notes run underneath it. A single MIDI file supplies 243 commands. MIDI is a way to send timed pitches, loudness and instrument instructions. It does not fully specify how to engrave a page.</p>
+ <div class="listen" data-demo="tern" hidden></div>
+ <p>Four versions used the same schedule with different sounds. For each, the reader received one anonymously named waveform. It had no access to the MIDI, roster, profile name or render program. It issued its answers before the grader reopened the music files.</p>
+ <table class="numeric">
+  <caption>F1 averaged across four versions of one piece. The first two tests allow 100 ms of error. The last two use exact written starts.</caption>
+  <thead><tr><th>Required match</th><th>Existing reader</th><th>Student</th></tr></thead>
+  <tbody>
+   <tr><td>Pitch and time</td><td>73.52%</td><td>86.23%</td></tr>
+   <tr><td>Also instrument</td><td>52.26%</td><td>60.09%</td></tr>
+   <tr><td>Section, pitch, bar and offset</td><td>47.64%</td><td>58.89%</td></tr>
+   <tr><td>Also literal meter</td><td>9.62%</td><td>14.58%</td></tr>
+  </tbody>
+ </table>
+ <p>Only 225 of the 243 MIDI starts can be expressed exactly on our 24-tick grid. We counted all 243. Both readers got 18 bars on all four versions. Only the DuPage-style rendering produced 6/8. The rest were labeled 3/4. These are four takes of one schedule, so the exact-meter gain comes from just one take.</p>
+ <div class="listen" data-demo="returned" hidden></div>
+ <div class="sheet-view" data-sheets="tern" hidden></div>
+ <p>On the neutral version, the two harp staves went from eight to 91 matches out of 104. Cello matches fell from 18 to two. The horn went from nine to zero. A higher overall score can hide the disappearance of a whole part. A promising test is to let a harp specialist contribute evidence only where it has proved reliable on other works.</p>
+ <details><summary>Why a synthetic success needs a real recording next</summary>
+  <p>Training and test pieces can differ while sharing the same virtual instruments and the same way of making reverberation. A model can learn those fingerprints. Real musicians, different microphones and a previously unheard hall challenge that shortcut. The technical term for a change in the distribution of examples is <b>domain shift</b>.</p>
+  <p>Another risk is that a general-purpose model already encountered some of the source audio. We disclose known overlap. Holding a composition out of our own training does not automatically hold it out of somebody else’s pretrained model.</p>
+ </details>
+</section>
+<section id="evidence" class="chapter" data-nav="Against other systems">
+ <div class="kicker label">10 / Comparisons</div>
+ <h2>Where does the system actually win?</h2>
+ <p class="lead">Its strongest evidence is for working out which section plays an orchestral note. The public evidence does not establish a world record for recovering a written orchestral score.</p>
+ <p><b>State of the art</b> means the best demonstrated performance for a defined task. We need the same recordings, the same access to clues, the same definition of a correct answer and the same way of averaging. A result on a short piano excerpt cannot settle a question about an hour of orchestra.</p>
+ <h3>Three systems on the same recordings</h3>
+ <p>We ran the public Dettato package and an independent public model, YourMT3+, against our saved decisions. Each got audio alone. We asked for the right pitch and section with an onset within 50 ms. Every duplicate needed its own matching note.</p>
+ <table class="numeric">
+ <caption>Section, pitch and onset F1 · 50 ms. Higher is better. One recording at a time.</caption>
+ <thead><tr><th>System</th><th>Beethoven · 32 takes</th><th>Chamber · 24 takes</th></tr></thead>
+ <tbody>
+ <tr><td>Dettato 2.0.1</td><td>20.21%</td><td>78.09%</td></tr>
+ <tr><td>YourMT3+ (no pitch-shift training)</td><td>21.64%</td><td><strong>83.78%</strong></td></tr>
+ <tr class="highlight"><td>Inverse Orchestra</td><td>49.14%</td><td>81.79%</td></tr>
+ </tbody></table>
+ <p>Our reader beat both on all eight Beethoven excerpts. On those same passages, dropping the instrument requirement shrank the difference from Dettato to 2.41 points. Requiring the right ending as well as the pitch and start, while ignoring instrument, put Dettato ahead by 2.47 points.</p>
+ <p>In the Beethoven Symphony Excerpt Dataset, or <b>BSED</b>, we used eight orchestral passages, four recordings each. The project’s section model had learned from different Beethoven excerpts in the same collection. The 24 chamber mixtures from the <b>University of Rochester Multi-Modal Music Performance</b> collection, called URMP, represent 17 works. We averaged versions of each excerpt or work first.</p>
+ <p>Two limitations matter. A generic “strings” label gets no exact violin credit. Giving every system credit for the wider instrument family shrank the difference on Beethoven. Also, Dettato used URMP solo recordings in training and the published YourMT3+ split overlaps our chamber set. These are local comparisons on known material. Our extra training, multiple views and priors are part of the system under test.</p>
+ <h3>A public test with an independent answer file</h3>
+ <p><b>PHENICX-Anechoic</b> contains four orchestral selections recorded instrument by instrument in a room designed to suppress echoes. We rebuilt the published sums, used the author’s evaluation program and reproduced the three original means from the released Dettato MIDI files. This test ignores the instrument label.</p>
+ <table class="numeric">
+ <caption>PHENICX · mean F1 over all four works, using the published scoring program</caption>
+ <thead><tr><th>Listener</th><th>Onset</th><th>Frames</th><th>Offset</th></tr></thead>
+ <tbody>
+ <tr><td>Dettato, author files</td><td>71.19%</td><td>83.29%</td><td>39.98%</td></tr>
+ <tr><td>Dettato, full package</td><td>68.43%</td><td>81.45%</td><td>39.18%</td></tr>
+ <tr><td>YourMT3+, local run</td><td>55.97%</td><td>56.59%</td><td>19.57%</td></tr>
+ <tr class="highlight"><td>Inverse Orchestra</td><td>64.40%</td><td>79.65%</td><td>36.07%</td></tr>
+ </tbody></table>
+ <p>In this task the program removes certain overlapping duplicate notes from the reference. Our section reader can send several players to the same pitch, and all their predicted notes count. This difference is one reason to report separate tasks. The PHENICX selection labeled Mahler is a different benchmark from our two complete performances of Symphony No. 2.</p>
+ <aside class="callout"><p><b>What changes if the right player matters?</b> After the main test we scored the same four mixtures again, now requiring the correct instrument too. We used the model outputs before MIDI rounding. Our mean section-onset F1 was 52.10%, against 41.43% from the full Dettato package and 39.46% from YourMT3+. We led on all four selections. This is a separate follow-up, and the published Dettato files lack instrument labels.</p></aside>
+ <p>Frame F1 checks pitch presence in 62.5 ms cells. Onset F1 uses 50 ms. Offset F1 also checks how long the note lasts. The <a href="https://huggingface.co/datasets/kobimusic/dettato-benchmark">published Dettato predictions</a> are from the note detector before its repair and grouping stages. The installed package includes those stages. We kept both results. None of these tests grades the printed page.</p>
+ <details><summary>Why a paper’s impressive percentage can answer another question</summary>
+  <ul>
+   <li><a href="https://doi.org/10.5334/tismir.343">Berendes and colleagues, 2026</a> report 71.1% onset F1 in Table 5 for their Beethoven-trained listener on the broader BSED evaluation. It ignores section identity and uses a different training split.</li>
+   <li>In the <a href="https://www.music-ir.org/mirex/wiki/2026%3AAudio-to-Score_Transcription_Results">2026 Music Information Retrieval Evaluation eXchange (MIREX)</a>, the strongest blind quartet score was 94.92 out of 100 on the standard set and 60.53 on excerpts by other composers. The <a href="https://github.com/Multimodal-Music-Research-Lab/MIREX2026-A2S">challenge scorer</a> averages four musical measures on synthetic quartets. The two results illustrate the difficulty of unfamiliar music. We did not enter this challenge.</li>
+   <li><a href="https://arxiv.org/abs/2609.00640">TUTTI</a> reports 95.6 on a quartet task. Its version of the MV2H music metric averages five separate grades for pitch, voice, meter, harmony and note value. A high average does not mean 95.6% of written notes were fully correct. The model accepts about 14.8 seconds per input.</li>
+   <li><a href="https://arxiv.org/abs/2605.24291">Rubato</a> predicts piano notation with time stamps. One of its measures counts the edits it would take to transform one symbolic score into the other. Smaller is better.</li>
+   <li><a href="https://klang.io/blog/music-transcription-benchmark-2026/">Klangio’s 2026 vendor test</a> compares ten chosen orchestral clips and allows the grader to search for a favorable shift and scale. The Mahler written test fixes both. Directly ranking the percentages would be misleading.</li>
+  </ul>
+  <p>To claim a general lead, freeze the systems first. Then take new works and performances, agree on the permitted information, prepare independent scores covering all parts and evaluate the actual sheets. Have musicians record what they must fix before they can rehearse.</p>
+ </details>
+ <h3>What else have we learned?</h3>
+ <ul>
+  <li><b>Steady chorales are tractable.</b> A specialized four-line reader recovered all 214 required written attacks and the grid in one familiar Bach development example. None of six other test mixtures passed both the meter and measure-count check in the early transfer trial.</li>
+  <li><b>Accurate hearing can coexist with poor notation.</b> In the 24 URMP chamber mixtures, the audio-only reader reached 85.54% section F1 within 100 ms. Requiring an exact nominal MIDI bar, signature, position, duration and section yielded 4.55%. The MIDI file can itself include offsets and shortened notes that a musician would not print.</li>
+  <li><b>Extra performances can help.</b> With the same candidate times, the Beethoven section F1 at 100 ms rose from 55.02% with one recording to 57.08% with four. This is a separate task with more input. Transferring completely new attacks from the other performances reduced the score at every tested budget.</li>
+  <li><b>More complicated models can lose.</b> Following lines and matching returning musical patterns raised the number of correct assignments by 320, while adding 1,334 net predictions. F1 fell. A separate stroke detector gained 32 hits, all from one excerpt. Using its sound measurements at the wrong times gained 37.</li>
+ </ul>
+</section>
+<section id="workbench" class="chapter" data-nav="The software">
+ <div class="kicker label">11 / The workbench</div>
+ <h2>What you can do with the project</h2>
+ <p>These are the main ways into the <a href="https://github.com/tobiasosborne/inverse-orchestra">source repository</a>, the collection of files that make up this project. Reading this guide does not require installing anything. To try the commands below, first follow the project’s <a href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/docs/getting-started.md">installation guide</a>, then use a terminal in the top folder of the project. Use a fresh output directory for each study.</p>
+ <details><summary>Try a small experiment without any downloaded instruments</summary>
+  <p>The first demonstration generates an isolated tone. A pitch guess starts an octave too low. The comparison between the predicted and recorded waveforms chooses the higher note. <b>Miniature</b> tries to restore one hidden oboe event with the rest of the arrangement supplied. That is a tightly constrained repair, much easier than recovering the whole piece.</p>
+  <pre>make demo
+make miniature
+python -m scripts.play_midi --example --backend procedural --out outputs/my-tern</pre>
+  <p>The last command writes the example MIDI and a stereo performance. “Procedural” here means formula-based sounds without any learned bank. These examples use a CPU, the general-purpose processor. Larger listeners also support a GPU, a processor good at many parallel matrix operations.</p>
+ </details>
+ <details><summary>Turn a WAV into a score and try another reading</summary>
+  <p>The research setup needs local model weights and printing tools. The first command checks those assets. The next writes a first prediction before publication. Keep the printed SHA-256 digest separately. It is the fingerprint to check before trusting a later reissue.</p>
+  <pre>python -m symphony doctor
+python -m symphony transcribe recording.wav --out outputs/my-study
+python -m symphony revise outputs/my-study --rhythm phase-lengths --out outputs/my-study/rhythm</pre>
+  <p>The default is an orchestra. Use <code>--profile chamber</code> for a small ensemble. A list of players is optional there. A revised reading has its own files and record of changes. See the <a href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/docs/workbench.md">workbench manual</a> for exact options.</p>
+  <p>The local project contains a <b>ledger</b>, the structured record of the notes, plus a conductor PDF, player parts, concert and transposed MusicXML, timing files and a listening desk. A desk here means the offline viewer when it refers to software, and a numbered line when discussing musicians.</p>
+ </details>
+ <details><summary>Play an existing MIDI file with the orchestra</summary>
+  <pre>python -m scripts.play_midi my-piece.mid --profile amsterdam --out outputs/my-take</pre>
+  <p>This path accepts an existing concert-pitch MIDI performance and skips transcription. The local banks and fitted profile are required. The player reads tempo changes, instrument programs, key releases, loudness and selected controller messages. It supports a defined subset of orchestral programs. Ambiguous assignments may require an explicit track mapping. A receipt records fallback sounds and ignored messages. See the <a href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/docs/research/play-midi.md">MIDI guide</a>.</p>
+ </details>
+ <h3>A map of the code</h3>
+ <table>
+  <thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
+  <tbody>
+   <tr><td><code>symphony</code></td><td>The current workbench, linked notes, part placement, engraved editions, expression suggestions, virtual orchestra and listening tools.</td></tr>
+   <tr><td><code>orchestra</code></td><td>The original listener, section labels, pulse estimate, historical score representation and evaluation.</td></tr>
+   <tr><td><code>strings</code> and <code>edition</code></td><td>Individual string players and earlier specialist notation engines. A phrase can cross another player’s line or a barline.</td></tr>
+   <tr><td><code>inverse</code> and <code>joint</code></td><td>Instrument and room models, waveform costs and a search that can change the score in response to sound.</td></tr>
+   <tr><td><code>experiments</code></td><td>Research models for ensembles, tempo, timbre, unisons, singing, synthesis, interpretation and controlled comparisons.</td></tr>
+   <tr><td><code>scripts</code></td><td>Entry points for data preparation, training, transcription, publication, grading and replay.</td></tr>
+   <tr><td><code>benchmarks</code> and <code>tests</code></td><td>Study designs, file fingerprints, success criteria, small known examples and checks for old errors.</td></tr>
+   <tr><td><code>docs</code></td><td>Installation notes, architecture, evaluation rules, research reports and future work.</td></tr>
+   <tr><td><code>data</code>, <code>weights</code>, <code>runs</code>, <code>outputs</code></td><td>Normally local only. Recordings, fitted numbers, working files, generated scores and sound have separate source terms.</td></tr>
+  </tbody>
+ </table>
+ <h3>What does a software test prove?</h3>
+ <p><b>MusicXML</b> is an editable description of notes and their notation. <b>LilyPond</b> lays the music out on a page. A <b>PDF</b> fixes that appearance for printing. A <b>MIDI</b> performance can play back without preserving the spelling, beaming or layout. Independent readers check that the exported notes still agree with the ledger. A perfectly preserved error is still a musical error.</p>
+ <p>One playback mode follows estimated attacks and releases. <b>Readback</b> uses written note positions and lengths instead. It can still use inferred tempo and loudness. It is a useful check on the page, though it does not prove that the printed marks alone reproduce the sound.</p>
+ <aside class="callout"><p><b>The next test.</b> Keep the first drafts untouched. Improve pulse counting across changes of tempo, test instrument specialists on new music, then ask musicians to correct complete parts. The ultimate question is how much work remains between the automatic draft and a rehearsal.</p></aside>
+</section>
+<section id="atlas" class="chapter" data-nav="Research index">
+ <div class="kicker label">12 / Research index</div>
+ <h2>Every study, in plain language.</h2>
+ <p>The main route above uses a few examples. This index covers the project’s other experiments, earlier approaches, controls and tools. Each short explanation is stored in this file. The optional links take you to the full technical reports online.</p>
+ <div class="research-tools"><input id="find-research" type="search" placeholder="Search for harp, Beethoven, duration…" aria-label="Search studies"><select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select></div>
+ <p class="aside" id="how-many" role="status"></p>
+ <ul id="reports"></ul>
+</section>
+<section id="glossary" class="chapter" data-nav="Glossary">
+ <div class="kicker label">13 / Reference</div>
+ <h2>Words you may want to look up</h2>
+ <div class="research-tools"><input type="search" id="find-term" placeholder="Try F1, onset, phase, or MIDI…" aria-label="Find a term"><button id="clear-terms">Show all</button></div>
+ <p class="aside" id="term-count" role="status"></p>
+ <dl id="terms"></dl>
+</section>
+<section id="credits" data-nav="Sources & credits" class="chapter">
+ <div class="label kicker">14 / Colophon</div>
+ <h2>Where the evidence comes from</h2>
+ <p>This guide describes a research snapshot of <a href="https://github.com/tobiasosborne/inverse-orchestra">Inverse Orchestra</a>. The source is published under the GNU Affero General Public License, version 3 only. Permissions for source code do not extend to recordings, weights or other datasets. The research files and examples are intended for noncommercial study. Read the <a href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/docs/resources.md">source inventory</a> before reusing material.</p>
+ <ul>
+  <li><a href="https://archive.org/details/dupageso-2004-05-22">DuPage Symphony Orchestra</a>, soloists and chorus. Barbara Schubert conducted the 22 May 2004 performance, recorded by Eric Pancer.</li>
+  <li><a href="https://liberliber.it/autori/autori-m/gustav-mahler/sinfonia-n-2-in-do-minore-auferstehungssinfonie/page/2/">Concertgebouw Orchestra, Amsterdam</a>, Otto Klemperer, Amsterdam Toonkunstkoor, Kathleen Ferrier and Jo Vincent, Holland Festival 1951. Digital source from Liber Liber under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Where included, the short concert excerpt was trimmed, resampled, level matched, faded and encoded for listening. Its adaptation carries the same terms.</li>
+  <li>The oboe recording from <em>Aus meines Herzens Grunde</em> is from <a href="https://doi.org/10.5281/zenodo.15463260">ChoraleBricks v1.0.1</a>, Stefan Balke, Axel Berndt and Meinard Müller, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpted, level adjusted and encoded when included. Related instrument work uses the <a href="https://theremin.music.uiowa.edu/MIS.html">University of Iowa Electronic Music Studios</a> collection, including oboe scales by Kira Wharton.</li>
+  <li><a href="https://zenodo.org/records/20344500">Beethoven Symphony Excerpt Dataset</a>, <a href="https://www.cs.rochester.edu/u/zduan/urmp/">URMP</a>, <a href="https://www.upf.edu/web/mtg/phenicx-anechoic">PHENICX-Anechoic</a>, <a href="https://zenodo.org/records/17497288">QuartSet</a> and <a href="https://homes.cs.washington.edu/~thickstn/musicnet.html">MusicNet</a> support different parts of the evaluation. The research reports detail additional sources and exclusions.</li>
+  <li><a href="https://arxiv.org/abs/2407.04822">YourMT3+</a>, <a href="https://arxiv.org/abs/2607.08168">MuScriptor</a> and <a href="https://kobi.music/research/dettato">Dettato</a> provide context for machine listening. The <a href="https://arxiv.org/abs/2608.04511">dual evaluation study</a> also separates performance and notation as objectives.</li>
+ </ul>
+ <p>The two-part teaching phrase and demonstrations of sound and time are illustrations. <em>Night Ferry</em>, <em>A Lantern in the Reeds</em> and <em>The Tern</em> are original project compositions. Names of historical concerts on synthetic examples identify fitted settings. Neither orchestra performed these new works. Listening demonstrations are not blind human preference tests.</p>
+ <p class="note" id="about-media"></p>
+ <a href="#start">Back to the opening ↑</a>
+</section>
+</div>
+</div>
+</main>
+<footer class="shell row between"><span>Inverse Orchestra &nbsp; / &nbsp; From sound to score</span><a href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/ROADMAP.md">Read the research plan ↗</a></footer>
+<dialog id="drawer" aria-labelledby="word"><div class="row between"><h3 id="word"></h3><button data-close>Close</button></div><p id="meaning"></p><a id="open-glossary" href="#glossary">Browse all terms</a></dialog>
+<dialog id="facsimile" aria-labelledby="page-name"><header class="row between"><b id="page-name"></b><div class="row"><button id="zoom">Enlarge</button><button data-close>Close</button></div></header><img id="big-score" alt=""></dialog>
+<script id="media" type="application/json">{}</script>
+<script id="vocabulary" type="application/json">
+[
+["ablation","Ablation","Run a method again with one ingredient removed. The difference estimates the value of that ingredient in this system."],
+["accidental","Accidental and enharmonic spelling","A sharp (♯) raises a written note by a semitone. A flat (♭) lowers it. Two different spellings for the same sounding pitch, such as C♯ and D♭ on a piano, are called enharmonic."],
+["benchmark","Benchmark","A task with a fixed set of examples and scoring rules so that systems can be compared. A leaderboard ranks systems measured under those rules."],
+["chorale","Chorale and quartet","A chorale is a hymn-like musical setting, often in four parts. A quartet is an ensemble of four performers or a work written for four parts."],
+["complex","Complex Fourier coefficient","A pair of real numbers, one for cosine and one for sine. It can also be represented by its size and its angle. These encode strength and phase."],
+["compression","Compression","Audio dynamics compression reduces the difference between loud and quiet sounds. File compression, as in MP3, makes an audio file smaller. The two processes serve different goals."],
+["detection","Detector","A system that proposes whether something happened and where, such as the start of a trumpet note at 2.5 seconds."],
+["hairpin","Crescendo and diminuendo","Gradually get louder or softer. The score can show these instructions as opening or closing hairpins."],
+["kernel","Kern or **kern","A plain-text way to encode musical notation in columns. A competition can compare the sequence of symbols or the music that those symbols specify."],
+["metric","Metric","A rule that turns a comparison into a number. The same transcription can score well for pitch and poorly for identifying the instrument."],
+["mv2h","MV2H","A family of evaluation scores combining pitch, voice, meter and note value, sometimes also harmony. Always check which components were included."],
+["mp3","MP3","A compact sound file that discards some signal detail. The guide uses it for listening. The research comparisons used the original experiment inputs."],
+["nms","Suppression","After accepting a strong candidate, a detector may suppress nearby weaker calls for the same pitch and player so that one attack is not counted twice. It can also hide a rapid repeat."],
+["onset-set","Pitch set","The list of distinct pitches sounding at a particular moment, ignoring how many players produce each one."],
+["phase-compare","Time and frequency domains","The time view follows waveform values from instant to instant. The frequency view follows strengths and phases of oscillations. In a short-time transform we compute a separate frequency view in each window."],
+["rehearsal","Rehearsal and rehearsal marks","A rehearsal is a session in which musicians prepare a piece. Rehearsal letters or numbers are landmarks that help the conductor and players restart from the same place."],
+["satb","SATB","Soprano, alto, tenor and bass. These are four common choir lines, broadly from higher to lower. The pitches of neighboring lines can cross."],
+["staff","Staff, stave and system","The five horizontal lines on which notes are written form a staff or stave. A system is a group of staves showing the same stretch of music, aligned vertically."],
+["stft","Short-time Fourier transform (STFT)","A sequence of Fourier transforms on overlapping time windows. It describes how a recording’s frequency content changes over time."],
+["sustain","Sustain and tremolo","A sustain holds a sound. Tremolo can mean rapid repetitions of a note, two alternating pitches or a rapidly changing loudness. Written tremolo need not specify every individual attack."],
+["training","Training, validation and testing","Fit the adjustable numbers on training data. Choose between designs using validation data. Estimate how well the fixed design works on new test data."],
+["accuracy","Accuracy","A common fraction of correct decisions among all decisions. For transcription, there is no natural fixed count of all the notes that could have been written. The project usually uses F1 instead."],
+["alignment","Alignment","A proposed correspondence between positions in two sequences. For example, a chord at 15 seconds in one concert may occur at 18 seconds in another."],
+["amplitude","Amplitude","The size of an oscillation. The same sound at twice the amplitude makes a larger pressure change. It need not sound twice as loud."],
+["anechoic","Anechoic","Designed to suppress echoes. An anechoic room lets us study a sound with little reflection from the surroundings."],
+["attack","Attack","An entry into a note. Onset refers to its time. Attack can also mean the short, changing sound when a note begins."],
+["articulation","Articulation","How the player shapes the beginning, connection and ending of each note. Staccato and legato are examples."],
+["audio-only","Audio-only","The listener receives the mixture without a target score, the list of players or a supplied pulse map. Its trained model can still embody knowledge from other recordings."],
+["average-precision","Average precision","A measure of a ranked list of guesses. Starting at the highest score, record precision when each correct answer is reached, then average over the true answers. Unrecovered answers contribute zero."],
+["bank","Bank","A reusable collection of learned or constructed sound profiles. It may store the strengths of many partials at different pitches and loudness levels."],
+["bar","Bar or measure","One group of beats, separated on the page by barlines. A pickup can make the opening bar shorter."],
+["baseline","Baseline","The comparison method a proposed change must beat. A baseline can be very strong."],
+["batch","Batch","A group of examples processed together. The same model can give slightly different numerical results under different batching and hardware."],
+["bayes","Bayes’ rule","A way to update a prior belief using observed evidence. For two alternatives, multiply the prior odds by the likelihood ratio to obtain the posterior odds."],
+["beat","Beat, pulse and downbeat","A beat is a recurring unit of musical time. The pulse is the pattern you can tap along with. The downbeat begins a bar."],
+["beam","Beam search","Follow several promising partial solutions at once, discarding the rest to limit computation. An early discard can prevent the best solution from ever being reached."],
+["bootstrap","Bootstrap interval","Resample groups of observations with replacement and recompute a statistic repeatedly. The spread is a guide to sampling uncertainty under assumptions about the groups."],
+["calibration","Calibration","For confidence scores, check whether similar predictions are as reliable as their scores suggest. In acoustics the word can instead mean adjusting a model to a recording."],
+["candidate","Candidate or proposal","One possible event or interpretation that the algorithm is considering. The final score can only contain options the search can represent."],
+["cent","Cent","One hundredth of an equally tempered semitone. Twelve semitones make one octave. A pitch can deviate slightly from the expected tuning."],
+["channel","Channel","One sequence of audio samples, such as the left side of a stereo recording. A MIDI channel instead routes instructions to a sound."],
+["chord","Chord","Several notes intended to sound together. Real players can start them a few milliseconds apart."],
+["classifier","Classifier","A procedure that scores possible categories given measured features. A multi-label classifier can choose more than one, as when horn and cello double each other."],
+["clock","Clock or tempo map","The relationship between musical positions and recording seconds. A changing rate makes this a curve instead of a single multiplication."],
+["concert","Concert pitch","The pitch actually heard. Transposing players may read a different note name that produces this pitch on their instrument."],
+["control","Control","A comparison that removes or deliberately breaks one information source. It helps distinguish the proposed explanation from a simpler one."],
+["convolution","Convolution","A weighted sum of delayed copies of a signal. It can model how a note’s direct sound and many room reflections reach a microphone."],
+["cpu","CPU and GPU","The CPU is a computer’s general-purpose processor. A GPU is particularly efficient at doing many similar numerical operations in parallel."],
+["crossfit","Cross-fitting","Divide a training collection into groups. Make estimates for each group with a model fitted without it. A later model can learn from these more realistic errors."],
+["dataset","Dataset or corpus","A collection of examples. A dataset might contain recordings, individual tracks, written scores or lists of note times."],
+["db","Decibel (dB)","A logarithmic unit for a ratio. For amplitudes A and B the difference is 20 log₁₀(A/B). Doubling amplitude is about +6 dB."],
+["decoder","Decoder","Turns scores for many possibilities into a consistent choice of notes, instruments or rhythm. It can use physical limits and musical conventions."],
+["desk","Desk, part and staff","A part is the music for a player or group. A staff is a set of five lines. A desk here identifies a numbered written part such as Violin II. A listening desk is the separate name for the project’s viewer."],
+["dev","Development","Examples, answers or diagnostics used to choose a design or change a rule. They are useful for discovery but cannot also be fresh evidence for that change."],
+["divisi","Divisi and doubling","Divisi splits a section into groups taking different notes. Doubling asks more than one player or section to perform a common line."],
+["domain","Domain shift","A change in the kind of input, such as moving from isolated instruments in a studio to an old concert recording."],
+["dynamics","Dynamics and hairpins","Indications of how loudly to play. A widening hairpin suggests getting louder. A narrowing one suggests getting softer."],
+["engraving","Engraving","Turning musical instructions into readable notation with staves, beams, rests, clefs, ties, spacing and page turns."],
+["envelope","Envelope","A slowly changing outline of a sound’s level, often described as its attack, sustain and release."],
+["f1","F1 or F-measure","Twice the number of one-to-one matches divided by the sum of prediction and reference counts. For nonzero precision and recall it is their harmonic mean. Always ask what qualified as a match."],
+["failure","False positive and false negative","A false positive is an extra prediction. A false negative is a missed truth. A wrong pitch can cause both."],
+["feature","Feature or embedding","A feature is a measurement supplied to a model. An embedding is a learned vector of features that summarizes something such as the sound around an attack."],
+["feedback","Feedback loop","Make a proposal, play it, measure its errors and use those errors to change the next proposal. The main workbench and the experimental score-edit loop have different roles."],
+["fourier","Fourier transform and FFT","Represent a signal by coefficients of sinusoidal waves. The fast Fourier transform, FFT, is an efficient way to calculate them."],
+["frame","Frame","One small time slice. A frame score asks which notes are active in that slice. It can miss the distinction between one continuous note and several repetitions."],
+["frequency","Frequency and hertz (Hz)","How often an oscillation repeats each second. In standard tuning A4 is 440 Hz. A3 is one octave lower at 220 Hz."],
+["gate","Gate","The interval for which a MIDI note is held or triggered. Audible ringing and printed note length can both differ from it."],
+["generalization","Generalization or transfer","Working on examples beyond those used to design and fit a method. A new performance of an old piece and a new piece by unfamiliar players test different kinds of transfer."],
+["gm","General MIDI (GM)","An agreed list of numbered instrument sounds for MIDI playback. A program is one choice in that list. A generic string program need not say which bowed instrument played."],
+["harmonic","Harmonic, fundamental and partial","A partial is a frequency component. A harmonic is at an integer multiple of a fundamental. That fundamental usually corresponds to the perceived pitch."],
+["hash","Hash, digest and seal","A hash or digest is a file fingerprint. A seal binds an experiment to a set of fingerprints. A separately kept copy helps detect changes. SHA-256 is the hash function used here."],
+["holdout","Held out and blind","Held out means excluded from a specified fit. A blind test also keeps the answers from influencing the choices under test. Knowing a reference beforehand limits the claim even if the software never reads it."],
+["inference","Inference","Using learned rules or fitted parameters to estimate an unknown answer. Training is the separate process of choosing those parameters."],
+["interval","Interval","In music, the distance in pitch between notes. In statistics, a range for a quantity of interest. The surrounding discussion indicates which."],
+["ir","Intermediate representation (IR)","A structured description shared by stages of a program. Here a written note refers to a particular detected attack, while keeping its own written timing and spelling."],
+["key","Key signature and spelling","A key signature sets default sharps or flats for a passage. Spelling chooses a letter and accidental for a particular sounding pitch, such as D♯ or E♭."],
+["ledger","Ledger","A machine-readable record of bars, time mapping, acoustic proposals and written notes. A ledger line in printed notation is the small extra line for a very high or low note."],
+["legato","Legato, slur and staccato","Legato asks for smooth connection. A slur groups notes into a gesture. Staccato asks for short, detached playing."],
+["likelihood","Likelihood ratio","How much more probable the observed evidence would be under one hypothesis than another. A ratio of 1 provides no preference."],
+["loss","Loss, error or cost","The number minimized by a search or fit. A model can reduce its chosen loss without solving the task a musician cares about."],
+["machine","Machine learning (ML)","Programs infer useful patterns from examples instead of relying exclusively on rules written by hand."],
+["matching","One-to-one matching","Pair answers and predictions so an event on either side cannot earn credit twice. A maximum-cardinality match finds the largest legal number of pairs."],
+["meter","Meter or time signature","A convention for grouping and labeling beats. In 3/4 there are usually three quarter-note beats, in 6/8 often two groups of three eighth notes."],
+["midi","MIDI","Musical Instrument Digital Interface. A set of performance messages including which keys start, when to release them, loudness and instrument programs. Middle C is key number 60."],
+["mix","Mixture, stem and source separation","The mixture is the combined recording. A stem contains one contribution or group. Source separation estimates such contributions from the mixture."],
+["model","Model, parameter and weight","A model maps inputs to outputs. Parameters are adjustable numbers governing its behavior. Learned weights are parameters selected from examples."],
+["ms","Millisecond (ms)","One thousandth of a second. A 50 ms tolerance permits an onset up to one twentieth of a second early or late."],
+["musicxml","MusicXML, PDF and LilyPond","MusicXML describes an editable score. LilyPond is a program for laying out music. A PDF records fixed printable pages."],
+["network","Neural network","A chain of fitted matrix operations and nonlinear transformations. It can learn combinations of sound features that suggest a particular pitch or instrument."],
+["octave","Octave","The musical distance corresponding to a doubling of frequency. A4 and A5 share a pitch name and differ by an octave."],
+["onset","Onset, offset and release","The start of a note, its ending time, and the way its sound fades. Offset within a bar can instead refer to the distance from that bar’s start."],
+["oracle","Oracle or ceiling","An oracle has access to information unavailable at inference. A ceiling says how well a perfect choice could do under stated limits. Neither is an achieved prediction."],
+["overfit","Overfitting and leakage","Overfitting means following idiosyncrasies of the examples too closely. Leakage means information from evaluation answers influences the system, possibly through training choices."],
+["phase","Phase","Position within a repeating cycle. Acoustic phase describes the waveform. Rhythmic phase describes where an attack falls relative to a beat."],
+["piano-roll","Piano roll","A graph with time across the page, pitch up the page and a horizontal mark for each sounding interval."],
+["pitch","Pitch and pitch class","Pitch is how high or low a note sounds. Pitch class ignores octaves. Every C belongs to the same class."],
+["polyphony","Polyphony and monophony","Polyphony has simultaneous musical lines. Monophony has a single line. Mono audio means only one recorded channel and may contain a whole orchestra."],
+["pooled","Pooled or work-balanced","Pooling adds all counts before computing the metric. Work balancing averages takes of each work and gives every work equal weight."],
+["posterior","Prior and posterior","The prior is a belief before considering a new observation. The posterior is the updated belief after considering it."],
+["precision","Precision","The fraction of predicted notes that are hits. It answers how trustworthy a written guess is under the specified rule."],
+["profile","Profile and adaptation","A profile is a small set of numbers for the sound or behavior of a player, room or recording. Adaptation adjusts a shared model to a particular recording."],
+["proxy","Proxy","A substitute reference. A different MIDI performance can help evaluate a concert without being an exact record of what those players did."],
+["quantization","Quantization","Choose written beat subdivisions and lengths for performed events that may be early, late, short or long."],
+["recall","Recall","The fraction of reference notes that were found. It answers how much of the target the system covered."],
+["register","Register","A portion of an instrument’s pitch range. A player or instrument may behave very differently at the top and bottom of that range."],
+["residual","Residual","What remains after subtracting the reconstruction from the original waveform. The difference can contain noise, missing notes or mistakes in the rendering."],
+["resonance","Resonance","A tendency to emphasize certain frequencies. The shape of an instrument can make a harmonic especially strong at a particular pitch."],
+["reverb","Reverberation and impulse response","Reverberation is the sound that continues after many reflections. The impulse response describes the direct arrival and its echoes for one short input."],
+["roster","Roster","The list of expected players or instruments, optionally given before listening. It does not specify their notes."],
+["sample","Sample and sample rate","A sample measures the waveform at one instant. Sample rate counts those measurements per second. A sample of works in an experiment instead means a chosen subset."],
+["score","Score and readback","A score tells the players what to perform. A readback is a synthetic performance following the written positions, which may also use an inferred tempo curve and loudness."],
+["section","Section and family","A section groups players of the same kind, for example violins. A family groups related instruments, for example bowed strings."],
+["spectrogram","Spectrum and spectrogram","A spectrum shows frequency content in a time interval. A spectrogram shows how those measurements evolve across successive intervals."],
+["synthesis","Synthesis and rendering","Generating sound from a description. Rendering is the act of turning that description into a particular waveform."],
+["tempo","Tempo, BPM and pickup","Tempo is the beat rate. BPM means beats per minute and needs a beat unit. A pickup is a short opening measure."],
+["threshold","Threshold","A cutoff that decides whether to keep a proposal. Lowering it can find more real notes and create more false alarms."],
+["tick","Tick and PPQ","A tick is one unit of a musical timing grid. PPQ is the number of ticks per quarter note. In this score representation it is 24."],
+["timbre","Timbre or tone color","The sound qualities that distinguish two notes played at the same pitch and general loudness. They include harmonic balance, noise and the way the sound changes over time."],
+["transcription","Transcription","Inferring notes or written music from sound. Automatic music transcription is often abbreviated AMT. Audio-to-score transcription asks for readable notation."],
+["transposition","Transposition","Moving the written or sounding pitches by an interval. A transposing part is printed at pitches that its instrument turns into the intended concert pitches."],
+["triplet","Subdivision and triplet","Subdividing splits a beat or note into smaller values. A triplet fits three equal notes into the time normally taken by two of the same type."],
+["unison","Unison","Two or more players sounding the same pitch together. A single frequency can stand for several necessary written notes."],
+["velocity","Velocity","A MIDI number that usually represents the force of a note attack. It affects loudness and often tone color. It need not describe the speed of a player’s hand."],
+["vibrato","Vibrato","A small, usually rhythmic change in the pitch of a sustained sound."],
+["voice","Voice","In notation, a line with its own rhythm, possibly sharing a staff with other lines. In singing, an actual human or modeled singer."],
+["warp","Time warping","Map the timeline of one performance onto another while permitting tempo differences. Repeated or omitted passages can make the match ambiguous."],
+["wave","Waveform and WAV","A waveform is the sequence of amplitude measurements over time. WAV is an audio file format that can store those measurements directly."]
+]
+</script>
+<script id="library" type="application/json">
+{
+"Mahler II":[
+["mahler","An orchestra on paper","The first general reader produced editable pages. A separate Beethoven check found that many notes were on the wrong staff or beat."],
+["symphony","The DuPage volume","All five movements were printed and played back. Missing a beat early in a movement could still ruin hundreds of later entries."],
+["festival","The Amsterdam volume","A second concert yielded 300 pages. The original finale attempt failed and a separate recovery supplied the final movement."],
+["andante-audit","Testing the Andante against print","A larger sample exposed the wrong written unit and regions where the running count slipped."],
+["andante-transfer","A second Andante performance","The second reader also chose 3/4. The predeclared 3/8 alternative scored 22.09% on the print sample."],
+["performances","When conductors disagree","Lining up two concerts revealed a twelve-bar counting difference. Borrowing one stretch of pulse worked better than copying the whole clock."],
+["count-disputes","Compare all five movements","The pair of recordings flags unstable bar counts in the first three movements. The last two give too little agreement to draw that conclusion."],
+["subdivision","Three against two","A revised rhythm recovered more bass timings. An unexpected spelling deprived the revision of exact matches."],
+["andante-reading","Rhythm and spelling together","The revised Amsterdam study reached 191 exact matches against 342 printed attacks. One recurring bass figure contributed heavily."],
+["andante-example","The audible triplets","A deliberately chosen ten-second illustration separates a change you can hear from a new spelling you cannot."],
+["scherzo-print","Six pairs of Scherzo bars","A sparse answer key revealed severe timing errors and missing inner parts. The improved sample had only 14 exact hits out of 176."],
+["urlicht-print","Checking the solo staff","The solo answer key records how the vocal line, bar positions and written note values were transcribed for evaluation."],
+["urlicht","The Amsterdam solo","Many expected pitches appear in order while the original absolute written positions fail. The reconstructed singer is wordless."],
+["choir-read","Following the finale choir","The listener recovered more simultaneous pitches than it could assign to the right soprano, alto, tenor or bass line."],
+["mahler-reference-grader","Which notes count?","A partial-print grader checks defined combinations of part and bar. It distinguishes missing evidence from empty music."]
+],
+"Notes and players":[
+["frontier","Public systems on the same recordings","The section reader beat two public baselines on Beethoven instrument assignment. A public pitch-only orchestral test favored the original Dettato predictions."],
+["section-headroom","Was the pitch even proposed?","Most missed section attacks in the assisted Beethoven test had a nearby pitch candidate. A perfect label selector would still miss many notes."],
+["polyphony","Several pitches and players","A model that looked at relationships between candidate notes improved measured endings but lost some correct section assignments."],
+["orchestral-evidence","Where the audio is split","A comparison of two processing block sizes preserved the selected Andante attacks. A separate estimate of sounding ends sometimes moved them substantially."],
+["part-motion","Following an instrumental line","The model added more correct assignments but many more false ones. Relabeling the same notes alone brought no net gain."],
+["renewal","Hidden repeated strokes","On one passage the classifier split some held pitches correctly. Moving the sound evidence to wrong times did even better overall."],
+["corroboration","Listen to other performances","Other recordings can help identify the instrument playing a proposed pitch. The tested gains on Beethoven were small and the recordings had been examined before."],
+["beating","Two players on one pitch","Slightly different tuning can make the combined volume pulse. Measuring that motion improved the ranking of possible unisons."],
+["foundation","Independent low-string evidence","A separate bass listener tests how much the usual detector overlooks in cello and double bass."],
+["chamber","Handling an unknown ensemble","A single command can propose a list of players, follow their parts and issue a draft with playback."],
+["chamber-transfer","New chamber mixtures","The reader heard many notes on unfamiliar works but seldom reconstructed the exact written spans. Fitting each player gave no reliable advantage."],
+["chamber-reference","Checking the chamber answers","The timing of performed notes and the supplied score MIDI can disagree. The grader checks pitch conventions and track ordering."],
+["chorale","One successful wind quartet","A model for four ordered lines passed a 214-attack development example. Less regular music exposed its assumptions."],
+["wind","Individual wind parts","The engraver can turn inferred lines into separate transposed parts. Some editorial choices still differ even when rhythm passes."],
+["strings","Two violins in one quartet","Separating players with similar tone colors was hard. Revisions solved selected structural examples after the first attempts failed."],
+["counterpoint","Independent moving lines","An apparent average gain was largely due to one Mozart work. The method can also lose double stops, where one string player sounds two pitches."],
+["adaptation","A player’s changing tone","A short passage supplied useful information about harmonic levels elsewhere. It did less to recover the correct written staff."],
+["portfolio","Training with many instrument sounds","Synthetic exercises offer a way to vary tone and background separately. Extra evidence can improve some classifications and hurt others."],
+["simulation","Training mixtures","Adding recordings of real attacks helped a simple classifier. The gains were smaller when that classifier joined the complete system."]
+],
+"Rhythm and notation":[
+["conductor","Choosing a common pulse","Competing pulse speeds and phases are compared across phrases. A convincing local rhythm still needs the right global count."],
+["longform","Following an entire movement","Recurring phrases helped locate some positions without settling whether the beat should be written as a quarter or an eighth."],
+["time-repair","Counting through a tempo change","A search repaired deliberately damaged clocks in simulations. Genuine pauses and lasting changes of speed can fool it."],
+["entrance","Where does beat one begin?","The opening sound can suggest a pickup or missing count. The method looked promising on already examined quintets."],
+["clock-transfer","An independent timing test","On eight new works the revised origin and scale policy regressed. Several references contained silent counts a microphone cannot recover."],
+["denomination","Which note represents the beat?","Printed scores teach conventions for the size of the written beat. Some different conventions give exactly the same sound."],
+["chamber-meter","Recovering an ensemble’s bars","Pause and beat-level alternatives helped on the development pieces. They did not settle unfamiliar repertoire."],
+["metre-rank","Rank competing clocks","Large gains on earlier chamber material relied on previous estimates and knowledge of those examples. Test performance on new music separately."],
+["chamber-live","Live wind quintets","A ranking rule lost ground on three new works by one ensemble. A single movement accounted for much of the loss."],
+["quartet-clock","Trying several readings","Keeping rival pulse paths helped on seven of eight works. Some entire movements still failed on pitch or length."],
+["classical","A full Haydn movement","The recording repeats sections. Counting straight through without identifying that structure made the printed comparison very hard."],
+["reprise","Finding returning passages","The system looks for music that comes back later. A literal repeat and a similar theme can have different functions on the page."],
+["values","Written note length","Timing between neighboring notes helped recover short values. Longer notes sometimes became less accurate."],
+["gatescore","Learning when to let go","A comparison of rule-based and trained length choices found little reliable improvement on the live examples."],
+["orthography","Sharps, flats and keys","A learned model suggested better local pitch names on average. It also introduced new mistakes and occasionally disagreed across unisons."],
+["expression","Loudness marks and hairpins","A separate editorial plan can suggest crescendos and dynamics. A change heard in the whole mixture need not belong to one staff."],
+["beethoven-written","Which measure was it?","Matching an offset inside a bar can hide an entire displaced bar. The stricter grader checks absolute measure numbers."],
+["symphony-publish","From ledger to player parts","Concert score, transposed score, individual parts and playback are exported from one ledger. Independent readers check the result."]
+],
+"Instruments and rooms":[
+["oboe","An oboe outside its training notes","A model using resonance frequencies predicted unseen pitch classes better than a table of examples. The listening tests ask a different question."],
+["library","The Turning Stair","A compact bank plays twelve instruments plus four plucked variants. Some improvements on the original samples failed on other string recordings."],
+["colours","Aubade in D minor","Fitted timpani spectra transferred to nearby pitches. Harp and piccolo quality varied with register."],
+["section-play","A section of individual musicians","Players have small differences in timing, tone and motion. The renderer can follow the score or the measured attack times."],
+["acoustics","Which room was this?","Synthetic settings were recoverable in controlled tests. Several different virtual rooms could explain a real concert about equally well."],
+["night-ferry","Night Ferry","Eight learned wind models performed a new 517-attack piece without access to the original recordings at playback."],
+["visiting","A Lantern in the Reeds","A new piece was performed using two compact sets of fitted controls. The audio does not establish a unique orchestra identity."],
+["play-midi","Play an outside composition","The MIDI bridge schedules concert-pitch files. It checks the supported programs, tempo changes, note endings and pedal commands."],
+["selfplay","Can a virtual ensemble teach?","Teaching with other original works helped the learner in one room and hurt it in a second room."],
+["tern","The Tern, all the way back","Four renderings went back through the score pipeline. Correct bars coexisted with a wrong meter, and the harp improved at the expense of the cello."]
+],
+"Violin and piano":[
+["duet","Hearing two soloists","Combining the mixture with estimated separate sources improved detection at unisons. The exact score was harder to recover."],
+["external-duet","Another recording collection","The improvement from separating the violin and piano did not reliably survive on another collection."],
+["bow","A more detailed violinist","Measured changes within notes improved the sound model. The player can also choose new gestures when playing an unfamiliar piece."],
+["transitions","Between two notes","Joining the ends of neighboring notes helped much more than making each join unique."],
+["phrase","Bowing across a phrase","Varying the learned joins restored more of the recorded variation. Individual players still differed."],
+["hammer","Teaching the piano listener","A fitted piano can generate exercises. Their value is tested on real recorded keys, separate from the quality of the synthesizer."],
+["reattack","Key release and bow changes","A second pass estimated note endings better in the measured duets. Extra violin attacks sometimes cut through genuine sustains."],
+["metre","Measuring duet time","A MIDI note’s gate can be shorter or longer than its named note value. Grading the two together can mislead."],
+["duet-cross","An editable duet from a WAV","A single workflow separates performance timing from the rhythmic choices in the printed duet."]
+],
+"Singing":[
+["cantabile","Still Water, First Light","The model connects vowels across notes and can render a wordless solo line and four vocal parts."],
+["singing","A singer against instruments","An early system followed the strongest voice on controlled mixtures. It missed much more in a concert."],
+["lied","Songs with piano","A trained singer detector transferred to other songs from the same cycle, with familiar singers and rooms."],
+["lied-sensitivity","When the piano doubles the singer","The vocal advantage persisted away from exact piano unisons. Timing and singer changes still mattered."],
+["aria","From a baritone to an alto","The solo study tested how much a model taught on lower voices could recognize over an orchestra."],
+["bridge","Borrowing evidence from another singer","Combining evidence improved the pitch sequence in one concert and worsened it in the other."],
+["song-clock","Counting under a sung melody","A simulation could locate a downbeat while missing which downbeat it was. Both original real readings failed the exact printed test."],
+["song-clock-phrases","A returning vocal phrase","The follow-up recovered a handful of exact events. Removing the recurrence cue left those gains unchanged."]
+],
+"Sound as a test":[
+["inverse","Reconstruct the recording","A flexible tone and recording model reduced the difference from a performance. A close waveform does not specify a unique score."],
+["joint","Change a score and listen","A native search tried many local changes. Sound improved more consistently than the written result."],
+["resonance","Which instrument owns a peak?","Fitting overlapping harmonics helped section assignment slightly on Beethoven. It did not improve the written result."],
+["layers","Protecting against a bad room fit","Several checks limited the harm of a misleading room estimate. The original detector still led."],
+["phase-fit","Predict a missing slice of sound","Independent phases for different partials helped rank pitches in a gap. Most actual edit choices stayed the same."],
+["revision","Test additions and deletions","Some missed notes could be rescued. At equal edit counts a simpler detector usually made nearly the same choices."]
+],
+"Listening and verification":[
+["study-library","The listening library","One local page brings together concerts, original pieces, reading comparisons and parts. The media stay on the workstation."],
+["study-desk","Follow a printed score","The viewer follows the pages of a generated edition and lets the listener loop a passage at the inferred time."],
+["duo-desk","The paired Andante desk","Switch between conductors at an estimated common instant and hear how their written counts separate."],
+["voice-desk","A soloist under the microscope","Isolate the estimated singer or accompaniment and compare heard timing with the notes that reached the page."],
+["echo-desk","The returning music in Haydn","Inspect competing locations for a repeated passage and follow the corresponding printed parts."],
+["provenance","Where did a result come from?","Fingerprints connect models to their training inputs, forecasts and code. An earlier section model was reproduced byte for byte."]
+]
+}
+</script>
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id);
+const all = (q,root=document) => Array.from(root.querySelectorAll(q));
+const data = id => JSON.parse($(id).textContent);
+const media = data("media"), reports = data("library"), dictionary = data("vocabulary");
+const ink = "#1c302c", dim="#465d56", teal="#086756", rust="#a73c25", line="#d5dcd2";
+const toText = (id,s) => {$(id).textContent=s};
+function node(kind,txt,parent){
+  const n=document.createElement(kind);
+  if(txt!==null) n.textContent=txt;
+  if(parent) parent.append(n);
+  return n;
+}
+function drawable(c) {
+  const box=c.getBoundingClientRect();
+  const size=Math.max(1,Math.min(2.5,window.devicePixelRatio || 1));
+  c.width=Math.round(box.width*size); c.height=Math.round(box.height*size);
+  const ctx=c.getContext("2d");
+  ctx.setTransform(size,0,0,size,0,0);
+  return [ctx,box.width,box.height];
+}
+function trace(ctx,w,h,fn,color,weight=2) {
+  ctx.beginPath();
+  for(let i=0;i<=Math.ceil(w);i++){
+    const y=h*(.5-.44*fn(i/w));
+    if(i===0) ctx.moveTo(i,y);else ctx.lineTo(i,y);
+  }
+  ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.stroke();
+}
+function hz(midi){return 440*2**((midi-69)/12)}
+const tau=2*Math.PI;
+function pick(container,attr,selected) {
+  for(const btn of all("button",container)) btn.setAttribute("aria-pressed",String(btn.dataset[attr]===selected));
+}
+function normalize(s){
+  return s.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+
+// Only one demonstration can sound at once. All sound starts with a deliberate press.
+let ctx, active=null;
+const clipPlayers=[];
+function stopAll(){
+  if (active) {
+    const old=active; active=null;
+    old.stop();
+  }
+  $("stop").hidden=true;
+}
+$("stop").onclick=stopAll;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});
+window.addEventListener("pagehide",stopAll);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")stopAll()});
+function audioContext(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) throw new Error("Audio playback needs a browser with Web Audio.");
+  if(!ctx)ctx=new AC();
+  if(ctx.state==="suspended")ctx.resume();
+  return ctx;
+}
+function tones(button,notes,duration,tick=()=>{}){
+  const toggling=active?.button===button;
+  stopAll();
+  if(toggling)return;
+  let audio;
+  try {audio=audioContext()} catch(e){alert(e.message);return}
+  const began=audio.currentTime+.035;
+  const bus=audio.createGain(); bus.gain.value=.56; bus.connect(audio.destination);
+  const oscillators=[];
+  for(const [at,len,freq,partials,loud=.25,angle=0] of notes){
+    const from=began+at, end=from+len;
+    const voice=audio.createGain(), osc=audio.createOscillator();
+    const re=new Float32Array(partials.length+1), im=new Float32Array(partials.length+1);
+    const total=partials.reduce((a,b)=>a+Math.abs(b),0);
+    partials.forEach((value,i)=>{re[i+1]=value*Math.sin(angle)/total; im[i+1]=value*Math.cos(angle)/total});
+    osc.setPeriodicWave(audio.createPeriodicWave(re,im,{disableNormalization:true}));
+    osc.frequency.value=freq; osc.connect(voice); voice.connect(bus);
+    voice.gain.setValueAtTime(0,from);
+    voice.gain.linearRampToValueAtTime(loud,from+Math.min(.024,len*.15));
+    voice.gain.linearRampToValueAtTime(.9*loud,end-Math.min(.065,len*.3));
+    voice.gain.linearRampToValueAtTime(0,end);
+    osc.start(from);osc.stop(end+.01);oscillators.push(osc);
+  }
+  const label=button.textContent;
+  button.textContent="■ Stop";
+  $("stop").hidden=false;
+  let frame=0;
+  active={button,stop(){
+    cancelAnimationFrame(frame); button.textContent=label;
+    bus.gain.cancelScheduledValues(audio.currentTime);
+    bus.gain.setTargetAtTime(0,audio.currentTime,.005);
+    for(const osc of oscillators) { try{osc.stop(audio.currentTime+.035)}catch{} }
+    window.setTimeout(()=>bus.disconnect(),80); tick(-1);
+  }};
+  function clock(){
+    const t=audio.currentTime-began;
+    if(t>=duration){ stopAll();return }
+    tick(Math.max(t,0));frame=requestAnimationFrame(clock);
+  }
+  clock();
+}
+
+// A miniature score. Draw staves and noteheads without relying on installed music fonts.
+const pitches=[[64,67,69,67],[60,62,64,67]];
+const noteNames=[["E","G","A","G"],["C","D","E","G"]];
+const instrumentNames=["oboe","clarinet"];
+let part="both";
+function svg(parent,name,attrs,text){
+  const e=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);
+  if(text)e.textContent=text;
+  parent.append(e);return e;
+}
+function scoreArt(){
+  const root=$("duet");
+  const lines=[0,1,2,3,4],color=["#f1cb78","#a7decb"];
+  svg(root,"rect",{x:376,y:4,width:84,height:221,rx:9,fill:"#2a4941"});
+  for(const [i,which] of instrumentNames.entries()){
+    const top=25+i*116;
+    const stave=svg(root,"g",{"data-line":which,fill:color[i]});
+    svg(stave,"text",{x:53,y:top-7,class:"part-name"},i?"Clarinet":"Oboe");
+    for(const j of lines) svg(stave,"line",{x1:6,y1:top+j*12,x2:474,y2:top+j*12,stroke:"#689086","stroke-width":1});
+    for(const x of [6,470,474])svg(stave,"line",{x1:x,x2:x,y1:top,y2:top+48,stroke:"#c2d8d0","stroke-width":x===474?3:1.25});
+    // A compact line drawing of the G clef. The inner curl sits on the G line.
+    svg(stave,"path",{d:"M24 32 C18 10 54 28 40 43 C33 52 13 48 13 34 C13 19 42 13 35 -11 C22 -3 29 18 32 32 L36 56 C37 68 19 68 22 57 C23 52 28 53 28 57",
+      transform:"translate(1 "+(top+2)+")",fill:"none",stroke:"#e5efe9","stroke-linecap":"round","stroke-width":"2.8"});
+    for(const off of [20,43])svg(stave,"text",{x:57,y:top+off,fill:"#d8e6e1",style:"font:bold 23px Georgia, serif"},"4");
+    const level={60:58,62:52,64:46,67:34,69:28};
+    for(let j=0;j<4;j++){
+      const x=121+j*98,y=top+level[pitches[i][j]]+2;
+      const n=svg(stave,"g",{"data-beat":j});
+      if(pitches[i][j]===60)svg(n,"line",{x1:x-15,y1:y,x2:x+15,y2:y,stroke:"#8da69e","stroke-width":1.3});
+      svg(n,"ellipse",{cx:x,cy:y,rx:9.1,ry:5.9,transform:"rotate(-19 "+x+" "+y+")"});
+      svg(n,"rect",{x:x+7.3,y:y-35,width:1.8,height:35,rx:.5});
+      svg(n,"text",{x:x,y:top+83,"text-anchor":"middle"},noteNames[i][j]);
+    }
+  }
+  svg(root,"path",{d:"M417 119v9",stroke:"#dcece5","stroke-width":1.2});
+  const cursor=svg(root,"line",{y1:4,y2:226,stroke:"#f5f1db","stroke-width":2,opacity:.75,id:"duet-head"});
+  cursor.style.display="none";
+}
+function markBeat(t){
+  const beat=Math.floor(t/.833333333333);
+  for(const n of all("#duet [data-beat]"))n.classList.toggle("now",+n.dataset.beat===beat);
+  const cursor=$("duet-head");cursor.style.display=t<0?"none":"block";
+  const x=100+98*t*1.2;cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);
+}
+function playPhrase(){
+  const notes=[];
+  pitches.forEach((row,i)=>{
+    if(part==="both"||part===instrumentNames[i]){
+      row.forEach((p,j)=>notes.push([j*5/6,.755,hz(p),i?[1,.05,.69,.04,.22]:[.75,.95,.8,.42,.3,.2],.54]));
+    }
+  });
+  tones($("phrase"),notes,10/3,markBeat);
+}
+scoreArt();$("phrase").onclick=playPhrase;
+for(const b of all("#instruments button"))b.onclick=()=>{
+  const playing=active?.button===$("phrase"); stopAll();part=b.dataset.part;pick($("instruments"),"part",part);
+  for(const g of all("#duet [data-line]"))g.classList.toggle("muted",part!=="both"&&g.dataset.line!==part);
+  if(playing)playPhrase();
+};
+
+function signal(){
+  const a=Number($("harm").value),b=Number($("upper").value);
+  return [a,b,(a+b)/100];
+}
+function toneLab(){
+  const [a,b,sum]=signal();
+  toText("harm-v",a+"%");toText("upper-v",b+"%");
+  const [wctx,w,h]=drawable($("wave"));
+  trace(wctx,w,h,()=>0,line,1);
+  trace(wctx,w,h,t=>(Math.sin(tau*4*t)+sum*Math.sin(tau*8*t))/2.65,teal,2.2);
+  const [sctx,sw,sh]=drawable($("spectrum"));
+  sctx.fillStyle=dim;sctx.font="13px system-ui";sctx.textAlign="center";
+  sctx.strokeStyle=line;sctx.beginPath();sctx.moveTo(6,sh-27);sctx.lineTo(sw-6,sh-27);sctx.stroke();
+  for (const [frac,amount,hz,c] of [[.25,1,220,teal],[.75,sum,440,rust]]){
+    const x=sw*frac,y=sh-27-amount*(sh-55)/1.6;
+    sctx.fillStyle=c;sctx.fillRect(x-sw*.079,y,sw*.158,sh-27-y);
+    sctx.fillStyle=ink;sctx.fillText(amount.toFixed(2),x,y-8);sctx.fillText(hz+" Hz",x,sh-6);
+  }
+  $("redistribute").disabled=a+b===0||a+b===160;
+  toText("tone-text","The strength at 440 Hz is "+a+"% + "+b+"% = "+(a+b)+"% of the 220 Hz component. "+(a===0||b===0?"One source currently supplies all of that component.":"The two sources add together."));
+}
+for(const id of ["upper","harm"])$(id).oninput=()=>{stopAll();toneLab()};
+function playTone(){
+  const sum=signal()[2];
+  tones($("tone-play"),[[0,1.35,220,[1,sum],.33*(1+sum)]],1.38);
+}
+$("tone-play").onclick=playTone;
+$("redistribute").onclick=()=>{
+  stopAll();
+  const [a,b]=signal(),min=Math.max(0,a+b-80),max=Math.min(a+b,80);
+  const n=a===min?max:min;
+  $("harm").value=n;$("upper").value=a+b-n;toneLab();playTone();
+};
+function belief(){
+  const prior=Number($("prior").value)/100, ratio=2**Number($("lr").value);
+  const posterior=prior*ratio/(prior*ratio+1-prior);
+  const pc=(f)=>(100*f).toFixed(1)+"%";
+  toText("prior-v",Math.round(prior*100)+"%");
+  toText("lr-v",ratio.toFixed(2)+"×");
+  toText("p-oboe","Oboe "+pc(posterior));toText("p-clarinet","Clarinet "+pc(1-posterior));
+  $("posterior").style.width=pc(posterior);
+  $("belief-bar").setAttribute("aria-label","Oboe "+pc(posterior)+", clarinet "+pc(1-posterior));
+  toText("belief-eq","P(oboe | sound) = ("+prior.toFixed(2)+" × "+ratio.toFixed(2)+") ÷ ("+prior.toFixed(2)+" × "+ratio.toFixed(2)+" + "+(1-prior).toFixed(2)+") ≈ "+pc(posterior));
+}
+$("prior").oninput=$("lr").oninput=belief;belief();
+
+let meter="three";
+const rhythms={
+ three:{group:2,text:"3/4 · Three quarter-note beats, each divided into two eighths. The tempo is 100 quarters per minute."},
+ half:{group:2,text:"3/8 · Three eighth-note beats, each divided into two sixteenths. Still 100 beats a minute, now just 50 quarters a minute."},
+ six:{group:3,text:"6/8 · Two dotted-quarter beats, each divided into three eighths. The accents move from clicks 1, 3 and 5 to 1 and 4."}
+};
+function pulseLab(){
+  const state=rhythms[meter], accents=$("accents").checked;
+  $("pulses").replaceChildren();
+  for(let i=0;i<6;i++){
+    const strong=accents&&i%state.group===0;
+    const cell=node("span",String(i+1),$("pulses"));cell.classList.toggle("strong",strong);
+    cell.setAttribute("aria-label","click "+(i+1)+(strong?", accented":""));
+  }
+  toText("meter-tip",state.text+(accents?"":" With accents off, all three choices sound identical."));
+  pick($("meter-choices"),"meter",meter);
+}
+function playPulses(){
+  const notes=Array.from({length:12},(_,i)=>{
+    const strong=$("accents").checked&&i%rhythms[meter].group===0;
+    return [.3*i,.105,strong?850:610,[1,.27],strong?.48:.24];
+  });
+  tones($("pulse-play"),notes,3.6,t=>{
+    [...$("pulses").children].forEach((el,i)=>el.classList.toggle("current",t>=0&&i===Math.floor(t/.30)%6));
+  });
+}
+function switchMeter(selection){
+  const playing=active?.button===$("pulse-play"); stopAll();
+  meter=selection;pulseLab();if(playing)playPulses();
+}
+$("accents").onchange=()=>switchMeter(meter);
+for(const btn of all("#meter-choices button"))btn.onclick=()=>switchMeter(btn.dataset.meter);
+$("pulse-play").onclick=playPulses;pulseLab();
+
+function angle(){return Number($("phase").value)*Math.PI/180}
+function phaseLab(){
+  const [c,w,h]=drawable($("phase-chart")),phi=angle();
+  trace(c,w,h,()=>0,line,1);
+  trace(c,w,h,t=>Math.sin(tau*3*t),teal,2.7);
+  c.setLineDash([6,3]);trace(c,w,h,t=>Math.sin(tau*3*t-phi),rust,2);
+  toText("phase-v",$("phase").value+"°");
+  toText("sample-error",(2-2*Math.cos(phi)).toFixed(2));
+  toText("timing-error",(1000*phi/(440*tau)).toFixed(2)+" ms");
+}
+$("phase").oninput=()=>{stopAll();phaseLab()};
+$("phase-align").onclick=()=>{stopAll();$("phase").value=0;phaseLab()};
+$("phase-play").onclick=()=>tones($("phase-play"),[[0,.81,440,[1]],[1.04,.81,440,[1],.25,-angle()]],1.9);
+function redraw(){toneLab();phaseLab();clipPlayers.forEach(p=>p.draw())}
+window.addEventListener("resize",redraw);
+
+for(const [id,button,offsets] of [["uneven","old-bass",[0,6,9]],["even","new-bass",[0,4,8]]]){
+  for(let i=0;i<12;i++){
+    const n=node("span",String(i),$(id));if(offsets.includes(i))n.className="hit";
+  }
+  $(button).onclick=()=>{
+    const notes=[];
+    for(let pulse=0;pulse<4;pulse++){
+      for(const tick of offsets)notes.push([pulse*.84+tick*.07,.17,hz(39),[1,.74,.4,.32,.24,.31,.2,.13],.65]);
+    }
+    tones($(button),notes,3.36,t=>{
+      for(const n of $(id).children)n.style.boxShadow=(t>=0&&Number(n.textContent)===Math.floor((t%.84)/.07))?"inset 0 0 0 3px #daa338":"";
+    });
+  };
+}
+function grade(){
+  const t=+$("hits").value,e=+$("extras").value,m=8-t,pred=t+e;
+  const p=pred?t/pred:0,r=t/8,f=2*t/(8+pred);
+  const pc=x=>(100*x).toFixed(1)+"%";
+  toText("hits-v",t);toText("extras-v",e);
+  toText("precision",pc(p));toText("recall",pc(r));toText("f1",pc(f));
+  toText("counts","✓ "+t+" correct   ·   − "+m+" missed   ·   + "+e+" extra   ·   "+pred+" predicted");
+  $("tokens").setAttribute("aria-label",$("counts").textContent);
+  $("tokens").replaceChildren();
+  for(const [count,icon,type] of [[t,"✓","hit"],[m,"−","miss"],[e,"+","extra"]]){
+    for(let i=0;i<count;i++)node("span",icon,$("tokens")).className=type;
+  }
+  toText("f-equation","F1 = (2 × "+t+") ÷ ("+pred+" + 8) = "+pc(f));
+  const help=!pred?"With no forecasts the convention here is to report zero.":m===0&&e===0?"Every reference note has its own correct prediction.":e===0?"No extras means perfect precision. Missing notes still reduce recall.":m===0?"All eight reference notes were found. The extra predictions still reduce precision.":"One wrong pitch can produce both an extra and a miss.";
+  toText("f-caption",help);
+}
+function setGrade(t,e){$("hits").value=t;$("extras").value=e;grade()}
+$("hits").oninput=$("extras").oninput=grade;
+$("f-reset").onclick=()=>setGrade(6,1);
+for(const button of all("[data-grade]"))button.onclick=()=>setGrade(...button.dataset.grade.split(","));
+grade();
+
+// Local edition. The base document uses only live teaching tones and vector diagrams.
+const clips={
+ oboe:["One oboe, three kinds of evidence","A recording from ChoraleBricks and two syntheses of the opening eight seconds. Listen to the start of each tone. The player version uses measured timing, level and pitch. The last version fits many more harmonics to the same recording.","The close harmonic replay has access to detail that cannot be assumed on a new score."],
+ bow:["Night Ferry · the violin changes bows","A violin and piano play the same notes each time. Switch between the earlier player, one common joining curve and a join chosen from similar musical situations.","An original piece. All three performances are synthesized. The main change is how one note gives way to the next."],
+ lantern:["A Lantern in the Reeds","Hear the same new piece with neutral settings, then with the two sets of controls fitted to Mahler. Listen to the width of the sound and the wordless alto’s entrance.","These are three synthetic performances of the same original music. A convincing sound does not prove that the profile belongs to a particular player."],
+ andante:["Mahler II · the actual ten seconds","Compare the 1951 concert with the two written readings on the corrected 3/8 clock. The last two choices use the bass alone so that the spacing of the notes stands out.","Bars 54–59 in the revision. The earlier reading here already has the corrected measure count. Credits for the original concert appear below."],
+ tern:["The Tern · one score in four sounds","Hear the same timed notes with the learned instruments in three settings, then with simpler formula-based instruments. Switch at the same place in the music.","Each alternative has the same MIDI schedule. The profiles are estimates and all four takes are synthetic."],
+ returned:["The Tern · what came back?","Compare the neutral input with two fresh performances made from the independently recovered scores. Listen for the moving harp and the low string line.","These are equal-length excerpts. The clocks inside the two recovered scores can differ. The readbacks also use simpler sounds for some families, including harp."]
+};
+const minute=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+function player(element,key){
+  const [title,description,caveat]=clips[key], content=media.sound[key];
+  element.hidden=false;
+  node("div","Listening room",element).className="label";
+  node("h3",title,element);node("p",description,element);
+  const modes=node("div",null,element);modes.className="row modes";modes.setAttribute("role","group");modes.setAttribute("aria-label",title);
+  const plot=node("canvas",null,element);
+  plot.setAttribute("aria-hidden","true");
+  const controls=node("div",null,element);controls.className="transport";
+  const play=node("button","▶ Play",controls);play.className="primary";
+  const seek=node("input",null,controls);seek.type="range";seek.min="0";seek.step=".01";seek.value="0";
+  seek.max=String(content[0].seconds);seek.className="timebar";seek.setAttribute("aria-label",title+" playback position");
+  const timing=node("span",null,controls);timing.className="time";
+  const below=node("div",null,element);below.className="row between";
+  const label=node("label",null,below);label.className="row";
+  const repeat=node("input",null,label); repeat.type="checkbox";label.append("Loop excerpt");
+  const reset=node("button","From start",below);reset.type="button";
+  const report=node("p",caveat,element);report.className="note";
+  let selected=0,pos=0,source=null,raf=0,track=content[0];
+  const buttons=[];
+  function draw(){
+    const [context,w,h]=drawable(plot);
+    const n=track.peaks.length;
+    const at=pos/track.seconds;
+    for(let i=0;i<n;i++){
+      const extent=Math.max(1,track.peaks[i]*(h*.47)/100);
+      context.fillStyle=(i+1)/n<=at?teal:"#94ada1";
+      context.fillRect(i*w/n,h/2-extent,Math.max(1,w/n-.78),extent*2);
+    }
+    context.fillStyle=rust;context.fillRect(Math.min(w-2,w*at),2,2,h-4);
+  }
+  function show(){
+    seek.value=pos;timing.textContent=minute(pos)+" / "+minute(track.seconds);
+    seek.setAttribute("aria-valuetext",pos.toFixed(1)+" seconds of "+track.seconds.toFixed(1));draw();
+  }
+  function shift(to){
+    pos=Math.max(0,Math.min(track.seconds,to));
+    if(source)source.currentTime=pos;
+    show();
+  }
+  function start(){
+    stopAll();
+    if(pos>=track.seconds-.02)pos=0;
+    const sound=source=new Audio("data:audio/mpeg;base64,"+track.bytes);
+    sound.volume=.80; sound.loop=repeat.checked; sound.currentTime=pos;
+    play.textContent="Pause";$("stop").hidden=false;
+    report.textContent=caveat;
+    const stop=()=>{
+      cancelAnimationFrame(raf);
+      sound.onended=sound.onerror=null;
+      sound.pause();
+      sound.removeAttribute("src");sound.load();source=null;
+      play.textContent="▶ Play";show();
+    };
+    active={button:play,stop};
+    const fail=()=>{
+      if(source!==sound)return;
+      stopAll();report.textContent="Playback failed. Open the complete HTML file in a current desktop or mobile browser.";
+    };
+    sound.onerror=fail;
+    sound.onended=()=>{
+      if(source===sound){pos=0;stopAll()}
+    };
+    function update(){
+      if(source!==sound)return;
+      if(sound.readyState>=1)pos=Math.min(sound.currentTime,track.seconds);
+      show();raf=requestAnimationFrame(update);
+    }
+    sound.play().then(()=>{if(source===sound)update()}).catch(fail);
+  }
+  function select(index){
+    const wasPlaying=!!source;
+    if(wasPlaying)stopAll();
+    selected=index;track=content[index];seek.max=track.seconds;
+    pos=Math.min(track.seconds,pos);
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+    plot.setAttribute("aria-label",track.name);
+    show();if(wasPlaying)start();
+  }
+  for(const [index,row] of content.entries()){
+    const btn=node("button",row.name,modes);buttons.push(btn);
+    btn.onclick=()=>{if(index!==selected)select(index)};
+  }
+  plot.onclick=ev=>shift(track.seconds*ev.offsetX/plot.getBoundingClientRect().width);
+  play.onclick=()=>source?stopAll():start();
+  reset.onclick=()=>shift(0);repeat.onchange=()=>{if(source)source.loop=repeat.checked};
+  seek.oninput=()=>shift(+seek.value);
+  select(0);clipPlayers.push({draw});
+}
+if(media.sound){
+  for(const div of all("[data-demo]"))player(div,div.dataset.demo);
+  const count=Object.values(media.sound).reduce((a,r)=>a+r.length,0);
+  toText("sample-count",count+" audio excerpts");
+  toText("about-media","The audio edition embeds "+count+" local excerpts plus three score pages. Extracts are trimmed and encoded as MP3 for convenient comparison. The playback copies were not used for grading. No audio leaves your browser. External links are optional.");
+} else {
+  toText("about-media","The source edition generates its teaching tones locally. The research workstation can also build a listening edition with recorded excerpts and pages. The original recordings and generated scores are kept out of the public source tree.");
+}
+const pageViewer=$("facsimile");
+function openSheet(title,src){
+  stopAll();
+  const img=$("big-score");
+  img.alt=title;img.src=src;img.classList.remove("zoomed");toText("zoom","Enlarge");
+  toText("page-name",title);
+  pageViewer.showModal();pageViewer.scrollTo(0,0);
+}
+$("zoom").onclick=()=>{
+  const enlarged=$("big-score").classList.toggle("zoomed");
+  toText("zoom",enlarged?"Fit page":"Enlarge");
+};
+if(media.sheets){
+  for(const parent of all("[data-sheets]")){
+    parent.hidden=false;
+    const isMahler=parent.dataset.sheets==="mahler";
+    const choices=isMahler?[["Mahler II · revised page 4","mahler"]]:[["The Tern · original reader","single"],["The Tern · student","pooled"]];
+    for(const [title,key] of choices){
+      const btn=node("button",null,parent);const image=node("img",null,btn);
+      image.src="data:image/png;base64,"+media.sheets[key]; image.alt=title;
+      image.loading="lazy";node("span",title+" · Enlarge ↗",btn);btn.onclick=()=>openSheet(title,image.src);
+    }
+    if(isMahler){
+      const copy=node("div",null,parent);
+      node("h4","Find the bass on the page",copy);
+      node("p","This is the actual revised conductor’s score. Find the system beginning at 54, then look down the page for the low strings. The small 3 marks groups of three notes. Bar 59 continues on the next page.",copy);
+      node("p","Open the image and choose Enlarge to inspect the notation. The score is a study draft.",copy).className="note";
+    }
+  }
+}
+for(const btn of all("[data-close]"))btn.onclick=()=>btn.closest("dialog").close();
+for(const modal of all("dialog"))modal.addEventListener("click",ev=>{
+  if(ev.target!==modal)return;
+  const r=modal.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)modal.close();
+});
+
+// A readable, searchable argument even when the network is unavailable.
+const orderedTerms=[...dictionary].sort((a,b)=>a[1].localeCompare(b[1],"en"));
+const definitions=new Map();
+for(const [id,word,meaning] of orderedTerms){
+  const entry=node("div",null,$("terms"));entry.id="t-"+id;
+  node("dt",word,entry);node("dd",meaning,entry);
+  definitions.set(entry.id,{word,meaning,entry,query:normalize(word+" "+meaning)});
+}
+function filterTerms(){
+  const q=normalize($("find-term").value);
+  let count=0;
+  for(const item of definitions.values()){
+    item.entry.hidden=!item.query.includes(q);
+    if(!item.entry.hidden)count++;
+  }
+  toText("term-count",count?count+" of "+definitions.size+" definitions":"No matching definition. Try a shorter word.");
+}
+$("find-term").oninput=filterTerms;
+$("clear-terms").onclick=()=>{$("find-term").value="";filterTerms();$("find-term").focus()};
+filterTerms();
+for(const link of all("a.term")){
+  const item=definitions.get(link.hash.slice(1));
+  if(!item)continue;
+  link.setAttribute("aria-haspopup","dialog");
+  link.onclick=ev=>{
+    ev.preventDefault();toText("word",item.word);toText("meaning",item.meaning);$("drawer").showModal();
+  };
+}
+$("open-glossary").onclick=()=>{$("drawer").close();$("find-term").value="";filterTerms()};
+const studies=[];
+for(const [group,entries] of Object.entries(reports)){
+  $("topic").add(new Option(group,group));
+  for(const [id,name,explanation] of entries){
+    const li=node("li",null,$("reports"));
+    node("span",group,li).className="label";
+    node("h4",name,li);
+    node("p",explanation,li);
+    const link=node("a","Technical report ↗",li);
+    link.setAttribute("aria-label",name+" technical report");
+    link.href="https://github.com/tobiasosborne/inverse-orchestra/blob/main/docs/research/"+id+".md";
+    studies.push({li,group,text:normalize(id+" "+name+" "+explanation+" "+group)});
+  }
+}
+for(const link of all('a[href^="https:"]')){
+  link.target="_blank";link.rel="noopener noreferrer";
+}
+function filterReports(){
+  const q=normalize($("find-research").value), group=$("topic").value;
+  let count=0;
+  for(const item of studies){
+    item.li.hidden=!!(group&&item.group!==group)||!item.text.includes(q);
+    if(!item.li.hidden)count++;
+  }
+  toText("how-many",count?"Showing "+count+" of "+studies.length+" studies":"No matching study. Try a shorter word or choose All topics.");
+}
+$("find-research").oninput=$("topic").onchange=filterReports;
+filterReports();toText("report-count",studies.length+" studies · "+definitions.size+" definitions");
+const mainChapters=all(".chapter");
+const words=mainChapters.slice(0,11).map(s=>s.textContent).join(" ").trim().split(/\s+/).length;
+toText("reading-time","About "+Math.max(1,Math.round(words/200))+" min for the main guide");
+const chapterLinks=mainChapters.map((chapter,i)=>{
+  const label=chapter.dataset.nav;
+  const link=node("a",null,$("contents"));
+  link.href="#"+chapter.id;
+  node("b",String(i+1).padStart(2,"0"),link);node("span",label,link);
+  $("jump").add(new Option(label,chapter.id));
+  return link;
+});
+$("jump").onchange=()=>{if($("jump").value)location.hash=$("jump").value;$("jump").value=""};
+let prevChapter=-2;
+function scrollUI(){
+  const y=window.scrollY, scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  $("progress").style.width=Math.max(0,Math.min(100,100*y/Math.max(1,scrollable)))+"%";
+  const current=y>=scrollable-4?mainChapters.length-1:mainChapters.findLastIndex(section=>section.getBoundingClientRect().top<=135);
+  if(current===prevChapter)return;
+  prevChapter=current;
+  chapterLinks.forEach((link,i)=>{
+    if(i===current) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+  const nav=$("contents").parentNode, here=chapterLinks[current];
+  if(here&&nav.clientHeight>0){
+    const a=here.getBoundingClientRect(),b=nav.getBoundingClientRect();
+    if(a.bottom>b.bottom)nav.scrollTop+=a.bottom-b.bottom+10;
+    if(a.top<b.top)nav.scrollTop+=a.top-b.top-10;
+  }
+}
+window.addEventListener("scroll",scrollUI,{passive:true});
+let printState=[];
+window.addEventListener("beforeprint",()=>{
+  stopAll();
+  printState=all("details").map(d=>[d,d.open]);
+  for(const [d] of printState)d.open=true;
+  redraw();
+});
+window.addEventListener("afterprint",()=>{
+  for(const [d,wasOpen] of printState)d.open=wasOpen;
+  redraw();
+});
+$("print").onclick=()=>window.print();
+redraw();scrollUI();
+})();
+</script>
+</body>
+</html>

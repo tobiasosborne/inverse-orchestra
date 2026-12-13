@@ -154,3 +154,30 @@ The local check used the first 16 seconds of the original synthetic miniature `o
 | Integrated orchestra | 63 | 8 | 8 | A3 | 18.71 s |
 
 Both editions passed the independent export audits. The WAVs have two distinct channels at 24 kHz. Offline Chromium played both generated desks with local assets. The integrated run sealed its score before its test harness hit a subprocess startup error during readback. `python -m symphony publish` then completed the study from the same digest in 6.2 seconds. A separate CPU run on the full 35-second miniature was interrupted after the primary acoustic pass. These checks cover the workbench's handling of the draft and its artifacts.
+
+## Standalone listening guide
+
+The [field guide](field-guide.html) can be opened as a single file in
+a current desktop or mobile browser. It includes a two-player example,
+sound experiments, a scoring calculator, study summaries and a glossary.
+The article and teaching tones need no internet access. Technical links
+open the corresponding publications or source repository.
+
+With the local research studies present, build the listening edition.
+
+```bash
+python -m scripts.field_guide
+```
+
+Open `outputs/guide/Inverse-Orchestra.html`. This file alone contains
+the entire guide, 21 encoded audio excerpts and three zoomable score
+pages. The [builder](../scripts/field_guide.py) reads the oboe performance,
+Night Ferry transitions, visiting orchestra, Andante example, The Tern
+MIDI renderings and the two neutral score readbacks. It checks the
+decoded length, level and fidelity of every MP3 excerpt. For listening
+it applies short fades and adjusts average levels. These presentation
+copies never enter scoring.
+
+Keep the listening edition local. It contains third-party research
+material, including a noncommercial concert excerpt. Only the source
+edition, builder and asset-free tests belong in the repository.

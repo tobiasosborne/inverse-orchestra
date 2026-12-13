@@ -8,6 +8,16 @@ Inverse Orchestra is a research project on automatic music transcription and sou
 
 The system proposes notes, assigns them to players and infers written rhythm. It can render competing scores and compare them with the recording in the time and frequency domains. A convincing reconstruction can still put a note on the wrong staff, so we grade the written score separately.
 
+**New to transcription?** Save [From sound to score](docs/field-guide.html)
+and open it in a browser. This single-file guide includes playable
+examples, an F1 calculator, a glossary and an index of the experiments.
+The [listening edition](docs/workbench.md#standalone-listening-guide)
+can also embed the local audio comparisons and score pages.
+
+On [60 recordings compared with two public systems](docs/research/frontier.md),
+our strongest result was orchestral instrument assignment. The original
+Dettato note detector still led on the published PHENICX pitch test.
+
 ## [The road to Mahler II](ROADMAP.md)
 
 **The first playable-movement target is the Andante moderato.**
