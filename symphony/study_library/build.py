@@ -76,17 +76,25 @@ def movements_html(movements: tuple[Movement, ...]) -> str:
 def festival_html(catalog: Catalog) -> str:
     if not catalog.festival:
         return ""
+    desk = catalog.links.get("festival_desk")
+    open_desk = local_link(desk, "Amsterdam study desk", button=True) if desk else ""
     return f"""
     <section class="section" id="festival" aria-labelledby="festival-title">
       <div class="section-head">
         <div>
-          <p class="kind"><span class="dot draft"></span> Transcription draft</p>
-          <h2 id="festival-title">Mahler II · Festival edition</h2>
-          <p>Five conductor scores with their corresponding synthesized readbacks.</p>
+          <p class="kind"><span class="dot draft"></span> Automatic transcription drafts</p>
+          <h2 id="festival-title">Mahler II · Amsterdam Festival edition</h2>
+          <p>Concertgebouw Orchestra · Otto Klemperer · Holland Festival 1951</p>
         </div>
-        {local_link(catalog.links["festival_book"], "Festival conductor book", button=True)}
+        <div class="actions">
+          {open_desk}
+          {local_link(catalog.links["festival_book"], "Festival conductor book", button=True)}
+        </div>
       </div>
-      {movements_html(catalog.festival)}
+      <div class="movement-panel">
+        <p class="section-note">Synthesized instruments and wordless voices read the inferred written score. Solo and choir assignments in IV and V are estimates. The initial finale attempt failed. This book uses a separately preserved recovery from the same audio and code. <a href="#credits">Recording credits</a></p>
+        {movements_html(catalog.festival)}
+      </div>
     </section>
     """
 
@@ -99,9 +107,21 @@ def refined_html(catalog: Catalog) -> str:
       <article class="desk-card">
         <p class="kind"><span class="dot draft"></span> Transcription study</p>
         <h3>Andante · refined study</h3>
-        <p>Explore the dedicated Andante edition and its playback.</p>
+        <p>Compare the revised Amsterdam and DuPage editions with their earlier versions and follow each on its own score clock.</p>
         <div class="actions">{local_link(url, "Open refined Andante desk", button=True)}</div>
       </article>
+    """
+
+
+def lantern_teaching_html(catalog: Catalog) -> str:
+    url = catalog.links.get("lantern_teaching")
+    if url is None:
+        return ""
+    return f"""
+        <div class="teaching-study">
+          <p><strong>Synthetic teaching study.</strong> Compare Lantern’s synthesized performance with the notes and parts recovered from that audio.</p>
+          {local_link(url, "Open Lantern teaching study", button=True)}
+        </div>
     """
 
 
@@ -162,6 +182,7 @@ def render(catalog: Catalog) -> str:
         ),
         "lantern_xml": local_link(links["lantern_xml"], "Concert MusicXML"),
         "lantern_written": local_link(links["lantern_written"], "Written MusicXML"),
+        "lantern_teaching": lantern_teaching_html(catalog),
         "lantern_parts_count": str(len(catalog.parts)),
         "lantern_parts": "".join(
             f"<li><span>{escape(part.title)}</span>"

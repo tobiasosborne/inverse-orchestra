@@ -356,14 +356,6 @@ nav a:hover { text-decoration: underline; }
   box-shadow: 0 .22rem .65rem #24312a20;
 }
 .score-preview figcaption { margin-top: .55rem; color: var(--secondary); font-size: .73rem; }
-#festival > .movement-list {
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  background: var(--paper);
-  padding-inline: 1.05rem;
-}
-#festival > .movement-list > li:first-child { border-top: 0; }
-
 .desk-grid, .composition-grid { display: grid; gap: .9rem; }
 .desk-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
 .composition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; margin-top: .9rem; }
@@ -383,6 +375,17 @@ nav a:hover { text-decoration: underline; }
   gap: .65rem 2rem;
 }
 .choir-panel .choices li:first-child { border-top: 0; }
+.teaching-study {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-top: 1.05rem;
+  border-top: 1px solid var(--edge);
+  padding-top: .72rem;
+}
+.parts-card .teaching-study p { margin: 0; }
 .parts-card details {
   margin-top: 1.05rem;
   border-top: 1px solid var(--edge);

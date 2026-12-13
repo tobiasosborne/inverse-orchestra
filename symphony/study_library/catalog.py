@@ -128,19 +128,25 @@ class ReleaseFiles:
 REVIEW_PATH = "outputs/symphony/review"
 DESK_PATH = "outputs/study-desk/index.html"
 FESTIVAL_PATH = "outputs/festival"
+FESTIVAL_DESK = f"{FESTIVAL_PATH}/desk/index.html"
 LANTERN_EDITION = "outputs/visiting/lantern-edition"
+MOVEMENT_KEYS = ("1", "2", "3", "4", "5")
 MOVEMENT_NUMBERS = ("I", "II", "III", "IV", "V")
 
 
-def mahler_draft(files: ReleaseFiles) -> tuple[Movement, ...]:
-    html = files.path(DESK_PATH).read_text(encoding="utf-8")
+def desk_movements(files: ReleaseFiles, desk: str) -> list[dict]:
+    html = files.path(desk).read_text(encoding="utf-8")
     match = re.search(
         r'<script id="desk-data" type="application/json">(.*?)</script>', html, re.DOTALL
     )
     if match is None:
-        raise ValueError("The study desk does not have a movement manifest")
-    movements = json.loads(match[1])["movements"]
-    if [item["key"] for item in movements] != list("12345"):
+        raise ValueError(f"The study desk does not have a movement manifest: {desk}")
+    return json.loads(match[1])["movements"]
+
+
+def mahler_draft(files: ReleaseFiles) -> tuple[Movement, ...]:
+    movements = desk_movements(files, DESK_PATH)
+    if tuple(item["key"] for item in movements) != MOVEMENT_KEYS:
         raise ValueError("Expected five ordered movement keys in the DuPage study desk")
     desk = files.link(DESK_PATH)
     result = []
@@ -163,20 +169,29 @@ def mahler_draft(files: ReleaseFiles) -> tuple[Movement, ...]:
 
 def festival_release(
     files: ReleaseFiles, movements: tuple[Movement, ...]
-) -> tuple[tuple[Movement, ...], str]:
+) -> tuple[tuple[Movement, ...], dict[str, str]]:
     combined = f"{FESTIVAL_PATH}/edition/mahler-ii.pdf"
-    scores = [f"{FESTIVAL_PATH}/edition/{key}/conductor.pdf" for key in range(1, 6)]
-    audios = [f"{FESTIVAL_PATH}/readback/{key}/ensemble.wav" for key in range(1, 6)]
-    # Only these eleven paths are ever considered, even for an incomplete release.
+    scores = [f"{FESTIVAL_PATH}/edition/{key}/conductor.pdf" for key in MOVEMENT_KEYS]
+    audios = [f"{FESTIVAL_PATH}/readback/{key}/ensemble.wav" for key in MOVEMENT_KEYS]
     if not all(files.path(path).is_file() for path in [combined, *scores, *audios]):
-        return (), ""
+        return (), {}
+
+    links = {"festival_book": files.link(combined)}
+    desk = ""
+    if files.path(FESTIVAL_DESK).is_file():
+        published = desk_movements(files, FESTIVAL_DESK)
+        if tuple(item["key"] for item in published) == MOVEMENT_KEYS:
+            desk = files.link(FESTIVAL_DESK)
+            links["festival_desk"] = desk
+
     result = []
-    for key, (movement, score, audio) in enumerate(zip(movements, scores, audios, strict=True), 1):
+    for key, movement, score, audio in zip(MOVEMENT_KEYS, movements, scores, audios, strict=True):
         track = files.track(
-            f"festival-{key}", movement.track.title, "Festival · score readback", audio
+            f"festival-{key}", movement.track.title, "Amsterdam draft · score readback", audio
         )
-        result.append(Movement(movement.number, track, files.link(score)))
-    return tuple(result), files.link(combined)
+        route = f"{desk}#movement={key}" if desk else ""
+        result.append(Movement(movement.number, track, files.link(score), route))
+    return tuple(result), links
 
 
 def lantern_scores(files: ReleaseFiles) -> tuple[tuple[Part, ...], dict[str, str]]:
@@ -209,7 +224,7 @@ def lantern_scores(files: ReleaseFiles) -> tuple[tuple[Part, ...], dict[str, str
 def collect(root: Path, destination: Path) -> Catalog:
     files = ReleaseFiles(root, destination)
     movements = mahler_draft(files)
-    festival, festival_book = festival_release(files, movements)
+    festival, festival_links = festival_release(files, movements)
     parts, score_links = lantern_scores(files)
     tracks = {movement.track.key: movement.track for movement in (*movements, *festival)}
 
@@ -282,10 +297,11 @@ def collect(root: Path, destination: Path) -> Catalog:
         "turning_stair": "outputs/library/listen.html",
         "license": "LICENSE",
     }
-    refined = "outputs/andante-desk/index.html"
-    if files.path(refined).is_file():
-        relative["andante_refined"] = refined
-    links = {key: files.link(path) for key, path in relative.items()} | score_links
-    if festival_book:
-        links["festival_book"] = festival_book
+    for key, path in {
+        "andante_refined": "outputs/andante-desk/index.html",
+        "lantern_teaching": "outputs/selfplay/audition/listen.html",
+    }.items():
+        if files.path(path).is_file():
+            relative[key] = path
+    links = {key: files.link(path) for key, path in relative.items()} | score_links | festival_links
     return Catalog(movements, festival, tracks, parts, links)

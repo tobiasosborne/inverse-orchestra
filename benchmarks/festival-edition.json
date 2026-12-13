@@ -1,0 +1,52 @@
+{
+  "book": "3f8404194b11a3a1d6febfeb3e162d3b53ab0964be3b9d0017f2d8294b2f3e26",
+  "description": "Amsterdam study volume. All roles inferred, one solo line in IV and SATB in V. Finale recovery.",
+  "edition": "a67b833d87dd30b84d83bdd5bb50033a801408fe5924711115a4ffb3fe9088d9",
+  "items": [
+    {
+      "audio": "5099bb0ccafe7b108a53f3ee8bb28bbcb5d1944089b197b4faed535c4372a816",
+      "edition": "f64d0fe60c66327a9aac920a5d7c3bcea8bff47aec0f761a62a54da03ae436b6",
+      "ledger": "54040b4ef45087b980e0fc05bc499d12375f102f1a9770e88967aa787d59921c",
+      "movement": 1,
+      "readback": "762536a11e4a49cbe9fac0fdd9a216c4a9dbbed0393805b0ab202660031756bd",
+      "seconds": 1071.24,
+      "selection": "863c6a87fdf441ffbbf1aa8d081625790be360227a935a1676225847681b41b8"
+    },
+    {
+      "audio": "df8becbd58d4baf54c1017bb74a2aa080bd36ea1a0d2e55392b195f90ccd123a",
+      "edition": "ffc5813a7f197a7c7a60fbc98ea7c7ea3e0e294d6ec6a4ab7f7d01ba421518ab",
+      "ledger": "1c2c1258a90aabeec8c8ac1bf5a06de091667604f17b350265b0f182baaf88bd",
+      "movement": 2,
+      "readback": "46698b07f1024fbfa4925ce6d1e9eaf75c453b0473b83285b187e0c80ae95857",
+      "seconds": 568.14,
+      "selection": "f7db9e790788067e1a1cdc4e209d823946b76ac04eb33b6614382f7968aab077"
+    },
+    {
+      "audio": "08d5bfd9fc19cba0274e5e2401493ef1d618520cc31b379cd53d37d4592006cc",
+      "edition": "a62c125ba6fb55b54422a07cdc85adc098753636dfe1763a9805c1f16461de41",
+      "ledger": "eff9f0debc2c3f27e576416f3219c0f20dc96e89774fd384d1874e0269cb48e5",
+      "movement": 3,
+      "readback": "ed66833af16558317417c3e022ae4dbbd70f5e021fd2f32ad7f0682256893396",
+      "seconds": 630.06,
+      "selection": "414344862cdac0ccdb7417fa24e614b737618414fe69352bc29c29b8c71b804b"
+    },
+    {
+      "audio": "d562e686050a391f1258572774c549fe6d368e36a5c8d5f3c570332dcce0fb79",
+      "edition": "61d574302196d9a020853b0325b8075d8737e3103de3d77dcebbccf5b741f8b2",
+      "ledger": "4a1a690696a3d2abbbb0cbe90bbfded009516c95385a1a2d94ed83599f8d8a15",
+      "movement": 4,
+      "readback": "5f5246ea848765174b28ea22df57dfeee7591706e2acd24c284d66e2de0994f2",
+      "seconds": 239.02,
+      "selection": "703fde3b9af2496d52a9a0365f67b1889b71e6db29809319947ebc4dd0039662"
+    },
+    {
+      "audio": "4611090b26e039795b0b24c1a4f41ff964ccd6eba72375ee86d828a2a4032777",
+      "edition": "5b8ca9507e57153df12d7a8a3f2568261378a48092e8b619fa387047f694bc6b",
+      "ledger": "3b471ac52a6e1c812e55fff4477e3ad4fa8a25a891989ef4bc876571bd30735a",
+      "movement": 5,
+      "readback": "f5db418aa63c4c3ecd77f41c0d0084b11637eb4c791a43387487b3be82c4a57b",
+      "seconds": 1787.18,
+      "selection": "c9865cf869938abbdd45b3454b83dfd29e9d9cf70e2576254b88d72a4e7be4f2"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import pytest
 import soundfile
 
 from symphony.study_library import build_library
-from symphony.study_library.catalog import DESK_PATH, LANTERN_EDITION, ReleaseFiles
+from symphony.study_library.catalog import DESK_PATH, FESTIVAL_DESK, LANTERN_EDITION, ReleaseFiles
 
 HTML = '<!doctype html><html lang="en"><title>Release fixture</title><p>Fixture</p></html>'
 PNG = base64.b64decode(
@@ -82,9 +82,9 @@ def desk_manifest():
     }
 
 
-def write_desk(root, manifest):
+def write_desk(root, manifest, relative=DESK_PATH):
     head = '<script id="desk-data" type="application/json">'
-    write(root, DESK_PATH, HTML.replace("</html>", f"{head}{json.dumps(manifest)}</script></html>"))
+    write(root, relative, HTML.replace("</html>", f"{head}{json.dumps(manifest)}</script></html>"))
 
 
 @pytest.fixture
@@ -189,6 +189,9 @@ def test_build_relative_links_and_durations(releases):
         assert f"../symphony/review/{key}/conductor.pdf" in library.links
     assert "../visiting/lantern-edition/parts/S08D01.musicxml" in library.links
     assert "../visiting/lantern-edition/parts/S08D01.pdf" in library.links
+    assert "../selfplay/audition/listen.html" not in library.links
+    assert "../andante-desk/index.html" not in library.links
+    assert "../festival/desk/index.html" not in library.links
     assert "Violin I &amp; chair" in path.read_text(encoding="utf-8")
     assert set(path.parent.iterdir()) == {path}
     original = path.read_bytes()
@@ -211,8 +214,9 @@ def test_optional_releases_are_added_atomically(releases, monkeypatch):
     path = build_library(releases)
     assert "festival-1" not in Page(path).tracks
     write(releases, "outputs/andante-desk/index.html", HTML)
+    write(releases, "outputs/selfplay/audition/listen.html", HTML)
 
-    expected = {combined}
+    expected = {combined, FESTIVAL_DESK}
     for key in range(1, 6):
         score = f"outputs/festival/edition/{key}/conductor.pdf"
         audio = f"outputs/festival/readback/{key}/ensemble.wav"
@@ -224,9 +228,26 @@ def test_optional_releases_are_added_atomically(releases, monkeypatch):
     assert len(library.tracks) == 24
     assert library.tracks["festival-5"]["duration"] == 9.25
     assert "../andante-desk/index.html" in library.links
+    assert "../selfplay/audition/listen.html" in library.links
+    assert "../festival/desk/index.html" not in library.links
     assert "../festival/edition/mahler-ii.pdf" in library.links
     assert "../festival/edition/3/conductor.pdf" in library.links
     assert "../symphony/review/3/conductor.pdf" in library.links
+    assert visits == expected
+
+    manifest = desk_manifest()
+    write_desk(releases, {"movements": manifest["movements"][:-1]}, FESTIVAL_DESK)
+    build_library(releases)
+    assert "../festival/desk/index.html" not in Page(path).links
+
+    write_desk(releases, manifest, FESTIVAL_DESK)
+    build_library(releases)
+    library = Page(path)
+    assert len(library.tracks) == 24
+    assert "../festival/desk/index.html" in library.links
+    for key in range(1, 6):
+        assert f"../festival/desk/index.html#movement={key}" in library.links
+        assert f"../study-desk/index.html#movement={key}" in library.links
     assert visits == expected
 
 
