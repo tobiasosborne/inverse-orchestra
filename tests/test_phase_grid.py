@@ -87,3 +87,19 @@ def test_every_phase_control_preserves_source_notes_and_auditable_time():
         reading.validate_evidence(0.135)
     with pytest.raises(ValueError):
         correction(source, "partner")
+
+
+@pytest.mark.parametrize("clip", [1, 6, 12, 17, 24, 27])
+def test_pickup_omits_empty_leading_cells_and_preserves_a_partial_beat(clip):
+    from experiments.subdivision.rhythm import pulses
+    from symphony.score import Bar
+
+    total = clip + 36
+    score = Score((Bar(0, clip, 3, 8), Bar(clip, total, 3, 8)), ((0, 0.0), (total, 3.0)), (), ())
+    cells = list(pulses(score))
+    assert cells[0].start == 0 and cells[-1].end == total
+    assert all(c.start < c.end <= c.unit + c.width for c in cells)
+    assert all(left.end == right.start for left, right in pairwise(cells))
+    assert cells[0].unit == (clip - 1) % 12 - 11
+    assert len(cells) == (clip + 11) // 12 + 3
+    assert revise(score)[0] == score

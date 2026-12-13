@@ -22,6 +22,9 @@ def pulses(score):
     for i, bar in enumerate(score.bars):
         step = min(PPQ, 4 * PPQ // bar.denominator)
         origin = bar.stop - bar.full if i == 0 and bar.short else bar.start
+        # Skip entire beats before the first sounding measure. Keep
+        # only a partial beat that actually intersects this bar.
+        origin += ((bar.start - origin) // step) * step
         while origin < bar.stop:
             yield Pulse(max(bar.start, origin), origin, step, min(origin + step, bar.stop))
             origin += step
