@@ -16,7 +16,7 @@ Use a fresh virtual environment. The following example uses CPU wheels. A matchi
 
 ```bash
 sudo apt-get install g++ make libfftw3-dev libfluidsynth3 libsndfile1 python3-venv \
-    curl unzip fonts-ebgaramond fonts-lato ghostscript
+    curl unzip fonts-ebgaramond fonts-lato ghostscript poppler-utils ffmpeg
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchaudio==2.9.1
@@ -26,7 +26,21 @@ python -m scripts.fetch models
 
 The [model fetcher](../scripts/fetch.py) verifies the files against [the pinned digests](../scripts/models.sha256). It writes to `weights/`. The LilyPond Python package provides the engraver. The publisher loads EB Garamond and Lato from the standard Debian font directories. Listening comparisons also use FFmpeg, Poppler and the TimGM6mb SoundFont.
 
-Choose one command below and replace the example path with a recording you may process. Save each run in a new directory.
+Once the [profile-specific local fits](workbench.md) are ready, check
+the setup and create a fresh study from your own recording.
+
+```bash
+python -m symphony doctor
+python -m symphony transcribe local/take.wav --out outputs/my-study
+```
+
+Open `outputs/my-study/study/desk/index.html`. The conductor score, parts
+and editable files are under `study/edition/` inside the project.
+
+### Earlier specialist readers
+
+These research commands reproduce separate violin, string or wind
+workflows. Choose the appropriate reader and a fresh output directory.
 
 ```bash
 # Violin and piano, with a grand staff and separate performance MIDI

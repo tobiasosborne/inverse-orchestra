@@ -11,7 +11,7 @@ python -m symphony doctor
 python -m symphony doctor --profile chamber
 ```
 
-The default profile is `orchestra` and the default device is CPU. `doctor --device cuda` also checks the CUDA runtime. Use `doctor --export-only` to check the smaller workflow. The command reports missing dependencies and local model files and verifies the pinned acoustic checkpoint fingerprints.
+The default profile is `orchestra` and the default device is CPU. `doctor --device cuda` also checks the CUDA runtime. Use `doctor --export-only` to check the reader and its model files while skipping the PDF and audio presentation requirements. The command reports missing dependencies and local model files and verifies the pinned acoustic checkpoint fingerprints.
 
 - Use Python 3.12, matching PyTorch and torchaudio builds for your device, and the repository's `experiments/research-requirements.txt`. The current [getting-started guide](getting-started.md) lists the system and Python dependencies.
 - Provide the acoustic checkpoints listed in [scripts/models.sha256](../scripts/models.sha256). The repository's explicit model setup command is `python -m scripts.fetch models`. The workbench keeps the detector on the verified local copies.
@@ -20,6 +20,31 @@ The default profile is `orchestra` and the default device is CPU. `doctor --devi
 - Full publication uses the LilyPond wheel, the local instrument bank, and Poppler's `pdftotext` and `pdftocairo`. Use the [library build](research/library.md) for the bank. Poppler utilities are packaged as `poppler-utils` on Debian and Ubuntu.
 
 Setup, asset acquisition and model training are explicit steps. The workbench consumes existing assets and reports any missing requirement.
+
+### Preparing orchestral fits
+
+1. Build the [instrument bank](research/library.md#listen-and-replay) from
+   authorized source recordings. Follow the [section provenance recipe](research/provenance.md)
+   to prepare the original section prior.
+2. Run `python -m scripts.sections_audio --bsed` and
+   `python -m scripts.sections_fit --section-record HASH`, using the actual
+   training-record digest from the prior stage. Retain the loader digest.
+3. Follow the [polyphony fitting sequence](research/polyphony.md#reproduce).
+   Keep trained artifacts outside Git. A new fit can give different
+   fingerprints. The reader checks the assets associated with the local
+   experiment. A bare source checkout is sufficient for the one-note
+   demonstration and synthetic tests.
+4. Check `python -m symphony doctor --device cuda` or the corresponding
+   CPU command. A malformed checkpoint list produces a diagnostic with
+   the line number. Keep the two-column checksum list unannotated so the
+   acoustic loader can read it.
+
+The command-line workflow is designed for one process per independent
+study. Programmatic workbench calls serialize the stages that need the
+legacy working directory and restore thread settings, environment and
+random state after reading. Other code in the same process can still
+observe temporary environment changes. Run independent processes for
+parallel use.
 
 ## Transcribe
 

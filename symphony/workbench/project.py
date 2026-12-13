@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import serialized
 from .checks import ROOT
 
 FORMAT = "inverse-orchestra/workbench-prediction-1"
@@ -55,6 +56,7 @@ def require_fresh(path):
         raise FileExistsError(f"Choose a fresh output directory: {path}")
 
 
+@serialized
 def create_prediction(
     source,
     project,
@@ -83,16 +85,16 @@ def create_prediction(
     try:
         with TemporaryDirectory(prefix=".prediction-", dir=project) as name:
             stage = Path(name)
-            with chdir(root):
-                score, report, evidence = read_recording(
-                    source,
-                    profile=profile,
-                    device=device,
-                    workers=workers,
-                    players=players,
-                    model=model,
-                    model_digest=model_digest,
-                )
+            score, report, evidence = read_recording(
+                source,
+                root=root,
+                profile=profile,
+                device=device,
+                workers=workers,
+                players=players,
+                model=model,
+                model_digest=model_digest,
+            )
             ledger = stage / "ledger.json"
             score.save(ledger)
             digest = file_sha256(ledger)
@@ -165,6 +167,7 @@ def save_credits(project, title, composer):
     _write(Path(project) / "presentation.json", {"title": title, "composer": composer})
 
 
+@serialized
 def publish_study(
     project,
     out,

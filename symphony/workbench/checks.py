@@ -1,6 +1,7 @@
 """Small preflight checks that work before the research environment is installed."""
 
 import importlib.metadata
+import re
 import shutil
 import sys
 from dataclasses import dataclass
@@ -71,14 +72,27 @@ def _checkpoints(root):
     manifest = root / _WEIGHT_LOCK
     if not manifest.is_file():
         return ()
-    return tuple(
-        (digest, Path(name.lstrip("*")))
-        for digest, name in (
-            line.split(maxsplit=1)
-            for line in manifest.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        )
-    )
+    entries = {}
+    for number, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
+        if not line:
+            continue
+        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *](.+)", line)
+        if not match:
+            raise ValueError(f"{_WEIGHT_LOCK} line {number} is not a SHA-256 checksum record")
+        path = Path(match[2])
+        if (
+            path.is_absolute()
+            or ".." in path.parts
+            or not path.is_relative_to("weights")
+            or path in entries
+        ):
+            raise ValueError(
+                f"{_WEIGHT_LOCK} line {number} has a duplicate or invalid checkpoint path"
+            )
+        entries[path] = match[1].lower()
+    if not entries:
+        raise ValueError(f"{_WEIGHT_LOCK} has no checkpoints")
+    return tuple((digest, path) for path, digest in entries.items())
 
 
 def detector_weights(root):
@@ -109,12 +123,21 @@ def prediction_checks(profile, device, model=None, *, root=ROOT, verify=False):
     packages = _LISTENER_PACKAGES + (("joblib", "scikit-learn") if profile == "orchestra" else ())
     environment = _packages("Audio and inference packages", packages)
     yield environment
-    checkpoints = _files(
-        "Pinned acoustic checkpoints",
-        root,
-        (_WEIGHT_LOCK, *detector_weights(root)),
-        "See the local checkpoint setup in docs/workbench.md.",
-    )
+    try:
+        checkpoints = _files(
+            "Pinned acoustic checkpoints",
+            root,
+            (_WEIGHT_LOCK, *detector_weights(root)),
+            "See the local checkpoint setup in docs/workbench.md.",
+        )
+    except (ValueError, OSError) as exc:
+        # The downstream acoustic cache and sha256sum both expect the
+        # repository's ordinary two-column list, without annotations.
+        checkpoints = Check(
+            "Pinned acoustic checkpoints",
+            (str(exc),),
+            "Restore the plain checksum list from scripts/models.sha256.",
+        )
     yield checkpoints
     if verify and not checkpoints.missing:
         yield Check(

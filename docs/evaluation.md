@@ -2,6 +2,10 @@
 
 **Judge the delivered score.** Score inference has to stand on its own even if the system can reconstruct the waveform closely. A separate listening test can diagnose why it failed.
 
+See the [benchmark index](../benchmarks/README.md) for recent
+full-movement, chamber and singer studies. The string and wind recipes
+below describe the earlier specialist evaluations.
+
 ## Before the first run
 
 1. Select the piece, performances, permitted inputs, acoustic models, code revision and score criteria. Record file hashes. Keep reference scores, timing annotations and isolated target stems outside the inference process.

@@ -80,7 +80,7 @@ def test_detector_only_receives_an_anonymous_copy(miniature, tmp_path, monkeypat
     source, score = miniature
     root = tmp_path / "isolated-source-tree"
     root.mkdir()
-    monkeypatch.chdir(root)
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("DETTATO_WEIGHTS", "/outside/weights")
     monkeypatch.setattr(reading, "reader_assets", lambda *_: ())
     observed = []
@@ -97,7 +97,10 @@ def test_detector_only_receives_an_anonymous_copy(miniature, tmp_path, monkeypat
         return score, {"example": True}, {"reading": "integrated"}
 
     monkeypatch.setattr(reading, "_orchestra", fake_detector)
-    draft, _, receipt = reading.read_recording(source, profile="orchestra", device="cpu", workers=2)
+    draft, _, receipt = reading.read_recording(
+        source, root=root, profile="orchestra", device="cpu", workers=2
+    )
+    assert Path.cwd() == tmp_path
     assert draft == score
     assert receipt["audio_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
     assert source.name not in json.dumps(receipt)
@@ -316,3 +319,30 @@ def test_full_issue_keeps_local_links_after_publication_rename(miniature, tmp_pa
     assert project.first_prediction(dest).digest == report["ledger_sha256"]
     assert project.first_prediction(dest).ledger.is_file()
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("record", ["oops", "# ignored?", "", "f" * 64 + "  ../outside"])
+def test_doctor_explains_malformed_manifests(tmp_path, record):
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/models.sha256").write_text(record + "\n")
+    results = checks.prediction_checks("orchestra", "cpu", root=tmp_path, verify=True)
+    diagnostic = next(v for v in results if v.label == "Pinned acoustic checkpoints")
+    assert "models.sha256" in diagnostic.missing[0]
+    assert "Restore" in diagnostic.help
+
+
+def test_runtime_restores_process_state_on_failure():
+    import random
+
+    import torch
+
+    previous = random.getstate()
+    threads = torch.get_num_threads()
+    old = torch.backends.cudnn.deterministic
+    with pytest.raises(RuntimeError, match="fixture"), reading._runtime(1, "cpu"):
+        random.seed(911)
+        torch.backends.cudnn.deterministic = not old
+        raise RuntimeError("fixture")
+    assert torch.get_num_threads() == threads
+    assert torch.backends.cudnn.deterministic == old
+    assert random.getstate() == previous

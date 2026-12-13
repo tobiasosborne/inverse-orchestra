@@ -1,8 +1,9 @@
 """Use the integrated and chamber readers with a private anonymous waveform."""
 
 import os
+import random
 import shutil
-from contextlib import contextmanager
+from contextlib import chdir, contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,7 +12,8 @@ import soundfile
 from experiments.provenance import file_sha256
 from experiments.sections.views import VIEWS, Views
 
-from .checks import reader_assets, verify_checkpoints
+from . import serialized
+from .checks import ROOT, reader_assets, verify_checkpoints
 
 
 class _ReadOnlyViews(Views):
@@ -111,14 +113,43 @@ def _chamber(audio, key, work, device, workers, roster, model, model_digest):
     )
 
 
-def read_recording(source, *, profile, device, workers, players=(), model=None, model_digest=None):
+@contextmanager
+def _runtime(workers, device):
+    import numpy as np
+    import torch
+
+    threads = torch.get_num_threads()
+    benchmark = torch.backends.cudnn.benchmark
+    deterministic = torch.backends.cudnn.deterministic
+    random_state = random.getstate()
+    np_state = np.random.get_state()
+    try:
+        with torch.random.fork_rng(devices=None if device == "cuda" else []):
+            torch.set_num_threads(workers)
+            yield
+    finally:
+        torch.set_num_threads(threads)
+        torch.backends.cudnn.benchmark = benchmark
+        torch.backends.cudnn.deterministic = deterministic
+        random.setstate(random_state)
+        np.random.set_state(np_state)
+
+
+@serialized
+def read_recording(
+    source, *, profile, device, workers, players=(), model=None, model_digest=None, root=ROOT
+):
     """Run one current reader and return only the draft and its model evidence.
 
     The historical APIs run from the repository root. This adapter does not take
     title, credits, target score, or a work identifier.
     """
-    root = Path.cwd()
-    source = Path(source)
+    root = Path(root).resolve(strict=True)
+    source = Path(source).resolve(strict=True)
+    if model is not None:
+        model = Path(model).resolve(strict=True)
+    if profile not in ("orchestra", "chamber"):
+        raise ValueError("Expected chamber or orchestra")
     roster = player_roster(players) if profile == "chamber" else None
     if profile != "chamber" and (players or model is not None or model_digest is not None):
         raise ValueError("A supplied roster or reader is a chamber-profile option")
@@ -134,9 +165,12 @@ def read_recording(source, *, profile, device, workers, players=(), model=None, 
     }
     scratch = root / "runs" / "workbench"
     scratch.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix="audio-", dir=scratch) as name, _offline(root, workers):
-        import torch
-
+    with (
+        TemporaryDirectory(prefix="audio-", dir=scratch) as name,
+        chdir(root),
+        _offline(root, workers),
+        _runtime(workers, device),
+    ):
         work = Path(name)
         audio = work / ("recording" + (source.suffix.lower() or ".wav"))
         shutil.copyfile(source, audio)
@@ -153,7 +187,6 @@ def read_recording(source, *, profile, device, workers, players=(), model=None, 
         # Fail before a loader gets a chance to use an unverified local checkpoint.
         if profile == "chamber" and (changed := verify_checkpoints(root)):
             raise ValueError("Acoustic checkpoint fingerprint changed: " + ", ".join(changed))
-        torch.set_num_threads(workers)
         if profile == "orchestra":
             score, report, evidence = _orchestra(audio, key, work, device, workers)
         else:
