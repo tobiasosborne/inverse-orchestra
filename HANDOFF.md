@@ -5,6 +5,10 @@ The last verified implementation is `ac2889ffdbc0538ece3eb7502d77bce6a9b6d984`
 on `main`. Its CPU suite passed 983 tests, the waveform demo selected A4
 and GitHub Actions passed. This handoff changes documentation only.
 
+**Active exploration, 15 December 2026:** trainable instrument models on
+the branch [`explore/differentiable-chain`](https://github.com/tobiasosborne/inverse-orchestra/tree/explore/differentiable-chain).
+Its `chain/README.md` has the design, baselines, data and next steps.
+
 The goal remains a playable orchestral edition from **one recording**.
 Both five-movement Mahler II drafts require substantial musical correction.
 The [roadmap](ROADMAP.md) defines success. The [experiment plan](docs/roadmap.md)
