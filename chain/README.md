@@ -22,7 +22,7 @@ The words underneath are **scopes**. Every parameter has one. Adapting to a reco
 ## Status on 15 December 2026
 
 **Built:** the chain, its exchangeable parts, the corpus, the benchmark, the tests and the baselines.
-**Not started:** the four approaches below. No neural network has been trained on this branch.
+**Not started:** the approaches below. No neural network has been trained on this branch.
 
 Four players are kept out of all training: the ChoraleBricks trumpeter (with their flugelhorn) and clarinettist, and the Aalto oboe and violin. Each model gets 16 seconds of one piece and then plays passages from other pieces.
 
@@ -53,6 +53,8 @@ The notes in these mixtures were measured on the isolated parts. Full numbers: [
 3. **Unheard regions need a prior.** Without one, the microphone curve ran away at frequencies missing from the clip. Every stage now has a `prior()`.
 4. **The room absorbs the player.** Adapting raises the level error from 0.3 to about 2 dB, because measured loudness already contains the room. A voice should learn a dry level, or the room should conserve level.
 5. **Small mixtures already work, ten players do not.** In the Mozart the second horn is 12.7 dB out and the bassoon loses its pitch. Parts that double each other need help from pretraining.
+6. **Ours sounds computer generated because its harmonics move together.** In a real trumpet or clarinet the upper harmonics each wander by 3 to 4 dB inside a held note. Ours wander by about 1. Copying the real movement into our quartet made it much better to the maintainer's ear. Something else is missing too. [The listening test](../docs/research/quartet-by-ear.md) has the clips and measurements.
+7. **The scores above do not measure realism.** A recording disturbed to the same loudness-weighted harmonic error as our reconstruction sounds better. Judge every model by ear as well.
 
 ## The four approaches to try next
 
@@ -64,6 +66,16 @@ Each is one new file in `voices/` and one recipe in `recipes/`. They can be buil
 | B | **Shared network and player code** | `voice/neural`: harmonics and noise from a recurrent network that reads `Signal.code`. Pretrain on the 34 training players, then fit only code, room and microphone. Add `unmix` with the network frozen and a learned prior on the curves | [cloning](https://dafx2020.mdw.ac.at/Proceedings/papers/DAFx20in22_paper_10.pdf), [mixtures](https://arxiv.org/abs/2609.14427) | How much of the 2.5 dB does pretraining win? Does it rescue the ten-player mixture? |
 | C | **Curves to neural renderer** | `voice/flow`: a flow-matching network that turns pitch and loudness curves into a spectrogram or codec latent, then audio | [paper](https://arxiv.org/abs/2610.36786) | Is the sound more real than harmonics and noise, with the curves still editable? |
 | D | **Timbre from a prompt** | a recipe around released weights: give it the 16 seconds, get the instrument with no fitting | [Point-and-Play](https://arxiv.org/abs/2610.19445), code and weights MIT. [AnySynth](https://arxiv.org/abs/2607.11143) has a demo only | What does a very large model get right without any adaptation? |
+
+The listening test adds a proposal:
+
+| | Approach | Build | The question it answers |
+| --- | --- | --- | --- |
+| E | **Generated movement** | `voice/living`: the editable harmonics of A or B, plus a small flow-matching network that supplies only the movement of each harmonic, given player, pitch and level | Can a small, editable model sound alive? |
+
+A and B predict one best answer, which averages movement away. C, D and E generate it.
+
+Two additions to the benchmark belong before the models: a score for movement, attacks and breath, and a blind listening page where 50% means nobody can tell.
 
 Limits for a first smoke test: 30 minutes per training run, and the default quarter of the GPU per process (`CHAIN_GPU_FRACTION`). Four processes sharing a card distort each other's timings, so rerun those one at a time at the end.
 

@@ -16,16 +16,26 @@ parts, a 6.3-hour corpus, one benchmark for unseen players and one for
 mixtures, contract tests, and baselines. The [numbers](benchmarks/chain-baselines.json)
 come from one run of each. The full test suite passes (995 passed, 8 skipped).
 
+**Heard on 15 December.** The maintainer found our fitted quartet worse than
+a real one disturbed to the same loudness-weighted harmonic error, because
+it sounds computer generated.
+Copying in the independent movement of the real harmonics made it much
+better. Removing that movement, or the breath and attacks, from the real
+recording did not make it as bad as ours. [Listening test](docs/research/quartet-by-ear.md).
+
 **Next, in order:**
 
-1. Launch four Opus agents in parallel, one for each approach A to D in the
+1. Add scores for movement, attacks and breath, and a blind listening page,
+   to the benchmark. Average harmonic error does not capture what was heard.
+2. Launch four Opus agents in parallel, one for each approach A to D in the
    guide: pulse shapes, shared network with player codes, neural renderer,
    timbre from a prompt. Each owns its own new files and leaves the core alone.
-2. Fetch URMP and the TU Berlin Beethoven, and write their readers in
+3. Fetch URMP and the TU Berlin Beethoven, and write their readers in
    `chain/corpus.py`. Finish the Medley-solos download.
-3. Compare the four on the same tables, listen side by side, and write down
+4. Compare the four on the same tables, listen side by side, and write down
    strengths and weaknesses.
-4. Try new models built from what that shows. The maintainer expects the
+5. Try new models built from what that shows, starting with approach E,
+   generated movement on editable harmonics. The maintainer expects the
    best instrument model to come from this step.
 
 **On the research workstation:**
