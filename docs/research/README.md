@@ -6,6 +6,7 @@ These are historical observations from local runs. Measurements describe the cod
 
 | Study | Question | Main observation |
 | --- | --- | --- |
+| [The differentiable chain](../../chain/README.md) | Can an instrument model adapt to an unseen player from 16 seconds? | Harmonic error fell from 6.67 to 5.70 dB by adapting the Iowa bank. The same kind of model reaches 3.42 dB when fitted to the test passage itself. |
 | [Public system comparisons](frontier.md) | Are the orchestral labels competitive? | On 32 Beethoven takes, section F1 at 50 ms reached 49.14% against 20.21% for Dettato and 21.64% for YourMT3+. On the published PHENICX test, pitch-onset F1 trailed Dettato by 6.79 points. |
 | [The Tern, back to a score](tern.md) | Does teaching on synthetic music help transcribe a new piece? | Section and pitch F1 within 100 ms rose from 52.26% to 60.09% on four renders of one score. Both readers recovered 18 bars each time, with the right meter in one render. |
 | [Repeated strokes](renewal.md) | Can a new bow stroke be heard within an apparent sustain? | The 105 additions gave 32 more hits, all on one Beethoven excerpt. Shifting the waveform features gave 37. |

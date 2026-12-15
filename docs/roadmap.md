@@ -35,6 +35,8 @@
 
 ## 1. Establish an instrument library
 
+**Current work:** [the differentiable chain](../chain/README.md) defines the common interface and the tests for trainable players.
+
 Start with two violins, viola, cello, oboe, clarinet, horn and trombone. Reuse an instrument family across players while giving every player a persistent identity.
 
 - Define a common interface for pitch, onset, release, velocity, articulation and performance controls. Include sample rate, tuning reference, parameter units, model version and provenance.

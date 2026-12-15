@@ -1,0 +1,101 @@
+{
+ "trumpet": {
+  "player": "cb01-trumpet",
+  "instrument": "trumpet",
+  "adapt": [
+   "cb01-trumpet/AufAufMeinHerzMitFreuden-2",
+   32.0,
+   16.0
+  ],
+  "test": [
+   [
+    "cb01-trumpet/DieHelleSonnLeuchtJetztHerfuer-2",
+    6.5,
+    8.0
+   ],
+   [
+    "cb01-trumpet/IchStehAnDeinerKrippe-1",
+    2.5,
+    8.0
+   ],
+   [
+    "cb01-trumpet/DuFriedensfuerstHerrJesuChrist-2",
+    23.0,
+    8.0
+   ]
+  ]
+ },
+ "clarinet": {
+  "player": "cb05-clarinet",
+  "instrument": "clarinet",
+  "adapt": [
+   "cb05-clarinet/AufAufMeinHerzMitFreuden-2",
+   32.0,
+   16.0
+  ],
+  "test": [
+   [
+    "cb05-clarinet/IchStehAnDeinerKrippe-1",
+    2.0,
+    8.0
+   ],
+   [
+    "cb05-clarinet/DieHelleSonnLeuchtJetztHerfuer-1",
+    7.0,
+    8.0
+   ],
+   [
+    "cb05-clarinet/ChristusDerIstMeinLeben-1",
+    14.5,
+    8.0
+   ]
+  ]
+ },
+ "oboe": {
+  "player": "aalto-oboe",
+  "instrument": "oboe",
+  "adapt": [
+   "aalto-oboe/bruckner-oboe1",
+   22.0,
+   16.0
+  ],
+  "test": [
+   [
+    "aalto-oboe/mahler-oboe3",
+    82.5,
+    8.0
+   ],
+   [
+    "aalto-oboe/beethoven-oboe2",
+    97.5,
+    8.0
+   ]
+  ]
+ },
+ "violin": {
+  "player": "aalto-violin",
+  "instrument": "violin",
+  "adapt": [
+   "aalto-violin/bruckner-violin2",
+   28.5,
+   16.0
+  ],
+  "test": [
+   [
+    "aalto-violin/mahler-violin1",
+    94.5,
+    8.0
+   ],
+   [
+    "aalto-violin/beethoven-violin4",
+    68.0,
+    8.0
+   ],
+   [
+    "aalto-violin/mozart-violin1",
+    214.0,
+    8.0
+   ]
+  ]
+ }
+}

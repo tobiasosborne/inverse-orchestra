@@ -5,9 +5,44 @@ The last verified implementation is `ac2889ffdbc0538ece3eb7502d77bce6a9b6d984`
 on `main`. Its CPU suite passed 983 tests, the waveform demo selected A4
 and GitHub Actions passed. This handoff changes documentation only.
 
-**Active exploration, 15 December 2026:** trainable instrument models on
-the branch [`explore/differentiable-chain`](https://github.com/tobiasosborne/inverse-orchestra/tree/explore/differentiable-chain).
-Its `chain/README.md` has the design, baselines, data and next steps.
+## This branch: trainable instruments · 15 December 2026
+
+**Paused with the foundation finished and the model training not started.**
+[chain/README.md](chain/README.md) is the place to begin. It has the design,
+the baselines, the data and a brief for each approach.
+
+**Done.** A differentiable chain from notes to microphone with exchangeable
+parts, a 6.3-hour corpus, one benchmark for unseen players and one for
+mixtures, contract tests, and baselines. The [numbers](benchmarks/chain-baselines.json)
+come from one run of each. The full test suite passes (995 passed, 8 skipped).
+
+**Next, in order:**
+
+1. Launch four Opus agents in parallel, one for each approach A to D in the
+   guide: pulse shapes, shared network with player codes, neural renderer,
+   timbre from a prompt. Each owns its own new files and leaves the core alone.
+2. Fetch URMP and the TU Berlin Beethoven, and write their readers in
+   `chain/corpus.py`. Finish the Medley-solos download.
+3. Compare the four on the same tables, listen side by side, and write down
+   strengths and weaknesses.
+4. Try new models built from what that shows. The maintainer expects the
+   best instrument model to come from this step.
+
+**On the research workstation:**
+
+| What | Where |
+| --- | --- |
+| Corpus, ready to use | `data/chain/corpus` |
+| Downloaded archives | `/mnt/inverse-orchestra/source`, a folder on the Windows F: drive |
+| Baseline audio beside the true recordings | `outputs/chain/bench`, `outputs/chain/mix` |
+
+The F: folder needs mounting again after WSL restarts:
+
+```bash
+sudo mount -t drvfs 'F:\inverse-orchestra' /mnt/inverse-orchestra -o metadata,uid=1000,gid=1000,umask=022
+```
+
+## The transcription project
 
 The goal remains a playable orchestral edition from **one recording**.
 Both five-movement Mahler II drafts require substantial musical correction.

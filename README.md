@@ -23,6 +23,14 @@ for Dettato and 21.64% for YourMT3+. On the published PHENICX pitch-only
 onset test, Dettato led 71.19% to 64.40%. The [synthesis experiments](docs/research/frontier.md#what-synthesis-contributes)
 remain separate from the default reader.
 
+## Trainable instruments
+
+This branch builds [a differentiable chain](chain/README.md) from written
+notes to the microphone: performer, player, instrument, room and mix as
+exchangeable parts. It adapts an instrument model to an unseen player
+from 16 seconds of sound. The guide has the baselines and the four
+approaches to try next.
+
 ## [The road to Mahler II](ROADMAP.md)
 
 **The first playable-movement target is the Andante moderato.**
